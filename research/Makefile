@@ -1,0 +1,5 @@
+default:
+	latexmk asymptotic_area_law_from_level_2_skein_quantization_and_the_puncture_tower.tex
+	latexmk boundary_law_matter_entanglement_via_a_vertex_gauss_law_on_edge_pair_qubits.tex
+	latexmk entanglement_area_law_from_boundary_anchored_phason_ribbons_and_null_cone_corner_modes.tex
+
