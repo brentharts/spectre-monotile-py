@@ -125,6 +125,10 @@ alt:  ## quick rebuild of build/quantgravalt.pdf, reusing the numbers file
 bits:  ## build/quantgravbits.pdf, the concise quantum-gravity paper (latexmk only; needs no numbers file)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgravbits.tex
 
+bit:
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgravbits_arealaw.tex
+
+
 show:  ## run the tests, then open the interactive per-edge variations window
 	$(PYTHON) spectre_operator.py
 
