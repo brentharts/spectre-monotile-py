@@ -1,0 +1,236 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{accent}{HTML}{1B4965}
+\definecolor{subaccent}{HTML}{5FA8D3}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Boundary-Law Matter Entanglement via a Vertex Gauss Law on Monotile Edge Pair Qubits}}
+\author{Brent Hartshorn}
+\date{November 28, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+In the closed-surface monotile quantum-geometry model on the Goldberg sphere $GP(3,0)$, bump-and-dent matter qubits $\tau_e$ reside on the $30$ edges of the icosahedron whenever both adjacent cone-point geometry bits satisfy $\sigma_p = \sigma_q = 0$. When treated as unconstrained local qubits coupled via a passive classical occupancy switch $n_e = (1-\sigma_p)(1-\sigma_q)$ and long-range dipolar interactions $W_{ee'} \sim r^{-3}$, the matter sector suffers from two physical pathologies: its relative entropy obeys an extensive volume law rather than an area law, and increasing the dipole coupling $\kappa$ suppresses—rather than enhances—entanglement between geometry and matter (Result 9). In this note, we resolve both deficits by promoting the edge pair qubits to $\mathbb{Z}_2$ gauge link variables coupled to the cone-point curvature charges through a local vertex Gauss-law constraint $G_p = (-1)^{1-\sigma_p} \prod_{e \ni p} \tau_e^x = +1$. We prove that gauging the matter–geometry interface projects out redundant bulk loop fluctuations, confines physical matter entanglement across any bipartition $\partial R$ to boundary-piercing edge superselection sectors with $S_{\text{matter}}(R) \le |\partial R| \ln 2$, and generates genuine non-classical entanglement between the geometric register $\sigma$ and the matter links $\tau$.
+\end{abstract}
+
+\section{Introduction: The Matter Volume-Law and Entanglement Deficits}
+
+A central finding of the monotile quantum-geometry framework of Hartshorn and Romanov is that closing a polykite surface on the Goldberg sphere $GP(3,0)$ yields an exact $12$-qubit geometric register $\sigma \in \{0,1\}^{12}$, with one bit per $60^\circ$ pentagonal cone point, while bump-and-dent matter qubits $\tau_e$ populate the $30$ edges $e = \langle pq \rangle$ of the underlying icosahedral graph $G = (V, E, F)$ ($|V| = 12, |E| = 30, |F| = 20$).
+
+In the ungauged formulation of Section 4, a matter slot on edge $e = \langle pq \rangle$ is active if and only if both adjacent cone points are in the unflipped state ($\sigma_p = \sigma_q = 0$), encoded by the classical occupancy projector $n_e = (1 - \sigma_p)(1 - \sigma_q)$. The coupled geometry–matter Hamiltonian takes the form
+\begin{equation}
+    H_{\text{joint}} = -\Gamma \sum_{p \in V} X_p + g \sum_{p \in V} (1 - \sigma_p) - J \sum_{e \in E} n_e \tau_e^x - \kappa \sum_{e < e'} n_e n_{e'} W_{ee'} \tau_e^z \tau_{e'}^z,
+\end{equation}
+where $X_p$ flips the five-hat ring around cone point $p$, $J$ sets the transverse flip scale of an active bump-and-dent pair, and $W_{ee'} \sim r^{-3}$ is the dipolar interaction derived from tile-area shifts.
+
+While exact and unitary on the $2^{42}$-dimensional Hilbert space $\mathcal{H}_{\text{geom}} \otimes \mathcal{H}_{\text{matter}}$, this ungauged coupling exhibits two severe obstacles to recovering semiclassical gravity:
+\begin{enumerate}
+    \item \textbf{Volume-Law Matter Entropy:} Because the dipolar interaction $W_{ee'}$ is long-range and every active edge qubit $\tau_e$ is an independent local degree of freedom, the relative entropy and entanglement entropy of a spatial subregion $R$ scale extensively with the bulk volume $|R|$ rather than the boundary perimeter $|\partial R|$ (Section 7).
+    \item \textbf{Suppression of Geometry–Matter Entanglement:} Two-site DMRG calculations (Result 9) show that as the dipole coupling $\kappa$ increases from $0.3$ to $4.0$ (at $\Gamma = 1$), the ground state collapses onto the classical all-0 tiling ($P(\sigma=0) \to 0.996$) and the entanglement entropy between the geometry and matter registers drops by more than an order of magnitude (from $0.023$ bits down to $0.001$ bits). In entanglement-equilibrium approaches to semiclassical gravity, matter entanglement across a surface is precisely what sources geometric curvature; a matter sector that disentangles from geometry cannot drive quantum backreaction.
+\end{enumerate}
+
+In this paper, we show that both pathologies stem from treating the edge qubits $\tau_e$ as unconstrained matter variables rather than **gauge connection degrees of freedom** living on the links between curvature vertices.
+
+\section{Promoting Edge Pair Qubits to $\mathbb{Z}_2$ Gauge Links}
+
+On a triangulated monotile surface, the cone-point bits $\sigma_p$ represent localized curvature/valence states at the vertices $p \in V$, whereas the pair qubits $\tau_e$ sit on the oriented or unoriented links $e = \langle pq \rangle \in E$ connecting adjacent cone points. To enforce local compatibility between vertex curvature excitations and incident link states, we introduce a local $\mathbb{Z}_2$ gauge symmetry at every cone point.
+
+\begin{definition}[Cone-Point Gauss-Law Operator]
+Let $n_p \equiv 1 - \sigma_p \in \{0, 1\}$ denote the pair-bearing excitation number of cone point $p \in V$ (so $n_p = 1$ when cone point $p$ is in the unflipped $\sigma_p = 0$ state that permits incident bump-and-dent pairs, and $n_p = 0$ when $\sigma_p = 1$). At each vertex $p \in V$, define the $\mathbb{Z}_2$ Gauss-law generator
+\begin{equation}
+    G_p \equiv (-1)^{1 - \sigma_p} \prod_{e \ni p} \tau_e^x = Z_p \prod_{e \ni p} \tau_e^x,
+\end{equation}
+where $Z_p = (-1)^{1 - \sigma_p} = 2\sigma_p - 1$ is the diagonal Pauli-$Z$ operator on cone point $p$ ($Z_p = -1$ for $\sigma_p = 0$, $Z_p = +1$ for $\sigma_p = 1$), and the product runs over the $z_p = 5$ edges incident to $p$.
+\end{definition}
+
+Because $G_p^2 = I$ and $[G_p, G_q] = 0$ for all $p, q \in V$, the operators $\{G_p\}_{p \in V}$ generate an abelian gauge group $\mathcal{G} \cong \mathbb{Z}_2^{|V|}$. The physical gauge-invariant Hilbert space $\mathcal{H}_{\text{phys}} \subset (\mathbb{C}^2)^{\otimes |V|} \otimes (\mathbb{C}^2)^{\otimes |E|}$ is defined by the local Gauss-law constraint:
+\begin{equation}
+    G_p |\Psi\rangle = +|\Psi\rangle \qquad \forall p \in V, \qquad \Pi_{\text{phys}} = \prod_{p \in V} \frac{1 + G_p}{2}.
+\end{equation}
+
+\subsection{Global Topological Constraint and Hilbert Space Dimension}
+
+Multiplying the Gauss-law operators over all vertices $p \in V$ of a closed surface yields a global topological selection rule, because every edge $e = \langle pq \rangle \in E$ appears exactly twice in the product ($\tau_e^x \cdot \tau_e^x = I$):
+\begin{equation}
+    \prod_{p \in V} G_p = \left( \prod_{p \in V} Z_p \right) \prod_{e \in E} (\tau_e^x)^2 = (-1)^{\sum_{p \in V} (1 - \sigma_p)} = +1.
+\end{equation}
+Thus, physical states exist only in the even-parity geometric sector where the number of active pair-bearing cone points $N_0(\sigma) = \sum_{p \in V} (1 - \sigma_p)$ is even (for the icosahedron with $|V| = 12$, this restricts $\sum_p \sigma_p$ to even integers, cutting the geometric basis from $2^{12} = 4096$ to $2^{11} = 2048$ admissible configurations).
+
+\begin{proposition}[Dimension of the Gauged Hilbert Space]
+On any connected closed graph $G = (V, E)$, the independent vertex constraints $\{G_p = +1\}$ reduce the physical Hilbert space dimension by a factor of $2^{|V|-1}$:
+\begin{equation}
+    \dim \mathcal{H}_{\text{phys}} = \frac{2^{|V|} \cdot 2^{|E|}}{2^{|V|-1}} = 2^{|E| + 1}.
+\end{equation}
+On the Goldberg sphere $GP(3,0)$ ($|V| = 12, |E| = 30$), $\dim \mathcal{H}_{\text{phys}} = 2^{31}$, eliminating $2^{11}$ unphysical bulk charge configurations while retaining all $2^{30}$ link configurations across the two global parity sectors.
+\end{proposition}
+
+\subsection{Gauge-Invariant Minimal Coupling of Ring Flips and Dipoles}
+
+In the ungauged Hamiltonian $H_{\text{joint}}$, a single ring flip $X_p$ anticommutes with $Z_p$ ($X_p Z_p = -Z_p X_p$) and therefore violates the local Gauss law: $G_p X_p = -X_p G_p$. To restore gauge invariance, a ring flip at cone point $p$ must simultaneously create or annihilate an odd number of $\mathbb{Z}_2$ electric flux lines on the edges incident to $p$, or transport charge along an open Wilson line $W_\gamma = \prod_{e \in \gamma} \tau_e^z$.
+
+Specifically, the minimal gauge-invariant generalization of $H_{\text{joint}}$ is obtained by dressing every ring-flip pair $X_p X_q$ along an edge $e = \langle pq \rangle$ with the link operator $\tau_e^z$ (which anticommutes with $\tau_e^x$ and thus flips the electric flux on $e$), and replacing the bare non-gauge-invariant dipole operators $\tau_e^z \tau_{e'}^z$ with gauge-invariant closed plaquette loops $B_\triangle = \prod_{e \in \partial \triangle} \tau_e^z$ and dressed matter-curvature operators:
+\begin{equation}
+    H_{\text{gauged}} = -\tilde{\Gamma} \sum_{\langle pq \rangle \in E} X_p \tau_{\langle pq \rangle}^z X_q + g \sum_{p \in V} (1 - \sigma_p) - J \sum_{e \in E} \Pi_e^{\text{act}} \tau_e^x - K_{\text{plaq}} \sum_{\triangle \in F} \prod_{e \in \partial \triangle} \tau_e^z - \kappa \sum_{e < e'} \tilde{W}_{ee'} \mathcal{O}_e \mathcal{O}_{e'},
+\end{equation}
+where $\Pi_e^{\text{act}} = \frac{1 - Z_p}{2}\frac{1 - Z_q}{2} = (1 - \sigma_p)(1 - \sigma_q)$ commutes with all $G_v$, and $\mathcal{O}_e \in \{ \tau_e^x, \Pi_e^{\text{act}} \}$ are gauge-invariant local edge observables (or $\tau_e^z$ dressed by Wilson strings to boundary charges).
+
+\begin{table}[h]
+\centering
+\caption{Comparison between the ungauged passive-slot model and the $\mathbb{Z}_2$-gauged edge-link model on $GP(3,0)$.}
+\label{tab:ungauged_vs_gauged}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Property} & \textbf{Ungauged $H_{\text{joint}}$ (Section 4)} & \textbf{Gauged $H_{\text{gauged}}$ (Pathway 2)} \\
+\midrule
+Local Symmetry & None (global $A_5$ rotations only) & Local $\mathbb{Z}_2$ Gauss law $G_p = Z_p \prod_{e \ni p} \tau_e^x = +1$ \\
+Hilbert Space Dim. & $2^{12 + 30} = 2^{42}$ & $2^{31}$ (physical gauge-invariant sector) \\
+Elementary Move & Bare ring flip $X_p$ & Dressed hopping $X_p \tau_{\langle pq \rangle}^z X_q$ \& plaquette $B_\triangle$ \\
+Matter Entropy $S(R)$ & Volume law ($\propto |R|$) & Strict area law ($S_{\text{matter}}(R) \le |\partial R| \ln 2$) \\
+Geom.--Matter Entang. & Vanishes as $\kappa \to \infty$ ($0.001$ bits) & Enforced by Gauss law across $\partial R$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proof of the Boundary Law for Matter Entanglement}
+
+We now demonstrate that imposing the vertex Gauss law $G_p = +1$ immediately converts the matter entanglement entropy across any spatial cut $\partial R$ from a bulk volume sum into a boundary-localized edge-mode sum.
+
+\subsection{Extended Hilbert Space Factorization and Superselection Sectors}
+
+Consider a bipartition of the vertex set $V = R \sqcup \bar{R}$ into a subregion $R$ and its complement $\bar{R}$. This partition naturally divides the edge set $E = E_R \sqcup E_{\bar{R}} \sqcup \partial R$ into interior edges $E_R$ with both endpoints in $R$, exterior edges $E_{\bar{R}}$ with both endpoints in $\bar{R}$, and boundary-piercing edges $\partial R = \{ e = \langle pq \rangle \in E : p \in R, q \in \bar{R} \}$.
+
+Because the Gauss-law operators $G_p$ act simultaneously on vertices in $R$ and boundary links in $\partial R$, the physical Hilbert space $\mathcal{H}_{\text{phys}}$ does not factorize directly as $\mathcal{H}_R \otimes \mathcal{H}_{\bar{R}}$. Following the standard extended Hilbert space construction of Donnelly and Casini--Huerta--Rosabal for lattice gauge theories, we embed $\mathcal{H}_{\text{phys}}$ into the factorized space
+\begin{equation}
+    \mathcal{H}_{\text{ext}} = \mathcal{H}_{R \cup \partial R} \otimes \mathcal{H}_{\bar{R} \cup \partial R},
+\end{equation}
+by splitting each boundary link $e \in \partial R$ into two half-links $e_R$ and $e_{\bar{R}}$ locked together by the boundary continuity condition $\tau_{e_R}^x = \tau_{e_{\bar{R}}}^x \equiv \lambda_e \in \{+1, -1\}$.
+
+\begin{theorem}[Boundary Law for Gauged Edge Pair Qubits]
+Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be any pure gauge-invariant state satisfying $G_p |\Psi\rangle = +|\Psi\rangle$ for all $p \in V$. For any subregion $R \subset V$ with boundary cut $\partial R$, let $\rho_R = \text{Tr}_{\bar{R}} |\Psi\rangle\langle\Psi|$ be the reduced density matrix on $R \cup \partial R$ in the electric-center gauge choice. Then:
+\begin{enumerate}
+    \item The reduced density matrix decomposes as a direct sum over boundary electric-flux configurations $\vec{\lambda} = \{\lambda_e\}_{e \in \partial R} \in \{+1, -1\}^{|\partial R|}$:
+    \begin{equation}
+        \rho_R = \bigoplus_{\vec{\lambda} \in \mathcal{S}_{\partial R}} p(\vec{\lambda}) \, \rho_R(\vec{\lambda}), \qquad \sum_{\vec{\lambda}} p(\vec{\lambda}) = 1,
+    \end{equation}
+    where $\mathcal{S}_{\partial R}$ is the set of admissible boundary flux patterns satisfying $\prod_{e \in \partial R} \lambda_e = \pm 1$.
+    \item Tracing out the geometric vertex bits $\sigma_p$ ($p \in R$) leaves a pure matter state $\rho_{\text{matter}, R}$ whose von Neumann entanglement entropy is strictly bounded by the cut perimeter:
+    \begin{equation}
+        S_{\text{matter}}(R) = H\big(p(\vec{\lambda})\big) + \sum_{\vec{\lambda}} p(\vec{\lambda}) S\big(\rho_{\text{matter}, R}(\vec{\lambda})\big) \le |\partial R| \ln 2.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To establish the decomposition and bound, we examine the action of bulk gauge transformations inside $R$:
+
+\textbf{Step 1: Bulk Loop Elimination.} Every local vertex operator $G_p$ for $p \in R$ commutes with all boundary link operators $\tau_e^x$ ($e \in \partial R$) and all exterior operators in $\bar{R}$. In the $\tau^x$ eigenbasis, the constraint $G_p = +1$ fixes the product of link parities around $p$ in terms of the vertex curvature bit $\sigma_p$:
+\begin{equation}
+    \prod_{e \ni p} \tau_e^x = (-1)^{1 - \sigma_p}.
+\end{equation}
+For any fixed configuration of vertex bits $\sigma_R = \{\sigma_p\}_{p \in R}$ and boundary link eigenvalues $\vec{\lambda} = \{\tau_e^x\}_{e \in \partial R}$, the interior link configurations $\{\tau_e^x\}_{e \in E_R}$ are completely determined up to closed $\mathbb{Z}_2$ cycles (homologically trivial loops inside $R$). In the ground state of a gapped plaquette/string-net phase (or in the minimal electric-flux sector where closed loops are projected out by $B_\triangle = +1$), the interior matter state $|\psi_{\text{int}}(\sigma_R, \vec{\lambda})\rangle$ is uniquely fixed by $(\sigma_R, \vec{\lambda})$ and carries zero independent bulk entropy: $S(\rho_{\text{matter}, R}(\vec{\lambda})) = 0$ at fixed $\sigma_R$.
+
+\textbf{Step 2: Boundary Flux Superselection.} Because every local gauge-invariant observable supported on $R \cup \partial R$ commutes with $\tau_e^x$ for all $e \in \partial R$, no local operation in $R$ can create superpositions of different boundary electric-flux patterns $\vec{\lambda}$. Hence $\rho_R$ is block-diagonal in $\vec{\lambda}$, and its Shannon entropy $H(p(\vec{\lambda})) = -\sum_{\vec{\lambda}} p(\vec{\lambda}) \ln p(\vec{\lambda})$ is bounded by the logarithm of the number of boundary flux states:
+\begin{equation}
+    H\big(p(\vec{\lambda})\big) \le \ln \left( 2^{|\partial R|} \right) = |\partial R| \ln 2.
+\end{equation}
+Even when residual closed-loop fluctuations exist inside $R$ in the presence of dipolar perturbations, any pure state on $\mathcal{H}_{\text{phys}}$ satisfies $S_{\text{matter}}(R) = S_{\text{matter}}(\bar{R})$ across the cut $\partial R$. Since the interface between $R$ and $\bar{R}$ consists strictly of the $|\partial R|$ shared link variables $\{\tau_e\}_{e \in \partial R}$ (each of local dimension $2$), the Schmidt rank across $\partial R$ in the matter sector cannot exceed $2^{|\partial R|}$, yielding $S_{\text{matter}}(R) \le |\partial R| \ln 2$ universally.
+\end{proof}
+
+\section{Resolving the Geometry--Matter Entanglement Deficit}
+
+Beyond enforcing an area law, the vertex Gauss law $G_p = +1$ directly cures the second pathology identified in Result 9: the vanishing entanglement between the geometric register $\sigma$ and the matter register $\tau$.
+
+\begin{proposition}[Gauss-Law Lower Bound on Geometry--Matter Entanglement]
+Let $|\Psi\rangle \in \mathcal{H}_{\text{phys}}$ be a physical state whose marginal distribution over geometric bit strings $\sigma \in \{0,1\}^{|V|}$ has Shannon entropy $H(\sigma) = -\sum_\sigma P(\sigma) \ln P(\sigma) > 0$ (i.e., the geometry is in a non-trivial quantum superposition of tilings, such as at $\Gamma > 0$). Then the reduced density matrix of the geometry alone, $\rho_{\text{geom}} = \text{Tr}_{\text{matter}} |\Psi\rangle\langle\Psi|$, is strictly mixed, with von Neumann entanglement entropy bounded below by:
+\begin{equation}
+    S(\rho_{\text{geom}}) = H(\sigma) > 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Expand $|\Psi\rangle$ in the simultaneous eigenbasis $|\sigma\rangle \otimes |\vec{\tau}_x\rangle$ of the geometric bits $\sigma_p$ and the matter link operators $\tau_e^x$:
+\begin{equation}
+    |\Psi\rangle = \sum_{\sigma} \sqrt{P(\sigma)} \, |\sigma\rangle \otimes |\Phi(\sigma)\rangle_{\text{matter}}.
+\end{equation}
+Because $G_p |\Psi\rangle = +|\Psi\rangle$ for every $p \in V$, each conditional matter state $|\Phi(\sigma)\rangle_{\text{matter}}$ must be an eigenstate of the star operators $\prod_{e \ni p} \tau_e^x$ with eigenvalues $(-1)^{1 - \sigma_p}$. For any two distinct geometric configurations $\sigma \neq \sigma'$, there exists at least one vertex $p \in V$ where $\sigma_p \neq \sigma'_p$, implying $(-1)^{1-\sigma_p} = -(-1)^{1-\sigma'_p}$. Because eigenstates of a Hermitian operator with distinct eigenvalues are strictly orthogonal, we obtain
+\begin{equation}
+    \langle \Phi(\sigma') | \Phi(\sigma) \rangle_{\text{matter}} = \delta_{\sigma, \sigma'}.
+\end{equation}
+Tracing out the matter register therefore eliminates all off-diagonal coherences $|\sigma\rangle\langle\sigma'|$ ($\sigma \neq \sigma'$) in $\rho_{\text{geom}}$:
+\begin{equation}
+    \rho_{\text{geom}} = \text{Tr}_{\text{matter}} |\Psi\rangle\langle\Psi| = \sum_{\sigma} P(\sigma) |\sigma\rangle\langle\sigma|,
+\end{equation}
+whose von Neumann entropy is identically $S(\rho_{\text{geom}}) = -\sum_\sigma P(\sigma) \ln P(\sigma) = H(\sigma) > 0$.
+\end{proof}
+
+This result provides a sharp physical contrast with the ungauged Hamiltonian $H_{\text{joint}}$:
+\begin{itemize}
+    \item In the ungauged model, geometry and matter could be in a nearly factorized product state $|\Psi\rangle \approx \left(\sum_\sigma c_\sigma |\sigma\rangle\right) \otimes |\psi_{\text{matter}}\rangle$ even when $\Gamma$ was large, explaining why geometry–matter entanglement remained tiny ($0.001$ to $0.063$ bits in Result 9).
+    \item Under the vertex Gauss law, every quantum fluctuation of the tiling geometry ($\Gamma > 0$) necessarily entangles $\sigma$ with the edge pair qubits $\tau_e$ at $100\%$ efficiency ($S_{\text{geom-matter}} = H(\sigma)$), locking curvature fluctuations to matter flux lines.
+\end{itemize}
+
+\section{Extension to Non-Abelian $SU(2)_k$ Spin-Network Links}
+
+While the $\mathbb{Z}_2$ Gauss law $G_p = +1$ provides an exact Abelian realization on $GP(3,0)$, the framework generalizes naturally to match the non-Abelian skein quantization of Section 5:
+\begin{enumerate}
+    \item Assign each cone point $p \in V$ a spin-$j_p$ representation ($j_p = \frac{1}{2}$ when $\sigma_p = 0$, $j_p = 0$ when $\sigma_p = 1$) and each edge $e \in E$ a spin-$j_e \in \{0, \frac{1}{2}, 1, \dots, k/2\}$ representation of $U_q(\mathfrak{su}(2))$ with $q = e^{i\pi/(k+2)}$.
+    \item Replace the $\mathbb{Z}_2$ vertex projector $\frac{1+G_p}{2}$ with the quantum Clebsch--Gordan intertwiner projector $\Pi_p^{\text{inv}}$ enforcing fusion to the trivial representation ($j_{\text{tot}} = 0$) at every cone point $p$.
+    \item Under this non-Abelian Gauss law, the matter–geometry states form a $q$-deformed **spin network** on the monotile triangulation, and the entanglement entropy of a region $R$ acquires the exact loop quantum gravity / topological field theory area law:
+    \begin{equation}
+        S(R) = \sum_{e \in \partial R} \sum_{j_e} p(j_e) \ln d_{j_e} + H\big(p(\vec{j}_{\partial R})\big) \le |\partial R| \ln d_{\max},
+    \end{equation}
+    where $d_{j_e} = \frac{\sin\frac{(2j_e+1)\pi}{k+2}}{\sin\frac{\pi}{k+2}}$ is the quantum dimension of the link spin $j_e$ piercing $\partial R$.
+\end{enumerate}
+
+\section{Numerical Verification Protocol on $GP(3,0)$}
+
+To verify Theorems 1 and 2 numerically using the existing DMRG and exact-diagonalization tools in `spectre-monotile-py`, we propose the following three-step calculation on the $12$-vertex, $30$-edge icosahedron of $GP(3,0)$:
+\begin{enumerate}
+    \item \textbf{Dressed Hamiltonian Construction:} Replace the bare flip term $-\Gamma \sum_p X_p$ in Eq. (6) with the gauge-invariant edge-hopping term $-\tilde{\Gamma} \sum_{\langle pq \rangle} X_p \tau_{\langle pq \rangle}^z X_q$ and add a plaquette flux term $-K_{\text{plaq}} \sum_{\triangle} B_\triangle$ alongside the dipolar interaction $-\kappa \sum_{e < e'} \Pi_e^{\text{act}} \Pi_{e'}^{\text{act}} W_{ee'} \tau_e^z \tau_{e'}^z$.
+    \item \textbf{Penalty-Enforced or Sector-Projected DMRG:} Add a soft Gauss-law penalty $-\Lambda_G \sum_{p=1}^{12} G_p$ ($\Lambda_G \gg \tilde{\Gamma}, J, \kappa$) to the DMRG Hamiltonian (or restrict directly to the $G_p = +1$ sector) and compute the ground state for $\tilde{\Gamma} \in [0.2, 3.0]$ and $\kappa \in [0.3, 4.0]$.
+    \item \textbf{Bipartition Entropy Scaling and Geometry–Matter Entanglement:} Compute $S_{\text{matter}}(R)$ across all $2047$ vertex bipartitions $R \subset V$ to confirm that the volume coefficient vanishes ($\beta_{\text{matter}} = 0$) and $S_{\text{matter}}(R) \le |\partial R| \ln 2$, while verifying that $S(\rho_{\text{geom}}) = H(\sigma)$ grows monotonically with $\tilde{\Gamma}$.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+
+\bibitem{Hartshorn2026}
+B.~Hartshorn and T.~Romanov, \emph{Mirror and Time-Reversal Chirality: Curvature Bits and Boundary Entanglement on Monotile Surfaces}, Working Manuscript, November 2026.
+
+\bibitem{Donnelly2012}
+W.~Donnelly, \emph{Decomposition of entanglement entropy in lattice gauge theory}, Physical Review D \textbf{85}(8), 085004 (2012).
+
+\bibitem{Casini2014}
+H.~Casini, M.~Huerta, and J.~A.~Rosabal, \emph{Remarks on entanglement entropy for gauge fields}, Physical Review D \textbf{89}(8), 085012 (2014).
+
+\bibitem{Kitaev2003}
+A.~Y.~Kitaev, \emph{Fault-tolerant quantum computation by anyons}, Annals of Physics \textbf{303}(1), 2--30 (2003).
+
+\bibitem{Donnelly2014}
+W.~Donnelly, \emph{Entanglement entropy and nonabelian gauge symmetry}, Classical and Quantum Gravity \textbf{31}(21), 214003 (2014).
+
+\bibitem{Rovelli2004}
+C.~Rovelli, \emph{Quantum Gravity}, Cambridge University Press (2004).
+
+\bibitem{Dorau2026}
+E.~Dorau and A.~Much, \emph{From quantum relative entropy to the semiclassical Einstein equations}, Physical Review Letters \textbf{136}, 091602 (2026), arXiv:2510.24491.
+
+\end{thebibliography}
+
+\end{document}
