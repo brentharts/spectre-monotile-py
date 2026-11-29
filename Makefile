@@ -128,6 +128,8 @@ bits:  ## build/quantgravbits.pdf, the concise quantum-gravity paper (latexmk on
 bit:
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgravbits_arealaw.tex
 
+short:
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgravbits_arealaw_short.tex
 
 show:  ## run the tests, then open the interactive per-edge variations window
 	$(PYTHON) spectre_operator.py

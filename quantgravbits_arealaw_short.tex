@@ -22,7 +22,7 @@
 \theoremstyle{definition}
 \newtheorem{result}{Result}
 
-\title{Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement\\[4pt]\large Short version}
+\title{Gauging the Einstein Monotile: Cone-Point Registers, Skein Levels, Ribbons, Chirality, and Area Bounds}
 \author{Brent Hartshorn \orcidlink{0009-0004-2853-655X} and Tristan Romanov}
 \date{\today}
 
@@ -35,14 +35,14 @@
 
 %------------------------------------------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
-A discrete approach to quantum gravity needs a substrate with local reversible changes, a space of states, and a Hamiltonian tied to geometry. An aperiodic tiling offers all three in rough form: a tiling of the Spectre \cite{smith2023} is a point of an internal space, moving the point rearranges tiles (a phason flip \cite{socolar1986}), and the tile carries a two-valued degree of freedom, the position of its flat $14$th vertex, which becomes a qubit on bump-and-dent pairs. This paper reports how far that goes. It is the short version of a longer account, which has the figures, the derivations and the conditional arguments; the results are the same.
+A discrete approach to quantum gravity needs a substrate with local reversible changes, a space of states, and a Hamiltonian tied to geometry. An aperiodic tiling offers all three in rough form: a tiling of the Spectre \cite{smith2023} is a point of an internal space, moving the point rearranges tiles (a phason flip \cite{socolar1986}), and the tile carries a two-valued degree of freedom, the position of its flat $14$th vertex, which becomes a qubit on bump-and-dent pairs. This paper reports how far that goes.
 
-Two displays summarize the model; each row is a section below. Equation~\eqref{eq:overview} is the classical model: the tiling, its flips in the plane, the matter, and the closed surface.
+Equation~\eqref{eq:overview} is the classical model: the tiling, its flips in the plane, the matter, and the closed surface.
 {\footnotesize
 \begin{equation}\label{eq:overview}
 \mathcal{M}
 \;=\; \left\{ \begin{aligned}
-&\text{I. Substrate.}\quad (b,u{+}w)\ \text{present at } z \iff B_bz+d_{b,w}\in Z_0(S_b) \\
+&\text{I. Einstein Monotile Substrate.}\quad (b,u{+}w)\ \text{present at } z \iff B_bz+d_{b,w}\in Z_0(S_b) \\
 &\qquad Z_p(S)=\textstyle\bigcup_{(i,S')}\bigl(\gamma_{i,p}+\lambda^{-1}Z_{p+1}(S')\bigr)O_{i,p},\quad \lambda^2=4+\sqrt{15}\quad \text{(membership decided exactly)}\\
 &\Downarrow\quad \text{phason step } z\mapsto z+\delta e \\
 &\text{II. Plane.}\quad \mathcal{T}(z)\,\triangle\,\mathcal{T}(z+\delta e)=\textstyle\bigsqcup_j R_j,\quad R_j \text{ an open ribbon (no closed cluster to radius } 100) \\
@@ -79,7 +79,8 @@ A third pair of displays, Eqs.~\eqref{eq:unified-kin} and \eqref{eq:unified-dyn}
 Every result carries one label: \exact\ (an identity, a proof or an exhausted search), \numeric\ (a computed number on a finite sample), \negres\ (an expectation the computation refutes), \defn\ (a choice of ours), \argu\ (a deduction with the unproved step named). Nothing here derives the Einstein equations. Code and data: \url{https://github.com/brentharts/spectre-monotile-py}.
 
 %------------------------------------------------------------------------------------------------------------------------------------
-\section{Substrate and Matter}\label{sec:substrate}
+\section{Dipolar Matter: Aperiodic Windows and Area-Ledger Qubits}
+\label{sec:substrate}
 In the lift of Ch\'eritat and Ma \cite{cheritat2023} the Spectre tiling is a model set: a tile of class $b$ is present at internal phase $z$ iff $B_bz+d_{b,w}$ lies in a window $Z_0(S_b)$ \cite{bgms}, the attractor of a graph-directed system with ratio $1/\lambda$, $\lambda^2=4+\sqrt{15}$. Membership is decided exactly up to a band about $10^{-4}$ wide.
 
 The $14$th vertex of the Spectre is flat; pushed out or in by $h$ it changes the tile area by $\pm ah$. A tile can move it only together with the tile whose flat vertex it meets, and the area ledger $\sigma^z_i+\sigma^z_j=0$ makes such a \emph{pair} one qubit $\tau$. The level-$k$ substitution patches have $0,0,6,82,804,7012,\dots$ pairs, nested exactly (\exact). Reading the bit as a charge $\pm h$ at the tile centroid makes a pair a dipole and fixes the couplings,
@@ -235,7 +236,8 @@ So the volume term of Result~\ref{res:cut} is a finite-size effect of this model
 \end{result}
 
 %------------------------------------------------------------------------------------------------------------------------------------
-\section{Two Kinds of Handedness}\label{sec:hands}
+\section{Tiling Chirality vs. Flux Chirality: Complex Conjugation}
+\label{sec:hands}
 \begin{result}[\exact\ for the operators; \numeric\ for the tilings]\label{res:hands}
 The sign of $\Phi$ is fixed by the orientation used to braid and by nothing else. The hat's hand is visible in the bits: for $1320$ of the $4096$ strings the mirrored string gives a different cell complex, and every mirror-odd count starts at order four, the simplest being
 \begin{equation}\label{eq:chi4}
@@ -300,7 +302,8 @@ The curvature is not in the register: cone angles belong to the kite grid and ar
 \end{result}
 
 %------------------------------------------------------------------------------------------------------------------------------------
-\section{How the Pieces Fit}\label{sec:fit}
+\section{Combining the Gauged, Puncture, and Ribbon Pictures}
+\label{sec:fit}
 Two displays collect the gauged model and the boundary statements; each brace names what the line rests on. They are a proposal for how the parts combine, not one model: rows I and V read the bits as $\mathbb{Z}_2$ charges, rows II and III as punctures, and a model with both is not constructed. On a triangulation $G_N=(V_N,E_N,F_N)$ with $N$ cone points:
 {\footnotesize
 \begin{equation}\label{eq:unified-kin}
@@ -335,13 +338,21 @@ Rows I, III, IV and V are computed; row II is the algebra of \cite{harper2024}, 
 
 %------------------------------------------------------------------------------------------------------------------------------------
 \section{Discussion}\label{sec:discussion}
-The model has a substrate with an exact window, matter whose couplings come from the tile areas, a geometry whose moves are exact and unitary on closed surfaces, and a quantization whose classical limit is a vertex count. Three features are, to our knowledge, new: the flips of the plane are open ribbons whose action on the matter is decided by the window; on a closed surface the space of geometries is exactly one bit per cone point, for any triangulation; and the tiling's chirality and that of the quantized theory are distinct, with only the second tied to time reversal.
+The model has a monotile substrate with an exact window, matter whose couplings come from the tile areas, a geometry whose moves are exact and unitary on closed surfaces, and a quantization whose classical limit is a vertex count. Three features are, to our knowledge, new: the flips of the plane are open ribbons whose action on the matter is decided by the window; on a closed surface the space of geometries is exactly one bit per cone point, for any triangulation; and the tiling's chirality and that of the quantized theory are distinct, with only the second tied to time reversal.
 
 Two boundary statements are supported by computation: the charge-resolved bound of Result~\ref{res:sector} for the gauged model on small graphs, and the boundary law of Result~\ref{res:gap} for the level-$2$ model on large spheres. They concern two different readings of the bits, as $\mathbb{Z}_2$ charges and as punctures, and a model in which both hold is not constructed. A third, for phason ribbons anchored on the boundary of a planar region (rows VI and VII of Eq.~\eqref{eq:unified-dyn}), is only a counting argument; no Hilbert space of ribbon states has been built. It is this picture that resembles the corner modes of the null-cone quantization of Chandrasekaran \cite{chandrasekaran2026}; the resemblance is of roles, not a derivation. The connection to wild embeddings \cite{asselmeyer2013,jones1983} is through the Temperley--Lieb algebra only, and the tower of Harper and Samuelson \cite{harper2024} gives an algebra for adding and removing punctures, whose realization by tilings is open.
 
 Other diagnostics are negative: the relative entropy of a region of pair qubits in the ungauged model follows its volume, the local first law holds only for a hot reference state \cite{doraumuch}, and neither the flips nor the real Hamiltonians supply an arrow of time.
 
 What the model lacks is clear. The curvature is fixed: the bits never move a hole. Of the scales only $g$ follows from the geometry, up to a modulus; $\Gamma$, $\kappa$ and the level are put in by hand. There is no Newtonian limit. Open questions: (i) the unproved step of Result~\ref{res:infinite}; (ii) a derivation of the scales; (iii) a closed surface on which hats cover a cone point of negative curvature, or on which cone points move; (iv) the skein quantization on a general triangulation; (v) the gauged model beyond the octahedron.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Conclusion}\label{sec:conclusion}
+The monotile tilings give a quantum-geometry model whose main pieces, the moves, the register and the couplings, come from the tiling itself. In the plane the moves are open ribbons: they never close into local clusters, yet they act on the pair qubits locally and at a fixed rate, and the fractal window decides where. On a closed surface the moves close and the counting becomes exact. Every triangulated surface tested carries a register of one bit per cone point, each flip is a ring of hats with an exact Euler change, and the pair qubits sit on the edges whose two bits allow them. Gauge invariance turns the vertex count into a Heisenberg model, and the skein quantization continues it to levels that end in free Majoranas with a uniform flux, whose gap and boundary law persist to thousands of cone points.
+
+Two separations run through the results. The tile's chirality is a property of space, visible in the bits through a four-bit term, while the chirality of the quantized theory, the sign of the flux, is tied to time reversal and is not chosen by the tiling. And the cone points can be read in two ways, as $\mathbb{Z}_2$ charges screened by the pair links or as punctures carrying Majoranas; each reading gives entanglement bounded by the boundary, in exact ground states on small graphs for the first and numerically on large spheres for the second, and the two are not yet one model.
+
+The limits are as definite as the results. The curvature is a background: the bits change vertices, contacts and pairs, never the holes, and a hat cannot even cover a cone point with an odd number of kites. Most scales are put in by hand, the level among them. No Newtonian limit and no arrow of time appear. What the work supplies is a monotile substrate on which these questions are finite computations: a register on any triangulated surface, a Hamiltonian with every term defined there, and the list of what has been checked and what has only been argued.
 
 \bibliographystyle{plain}
 \bibliography{quantgrav}
