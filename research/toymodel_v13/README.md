@@ -15,6 +15,7 @@ Plan: `PLAN.md`. Labels as in v12. No external code is needed for S1.
 | `t13_square_sphere.py` | S9 | closed kite surfaces: octahedral spheres of squares and hexagons, with and without holes; the (3,0) subdivision of any triangulated surface as a register; `--figure` | 7 | `results_square_sphere.json`, `fig_square_hat_trick.png` |
 | `t13_pairs_general.py` | S10 | the pair rule on the register of a general triangulation | 2 | `results_pairs_general.json` |
 | `t13_majorana_gap.py` | S11 | the gap and the entropy of the uniform-flux Majorana model on families of triangulated spheres up to 4002 sites | 3 | `results_majorana_gap.json` |
+| `t13_couplings.py` | S12 | exact geodesics of the flat kite metric; the dipole couplings `W` and the classical frustration on every register; comparison with v12 | 5 | `results_couplings.json` |
 | `t13_gauss.py` | S1 | the Z2 Gauss law of `quantgravbits_arealaw.tex` Appendix D as a Pauli algebra on 12 + 30 qubits; the sphere and the sphere with one vertex removed | 5 | `results_gauss.json` |
 
 Run: `python3 -I t13_gauss.py` (`--tests-only` for the checks only).
@@ -296,3 +297,27 @@ The model is `H_2(G) = -|E|/4 - (i/2) sum s_pq gamma_p gamma_q` with uniform flu
 * **The volume term vanishes.** Entropies of graph balls around a cone point and around the vertex farthest from the cone points (Peschel's formula), fitted to `alpha |dR| + beta |R| + c`: at the largest sizes `alpha` = 0.0716 (icosahedral, 56 regions up to half the sphere), 0.0727 (octahedral), 0.0743 (tetrahedral) nats per cut edge, `|beta| <= 0.0003` per site, `R^2 >= 0.998`; `|R|` alone gives `R^2` of 0.82 to 0.87. On the 12-site icosahedron the fit of the paper was `alpha` = 0.068, `beta` = 0.028.
 
 So on these families the hypothesis of the conditional theorem holds and its conclusion is seen directly: a boundary law with about 0.073 nats per cut edge. What stays an assumption: that the skein Hamiltonian of a general `G` is this quadratic model (only the icosahedron is derived), and families with cone points of negative curvature or growing genus, which were not run.
+
+## S12: the couplings `W` on any register, in the flat kite metric (`t13_couplings.py`; the metric is a Definition, the distances are exact)
+
+**Definition.** `W_ee' = 1/r_AA' - 1/r_AB' - 1/r_BA' + 1/r_BB'` for pairs `e = (A, B)`, `e' = (A', B')` (v12's formula), with `r` the geodesic distance between hat centroids in the flat kite metric: every triangle of the subdivided surface is equilateral with side `2 sqrt 3` (the hat's short edge is 1) and the open tiles are filled in, so the surface is flat except at the vertices of `G`. A hat centroid is the centroid of the planar hat, which lies inside the hat. **This is not the metric of v12**: v12 used the chord and the great-circle distance between hat centroids on the round sphere of the hexasphere model, which needs an embedding. On the icosahedron the three are compared below.
+
+**Geodesics.** Straight paths are found by unfolding triangle strips from the source and carrying the visible window across each edge; bends at cone points of negative curvature are added by a shortest-path closure over the vertices of degree above 6. Checks: on the regular icosahedron the distances from a vertex are 1, `sqrt 3` and `sqrt 7` (neighbours, second neighbours, antipode), on the octahedron 1 and `sqrt 3`, unchanged by subdivision; symmetry and the triangle inequality on a surface with six vertices of degree 8.
+
+| `G` | pairs | cone points of negative curvature | classical `f` (unsatisfied share of the bond weight) | ground states (up to the global flip) |
+|---|---|---|---|---|
+| tetrahedron | 6 | 0 | 0.215 | 4 |
+| triangular bipyramid | 9 | 0 | 0.251 | 1 |
+| octahedron | 12 | 0 | 0.280 | 3 |
+| torus, 7 vertices | 21 | 0 | 0.341 | 21 |
+| random sphere, 10 vertices | 24 | 2 | 0.283 | 1 |
+| icosahedron | 30 | 0 | **0.363** | 30 |
+| genus 2, 11 vertices | 39 | 3 | not computed (more than 30 pairs) | |
+| octahedron with a vertex on every face | 36 | 6 | not computed | |
+
+* The two hats of a pair are `sqrt 21` = 4.583 apart on every surface (a local fact).
+* **Icosahedron against v12.** In the flat metric `f = 0.3632` with 30 ground states; v12 has 0.3635 with the chord (60 ground states) and 0.3685 with the great circle (30). The sorted `|W|` of the flat metric correlate 0.984 and 0.989 with the two v12 matrices (largest difference of sorted entries 0.13 and 0.11 on a scale of 1). So the frustration of the closed sphere does not depend on which of the three metrics is used; the degeneracy does.
+* **Every register is frustrated**: `f` from 0.22 to 0.36. `f` does not depend on which hat of a pair is called A.
+* A fall-off exponent is not quoted: the surfaces are only a few pair sizes across (a fit over the icosahedron's 435 entries gives 2.6, against 3 for dipoles in the plane).
+
+With S9, S10 and this, every term of `H_joint` of v12 and of the gauged `H_gauge` of S2 is defined on the register of any triangulated surface. Not done: any quantum computation on a register other than the icosahedron; `f` beyond 30 pairs; the couplings with the round metric where an embedding exists.

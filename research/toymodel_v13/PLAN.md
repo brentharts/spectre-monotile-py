@@ -59,3 +59,7 @@ The bit of the replaced pentagon is kept in `t13_bitkept.py` (variant B). Result
 ## 8. Revision 5: S10 and S11
 
 `t13_pairs_general.py`: the pair rule (a pair on `pq` iff both bits are 0) holds in every tiling of the eight registers. `t13_majorana_gap.py`: the uniform-flux Majorana model keeps a gap (1.52 to 1.73) on icosahedral, octahedral and tetrahedral families up to 4002 sites, and the entropy of balls is a boundary law (0.073 nats per cut edge, volume term below 0.0003). Open: couplings `W` on a general register (needs a metric); the skein derivation of `H_2` beyond the icosahedron; families with negative cone points; the gauged model at larger size.
+
+## 9. Revision 6: S12
+
+`t13_couplings.py`: exact geodesics of the flat kite metric (a Definition; v12 used the round sphere) and the dipole couplings on all eight registers. The icosahedron gives `f = 0.363`, as v12's chord metric; every register is frustrated (0.22 to 0.36). The joint model is now defined on any triangulated surface. Open: quantum ground states on other registers; larger registers.
