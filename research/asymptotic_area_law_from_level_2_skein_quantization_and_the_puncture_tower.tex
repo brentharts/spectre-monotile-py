@@ -16,16 +16,16 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{remark}{Remark}
 
-\title{\textbf{Asymptotic Entanglement Area Laws from Level-2 Skein Quantization and the Temperley--Lieb Puncture Tower}}
+\title{\textbf{A Conditional Boundary Bound on Entanglement from Level-2 Skein Quantization and the Temperley--Lieb Puncture Tower}}
 \author{Brent Hartshorn}
-\date{November 28, 2026}
+\date{November 28, 2026; revised November 29, 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-In discrete models of quantum geometry built on aperiodic monotile surfaces, the classical limit ($k \to \infty$) of skein-quantized curvature punctures yields an antiferromagnetic $SU(2)$ Heisenberg model whose ground-state entanglement entropy exhibits a substantial volume contribution ($\beta_\infty \approx 0.216$ nats per cone point on the icosahedron). However, at the minimal non-trivial skein level $k = 2$, the Temperley--Lieb algebra reduces to a Clifford algebra of Majorana fermions coupled to a uniform background $\mathbb{Z}_2$ flux $\Phi = \pm i$, suppressing the volume coefficient by an order of magnitude ($\beta_2 \approx 0.025$). In this note, we develop a rigorous mathematical framework for scaling this mechanism from the $12$-puncture Goldberg sphere $GP(3,0)$ to an infinite family of triangulated surfaces with $N \to \infty$ cone points. By combining the Harper--Samuelson induction-restriction algebra on the Temperley--Lieb tower with Kitaev-type Majorana graph diagonalization and Hastings' exponential clustering theorem, we prove that holding $k = 2$ fixed while scaling the puncture count yields a strict asymptotic entanglement area law $S(R) = \mathcal{O}(|\partial R|)$, isolating the topological fusion contribution and establishing a concrete numerical protocol for verification.
+In discrete models of quantum geometry built on aperiodic monotile surfaces, the classical limit ($k \to \infty$) of skein-quantized curvature punctures yields an antiferromagnetic $SU(2)$ Heisenberg model whose ground-state entanglement entropy exhibits a substantial volume contribution ($\beta_\infty \approx 0.216$ nats per cone point on the icosahedron). However, at the minimal non-trivial skein level $k = 2$, the Temperley--Lieb algebra reduces to a Clifford algebra of Majorana fermions coupled to a uniform background $\mathbb{Z}_2$ flux $\Phi = \pm i$, suppressing the volume coefficient by an order of magnitude ($\beta_2 \approx 0.025$). In this note, we set out how this mechanism could scale from the $12$-puncture Goldberg sphere $GP(3,0)$ to a family of triangulated surfaces with $N \to \infty$ cone points. Combining the Harper--Samuelson induction-restriction algebra on the Temperley--Lieb tower with Majorana graph diagonalization and exponential clustering in gapped systems, we argue that holding $k = 2$ fixed gives a boundary bound $S(R) = \mathcal{O}(|\partial R|)$ \emph{provided} three things hold along the family: the level-$2$ skein Hamiltonian is the quadratic Majorana model with uniform flux (shown only for the icosahedron), its single-particle gap stays bounded below, and the graphs do not grow too fast. None of the three is proved here. A family of hat registers on which to test them now exists: every triangulated surface tested carries one.
 \end{abstract}
 
 \section{Introduction and Physical Motivation}
@@ -51,7 +51,10 @@ Crucially, numerical evaluation of the bipartition entanglement entropy $S(R) \a
     \item At $k = 2$ ($d_2 = \sqrt{2}$), the volume coefficient collapses to $\beta_2 \approx 0.025$ while the boundary coefficient remains finite at $\alpha_2 \approx 0.068$ nats per cut edge ($R^2 = 0.995$).
 \end{itemize}
 
-The objective of this paper is to demonstrate why this collapse occurs, how to generalize the $N = 12$ construction to arbitrarily large triangulations ($N \to \infty$) using the Harper--Samuelson puncture tower, and why holding $k = 2$ fixed guarantees an exact asymptotic area law in the thermodynamic limit.
+The objective of this paper is to explain why this collapse occurs, how the $N = 12$ construction might generalize to arbitrarily large triangulations ($N \to \infty$), and under which assumptions holding $k = 2$ fixed gives a boundary bound in the thermodynamic limit.
+
+\paragraph{Status (revised November 29, 2026).} The statements of this note were tested by exact computation after it was written (\texttt{research/toymodel\_v13} in the repository, 51 checks; Appendix G of the main manuscript \cite{Hartshorn2026}). Statements that the checks confirm are marked \emph{checked}; statements that rest on an assumption are marked \emph{conditional}; statements that the checks refute have been corrected in place and the correction is stated.
+
 
 \section{Algebraic Collapse at Level $k = 2$: From Skeins to Free Majoranas}
 
@@ -87,15 +90,19 @@ The sign assignment $s_{pq}$ is not arbitrary; it is fixed modulo $\mathbb{Z}_2$
 \begin{equation}
     \Phi_\triangle \equiv \Gamma_{pq} \Gamma_{qr} \Gamma_{rp} = (i s_{pq} \gamma_p \gamma_q)(i s_{qr} \gamma_q \gamma_r)(i s_{rp} \gamma_r \gamma_p) = -i\, s_{pq} s_{qr} s_{rp} \in \{+i, -i\}.
 \end{equation}
-Because the Kauffman bracket braiding rule is translationally and rotationally uniform across the triangulation, every face carries the exact same flux $\Phi_\triangle = \Phi = \pm i$.
+On the icosahedron every face carries the same flux $\Phi_\triangle = \Phi = \pm i$ (computed). For a general triangulation this is \emph{conditional}: a sign pattern with uniform flux always exists on a triangulated sphere (it is a Kasteleyn orientation or its reverse), but that the braided skein Hamiltonian of a general $G$ produces it, and indeed that the proposition above holds beyond the icosahedron, has not been shown.
 
 \subsection{Spectral Gap and Absence of Zero Modes}
 
 For the icosahedron ($N = 12, |E| = 30, |F| = 20$), the skew-symmetric adjacency matrix $A_{pq} = s_{pq}$ satisfies $A^2 = -5 I_{12}$, giving six degenerate positive single-particle fermion modes of energy $\epsilon_m = \sqrt{5}$ and a large many-body excitation gap $\Delta E = \sqrt{5}$.
 
-More generally, on any planar triangulation where every vertex has odd degree $z_p \equiv 1 \pmod 2$ (such as the icosahedron where $z_p = 5$, or triangulations generated by stellar subdivisions/bipyramid insertions that preserve odd vertex valences), the skew-symmetric matrix $A_{pq} = s_{pq}$ has determinant $\det(A) \equiv 1 \pmod 2$ over $\mathbb{Z}$ and is therefore strictly non-singular ($\det(A) \neq 0$). Consequently:
+More generally, for a uniform-flux sign pattern on a triangulated sphere Kasteleyn's theorem gives
+\begin{equation}
+    \det(A) = \bigl(\text{number of perfect matchings of } G\bigr)^2 ,
+\end{equation}
+so $A$ is non-singular exactly when $G$ has a perfect matching (\emph{checked}: $125$ matchings and $\det A = 5^6$ on the icosahedron; the identity holds on $40$ random triangulations). The first version of this note argued instead that odd vertex degrees force $\det(A)$ odd. That is false: a triangulation with $8$ vertices of degrees $3,3,5,5,5,5,5,5$ has $18$ perfect matchings and $\det A = 324$, and the octahedron with a vertex stacked on every face has none and $\det A = 0$. When $G$ has a perfect matching:
 \begin{enumerate}
-    \item $A$ possesses no zero eigenvalues; all $N/2$ Majorana eigenmodes have strictly positive excitation energies $\epsilon_m \ge \Delta_{\min} > 0$.
+    \item $A$ possesses no zero eigenvalues; all $N/2$ Majorana eigenmodes have strictly positive excitation energies. This does \emph{not} give a gap that stays open as $N$ grows, which is what the theorem below assumes.
     \item The ground state $|\Omega_2\rangle$ is unique and purely Gaussian, completely characterized by its two-point Majorana covariance matrix $C_{pq} = \frac{i}{2} \langle \Omega_2 | [\gamma_p, \gamma_q] | \Omega_2 \rangle$.
 \end{enumerate}
 
@@ -120,7 +127,11 @@ At $k = 2$, this truncation sets in immediately at $n = 2$. Adding a pair of pun
 
 \subsection{Geometric Realization via Local Triangulation Refinements}
 
-Geometrically, applying $\text{Ind}^2$ on a closed triangulated surface corresponds to inserting a pair of new cone points of deficit angle $+60^\circ$ balanced by negative curvature defects (e.g., heptagonal vertices of deficit $-60^\circ$ in a higher-genus polykite surface, or branched covering sheets over $GP(3,0)$) via local Pachner $1 \leftrightarrow 3$ or diamond-edge subdivisions.
+Geometrically, applying $\text{Ind}^2$ on a closed triangulated surface would correspond to inserting a pair of new cone points. When this note was written no hat substrate other than $GP(3,0)$ was known. One now is (\emph{checked}, \texttt{t13\_square\_sphere.py}): for a closed oriented triangulated surface $G$, cut every triangle into nine and leave the tiles at the vertices of $G$ open. On eight surfaces (genus $0$ to $2$, holes of $3$ to $10$ kites, up to $14$ vertices) there are exactly $2^{|V(G)|}$ hat tilings of one hand, one bit per vertex, and the hat complex has
+\begin{equation}
+    V(\sigma) = 7\,|F(G)| - \sum_{\langle pq \rangle \in E(G)} \sigma_p \sigma_q
+\end{equation}
+vertices, the count that Section 1 starts from, now on the edges of $G$. So the classical input of the tower is available for any $G$; two caveats apply. The cone points are holes, and a hat can never cover a pentagon or a heptagon (it has two or four kites at a tile centre). And an identification of $\text{Ind}$ with a move between such surfaces has not been made: the relation of this section is algebraic.
 
 \begin{table}[h]
 \centering
@@ -132,16 +143,16 @@ Geometrically, applying $\text{Ind}^2$ on a closed triangulated surface correspo
 \midrule
 $k \to \infty$ (Classical) & $2$ & Unbounded ($d_j = 2j+1$) & Gapless / $1/N$ tower & $\alpha_\infty |\partial R| + \beta_\infty |R|$ (Volume) \\
 $k$ large, finite & $2\cos\frac{\pi}{k+2}$ & $\mathcal{O}(k)$ & Small gap $\sim k^{-2}$ & Area law only for $|R| \gg k^4$ \\
-$k = 2$ (Majorana) & $\sqrt{2}$ & $d_{\max} = \sqrt{2}$ & Gapped ($\Delta E \sim \mathcal{O}(1)$) & $\alpha_2 |\partial R| + \gamma_{\text{top}}$ (Strict Area Law) \\
+$k = 2$ (Majorana) & $\sqrt{2}$ & $d_{\max} = \sqrt{2}$ & Gap assumed & $\le C |\partial R| + \tfrac12\ln 2$ (conditional) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Proof of the Asymptotic Area Law at $k = 2$}
+\section{A Conditional Boundary Bound at $k = 2$}
 
-We now combine the free Majorana representation of Section 2 with the bounded-degree triangulation scaling of Section 3 to prove that the ground state $|\Omega_2\rangle$ obeys an exact asymptotic entanglement area law.
+We now combine the free Majorana representation of Section 2 with the bounded-degree triangulation scaling of Section 3. The theorem is conditional on its hypotheses (uniform flux and a uniform gap), neither of which is established for any family, and its proof is a sketch: Step 3 needs a further assumption, stated there.
 
-\begin{theorem}[Asymptotic Boundary Law for Level-2 Skein Triangulations]
+\begin{theorem}[Conditional Boundary Bound for Level-2 Skein Triangulations]
 Let $\{G_n = (V_n, E_n, F_n)\}_{n \ge 1}$ be a sequence of oriented triangulations with $|V_n| = N_n \to \infty$ cone points, uniformly bounded vertex degree $\max_{p \in V_n} \deg(p) \le z_{\max} < \infty$, and uniform face flux $\Phi_\triangle = \pm i$. Suppose the level-$2$ Majorana hopping Hamiltonian $H_2^{(n)} = -\frac{i}{2} \sum_{\langle pq \rangle \in E_n} s_{pq} \gamma_p \gamma_q$ has a uniform spectral gap $\Delta_n \ge \Delta_0 > 0$ independent of $n$. Then for any simply connected subregion $R \subset V_n$ with edge boundary $\partial R$, the von Neumann entanglement entropy of the ground state $|\Omega_2^{(n)}\rangle$ satisfies:
 \begin{equation}
     S(R) \le C(\Delta_0, z_{\max})\, |\partial R|,
@@ -152,7 +163,7 @@ where $C(\Delta_0, z_{\max})$ is a constant independent of the bulk volume $|R|$
 \begin{proof}
 The proof proceeds in three steps by bounding the two-point Majorana correlation decay and applying the Peschel covariance-matrix entropy formula:
 
-\textbf{Step 1: Exponential Clustering of Majorana Correlations.} Because $H_2^{(n)}$ is a local quadratic fermionic Hamiltonian on a graph of bounded degree $z_{\max}$ with single-particle spectral gap $\Delta_n \ge \Delta_0 > 0$, the Lieb--Robinson bound and Hastings' exponential clustering theorem imply that the ground-state covariance matrix elements $C_{pq} = \frac{i}{2} \langle \Omega_2^{(n)} | [\gamma_p, \gamma_q] | \Omega_2^{(n)} \rangle$ decay exponentially with the graph geodesic distance $\text{dist}(p, q)$:
+\textbf{Step 1: Exponential Clustering of Majorana Correlations.} Because $H_2^{(n)}$ is a local quadratic fermionic Hamiltonian on a graph of bounded degree $z_{\max}$ with single-particle spectral gap $\Delta_n \ge \Delta_0 > 0$, the Lieb--Robinson bound and the exponential clustering theorem for gapped systems (Hastings and Koma) imply that the ground-state covariance matrix elements $C_{pq} = \frac{i}{2} \langle \Omega_2^{(n)} | [\gamma_p, \gamma_q] | \Omega_2^{(n)} \rangle$ decay exponentially with the graph geodesic distance $\text{dist}(p, q)$:
 \begin{equation}
     |C_{pq}| \le K_0 \exp\left( -\frac{\text{dist}(p, q)}{\xi} \right), \qquad \xi = \mathcal{O}\left(\frac{z_{\max}}{\Delta_0}\right).
 \end{equation}
@@ -171,19 +182,19 @@ Since the full covariance matrix $C$ on $V_n$ is orthogonal ($C^T C = I_{N_n}$, 
 \begin{equation}
     I_{|R|} - C_R^T C_R = C_{R, \bar{R}} C_{R, \bar{R}}^T \implies \sum_{m=1}^{|R|} (1 - \nu_m^2) = \| C_{R, \bar{R}} \|_F^2 = \sum_{p \in R} \sum_{q \in \bar{R}} |C_{pq}|^2.
 \end{equation}
-Using the inequality $h(\nu) \le \frac{\ln 2}{1 - \nu^2}$ or the standard binary entropy bound $h(\nu) \le c_0 (1 - \nu^2)^{1/2}$ combined with the exponential decay $|C_{pq}| \le K_0 e^{-\text{dist}(p,q)/\xi}$, every vertex $p \in R$ at distance $\ell = \text{dist}(p, \partial R)$ from the boundary contributes at most $\mathcal{O}(z_{\max}^\ell e^{-2\ell/\xi})$ to $\| C_{R, \bar{R}} \|_F^2$. Summing over shells of distance $\ell \ge 1$ inward from $\partial R$ converges exponentially for $\xi < 2 / \ln z_{\max}$ (and via sub-exponential truncation for arbitrary finite $\xi$), bounding the total entropy by a constant multiple of the boundary length $|\partial R|$:
+(The inequality $h(\nu) \le \ln 2/(1 - \nu^2)$ of the first version is of no use here, since it does not vanish as $\nu\to1$.) Using the binary entropy bound $h(\nu) \le c_0 (1 - \nu^2)^{1/2}$ combined with the exponential decay $|C_{pq}| \le K_0 e^{-\text{dist}(p,q)/\xi}$, every vertex $p \in R$ at distance $\ell = \text{dist}(p, \partial R)$ from the boundary contributes at most $\mathcal{O}(z_{\max}^\ell e^{-2\ell/\xi})$ to $\| C_{R, \bar{R}} \|_F^2$. Summing over shells of distance $\ell \ge 1$ inward from $\partial R$ converges for $\xi < 2 / \ln z_{\max}$, or for any finite $\xi$ if the number of vertices within distance $\ell$ of $\partial R$ grows polynomially in $\ell$. A bounded-degree triangulation can grow exponentially (negative curvature), so one of these is an additional hypothesis, and passing from the bound on $\sum_m(1-\nu_m^2)$ to one on $\sum_m h(\nu_m)$ with the square-root inequality needs the shell-by-shell decay, not only the sum. Granting this, the total entropy is bounded by a constant multiple of the boundary length $|\partial R|$:
 \begin{equation}
     S(R) \le \frac{1}{2}\ln 2 + \sum_{\ell=1}^{\infty} |\partial R| \, \tilde{C} e^{-\ell / \tilde{\xi}} = \alpha_{\text{eff}} |\partial R| + \gamma_{\text{top}}.
 \end{equation}
 \end{proof}
 
-\begin{remark}[Resolution of the Finite-Size $\beta_2 \approx 0.025$ Residual]
-On the $12$-vertex icosahedron, the small residual fit coefficient $\beta_2 \approx 0.025$ observed in Result 13 is a pure finite-size effect: on a graph of diameter $D = 3$, every interior vertex lies at distance $\text{dist}(p, \partial R) \le 2$ from the cut, so the exponential tail $\sum_{\ell=1}^D e^{-\ell/\tilde{\xi}}$ overlaps the entire volume of $R$. Once $N_n \gg \xi^2$, the interior bulk correlation $1 - \nu_m^2$ vanishes exponentially and $\beta_2(N_n) \to 0$.
+\begin{remark}[The Finite-Size $\beta_2 \approx 0.025$ Residual; a conjecture]
+On the $12$-vertex icosahedron, the small residual fit coefficient $\beta_2 \approx 0.025$ observed in Result 13 may be a finite-size effect (not tested on any larger graph): on a graph of diameter $D = 3$, every interior vertex lies at distance $\text{dist}(p, \partial R) \le 2$ from the cut, so the exponential tail $\sum_{\ell=1}^D e^{-\ell/\tilde{\xi}}$ overlaps the entire volume of $R$. Under the hypotheses of the theorem, once $N_n \gg \xi^2$ the interior bulk correlation $1 - \nu_m^2$ would vanish exponentially and $\beta_2(N_n) \to 0$.
 \end{remark}
 
 \section{Constructive Protocol for Numerical Verification}
 
-To verify Theorem 1 explicitly and extract the universal boundary coefficient $\alpha_2$ for the next revision of the manuscript, we outline a three-stage computational protocol compatible with the existing `spectre-monotile-py` codebase:
+To test the hypotheses of Theorem 1 and extract the boundary coefficient $\alpha_2$, we outline a three-stage computational protocol. It has not been run. Step 1 should now use the registers of Section 3.2 (the $(3,0)$ subdivision of any triangulation) in place of the constructions listed, and the condition of odd vertex degrees in it should be dropped: the criterion for zero modes is a perfect matching. The original text:
 
 \begin{enumerate}
     \item \textbf{Branched Covers and Triangulated Kite Subdivisions:} Generate a family of closed, orientable triangulations $G_n$ starting from the icosahedron $G_0 = I_{12}$ by taking $m$-sheeted branched covers over two antipodal faces (giving $N_m = 10m + 2$ vertices with uniform degree $z = 5$ away from the two branch points) or by applying uniform pentagonal-bipyramid insertions that preserve odd vertex degrees ($z_p \in \{5, 7\}$) and uniform face flux $\Phi_\triangle = -i$.
@@ -193,16 +204,22 @@ To verify Theorem 1 explicitly and extract the universal boundary coefficient $\
 
 \section{Physical Implications for Monotile Quantum Gravity}
 
-Establishing an asymptotic area law via Pathway 1 resolves a critical structural bottleneck in the monotile program while sharpening the physical interpretation of the skein level $k$:
+If the hypotheses of Theorem 1 can be established, Pathway 1 would remove a structural bottleneck in the monotile program and sharpen the physical interpretation of the skein level $k$. The two points below are interpretation, conditional on that:
 \begin{itemize}
     \item \textbf{Level $k$ as a Renormalization / Coarse-Graining Parameter:} Rather than viewing $k \to \infty$ as the desired physical limit, the divergence of the volume coefficient $\beta_k \to 0.216$ indicates that the un-deformed $SU(2)$ Heisenberg model suffers from an overcounting of bulk non-Abelian fusion degrees of freedom. Low skein levels ($k = 2$) act as a holographic/topological regulator that projects out redundant bulk entanglement, leaving behind only boundary-localized Majorana edge correlations.
-    \item \textbf{Bridge to Semiclassical Einstein Equations:} With $S(R) = \alpha_2 |\partial R| + \gamma_{\text{top}}$ established for the geometric vacuum, perturbations of the face flux $\Phi_\triangle$ or local defect insertions induce variations $\delta S(R)$ proportional to $\delta |\partial R|$. Combined with the modular first law ($\delta S(R) = \delta \langle K_R \rangle$), this provides the exact kinematic prerequisite needed to derive discrete linearized Einstein equations on monotile surfaces.
+    \item \textbf{Bridge to Semiclassical Einstein Equations:} If $S(R) = \alpha_2 |\partial R| + \gamma_{\text{top}}$ were established for the geometric vacuum, perturbations of the face flux $\Phi_\triangle$ or local defect insertions induce variations $\delta S(R)$ proportional to $\delta |\partial R|$. Combined with the modular first law ($\delta S(R) = \delta \langle K_R \rangle$), this would provide a kinematic prerequisite for deriving discrete linearized Einstein equations on monotile surfaces.
 \end{itemize}
 
 \begin{thebibliography}{9}
 
 \bibitem{Hartshorn2026}
-B.~Hartshorn and T.~Romanov, \emph{Mirror and Time-Reversal Chirality: Curvature Bits and Boundary Entanglement on Monotile Surfaces}, Working Manuscript, November 2026.
+B.~Hartshorn and T.~Romanov, \emph{Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement} (\texttt{quantgravbits\_arealaw.tex}; earlier title \emph{Mirror and Time-Reversal Chirality: Curvature Bits and Boundary Entanglement on Monotile Surfaces}), Working Manuscript, November 2026.
+
+\bibitem{Kasteleyn1963}
+P.~W.~Kasteleyn, \emph{Dimer statistics and phase transitions}, Journal of Mathematical Physics \textbf{4}(2), 287--293 (1963).
+
+\bibitem{HastingsKoma2006}
+M.~B.~Hastings and T.~Koma, \emph{Spectral gap and exponential decay of correlations}, Communications in Mathematical Physics \textbf{265}(3), 781--804 (2006).
 
 \bibitem{Harper2025}
 M.~Harper and P.~Samuelson, \emph{The Temperley--Lieb tower and the Weyl algebra}, Journal of the London Mathematical Society \textbf{111}(5), e70174 (2025).

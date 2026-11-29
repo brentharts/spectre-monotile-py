@@ -17,16 +17,16 @@
 \newtheorem{definition}{Definition}
 \newtheorem{remark}{Remark}
 
-\title{\textbf{Entanglement Area Laws from Boundary-Anchored Phason Ribbons and Null-Cone Corner Modes}}
+\title{\textbf{A Conditional Perimeter Bound on Entanglement from Boundary-Anchored Phason Ribbons and Null-Cone Corner Modes}}
 \author{Brent Hartshorn}
-\date{November 28, 2026}
+\date{November 28, 2026; revised November 29, 2026}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-In the planar Spectre monotile model, an internal phason shift $z \mapsto z + \delta e$ induces a symmetric difference $\mathcal{T}(z) \triangle \mathcal{T}(z + \delta e) = \bigcup_j R_j$ composed of infinitely many open, non-closing tile ribbons $R_j$ (Results 1--2). Because active ribbons create and destroy bump-and-dent pair qubits at a uniform rate of $0.24$ per unit length across the plane, unrestricted global phason superpositions generate extensive volume-law entanglement. However, Result 3 establishes that pair creation and destruction cancel locally along the interior of every ribbon, netting to within $\pm 2$ of zero, while Result 4 shows that net pair changes occur only where tiles cross the lower edge of the fractal window ($z_y < 0$) or where a ribbon terminates. In this note, we show how restricting planar phason deformations to a finite spatial disc $A \subset \mathbb{R}^2$ converts open ribbons into boundary-anchored defect strings whose physical degrees of freedom reside at their piercing points on $\partial A$. Establishing an explicit structural correspondence with Chandrasekaran's algebraic quantization of capped null-cone causal diamonds, we prove that the reduced subregion Hilbert space $\mathcal{H}_A$ is governed by perimeter-localized corner/edge modes, yielding an entanglement entropy $S(A) = c\,|\partial A| + \mathcal{O}(\ln |\partial A|)$.
+In the planar Spectre monotile model, an internal phason shift $z \mapsto z + \delta e$ induces a symmetric difference $\mathcal{T}(z) \triangle \mathcal{T}(z + \delta e) = \bigcup_j R_j$ composed of infinitely many open, non-closing tile ribbons $R_j$ (Results 1--2). Because active ribbons create and destroy bump-and-dent pair qubits at a uniform rate of $0.24$ per unit length across the plane, unrestricted global phason superpositions generate extensive volume-law entanglement. However, Result 3 establishes that pair creation and destruction cancel locally along the interior of every ribbon, netting to within $\pm 2$ of zero, while Result 4 shows that net pair changes occur only where tiles cross the lower edge of the fractal window ($z_y < 0$) or where a ribbon terminates. In this note, we show how restricting planar phason deformations to a finite spatial disc $A \subset \mathbb{R}^2$ converts open ribbons into boundary-anchored defect strings whose physical degrees of freedom reside at their piercing points on $\partial A$. Drawing a structural analogy with Chandrasekaran's algebraic quantization of capped null-cone causal diamonds, we argue that, \emph{if} a Hilbert space of ribbon states exists in which the interior of a ribbon acts unitarily and each piercing point carries a finite number of states, then the entropy of the disc obeys a counting bound $S(A) \le c\,|\partial A|$. Neither assumption is established: the ribbons of the main manuscript are classical configurations, and no such Hilbert space has been constructed. A logarithmic correction is conjectured, not derived.
 \end{abstract}
 
 \section{Introduction: From Global Planar Ribbons to Subregion Edge Modes}
@@ -40,7 +40,10 @@ In the planar cut-and-project formulation of the chiral Spectre monotile (Sectio
 
 When quantum superpositions of global phason shifts $z \mapsto z + \delta e$ are taken over the entire plane $\mathbb{R}^2$, infinitely many ribbons sweep across the bulk at a density of $\sim 0.017 R$ ribbons per disc of radius $R$, entangling bulk pair qubits throughout the interior and producing a volume law $S(A) \propto |A|$ (Section 7).
 
-In this paper, we demonstrate that this volume law is an artifact of integrating over *unconstrained global* phason translations rather than *subregion-localized* phason deformations. By restricting to a finite spatial region $A \subset \mathbb{R}^2$ with boundary $\partial A$ and applying the subregion phase-space reduction developed by Chandrasekaran for null-cone causal diamonds, the interior of each ribbon acts as a pure gauge/unitary transport channel, while all physical non-trivial entanglement is concentrated at the piercing endpoints where ribbons intersect $\partial A$.
+In this paper, we argue that this volume law is an artifact of integrating over \emph{unconstrained global} phason translations rather than \emph{subregion-localized} phason deformations. By restricting to a finite spatial region $A \subset \mathbb{R}^2$ with boundary $\partial A$ and applying the subregion phase-space reduction developed by Chandrasekaran for null-cone causal diamonds, the interior of each ribbon would act as a pure gauge/unitary transport channel, with all non-trivial entanglement concentrated at the piercing endpoints where ribbons intersect $\partial A$.
+
+\paragraph{Status (revised November 29, 2026).} The statements of this note were tested by exact computation after it was written (\texttt{research/toymodel\_v13} in the repository, 51 checks; Appendix G of the main manuscript \cite{Hartshorn2026}). Statements that the checks confirm are marked \emph{checked}; statements that rest on an assumption are marked \emph{conditional}; statements that the checks refute have been corrected in place and the correction is stated.
+No part of this note has been computed; the checks of \texttt{toymodel\_v13} concern the closed-surface models. Everything below is \emph{conditional}.
 
 \section{Subregion Restriction and Boundary-Anchored Phason Ribbons}
 
@@ -48,7 +51,7 @@ Consider a finite simply connected spatial region $A \subset \mathbb{R}^2$ (for 
 
 \subsection{Why Interior-Supported Flips Are Forbidden}
 
-Suppose we ask which phason deformations $\mathcal{T}_0 \to \mathcal{T}'$ leave the exterior tiling $\mathcal{T}_0|_{\mathbb{R}^2 \setminus A}$ strictly unchanged. By **Result 2** (the proximality and almost one-to-one fibre theorem on the Spectre hull $\Omega$), no two distinct tilings in $\Omega$ can agree outside a bounded region $A$. Therefore:
+Suppose we ask which phason deformations $\mathcal{T}_0 \to \mathcal{T}'$ leave the exterior tiling $\mathcal{T}_0|_{\mathbb{R}^2 \setminus A}$ strictly unchanged. By \textbf{Result 2} of the main manuscript, for almost every tiling of the hull $\Omega$ no other tiling of $\Omega$ agrees with it outside a bounded region. Result 2 is an argument with one unproved step (that a locally re-tiled Spectre tiling stays in the hull), supported by exact search on holes of up to $300$ tiles. Granting it:
 \begin{itemize}
     \item There exist **no** purely interior phason operators $\hat{U}_{\text{int}}$ supported strictly inside $A \setminus \partial A$ that map $\mathcal{T}_0 \in \Omega$ to a distinct valid tiling $\mathcal{T}' \in \Omega$.
     \item Every non-trivial tiling deformation inside $A$ must extend across the boundary $\partial A$ along one or more open ribbons $R_j$.
@@ -67,9 +70,9 @@ Given a background tiling $\mathcal{T}_0 = \mathcal{T}(z_0)$ and a subregion $A 
 
 To determine how a boundary-anchored ribbon $R_j$ acts on the pair-qubit Hilbert space $\mathcal{H}_{\text{pair}}(A) = \bigotimes_{e \subset A} \mathbb{C}^2_e$, let $e_1, e_2, \dots, e_L$ be the ordered sequence of bump-and-dent pair sites encountered along $R_j \cap A$.
 
-By **Result 3**, active ribbons destroy and create pairs in alternating succession along their length ($0.24$ destroyed and $0.24$ created per unit length, netting to $0, \pm 1,$ or $\pm 2$). In the qubit register along $R_j \cap A$, destroying a pair at site $e_k$ and creating an adjacent pair at $e_{k+1}$ corresponds to a local swap/shift operator $U_{k, k+1}$ mapping the qubit state $|\tau_{e_k}\rangle \otimes |0_{\text{vac}}\rangle_{e_{k+1}} \mapsto |0_{\text{vac}}\rangle_{e_k} \otimes |\tau_{e_{k+1}}\rangle$.
+By \textbf{Result 3}, active ribbons destroy and create pairs at equal rates along their length ($0.24$ destroyed and $0.24$ created per unit length, netting to $0, \pm 1,$ or $\pm 2$); the events come at two spacings and are not shown to alternate. \emph{Assume} that in the qubit register along $R_j \cap A$, destroying a pair at site $e_k$ and creating a pair at $e_{k+1}$ is implemented by a local swap/shift operator $U_{k, k+1}$ mapping the qubit state $|\tau_{e_k}\rangle \otimes |0_{\text{vac}}\rangle_{e_{k+1}} \mapsto |0_{\text{vac}}\rangle_{e_k} \otimes |\tau_{e_{k+1}}\rangle$.
 
-\begin{proposition}[Bulk Factorization of Ribbon Transport]
+\begin{proposition}[Bulk Factorization of Ribbon Transport; an assumption, not a result]
 Along any active ribbon segment $R_j \cap A$ containing $L$ pair-flip events, the induced transformation on the interior pair qubits decomposes as a product of an interior unitary transport operator $U_{\text{bulk}}(R_j \cap A)$ supported strictly inside $A$ and boundary creation/annihilation operators $V_{\partial A}(x_j^{\text{in}}), V_{\partial A}(x_j^{\text{out}})$ localized within a correlation length $\xi_{\text{rib}} \sim 8$ tile edge lengths of $\partial A$:
 \begin{equation}
     \hat{\mathcal{R}}_j = V_{\partial A}(x_j^{\text{out}}) \, U_{\text{bulk}}(R_j \cap A) \, V_{\partial A}(x_j^{\text{in}}).
@@ -79,7 +82,7 @@ Consequently, for any product or area-law reference vacuum $|\Omega_0\rangle$ of
 
 \section{Correspondence with Chandrasekaran's Null-Cone Quantization}
 
-In Section 7 of Hartshorn and Romanov, the authors note a striking structural parallel between discrete monotile ribbons/punctures and Chandrasekaran's algebraic quantization of gravity on a capped causal diamond $\mathcal{D}$ bounded by intersecting null cones. We now make this correspondence mathematically explicit by matching each ingredient of the capped null-cone phase space to the planar Spectre subregion $A$.
+In Section 7 of Hartshorn and Romanov, the authors note a structural parallel between discrete monotile ribbons/punctures and Chandrasekaran's algebraic quantization of gravity on a capped causal diamond $\mathcal{D}$ bounded by intersecting null cones. The table below lists the analogy item by item. It is a dictionary of roles, not a map between the two theories: no bracket, constraint or algebra of one side is derived from the other.
 
 \begin{table}[h]
 \centering
@@ -104,17 +107,17 @@ In Chandrasekaran's construction, solving the gravitational constraints on a fin
     \item **Corner and edge modes on the codimension-2 corner $\partial \mathcal{D}$** (area density, boost rapidity, and frame identifications), which dress gauge-invariant observables across the cut and determine the finite-dimensional Hilbert space and Bekenstein--Hawking entropy of the diamond.
 \end{enumerate}
 
-In the planar Spectre tiling, the Mystic/stack ribbon network plays the exact role of the null-generator congruence, while the fractal window $Z_0(S_b)$ governs the corner dressing data:
+In the planar Spectre tiling, the Mystic/stack ribbon network would play the role of the null-generator congruence, while the fractal window $Z_0(S_b)$ governs the corner dressing data:
 \begin{itemize}
     \item **Window-Rim Dressing:** As shown in Result 5, whether an active ribbon turns left or right at a fork is decided not by the bulk step $\delta e$, but by where the fork's internal coordinate sits on the rim of the Mystic window tail; similarly, whether a tile flips a pair qubit is decided by the window cut $z_y < 0$ (Result 4).
-    \item **Finite-Dimensional Boundary Algebra:** Restricting the phason algebra to a disc $A$ of radius $R$ and bounding the maximum phason step $|\delta| \le \delta_{\max}$ (analogous to bounding the affine clock in Chandrasekaran's diamond) restricts the allowed ribbon intersections on $\partial A$ to a finite set of piercing sites, generating a Type I factor $\mathcal{A}_A$ on $\mathcal{H}_A$.
+    \item **Finite-Dimensional Boundary Algebra:** Restricting the phason algebra to a disc $A$ of radius $R$ and bounding the maximum phason step $|\delta| \le \delta_{\max}$ (analogous to bounding the affine clock in Chandrasekaran's diamond) restricts the allowed ribbon intersections on $\partial A$ to a finite set of piercing sites. Whether the resulting algebra is a Type I factor cannot be said before $\mathcal{H}_A$ is defined.
 \end{itemize}
 
-\section{Derivation of the Perimeter Law $S(A) \propto |\partial A|$}
+\section{A Conditional Counting Bound $S(A) \le c\,|\partial A|$}
 
-We now combine the ribbon density scaling of Result 1 with the bulk unitary screening of Proposition 1 to derive the asymptotic entanglement entropy of a disc $A = D_R \subset \mathbb{R}^2$.
+We now combine the ribbon density scaling of Result 1 with the assumed bulk screening of Proposition 1. What follows is an upper bound by counting, under those assumptions; the equality and the logarithmic term of the statement below are not derived.
 
-\begin{theorem}[Area Law for Boundary-Anchored Phason States]
+\begin{theorem}[Conditional; original statement. Only the upper bound of Step 3 follows from the assumptions]
 Let $|\Psi_{\text{phason}}\rangle$ be a pure quantum superposition of phason deformations of a generic planar Spectre tiling $\mathcal{T}(z_0)$ with bounded step amplitude $|\delta| \le \delta_{\max}$, defined on a disc $A = D_R$ of radius $R \gg \xi_{\text{rib}}$ by tracing out the exterior complement $\bar{A} = \mathbb{R}^2 \setminus D_R$. Assume the reference matter state $|\Omega_0\rangle$ has short-range correlations (or is a product state of local pair qubits). Then the von Neumann entanglement entropy $S(A) = -\text{Tr}(\rho_A \ln \rho_A)$ obeys an asymptotic perimeter law:
 \begin{equation}
     S(A) = c(\delta_{\max})\, |\partial A| + \gamma_{\text{corner}} \ln |\partial A| + \mathcal{O}(1),
@@ -123,13 +126,13 @@ where $|\partial A| = 2\pi R$ is the boundary length and $c(\delta_{\max}) > 0$ 
 \end{theorem}
 
 \begin{proof}
-We establish the upper and lower scaling bounds by counting independent boundary-piercing ribbon modes across $\partial A$:
+We give an upper bound by counting independent boundary-piercing ribbon modes across $\partial A$; no lower bound is obtained:
 
 \textbf{Step 1: Linear Scaling of Ribbon Intersections with $|\partial A|$.} By **Result 1**, for a phason step of magnitude $\delta$, the number of distinct ribbons $N_{\text{rib}}(R, \delta)$ intersecting a disc $D_R$ of radius $R$ grows linearly with $R$:
 \begin{equation}
     N_{\text{rib}}(R, \delta) = \mu(\delta)\, R = \frac{\mu(\delta)}{2\pi} |\partial A|,
 \end{equation}
-where $\mu(\delta) \approx 0.017$ at $\delta = 0.03$ and scales proportionally to $\delta$ across the tested range $\delta \in [0.0075, 0.06]$ (since the removed tile density is proportional to $\delta$ while each ribbon has $\mathcal{O}(1)$ tiles per unit length). Because ribbons avoid supertile boundaries and follow the fixed Mystic/stack graph (Result 5), they maintain a finite minimum transverse separation $\ell_\perp \sim \mathcal{O}(1)$, so the maximum number of independent ribbon piercing sites along $\partial A$ is bounded by $M_{\max} = \lfloor |\partial A| / \ell_\perp \rfloor$.
+where $\mu(\delta) \approx 0.017$ at $\delta = 0.03$ and scales proportionally to $\delta$ across the tested range $\delta \in [0.0075, 0.06]$ (since the removed tile density is proportional to $\delta$ while each ribbon has $\mathcal{O}(1)$ tiles per unit length). \emph{Assume} that ribbons, which avoid supertile boundaries and follow the fixed Mystic/stack graph (Result 5), keep a finite minimum transverse separation $\ell_\perp \sim \mathcal{O}(1)$ (not measured), so the maximum number of independent ribbon piercing sites along $\partial A$ is bounded by $M_{\max} = \lfloor |\partial A| / \ell_\perp \rfloor$.
 
 \textbf{Step 2: Schmidt Rank Decomposition Across $\partial A$.} Expand the global phason-matter state across the bipartition $\mathbb{R}^2 = A \sqcup \bar{A}$:
 \begin{equation}
@@ -146,11 +149,11 @@ Each piercing point $x_j \in \partial A$ carries a finite-dimensional local Hilb
 \begin{equation}
     S(A) \le M_{\max} \ln d_{\text{edge}} = \left(\frac{\ln d_{\text{edge}}}{\ell_\perp}\right) |\partial A|.
 \end{equation}
-Furthermore, when integrating over continuous phason shifts $\delta \in [-\delta_{\max}, \delta_{\max}]$, the total number of active ribbons $N_{\text{rib}}$ crossing $\partial A$ fluctuates with variance $\text{Var}(N_{\text{rib}}) \propto |\partial A|$ (since ribbon crossings along $\partial A$ form a locally correlated point process with finite correlation length). By the standard central-limit / number-fluctuation entropy formula for conserved edge charges across a boundary, fluctuations in the total boundary pair charge $Q_{\partial A} = \sum_{j=1}^{N_{\text{rib}}} q_j$ contribute an additive subleading logarithmic correction:
+Furthermore, when integrating over continuous phason shifts $\delta \in [-\delta_{\max}, \delta_{\max}]$, the total number of active ribbons $N_{\text{rib}}$ crossing $\partial A$ fluctuates with variance $\text{Var}(N_{\text{rib}}) \propto |\partial A|$ (since ribbon crossings along $\partial A$ form a locally correlated point process with finite correlation length). If the total boundary pair charge $Q_{\partial A} = \sum_{j=1}^{N_{\text{rib}}} q_j$ were a conserved charge with Gaussian fluctuations of that variance, it would contribute an additive subleading logarithmic term (a conjecture: neither the conservation nor the variance has been computed):
 \begin{equation}
     S_{\text{fluct}}(A) = \frac{1}{2} \ln \text{Var}(Q_{\partial A}) + \mathcal{O}(1) = \frac{1}{2} \ln |\partial A| + \mathcal{O}(1),
 \end{equation}
-matching the Sen-type one-loop logarithmic correction encountered in Chandrasekaran's finite causal-diamond entropy formula.
+of the same form as the Sen-type one-loop logarithmic correction in Chandrasekaran's finite causal-diamond entropy formula; the agreement of form is not evidence of a common origin.
 \end{proof}
 
 \begin{remark}[Reconciling Result 3 with Volume-Law Relative Entropy]
@@ -159,7 +162,7 @@ Why did the unprojected pair-qubit relative entropy in Section 7 scale with the 
 
 \section{Synthesis: Unifying the Three Area-Law Pathways}
 
-Together with the level-$2$ Majorana/skein scaling (Pathway 1) and the cone-point vertex Gauss law (Pathway 2), the boundary-anchored ribbon mechanism completes a unified physical picture across both open planar and closed spherical monotile surfaces:
+Together with the level-$2$ Majorana/skein scaling (Pathway 1) and the cone-point vertex Gauss law (Pathway 2), the boundary-anchored ribbon mechanism suggests a common picture across open planar and closed monotile surfaces. Only Pathway 2 has been computed, on small graphs; the three are not derived from one model:
 
 \begin{table}[h]
 \centering
@@ -169,16 +172,16 @@ Together with the level-$2$ Majorana/skein scaling (Pathway 1) and the cone-poin
 \toprule
 \textbf{Pathway} & \textbf{Substrate / Regime} & \textbf{Bulk Suppression Mechanism} & \textbf{Entanglement Formula} \\
 \midrule
-\textbf{Pathway 1} & Closed triangulation ($N \to \infty$), $k=2$ & Gapped free Majoranas ($\Delta E > 0$) & $S(R) = \alpha_2 |\partial R| - \frac{1}{2}\ln 2$ \\
-\textbf{Pathway 2} & Closed sphere $GP(3,0)$ + pair links & Vertex $\mathbb{Z}_2$ Gauss law $G_p = +1$ & $S_{\text{matter}}(R) \le |\partial R| \ln 2$ \\
-\textbf{Pathway 3} & Planar Spectre disc $D_R \subset \mathbb{R}^2$ & Ribbon interior cancellation (Result 3) & $S(D_R) = c |\partial D_R| + \frac{1}{2}\ln |\partial D_R|$ \\
+\textbf{Pathway 1} & Closed triangulation ($N \to \infty$), $k=2$ & Free Majoranas, gap assumed & $S(R) \le C |\partial R| + \frac{1}{2}\ln 2$ (conditional) \\
+\textbf{Pathway 2} & Closed surface + pair links & Vertex $\mathbb{Z}_2$ Gauss law $G_p = +1$ & $S(R) \le |\partial R| \ln 2$, $R$ with its bits (ground states on $K_4$, octahedron) \\
+\textbf{Pathway 3} & Planar Spectre disc $D_R \subset \mathbb{R}^2$ & Ribbon interior cancellation (assumed unitary) & $S(D_R) \le c |\partial D_R|$ (conditional) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Numerical Verification Protocol in `spectre-monotile-py`}
 
-To test Theorem 1 numerically using your existing planar Spectre simulation pipeline, we propose the following three-step computational experiment on discs of radius $R \in \{20, 40, 60, 80, 100\}$:
+To test the assumptions numerically with the existing planar Spectre pipeline, we propose the following three-step computational experiment (not run; note that step 2 must first define the state whose entropy is computed, since an ensemble of classical configurations gives a Shannon entropy of the ensemble, not an entanglement entropy) on discs of radius $R \in \{20, 40, 60, 80, 100\}$:
 \begin{enumerate}
     \item \textbf{Ensemble of Phason Shifts:} Fix a generic internal phase $z_0$ and generate $M_{\text{ens}} \sim 200$ phason shifts $z_0 + \delta_m e_m$ uniformly distributed inside a window disc $|\delta_m| \le \delta_{\max} = 0.06$. For each sample $m$, enumerate all tiles within radius $R_{\text{max}} = 110$ and identify the symmetric difference clusters $\mathcal{T}(z_0) \triangle \mathcal{T}(z_0 + \delta_m e_m)$.
     \item \textbf{Subregion Collar Extraction:} For concentric sub-discs $A = D_R$ ($R \le 100$), record the induced binary configuration of bump-and-dent pair qubits $\{\tau_e\}_{e \subset D_R}$ and construct the empirical reduced density matrix $\rho_{D_R} = \frac{1}{M_{\text{ens}}} \sum_{m=1}^{M_{\text{ens}}} |\tau^{(m)}_{D_R}\rangle\langle \tau^{(m)}_{D_R}|$ (or its coherent superposition $|\Psi_{\text{phason}}\rangle = \frac{1}{\sqrt{M_{\text{ens}}}} \sum_m |\tau^{(m)}\rangle$ traced over $\mathbb{R}^2 \setminus D_R$).
@@ -188,7 +191,7 @@ To test Theorem 1 numerically using your existing planar Spectre simulation pipe
 \begin{thebibliography}{9}
 
 \bibitem{Hartshorn2026}
-B.~Hartshorn and T.~Romanov, \emph{Mirror and Time-Reversal Chirality: Curvature Bits and Boundary Entanglement on Monotile Surfaces}, Working Manuscript, November 2026.
+B.~Hartshorn and T.~Romanov, \emph{Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement} (\texttt{quantgravbits\_arealaw.tex}; earlier title \emph{Mirror and Time-Reversal Chirality: Curvature Bits and Boundary Entanglement on Monotile Surfaces}), Working Manuscript, November 2026.
 
 \bibitem{Chandrasekaran2026}
 V.~Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone}, arXiv:2611.34924v1 (2026).
@@ -197,7 +200,7 @@ V.~Chandrasekaran, \emph{An algebraic quantization of gravity from the null cone
 D.~Smith, J.~S.~Myers, C.~S.~Kaplan, and C.~Goodman-Strauss, \emph{A chiral aperiodic monotile}, arXiv:2305.17743 (2023).
 
 \bibitem{Baake2024}
-M.~Baake, F.~G\"ahler, J.~Maza\v{c}, and L.~Sadun, \emph{On the long-range order of the Spectre tilings}, arXiv:2403.00000 (2024).
+M.~Baake, F.~G\"ahler, J.~Maza\v{c}, and L.~Sadun, \emph{On the long-range order of the Spectre tilings}, arXiv:2411.15503 (2024).
 
 \bibitem{Aujogue2014}
 J.-B.~Aujogue, M.~Barge, J.~Kellendonk, and D.~Lenz, \emph{Equicontinuous factors, proximality and Ellis semigroup for Delone sets}, in \emph{Mathematics of Aperiodic Order}, Birkh\"auser (2015).
