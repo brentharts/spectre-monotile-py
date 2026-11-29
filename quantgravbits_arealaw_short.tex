@@ -1,0 +1,349 @@
+% quantgravbits_arealaw_short.tex - the short version of quantgravbits_arealaw.tex: same results and the same long displays, no figures, no tables.
+% Build:  latexmk -pdf -outdir=build quantgravbits_arealaw_short.tex   (needs quantgrav.bib; no numbers file).
+% Every number here is taken from quantgravbits_arealaw.tex, where the details, figures and derivations are.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+
+\newcommand{\exact}{\textbf{\textsc{Exact}}}
+\newcommand{\numeric}{\textbf{\textsc{Numeric}}}
+\newcommand{\negres}{\textbf{\textsc{Negative}}}
+\newcommand{\defn}{\textbf{\textsc{Definition}}}
+\newcommand{\argu}{\textbf{\textsc{Argument}}}
+\setlength{\emergencystretch}{3em}
+\theoremstyle{definition}
+\newtheorem{result}{Result}
+
+\title{Gauging the Monotile: Cone-Point Registers, a Gauss Law, and Boundary Bounds on Entanglement\\[4pt]\large Short version}
+\author{Brent Hartshorn \orcidlink{0009-0004-2853-655X} and Tristan Romanov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We build a discrete model of quantum geometry from tilings by the hat and Spectre monotiles. In the plane a phason flip of the Spectre tiling is never local: it is a ribbon of tiles that crosses every region tested, and whether it changes the bump-and-dent pair qubits is decided by the fractal window. On a closed surface the flips close. Cutting every triangle of a triangulated surface $G$ into nine and leaving the tiles at its vertices open gives exactly $2^{|V(G)|}$ hat tilings on each of eight surfaces tested, one bit per vertex, with an exact nearest-neighbour vertex count; the icosahedron is the Goldberg sphere $GP(3,0)$ with twelve bits. Read as spin-$\tfrac12$ punctures the bits give the Heisenberg model on $G$, whose skein quantization ends at level $2$ in free Majoranas with uniform flux. The hat's hand is visible in the bits but cannot fix the sign of that flux, which needs time reversal broken. A $\mathbb{Z}_2$ Gauss law at the cone points makes the pair qubits gauge links: it leaves $2^{|E|}$ states and one elementary move, entangles geometry with matter by construction, and in exact ground states on small graphs bounds the entropy of a region by its boundary in each charge sector. At level $2$ the gap stays open and the entropy is a boundary law on spheres of up to $4002$ cone points. Hats tile around cone points of negative curvature, and never around a tile with an odd number of kites.
+\end{abstract}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+A discrete approach to quantum gravity needs a substrate with local reversible changes, a space of states, and a Hamiltonian tied to geometry. An aperiodic tiling offers all three in rough form: a tiling of the Spectre \cite{smith2023} is a point of an internal space, moving the point rearranges tiles (a phason flip \cite{socolar1986}), and the tile carries a two-valued degree of freedom, the position of its flat $14$th vertex, which becomes a qubit on bump-and-dent pairs. This paper reports how far that goes. It is the short version of a longer account, which has the figures, the derivations and the conditional arguments; the results are the same.
+
+Two displays summarize the model; each row is a section below. Equation~\eqref{eq:overview} is the classical model: the tiling, its flips in the plane, the matter, and the closed surface.
+{\footnotesize
+\begin{equation}\label{eq:overview}
+\mathcal{M}
+\;=\; \left\{ \begin{aligned}
+&\text{I. Substrate.}\quad (b,u{+}w)\ \text{present at } z \iff B_bz+d_{b,w}\in Z_0(S_b) \\
+&\qquad Z_p(S)=\textstyle\bigcup_{(i,S')}\bigl(\gamma_{i,p}+\lambda^{-1}Z_{p+1}(S')\bigr)O_{i,p},\quad \lambda^2=4+\sqrt{15}\quad \text{(membership decided exactly)}\\
+&\Downarrow\quad \text{phason step } z\mapsto z+\delta e \\
+&\text{II. Plane.}\quad \mathcal{T}(z)\,\triangle\,\mathcal{T}(z+\delta e)=\textstyle\bigsqcup_j R_j,\quad R_j \text{ an open ribbon (no closed cluster to radius } 100) \\
+&\qquad \text{pairs destroyed} = \text{pairs created} = 0.24 \text{ per unit length of ribbon} \\
+&\qquad \text{a ribbon changes pairs} \iff \text{its tiles sit on the lower edge of the window } (z_y<0)\ \  \text{(Results~\ref{res:ribbon}--\ref{res:words})}\\
+&\Downarrow\quad \text{one qubit per bump-and-dent pair } (P_k=6,82,804,\dots;\ \text{area ledger } \sigma^z_i+\sigma^z_j=0) \\
+&\text{III. Matter.}\quad H=-J\textstyle\sum_A\tau^x_A-\kappa\sum_{A<B}W_{AB}\tau^z_A\tau^z_B \\
+&\qquad W_{AB}=\tfrac1{r_{AA'}}-\tfrac1{r_{AB'}}-\tfrac1{r_{BA'}}+\tfrac1{r_{BB'}}\quad \text{(dipoles, from the tile areas)}\\
+&\Downarrow\quad \text{close the surface: the hat on the nine-fold subdivision of a triangulation } G,\ \text{holes of } 60^\circ\deg(v) \\
+&\text{IV. Closed geometry.}\quad \{\text{tilings}\}=\{\mathcal{T}(\sigma):\sigma\in\{0,1\}^{V(G)}\},\quad \text{flip}=X_p\ (\text{a ring of } \deg(p) \text{ hats}),\\
+&\qquad V(\sigma)=7|F(G)|-\textstyle\sum_{\langle pq\rangle\in E(G)}\sigma_p\sigma_q\quad \text{(Euler change of a flip, exact)}\qquad \text{(Results~\ref{res:register}, \ref{res:dmrg})} \\
+&\qquad H_{\mathrm{joint}}=-\Gamma\textstyle\sum_pX_p+g\sum_p(1-\sigma_p)-J\sum_e n_e\tau^x_e-\kappa\sum_{e<e'}n_en_{e'}W_{ee'}\tau^z_e\tau^z_{e'}\\
+\end{aligned} \right.
+\end{equation}
+}
+Equation~\eqref{eq:overview2} is its quantization on the icosahedron, $GP(3,0)$: reading each bit of row IV as a spin-$\tfrac12$ puncture gives a gauge-invariant space, a family of levels, and two kinds of handedness.
+{\footnotesize
+\begin{equation}\label{eq:overview2}
+\mathcal{Q}
+\;=\; \left\{ \begin{aligned}
+&\text{V. Punctures.}\quad \mathcal{H}_{\mathrm{inv}}=\mathrm{Inv}_{SU(2)}(\mathbb{C}^2)^{\otimes12},\ \dim=132 \qquad \text{(gauge invariance; Result~\ref{res:punctures})}\\
+&\qquad \Pi\,V\,\Pi=V_0-\tfrac{15}2-\tfrac13\textstyle\sum_{\langle pq\rangle}\vec S_p\cdot\vec S_q \\
+&\Downarrow\quad \text{skein quantization } \vec S_p\cdot\vec S_q=\tfrac14-\tfrac12e_{pq}\ \to\ \text{loop value } d_k=2\cos\frac{\pi}{k+2} \\
+&\text{VI. Levels.}\quad H_k=\textstyle\sum_{\langle pq\rangle}\bigl(\tfrac14-e_{pq}/d_k\bigr),\quad \dim\mathcal{H}_k=1,32,89,122,131,132,\dots \\
+&\qquad H_2=-\tfrac{15}2-\tfrac{i}2\textstyle\sum_{\langle pq\rangle}s_{pq}\gamma_p\gamma_q\quad \text{(one Majorana per cone point)} \qquad \text{(Results~\ref{res:levels}--\ref{res:gap})}\\
+&\Downarrow\quad \text{two reflections: } R \text{ (mirror) and } K \text{ (complex conjugation in the tiling basis)} \\
+&\text{VII. Hands.}\quad \chi_4=\textstyle\sum_{a\text{-}b\text{-}c\text{-}d}h_{abcd}\,\sigma_a\sigma_b\sigma_c\sigma_d:\ (R,K)=(-,+) \\
+&\qquad \text{face flux } \Phi=\pm i:\ (R,K)=(-,-)\qquad \text{(Result~\ref{res:hands})}
+\end{aligned} \right.
+\end{equation}
+}
+A third pair of displays, Eqs.~\eqref{eq:unified-kin} and \eqref{eq:unified-dyn} in Section~\ref{sec:fit}, adds the Gauss law and the boundary bounds.
+
+Every result carries one label: \exact\ (an identity, a proof or an exhausted search), \numeric\ (a computed number on a finite sample), \negres\ (an expectation the computation refutes), \defn\ (a choice of ours), \argu\ (a deduction with the unproved step named). Nothing here derives the Einstein equations. Code and data: \url{https://github.com/brentharts/spectre-monotile-py}.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Substrate and Matter}\label{sec:substrate}
+In the lift of Ch\'eritat and Ma \cite{cheritat2023} the Spectre tiling is a model set: a tile of class $b$ is present at internal phase $z$ iff $B_bz+d_{b,w}$ lies in a window $Z_0(S_b)$ \cite{bgms}, the attractor of a graph-directed system with ratio $1/\lambda$, $\lambda^2=4+\sqrt{15}$. Membership is decided exactly up to a band about $10^{-4}$ wide.
+
+The $14$th vertex of the Spectre is flat; pushed out or in by $h$ it changes the tile area by $\pm ah$. A tile can move it only together with the tile whose flat vertex it meets, and the area ledger $\sigma^z_i+\sigma^z_j=0$ makes such a \emph{pair} one qubit $\tau$. The level-$k$ substitution patches have $0,0,6,82,804,7012,\dots$ pairs, nested exactly (\exact). Reading the bit as a charge $\pm h$ at the tile centroid makes a pair a dipole and fixes the couplings,
+\begin{equation}\label{eq:matter}
+H=-J\sum_A\tau^x_A-\kappa\sum_{A<B}W_{AB}\,\tau^z_A\tau^z_B,\qquad W_{AB}=\tfrac1{r_{AA'}}-\tfrac1{r_{AB'}}-\tfrac1{r_{BA'}}+\tfrac1{r_{BB'}} ,
+\end{equation}
+which fall as $r^{-3}$, have both signs and are frustrated.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The Plane: Flips Are Open Ribbons}\label{sec:plane}
+We take random phases, enumerate every tile of a disc, and move the phase by $\delta e$ in $12$ to $24$ directions.
+\begin{result}[\numeric; \negres\ for local flips]\label{res:ribbon}
+In discs of radius $36$, $60$ and $100$, with $\delta$ from $0.0075$ to $0.06$, no cluster of changed tiles is closed. Each is a ribbon crossing the disc, of up to $362$ tiles at $0.95$ tiles per unit length, with its ends at the edge of the enumerated region. The number of ribbons grows with $\delta$; their length does not depend on it.
+\end{result}
+\begin{result}[\argu]\label{res:infinite}
+Within the hull there is no finite flip: the hull has pure point spectrum and regular windows \cite{bgms}, so two tilings that agree outside a bounded set lie in one fibre of the maximal equicontinuous factor \cite{aujogue2014}, and almost every fibre is a point. The step not proved is that a locally re-tiled Spectre tiling stays in the hull. It is supported two ways: holes of up to $300$ tiles have a unique filling, and, through the hierarchy, two tilings that agree outside a bounded set differ in at most about $41$ supertiles at high level, while each of the $336$ classes of holes of that size at level $0$ has exactly one filling (complete search). In formulas, if $\mathcal{T}''$ agrees with $\mathcal{T}$ outside radius $R$, their level-$n$ supertiles agree outside $R_n$, and
+\begin{equation}\label{eq:fit-confine}
+\begin{gathered}
+\frac{R_n}{\lambda^n}
+=\underbrace{\frac{R}{\lambda^n}}_{\to\,0}
++\underbrace{r\sum_{j=1}^{n}\lambda^{-j}}_{\substack{\text{the supertile of a unit is fixed}\\ \text{by the units within } r=10}}
++\underbrace{D\sum_{j=0}^{n-1}\lambda^{-j}}_{\substack{\text{offset of a unit from}\\ \text{its supertile, } D=3.5}}
+\ \xrightarrow[n\to\infty]{}\ \rho^*=\frac{r+D\lambda}{\lambda-1}=11.0 ,\\[4pt]
+\underbrace{\rho^*+3.4+2.7=17.1}_{\text{radius of a hole about a tile}}
+\ \Longrightarrow\
+\underbrace{336 \text{ classes of holes, each with one filling}}_{\text{complete search}} .
+\end{gathered}
+\end{equation}
+The two steps not proved on this route are the value of $r$ for arbitrary tilings and the passage of the last brace from Spectres to supertiles.
+\end{result}
+\begin{result}[\numeric]\label{res:pairs}
+Along $25$ active ribbons $496$ pairs are destroyed and $500$ created, $0.24$ of each per unit length, every ribbon netting to within $\pm2$. The other ribbons change no pair, and the window decides which: a one-tile tile is at a pair site exactly when its window point lies on the lower edge of the window (the cut $z_y<0$ sorts $91\%$ of $2462$ tiles), and a two-tile Mystic never is.
+\end{result}
+\begin{result}[\numeric; \exact\ for the network]\label{res:words}
+A ribbon is a directed word in three letters, straight, left and right by $60^\circ$, read off the supertile hierarchy. Silent ribbons are chains of stacks of equal-orientation tiles, with the turn fixed by two consecutive stacks ($100$ of $100$ steps); active ones are chains of two motifs, with the turn fixed by the supertile of a Mystic ($48$ of $49$). The links between Mystics of active ribbons, of lengths $9.55$, $7.33$ and $10.62$, form a forest of finite trees with one fork per level-$2$ supertile (\exact, levels $3$ to $6$), generated by a substitution; a ribbon alternates active chains and silent strands, and at a fork the branch is fixed by the window point of the fork ($61$ of $74$ forks take one branch for every step direction). The two turning links have different lengths: this is where the Spectre's hand appears.
+\end{result}
+Three chains of formulas say how these statements fit together. One step of the phase changes the tiling along ribbons, and each ribbon is a word. With stacks $a=(\Delta,\Gamma)$, $b=(\Delta,\Pi,\Gamma)$, $c=(\Sigma,\Pi,\Gamma)$ and motifs $A=(\Phi,\Sigma,\Xi,\Gamma)$, $B=(\Theta,\Sigma,\Gamma)$ of supertile labels,
+\begin{equation}\label{eq:words}
+\begin{gathered}
+\underbrace{\mathcal{T}(z)\,\triangle\,\mathcal{T}(z+\delta e)}_{\text{tiles whose window point leaves } Z_0}
+\;=\;\bigsqcup_j R_j ,\\[4pt]
+R_j=\begin{cases}
+\overbrace{\;\cdots\,a\,c\,c\,b\;\,a\,c\,b\;\,a\,c\,c\,b\;\,a\,c\,c\,\cdots}^{\text{stacks; no tile at a pair site}} & \text{silent}\\[6pt]
+\underbrace{\;\cdots\,A\,B_\Sigma\,A\,A\,B_\Delta\,A\,A\,B_\Sigma\,A\,B_\Delta\cdots}_{\text{motifs; } 0.24 \text{ pairs destroyed and created per unit length}} & \text{active}
+\end{cases}\\[4pt]
+\underbrace{a\,c\,c\,b,\ \ A}_{\text{straight on } (\mathrm s)}\qquad
+\underbrace{a\,c\,b,\ \ B \text{ with its Mystic in } \Sigma}_{\text{left by } 60^\circ\ (\mathrm l)}\qquad
+\underbrace{a\,c\,c,\ \ B \text{ with its Mystic in } \Delta}_{\text{right by } 60^\circ\ (\mathrm r)} .
+\end{gathered}
+\end{equation}
+A word fixes a path. Let $p_n$ be the position and $L_n$ the frame of the $n$-th Mystic of an active ribbon, and $\rho(\theta)$ the rotation by $\theta$:
+\begin{equation}\label{eq:fit-path}
+\begin{gathered}
+p_{n+1}=p_n+L_n\,\ell_{w_n},\qquad L_{n+1}=L_n\,\rho(\theta_{w_n}),\qquad
+\underbrace{\theta_{\mathrm s}=0,\quad \theta_{\mathrm l}=-\theta_{\mathrm r}=-60^\circ}_{\text{turns of Eq.~\eqref{eq:words}, in the frame}},\\
+\underbrace{\ell_{\mathrm s}=\bigl(6+2\sqrt3,\;3-\sqrt3\bigr)}_{|\ell_{\mathrm s}|=9.55},\qquad
+\underbrace{\ell_{\mathrm l}=\bigl(\tfrac92+\sqrt3,\;3+\tfrac{\sqrt3}2\bigr)}_{|\ell_{\mathrm l}|=7.33},\qquad
+\underbrace{\ell_{\mathrm r}=\bigl(6+\tfrac{3\sqrt3}2,\;\tfrac92+\sqrt3\bigr)}_{|\ell_{\mathrm r}|=10.62},\\
+p_N-p_0=\sum_{n<N}\underbrace{L_0\,\rho\Bigl(\textstyle\sum_{m<n}\theta_{w_m}\Bigr)}_{\text{heading: one of six, at most four used}}\ \underbrace{\ell_{w_n}}_{\text{three links}} ,
+\end{gathered}
+\end{equation}
+where the frame of a tile is a reflection, so that $-60^\circ$ in the frame is a left turn in the plane. The direction of a ribbon is the direction of this sum: fixed by the word, and the word by the labels. Applying the three links to every Mystic gives the forest, in which the label $X$ of the level-$1$ supertile of a Mystic decides its role:
+\begin{equation}\label{eq:fit-forest}
+\begin{gathered}
+\underbrace{X\in\{\Lambda,\Pi\}}_{\text{root: no link in}}\ \longrightarrow\
+\underbrace{X\in\{\Delta,\Sigma,\Pi\}}_{\text{one link out, } \mathrm s}\ \longrightarrow\
+\underbrace{X=\Gamma}_{\substack{\text{fork: } \mathrm l \text{ and } \mathrm r;\\ \text{one per level-2 supertile}}}\ \longrightarrow\ \cdots\ \longrightarrow\
+\underbrace{X\in\{\Psi,\Xi\}}_{\text{end: no link out}},\\[4pt]
+\text{trees of}\ \ \overbrace{11,\ 30,\ 210,\ \dots}^{\text{Mystics per tree}}\ \ \text{holding}\ \ \overbrace{44\%,\ 26\%,\ 14\%,\ \dots}^{\text{of the network}} .
+\end{gathered}
+\end{equation}
+Every tree is finite and a ribbon is longer than any tree, so where an active chain stops a silent strand takes over. Without its dead ends the network keeps a share $268-69\sqrt{15}=0.7641$ of the Mystics, the forks being a share $4-\sqrt{15}=\lambda^{-2}$ (\exact, given that the recurrence $c_{n+2}=8c_{n+1}-c_n$ continues).
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Closed Surfaces: a Register of Bits}\label{sec:sphere}
+At the Hat end of the Spectre--Hat family the tile is a polykite \cite{smith2024hat} and can be placed on any surface that carries the kite grid. A triangulated surface carries one: a tile of $d$ kites at each vertex of degree $d$, a cone point of angle $60^\circ d$ in the flat metric \cite{thurston1998}.
+\begin{result}[\exact\ on the surfaces listed; \argu\ for all surfaces]\label{res:register}
+Let $G$ be a closed oriented triangulated surface. Cut every triangle into nine and leave the tiles at the vertices of $G$ open. For the tetrahedron, the triangular bipyramid, the octahedron, the $7$-vertex torus, a sphere with $10$ vertices of degrees $3$ to $7$, a surface of genus $2$ with $11$ vertices, the icosahedron and a sphere with $14$ vertices of degrees $3$ and $8$, the hat tilings of one hand are exactly
+\begin{equation}\label{eq:register}
+\{\mathcal{T}(\sigma):\sigma\in\{0,1\}^{V(G)}\},\qquad \#\text{hats}=3|F(G)|,\qquad V(\sigma)=7|F(G)|-\sum_{\langle pq\rangle\in E(G)}\sigma_p\sigma_q ,
+\end{equation}
+that is $16$ to $16\,384$ tilings, all enumerated; $V(\sigma)$ is the number of vertices of the hat complex. The bit at a vertex of degree $d$ is the state of a ring of $d$ hats around a hole of $d$ kites, a flip is $X_p$ on one bit and is a closed cluster, and the two hands never mix. Two flat vertices meet, forming a pair, exactly on the edges $pq$ with $\sigma_p=\sigma_q=0$. That every $G$ has at least these tilings follows from the rings of Result~\ref{res:cones}; that there are no others is the enumeration.
+\end{result}
+The icosahedron gives the Goldberg sphere $GP(3,0)$: twelve pentagonal holes, sixty hats, $4096$ tilings, $V=140-n_{11}$, and at most $30$ pair qubits on the edges. A flip with $k$ neighbours set changes $(V,E,F)$ by $(\mp k,\mp k,0)$; only $k=0$ is a Pachner-type count. No other icosahedral Goldberg sphere with odd $T\le39$ carries a hat tiling, and no other subdivision of the octahedron with $T\le37$ does with its squares open (\exact). The holes never move: the curvature is a fixed background.
+
+With $n_e=(1-\sigma_p)(1-\sigma_q)$ the presence of the pair on $e=pq$, geometry and matter combine as
+\begin{equation}\label{eq:joint}
+H_{\mathrm{joint}}=\underbrace{-\Gamma\sum_pX_p+g\sum_p(1-\sigma_p)}_{\text{geometry: ring flips}}\;\underbrace{-\,J\sum_en_e\,\tau^x_e-\kappa\sum_{e<e'}n_en_{e'}W_{ee'}\,\tau^z_e\tau^z_{e'}}_{\text{matter: pair qubits where the geometry allows}} ,
+\end{equation}
+where $\Gamma$, $g$ are \defn. A flip is unitary on a fixed finite space, and the numbers of pairs and of vertices are observables with a quantum spread. With geodesic distances of the flat metric (\defn) the couplings $W$ are defined on any $G$ and frustrated on all six registers where the classical ground state was found: it leaves $0.22$ to $0.36$ of the bond weight unsatisfied ($0.363$ on the icosahedron).
+\begin{result}[\numeric]\label{res:dmrg}
+On $GP(3,0)$ the ground state of Eq.~\eqref{eq:joint} on $2^{42}$ states, by two-site DMRG at $J=1$, $\kappa=0.3$, $g=0$, has energy $-32.96$, $-34.84$, $-49.15$ for $\Gamma=0.2$, $1$, $3$ (upper bounds, about $0.01$ from convergence) and a mean of $29.9$, $28.4$, $19.1$ pair qubits. The entanglement between geometry and matter is $0.0014$, $0.029$, $0.063$ bits, a tenth or less of that of a state that dresses each tiling with its own matter ground state, and it falls as $\kappa$ grows. The matter selects a geometry without becoming entangled with it.
+\end{result}
+An elastic energy of rigid hats on $GP(3,0)$ supplies $g$ up to a modulus $K$ (Eq.~\eqref{eq:elastic}).
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Quantization: Punctures, Levels, Majoranas}\label{sec:quant}
+\begin{result}[\exact; \defn\ for reading a bit as a spin]\label{res:punctures}
+On $GP(3,0)$ read each bit as a spin-$\tfrac12$ at its cone point. The gauge-invariant space of twelve punctures, the $132$ singlets, lies in the span of the tilings with six bits set, and with $\Pi$ its projector
+\begin{equation}\label{eq:chain}
+\Pi\,n_{11}\,\Pi=\tfrac{15}2+\tfrac13\sum_{\langle pq\rangle}\vec S_p\cdot\vec S_q :
+\end{equation}
+the vertex count becomes the antiferromagnetic Heisenberg model on the icosahedron, with a unique lowest level $-6.1879$.
+\end{result}
+A quantum Hamiltonian thus appears from a geometric count plus gauge invariance. The singlets carry a Temperley--Lieb algebra \cite{temperleylieb1971} at loop value $2$, and its Kauffman-bracket deformation \cite{kauffman1987} is the skein quantization of the loop algebra \cite{turaev1991,bullock2000} used by Asselmeyer-Maluga and Kr\'ol for wild embeddings \cite{asselmeyer2013,asselmeyer2019}:
+\begin{equation}\label{eq:levels}
+\begin{gathered}
+H_k=\sum_{\langle pq\rangle}\Bigl(\tfrac14-\frac{e_{pq}}{d_k}\Bigr),\qquad d_k=-A^2-A^{-2}=2\cos\frac{\pi}{k+2},\qquad A=i\,e^{i\pi/(2k+4)},\\
+e_{pq}=\beta_{pq}^{-1}\,e_{i,i+1}\,\beta_{pq},\qquad \vec S_p\cdot\vec S_q=\tfrac14-\tfrac12e_{pq},\qquad \lim_{k\to\infty}H_k=\sum_{\langle pq\rangle}\vec S_p\cdot\vec S_q ,
+\end{gathered}
+\end{equation}
+where the punctures are ordered along a Hamiltonian cycle of the icosahedron and an edge off the cycle is brought next to its partner by a braid $\beta_{pq}$ that passes over the strands on one side of the cycle and under those on the other (\defn).
+\begin{result}[\exact]\label{res:levels}
+$H_k$ is self-adjoint, with the same spectrum for two cycles. The state space has dimension $1$, $32$, $89$, $122$, $131$ for $k=1,\dots,5$ and $132$ from $k=6$, the Verlinde count \cite{verlinde1988}. At level $2$ the operators $\Gamma_{pq}=2e_{pq}/d_2-1$ square to $1$, anticommute when two edges share a cone point and commute otherwise, so $\Gamma_{pq}=i\,s_{pq}\gamma_p\gamma_q$ with one Majorana $\gamma_p$ per cone point and
+\begin{equation}\label{eq:majorana}
+\begin{gathered}
+H_2=-\frac{15}2-\frac i2\sum_{\langle pq\rangle}s_{pq}\,\gamma_p\gamma_q,\qquad \Gamma_{pq}\Gamma_{qr}\Gamma_{rp}=\Phi=\pm i\ \text{on all } 20 \text{ faces},\\
+a^2=-5\ \ (a_{pq}=s_{pq}=-a_{qp}),\qquad E_m=-\frac{15}2+\frac{\sqrt5}2\,(6-2m),\quad m=0,2,4,6,
+\end{gathered}
+\end{equation}
+six modes of energy $\sqrt5$ and levels with $1$, $15$, $15$, $1$ states: the $32$ states of twelve Ising anyons \cite{kitaev2006}. A single ring flip has no level-$2$ form, since one $\gamma_p$ changes the fermion parity.
+\end{result}
+\begin{result}[\numeric]\label{res:cut}
+Over all $2047$ bipartitions of the twelve cone points the ground-state entropy fits $S(R)\approx0.077\,|\partial R|+0.234\,|R|+0.284$ nats in the classical limit and $0.068\,|\partial R|+0.028\,|R|$ at level $2$ ($R^2=0.995$): the level controls the volume term.
+\end{result}
+The chain from a count to a quantum model, and the entropy along it, in one display each:
+\begin{equation}\label{eq:fit-chain}
+\begin{gathered}
+\underbrace{V(\sigma)=V_0-\sum_{\langle pq\rangle}\sigma_p\sigma_q}_{\text{vertex count of a tiling (Result~\ref{res:register})}}
+\ \xrightarrow{\ \Pi\ }\
+\underbrace{V_0-\tfrac{15}2-\tfrac13\sum_{\langle pq\rangle}\vec S_p\cdot\vec S_q}_{\text{gauge-invariant part (Result~\ref{res:punctures})}}\\[4pt]
+\xrightarrow{\ \vec S_p\cdot\vec S_q=\frac14-\frac12e_{pq}\ }\
+\underbrace{H_k=\sum_{\langle pq\rangle}\Bigl(\tfrac14-\frac{e_{pq}}{d_k}\Bigr)}_{\text{skein levels (Result~\ref{res:levels})}}
+\ \xrightarrow{\ k=2\ }\
+\underbrace{-\tfrac{15}2-\tfrac i2\sum_{\langle pq\rangle}s_{pq}\gamma_p\gamma_q}_{\text{free Majoranas}} .
+\end{gathered}
+\end{equation}
+For a disc $A$ of cone points, with $p_c$ the weight of total charge $c$ and $d_c$ its quantum dimension,
+\begin{equation}\label{eq:fit-entropy}
+\begin{gathered}
+S(A)=\underbrace{\sum_cp_c\ln d_c}_{\substack{\text{central term:}\\ \text{no boundary law}}}
++\underbrace{\sum_cp_c\bigl[-\ln p_c+S(\rho_c)\bigr]}_{\text{carries the dependence on the cut}}\\[4pt]
+\approx\ \underbrace{\alpha_k\,|\partial A|}_{\alpha_2=0.069,\ \alpha_\infty=0.113}+\underbrace{\beta_k\,|A|}_{\beta_2=0.025,\ \beta_\infty=0.216}+\text{const}
+\end{gathered}
+\end{equation}
+(fits on the $75$ arcs of the Hamiltonian cycle; the term per cone point grows smoothly, $0.025$, $0.042$, $0.057$, $0.068$, $0.103$, $0.183$, $0.216$ at $k=2,3,4,5,10,50,\infty$).
+\begin{result}[\numeric; \defn\ for the model away from the icosahedron]\label{res:gap}
+Take the quadratic model of Eq.~\eqref{eq:majorana} with a uniform-flux sign pattern, a Kasteleyn orientation \cite{kasteleyn1963}, on subdivisions of the icosahedron, octahedron and tetrahedron with up to $4002$ cone points. The smallest single-particle energy converges to $1.73$, $1.68$ and $1.52$, with no mode below $1$ at any of $29$ sizes, and the entropy of graph balls up to half the sphere fits
+\begin{equation}\label{eq:gapfit}
+S(R)\approx\alpha\,|\partial R|+\beta\,|R|+c,\qquad \alpha=0.072\text{ to }0.074,\quad |\beta|\le3\cdot10^{-4},\quad R^2\ge0.998 .
+\end{equation}
+So the volume term of Result~\ref{res:cut} is a finite-size effect of this model, and the gap needed for a boundary bound by exponential clustering holds on these families. For such a sign pattern $\det a$ is the square of the number of perfect matchings ($125^2$ on the icosahedron), so zero modes are absent exactly when $G$ has a perfect matching (\exact). That this quadratic model is the skein quantization of a general $G$ is assumed; it is derived only for the icosahedron.
+\end{result}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Two Kinds of Handedness}\label{sec:hands}
+\begin{result}[\exact\ for the operators; \numeric\ for the tilings]\label{res:hands}
+The sign of $\Phi$ is fixed by the orientation used to braid and by nothing else. The hat's hand is visible in the bits: for $1320$ of the $4096$ strings the mirrored string gives a different cell complex, and every mirror-odd count starts at order four, the simplest being
+\begin{equation}\label{eq:chi4}
+\chi_4(\sigma)=\sum_{a\text{-}b\text{-}c\text{-}d}h_{abcd}\,\sigma_a\sigma_b\sigma_c\sigma_d,\qquad h=\pm1 \text{ as the path turns left or right at } b ,
+\end{equation}
+over the $60$ three-edge paths from a vertex of the icosahedron to its antipode. With $R$ a reflection and $K$ complex conjugation in the tiling basis, $\chi_4$ is odd under $R$ and even under $K$, while $\Phi$ is odd under both. Since $A\mapsto A^{-1}=\bar A$ is complex conjugation of the level-$k$ operators,
+\begin{equation}\label{eq:hands}
+R:\ (\chi_4,\Phi)\mapsto(-\chi_4,-\Phi),\qquad K:\ (\chi_4,\Phi)\mapsto(\chi_4,-\Phi),\qquad RK:\ (\chi_4,\Phi)\mapsto(-\chi_4,\Phi) ,
+\end{equation}
+and a term $c\,\chi_4\Phi$ vanishes in any description symmetric under $K$. As a computation, on the $132$ singlets
+\begin{equation}\label{eq:chi4op}
+\begin{gathered}
+\Pi\,\chi_4\,\Pi=\frac1{15}\sum_{a\text{-}b\text{-}c\text{-}d}h_{abcd}\Bigl[(ab)(cd)+(ac)(bd)+(ad)(bc)\Bigr],\qquad (pq)=\vec S_p\cdot\vec S_q,\\
+X_k=\sum_{a\text{-}b\text{-}c\text{-}d}h_{abcd}\Bigl(\tfrac14-\frac{e_{ab}}{d_k}\Bigr)\Bigl(\tfrac14-\frac{e_{cd}}{d_k}\Bigr),\qquad
+X_2=-\frac14\sum_{a\text{-}b\text{-}c\text{-}d}h_{abcd}\,s_{ab}s_{cd}\,\gamma_a\gamma_b\gamma_c\gamma_d ,
+\end{gathered}
+\end{equation}
+the spectrum of $H_k+\lambda X_k$ is the same at $\pm\lambda$ and at $A$ and $A^{-1}$ for $k=2,3,6,20$ and classically, and with the scalar chirality $C=\sum_\triangle\vec S_i\cdot(\vec S_j\times\vec S_k)$, odd under both $R$ and $K$, the ground energy of $H+\lambda X+\mu C$ is even in $\lambda$ and in $\mu$ separately. At level $2$ the hat's hand is a four-Majorana interaction: the free model cannot contain it.
+\end{result}
+The tiling breaks mirror symmetry; the flux needs, in addition, time reversal broken, which the tiling does not do. The elastic energy of rigid hats gives the coupling of the hat's hand a physical origin (\numeric, all $4096$ tilings):
+\begin{equation}\label{eq:elastic}
+\frac{E_{\mathrm{el}}(\sigma)}{K}=\underbrace{4.2051-0.0792\sum_p\sigma_p+0.00136\sum_{\langle pq\rangle}\sigma_p\sigma_q}_{\text{mirror-even: a cost } g_{\mathrm{el}}=0.0724\,K \text{ per pair-bearing cone point}}+\underbrace{\lambda\,\chi_4(\sigma)}_{\lambda=1.1\cdot10^{-7},\ \lambda/g_{\mathrm{el}}=1.5\cdot10^{-6}}+\dots
+\end{equation} The Spectre has no analogue of $\chi_4$: a reflection does not map its states to states.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{A Gauss Law on the Pair Qubits}\label{sec:gauss}
+In Eq.~\eqref{eq:joint} the pair qubits are unscreened, which is why they do not entangle with the geometry (Result~\ref{res:dmrg}). Promote them to $\mathbb{Z}_2$ links with a law at each cone point,
+\begin{equation}\label{eq:gauss}
+G_p=(-1)^{1-\sigma_p}\prod_{e\ni p}\tau^x_e=+1 :
+\end{equation}
+a cone point in the pair-bearing state carries a charge screened by the flux of its links.
+\begin{result}[\exact]\label{res:gauss}
+On the $12$ bits and $30$ links of the icosahedron, as a Pauli algebra: the laws commute and are independent, so there are $2^{30}=2^{|E|}$ physical states, the flux configurations of the links, and only the $2048$ even tilings occur. A ring flip dressed with the $\tau^z$ of its links anticommutes with the laws at its five neighbours, and no dressing of a single flip works on a closed surface. The elementary gauge-invariant move is the pair move $Y_{pq}=X_pX_q\tau^z_{pq}$; the thirty of them connect all even tilings. The dipole term $\tau^z_e\tau^z_{e'}$ of Eq.~\eqref{eq:joint} is not gauge-invariant. With
+\begin{equation}\label{eq:hgauge}
+H_{\mathrm{gauge}}=-\Gamma\sum_{\langle pq\rangle}Y_{pq}+g\sum_p(1-\sigma_p)-J\sum_en_e\tau^x_e-K\sum_fB_f-\kappa\sum_{e<e'}n_en_{e'}W_{ee'}\tau^x_e\tau^x_{e'} ,
+\end{equation}
+$B_f$ the product of $\tau^z$ around a triangle, every gauge-invariant Pauli operator is generated by the terms present; writing the dipole term with $\tau^x\tau^x$ is a \defn. By Result~\ref{res:register} the law and Eq.~\eqref{eq:hgauge} are defined on any $G$.
+\end{result}
+Because the bits are a function of the fluxes, every physical state has geometry--matter entanglement equal to the Shannon entropy of its tiling distribution (\exact): the deficit of Result~\ref{res:dmrg} is removed by construction, which says nothing about how far a ground state spreads over tilings.
+\begin{result}[\numeric; \negres\ for the bound without charge sectors]\label{res:sector}
+Exact ground states of Eq.~\eqref{eq:hgauge} on $K_4$ and the octahedron ($54$ sets of couplings each, every vertex set $R$ with its bits and interior links): multiplying the laws over $R$ cancels the interior links,
+\begin{equation}\label{eq:subgauss}
+\begin{gathered}
+\prod_{p\in R}G_p=+1\ \Longrightarrow\ \underbrace{\prod_{e\in\partial R}\tau^x_e}_{\text{flux through the cut}}=\underbrace{(-1)^{Q_R}}_{\text{charge inside}},\qquad Q_R=\sum_{p\in R}(1-\sigma_p),\\
+S(R)=\underbrace{H(P_Q)}_{\le\,\ln2}+\sum_QP_Q\,S_Q(R),
+\end{gathered}
+\end{equation}
+and
+\begin{equation}\label{eq:sector}
+S_Q(R)\le(|\partial R|-1)\ln2 \ \text{ in each charge sector},\qquad S(R)\le|\partial R|\ln2 ,
+\end{equation}
+the first attained. Without the charge sectors $(|\partial R|-1)\ln2$ is violated in $46$ and $49$ of the $54$ states; a random physical state of the octahedron exceeds the sector bound by $0.58$, so the bound belongs to these ground states and not to the law; and the links alone, with the bits traced out, are not bounded by the boundary.
+\end{result}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Cone Points: a Seam, and Negative Curvature}\label{sec:cones}
+\begin{result}[\exact; \defn\ for how the seam enters]\label{res:seam}
+Remove one cone point and keep its links, each with one end on the gap. The parity of the total charge then equals the flux through those links, the single sector of the closed surface becomes two, and every single ring flip is gauge-invariant when dressed by a string of $\tau^z$ to the gap. On the octahedron minus a vertex the two sectors are split by at most $4\%$ of the gap inside a sector when the triangle term is on; which sector is lower depends on whether the removed vertex keeps its bit. In the puncture model the same gap leaves eleven punctures: they fuse to spin $\tfrac12$ in as many ways as twelve fuse to $0$ at every level, the Heisenberg ground state has spin $\tfrac12$, and at level $2$ the removed vertex leaves its Majorana as an exact zero mode with weight $\tfrac15$ on each neighbour. Nothing fixes the coupling of the gap, and the two descriptions are not shown to agree.
+\end{result}
+\begin{result}[\exact\ for the patches; \argu\ for the consequences]\label{res:cones}
+The curvature is not in the register: cone angles belong to the kite grid and are multiples of $60^\circ$. A hat is $4+2+2$ kites of three tiles, so it has two or four kites at a tile centre, and hats can cover a tile only if it has an even number of kites: pentagons and heptagons can only be holes. Complete searches agree, and find with both hands a cover of all kites within distance $10$ of a cone point of $480^\circ$ (eight kites, deficit $-120^\circ$) and of $540^\circ$; a four-fold symmetric patch of about $2540$ hats exists around the $480^\circ$ point. With one hand there is none. Around an open tile of $n$ kites one hat and its rotations close into a ring of $n$ hats in exactly two ways, for $n$ from $2$ to $12$: this is the bit of Result~\ref{res:register}. On closed surfaces no sphere of six squares and hexagons has a hat tiling without holes ($T\le37$), while the truncated octahedron with two opposite squares open is tiled by eight hats that cover the other four squares.
+\end{result}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{How the Pieces Fit}\label{sec:fit}
+Two displays collect the gauged model and the boundary statements; each brace names what the line rests on. They are a proposal for how the parts combine, not one model: rows I and V read the bits as $\mathbb{Z}_2$ charges, rows II and III as punctures, and a model with both is not constructed. On a triangulation $G_N=(V_N,E_N,F_N)$ with $N$ cone points:
+{\footnotesize
+\begin{equation}\label{eq:unified-kin}
+\mathcal{U}_{\mathrm{kin}}
+\;=\; \left\{ \begin{aligned}
+&\text{I. Gauged Links.}\quad \sigma_p\in\{0,1\}\ \text{(cone bit)},\quad \tau_e\in\mathbb{C}^2\ \text{(edge pair link)},\quad n_e=(1-\sigma_p)(1-\sigma_q) \\
+&\qquad \underbrace{G_p = (-1)^{1-\sigma_p}\prod_{e\ni p}\tau_e^x = +1}_{\text{vertex Gauss law: curvature bit screened by incident pair-link flux}} \implies \underbrace{\dim\mathcal{H}_{\mathrm{phys}}(G_N)=2^{|E_N|}}_{\text{Result~\ref{res:gauss}}} \\
+&\Downarrow\quad \text{change the puncture count along the Temperley--Lieb module tower \cite{harper2024}} \\
+&\text{II. Puncture Tower.}\quad \underbrace{\mathrm{Res}_{n+1}\mathrm{Ind}_n \cong \mathrm{Ind}_{n-1}\mathrm{Res}_n \oplus P_0^{(n)}}_{\text{loosened Weyl relation}},\qquad \underbrace{P_0^{(n)} = 0 \ \ (n\ge 2 \text{ at } k=2)}_{\text{adding and removing a puncture commute}} \\
+&\Downarrow\quad \text{skein quantization at } d_2=2\cos\tfrac{\pi}{4}=\sqrt{2},\quad \Gamma_{pq}=\sqrt{2}\,e_{pq}-1=i\,s_{pq}\gamma_p\gamma_q \\
+&\text{III. Majorana Bulk.}\quad \underbrace{H_2(G_N) = -\frac{|E_N|}{4}-\frac{i}{2}\sum_{\langle pq\rangle\in E_N} s_{pq}\,\gamma_p\gamma_q}_{\text{gap } 1.52 \text{ to } 1.73 \text{ up to } N=4002 \text{ (Result~\ref{res:gap})}},\qquad \underbrace{\det a=(\#\text{perfect matchings})^2}_{\text{uniform flux: a Kasteleyn orientation}} \\
+&\Downarrow\quad \text{bipartition } V_N = R\sqcup\bar{R} \text{ across the cut } \partial R \\
+&\text{IV. Boundary.}\quad \underbrace{S_Q(R)\le(|\partial R|-1)\ln2,\ \ S(R)\le|\partial R|\ln 2}_{\text{gauged links, } R \text{ with its bits (Result~\ref{res:sector})}},\qquad \underbrace{S(R)\approx0.073\,|\partial R|}_{\text{level-2 bulk (Result~\ref{res:gap})}}
+\end{aligned} \right.
+\end{equation}
+}
+{\footnotesize
+\begin{equation}\label{eq:unified-dyn}
+\mathcal{U}_{\mathrm{dyn}}
+\;=\; \left\{ \begin{aligned}
+&\text{V. Pair Moves.}\quad \underbrace{X_p \longmapsto Y_{pq} = X_p X_q\,\tau_{pq}^z}_{\text{gauge-invariant move on an edge: } [Y_{pq}, G_r]=0},\qquad \underbrace{B_f = \prod_{e\in\partial f}\tau_e^z}_{\text{plaquette flux}},\qquad \underbrace{X_p\textstyle\prod_{e\in\gamma}\tau^z_e}_{\text{single flip, string to a seam}} \\
+&\qquad H_{\mathrm{gauge}} = -\Gamma\textstyle\sum_{\langle pq\rangle}Y_{pq} + g\sum_{p}(1-\sigma_p) - J\sum_{e}n_e\tau_e^x - K\sum_{f}B_f - \kappa\sum_{e<e'}n_e n_{e'}W_{ee'}\tau^x_e\tau^x_{e'} \\
+&\Downarrow\quad \text{restrict a planar phason step } z\mapsto z+\delta e \text{ to a region } A \text{ with boundary } \partial A \\
+&\text{VI. Ribbon Screening.}\quad \mathcal{T}(z)\,\triangle\,\mathcal{T}(z+\delta e)\big|_A = \bigsqcup_{j=1}^{N_{\mathrm{rib}}(A)} (R_j\cap A),\qquad w_j\in\{\mathrm{s},\mathrm{l},\mathrm{r}\}^*\ \text{(Eq.~\eqref{eq:words})} \\
+&\qquad \underbrace{\hat{\mathcal{R}}_j = V_{\partial A}(x_j^{\mathrm{out}})\,U_{\mathrm{bulk}}(R_j\cap A)\,V_{\partial A}(x_j^{\mathrm{in}})}_{\text{assumed: interior pair flips cancel ($\pm 2$ net, Result~\ref{res:pairs}); charges sit on } \partial A} \\
+&\Downarrow\quad \text{glue } A \text{ to its exterior through the piercing points on } \partial A \text{ (cf.\ \cite{chandrasekaran2026})} \\
+&\text{VII. Corner Modes.}\quad \underbrace{N_\partial(A) = 2N_{\mathrm{rib}}(A) \approx \frac{0.017}{\pi}|\partial A|}_{\text{ribbon endpoints on the boundary, at } \delta=0.03},\qquad \underbrace{S(A) \le N_\partial(A)\ln d_{\mathrm{end}}}_{\text{counting bound, conditional on a finite } d_{\mathrm{end}}}
+\end{aligned} \right.
+\end{equation}
+}
+Rows I, III, IV and V are computed; row II is the algebra of \cite{harper2024}, with $P_0$ the projection on the sector in which all punctures are aligned; rows VI and VII are an argument with two assumptions, a unitary interior and a finite number $d_{\mathrm{end}}$ of states where a ribbon crosses the boundary.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+The model has a substrate with an exact window, matter whose couplings come from the tile areas, a geometry whose moves are exact and unitary on closed surfaces, and a quantization whose classical limit is a vertex count. Three features are, to our knowledge, new: the flips of the plane are open ribbons whose action on the matter is decided by the window; on a closed surface the space of geometries is exactly one bit per cone point, for any triangulation; and the tiling's chirality and that of the quantized theory are distinct, with only the second tied to time reversal.
+
+Two boundary statements are supported by computation: the charge-resolved bound of Result~\ref{res:sector} for the gauged model on small graphs, and the boundary law of Result~\ref{res:gap} for the level-$2$ model on large spheres. They concern two different readings of the bits, as $\mathbb{Z}_2$ charges and as punctures, and a model in which both hold is not constructed. A third, for phason ribbons anchored on the boundary of a planar region (rows VI and VII of Eq.~\eqref{eq:unified-dyn}), is only a counting argument; no Hilbert space of ribbon states has been built. It is this picture that resembles the corner modes of the null-cone quantization of Chandrasekaran \cite{chandrasekaran2026}; the resemblance is of roles, not a derivation. The connection to wild embeddings \cite{asselmeyer2013,jones1983} is through the Temperley--Lieb algebra only, and the tower of Harper and Samuelson \cite{harper2024} gives an algebra for adding and removing punctures, whose realization by tilings is open.
+
+Other diagnostics are negative: the relative entropy of a region of pair qubits in the ungauged model follows its volume, the local first law holds only for a hot reference state \cite{doraumuch}, and neither the flips nor the real Hamiltonians supply an arrow of time.
+
+What the model lacks is clear. The curvature is fixed: the bits never move a hole. Of the scales only $g$ follows from the geometry, up to a modulus; $\Gamma$, $\kappa$ and the level are put in by hand. There is no Newtonian limit. Open questions: (i) the unproved step of Result~\ref{res:infinite}; (ii) a derivation of the scales; (iii) a closed surface on which hats cover a cone point of negative curvature, or on which cone points move; (iv) the skein quantization on a general triangulation; (v) the gauged model beyond the octahedron.
+
+\bibliographystyle{plain}
+\bibliography{quantgrav}
+
+\end{document}
