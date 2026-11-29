@@ -1,0 +1,98 @@
+[
+ {
+  "name": "tetrahedron",
+  "vertices": 4,
+  "edges": 6,
+  "tilings": 16,
+  "hats": 12,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "octahedron",
+  "vertices": 6,
+  "edges": 12,
+  "tilings": 64,
+  "hats": 24,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "bipyramid",
+  "vertices": 5,
+  "edges": 9,
+  "tilings": 32,
+  "hats": 18,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "torus (7 vertices)",
+  "vertices": 7,
+  "edges": 21,
+  "tilings": 128,
+  "hats": 42,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "random sphere (10 vertices)",
+  "vertices": 10,
+  "edges": 24,
+  "tilings": 1024,
+  "hats": 48,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "icosahedron",
+  "vertices": 12,
+  "edges": 30,
+  "tilings": 4096,
+  "hats": 60,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "genus 2 (11 vertices)",
+  "vertices": 11,
+  "edges": 39,
+  "tilings": 2048,
+  "hats": 78,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ },
+ {
+  "name": "stacked octahedron (14 vertices)",
+  "vertices": 14,
+  "edges": 36,
+  "tilings": 16384,
+  "hats": 72,
+  "all0_every_hat_in_a_pair": true,
+  "pair_points_are_the_edges": true,
+  "P1": true,
+  "P2": true,
+  "P3": true
+ }
+]

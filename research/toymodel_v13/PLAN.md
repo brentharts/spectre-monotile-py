@@ -55,3 +55,7 @@ The bit of the replaced pentagon is kept in `t13_bitkept.py` (variant B). Result
 ## 7. Revision 4: S9
 
 `t13_square_sphere.py`: no octahedral sphere of squares and hexagons has a hat tiling without holes (`T <= 37`); the truncated octahedron with two opposite squares open has one (8 hats, squares covered); and the (3, 0) subdivision of any triangulated surface with its vertices open carries exactly `2^V` tilings with the vertex count `7F - n11` (eight surfaces, genus 0 to 2, hole degrees 3 to 10). Open: pairs and couplings on a general triangulation; the level-2 and gauge models on these registers; whether any other subdivision works.
+
+## 8. Revision 5: S10 and S11
+
+`t13_pairs_general.py`: the pair rule (a pair on `pq` iff both bits are 0) holds in every tiling of the eight registers. `t13_majorana_gap.py`: the uniform-flux Majorana model keeps a gap (1.52 to 1.73) on icosahedral, octahedral and tetrahedral families up to 4002 sites, and the entropy of balls is a boundary law (0.073 nats per cut edge, volume term below 0.0003). Open: couplings `W` on a general register (needs a metric); the skein derivation of `H_2` beyond the icosahedron; families with negative cone points; the gauged model at larger size.

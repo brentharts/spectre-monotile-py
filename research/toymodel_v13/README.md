@@ -13,6 +13,8 @@ Plan: `PLAN.md`. Labels as in v12. No external code is needed for S1.
 | `t13_cone_cover.py` | S7 | hats around a cone point of the kite grid: exact cover on cones of 60 n, 120 n, 180 n degrees, apex covered or left as a hole; rings; lifts from quotient cones; `--figure`, `--deep` | 8 | `results_cone_cover.json`, `results_cone_cover_deep.json`, `fig_cone_480.png` |
 | `t13_zero_modes.py` | S8 | zero modes of the level-2 matrix on a triangulation: `det A` is the square of the number of perfect matchings | 4 | `results_zero_modes.json` |
 | `t13_square_sphere.py` | S9 | closed kite surfaces: octahedral spheres of squares and hexagons, with and without holes; the (3,0) subdivision of any triangulated surface as a register; `--figure` | 7 | `results_square_sphere.json`, `fig_square_hat_trick.png` |
+| `t13_pairs_general.py` | S10 | the pair rule on the register of a general triangulation | 2 | `results_pairs_general.json` |
+| `t13_majorana_gap.py` | S11 | the gap and the entropy of the uniform-flux Majorana model on families of triangulated spheres up to 4002 sites | 3 | `results_majorana_gap.json` |
 | `t13_gauss.py` | S1 | the Z2 Gauss law of `quantgravbits_arealaw.tex` Appendix D as a Pauli algebra on 12 + 30 qubits; the sphere and the sphere with one vertex removed | 5 | `results_gauss.json` |
 
 Run: `python3 -I t13_gauss.py` (`--tests-only` for the checks only).
@@ -269,3 +271,28 @@ Why at least `2^|V|` holds for every `G` (Argument): each (face, corner) of `G` 
 **What stays as it was.** The curvature is still not dynamical: the bits never move a hole. For `n` other than 3 no `(n, 0)` or `(a, b)` subdivision of the octahedron has a tiling with the squares open (to `T = 37`), as for the icosahedron.
 
 Not done: the pair qubits and the couplings `W` on a general `G` (by locality the pair rule of v12, a pair on the edge `pq` iff both bits are 0, should carry over; not computed); the level-2 model on these `G`; surfaces where the holes are not at the vertices of a (3, 0) subdivision.
+
+## S10: the pair rule on any register (`t13_pairs_general.py`; Exact, every tiling of the eight surfaces of S9)
+
+The flat vertex of a hat is the one point of its outline where the outline goes straight on; on the kite complex it is a fixed corner of a fixed kite of the hat's walk. For every tiling of every surface (16 to 16,384 tilings):
+* a point carries at most two flat vertices;
+* **two flat vertices meet exactly on the edges `pq` of `G` with `sigma_p = sigma_q = 0`**, one point per such edge, so the number of pairs is `n_00(sigma)`, at most `|E(G)|`;
+* the hats of a ring in state 1 have their flat vertices on the hole, those of a ring in state 0 never;
+* in the all-0 tiling every one of the `3|F| = 2|E|` hats is in a pair.
+So the slot rule `n_e = (1 - sigma_p)(1 - sigma_q)` of v12 and the Gauss law of S1 carry over to any triangulation, with `G` in place of the icosahedron. The couplings `W` need distances and were not computed (an abstract triangulation has no embedding; the flat kite metric would give one: a **Definition** still to be made).
+
+## S11: the gap assumption of the level-2 bound (`t13_majorana_gap.py`; Numeric, three families, up to 4002 sites)
+
+The model is `H_2(G) = -|E|/4 - (i/2) sum s_pq gamma_p gamma_q` with uniform flux (a Kasteleyn orientation, built in linear time and checked on every face). It is the level-2 skein Hamiltonian on the icosahedron; on other `G` it is a **Definition**. `G` runs over the `(n, 0)` and `(n, n)` subdivisions of the icosahedron, octahedron and tetrahedron: 12, 6 or 4 cone points among hexagonal vertices, each the graph of a hat register by S9. Checks: `A^2 = -5 I` on the icosahedron; `|det A|` equals the squared number of perfect matchings on four small cases; the covariance is a pure state.
+
+| family | sites `N` | gap (smallest single-particle energy) | modes below 1 |
+|---|---|---|---|
+| icosahedral `(n, 0)`, `n` = 1 to 20 | 12 to 4002 | 2.236, 1.663, 1.751, 1.781, ..., 1.7336, **1.7315** | 0 |
+| icosahedral `(n, n)`, `n` = 1 to 10 | 32 to 3002 | 1.791, 1.625, 1.697, 1.733, **1.7244** | 0 |
+| octahedral `(n, 0)`, `n` = 1 to 30 | 6 to 3602 | 2.000, 1.414, 1.608, 1.659, 1.678, 1.6828, **1.6827** | 0 |
+| tetrahedral `(n, 0)`, `n` = 1 to 40 | 4 to 3202 | 1.732, 1.414, 1.514, 1.520, 1.5221, 1.5222, **1.5222** | 0 |
+
+* **The gap stays open.** It converges within each family (to about `sqrt 3` = 1.732 on the icosahedral spheres, lower where the cone points are sharper), and no mode falls below 1 at any size. The largest energy tends to `2 sqrt 3` = 3.464.
+* **The volume term vanishes.** Entropies of graph balls around a cone point and around the vertex farthest from the cone points (Peschel's formula), fitted to `alpha |dR| + beta |R| + c`: at the largest sizes `alpha` = 0.0716 (icosahedral, 56 regions up to half the sphere), 0.0727 (octahedral), 0.0743 (tetrahedral) nats per cut edge, `|beta| <= 0.0003` per site, `R^2 >= 0.998`; `|R|` alone gives `R^2` of 0.82 to 0.87. On the 12-site icosahedron the fit of the paper was `alpha` = 0.068, `beta` = 0.028.
+
+So on these families the hypothesis of the conditional theorem holds and its conclusion is seen directly: a boundary law with about 0.073 nats per cut edge. What stays an assumption: that the skein Hamiltonian of a general `G` is this quadratic model (only the icosahedron is derived), and families with cone points of negative curvature or growing genus, which were not run.
