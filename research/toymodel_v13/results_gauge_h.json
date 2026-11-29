@@ -1,0 +1,41 @@
+{
+ "violations": {
+  "pair_move": 0,
+  "g_cost": 0,
+  "J_slot": 0,
+  "plaquette": 0,
+  "dipole_xx": 0,
+  "v12_ring_flip": 12,
+  "v12_dressed_flip": 60,
+  "v12_dipole_zz": 22080
+ },
+ "strings": {
+  "pair_move": 30,
+  "g_cost": 12,
+  "J_slot": 120,
+  "plaquette": 20,
+  "dipole_xx": 6000,
+  "v12_ring_flip": 12,
+  "v12_dressed_flip": 12,
+  "v12_dipole_zz": 6000
+ },
+ "generator_rank": [
+  72,
+  92
+ ],
+ "k4": {
+  "commutator_gauge": 0.0,
+  "commutator_v12": 66.38554059431918,
+  "phys_dim": 64,
+  "ground": -6.773568678463982,
+  "gap": 3.1987564110635067,
+  "low": [
+   -6.773569,
+   -3.574812,
+   -3.574812,
+   -3.246469,
+   -3.246469,
+   -3.246469
+  ]
+ }
+}

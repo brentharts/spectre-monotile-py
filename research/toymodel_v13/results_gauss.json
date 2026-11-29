@@ -1,0 +1,88 @@
+{
+ "count": {
+  "commute": true,
+  "rank": 12,
+  "n_qubits": 42,
+  "log2_dim": 30,
+  "paper_log2_dim": 31,
+  "product_is_prod_Z": true
+ },
+ "pair_moves": {
+  "moves": 30,
+  "all_commute": true,
+  "reached": 2048,
+  "even_strings": 2048
+ },
+ "seam": {
+  "qubits": 41,
+  "rank": 11,
+  "log2_dim": 30,
+  "commute": true,
+  "flux_identity": true,
+  "single_flips": {
+   "1": {
+    "edges": 1,
+    "gauge_invariant": true
+   },
+   "2": {
+    "edges": 1,
+    "gauge_invariant": true
+   },
+   "3": {
+    "edges": 2,
+    "gauge_invariant": true
+   },
+   "4": {
+    "edges": 2,
+    "gauge_invariant": true
+   },
+   "5": {
+    "edges": 1,
+    "gauge_invariant": true
+   },
+   "6": {
+    "edges": 1,
+    "gauge_invariant": true
+   },
+   "7": {
+    "edges": 1,
+    "gauge_invariant": true
+   },
+   "8": {
+    "edges": 2,
+    "gauge_invariant": true
+   },
+   "9": {
+    "edges": 3,
+    "gauge_invariant": true
+   },
+   "10": {
+    "edges": 2,
+    "gauge_invariant": true
+   },
+   "11": {
+    "edges": 2,
+    "gauge_invariant": true
+   }
+  }
+ },
+ "dressed_flip_example": {
+  "bare": [
+   0
+  ],
+  "dressed": [
+   1,
+   2,
+   5,
+   6,
+   7
+  ],
+  "neighbours": [
+   1,
+   2,
+   5,
+   6,
+   7
+  ]
+ }
+}

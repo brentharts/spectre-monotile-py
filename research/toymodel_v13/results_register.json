@@ -1,0 +1,883 @@
+{
+ "table": [
+  {
+   "alpha": 30,
+   "cone": 570,
+   "deficit": -210,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 60,
+   "cone": 540,
+   "deficit": -180,
+   "kite_vertex": [
+    [
+     "V",
+     9
+    ],
+    [
+     "M",
+     3
+    ]
+   ],
+   "hats_at_apex": [
+    [
+     "M",
+     3
+    ]
+   ]
+  },
+  {
+   "alpha": 90,
+   "cone": 510,
+   "deficit": -150,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 120,
+   "cone": 480,
+   "deficit": -120,
+   "kite_vertex": [
+    [
+     "V",
+     8
+    ],
+    [
+     "C",
+     4
+    ]
+   ],
+   "hats_at_apex": [
+    [
+     "V",
+     8
+    ],
+    [
+     "C",
+     4
+    ]
+   ]
+  },
+  {
+   "alpha": 150,
+   "cone": 450,
+   "deficit": -90,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 180,
+   "cone": 420,
+   "deficit": -60,
+   "kite_vertex": [
+    [
+     "V",
+     7
+    ]
+   ],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 210,
+   "cone": 390,
+   "deficit": -30,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 240,
+   "cone": 360,
+   "deficit": 0,
+   "kite_vertex": [
+    [
+     "V",
+     6
+    ],
+    [
+     "C",
+     3
+    ],
+    [
+     "M",
+     2
+    ]
+   ],
+   "hats_at_apex": [
+    [
+     "V",
+     6
+    ],
+    [
+     "C",
+     3
+    ],
+    [
+     "M",
+     2
+    ]
+   ]
+  },
+  {
+   "alpha": 270,
+   "cone": 330,
+   "deficit": 30,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 300,
+   "cone": 300,
+   "deficit": 60,
+   "kite_vertex": [
+    [
+     "V",
+     5
+    ]
+   ],
+   "hats_at_apex": []
+  },
+  {
+   "alpha": 330,
+   "cone": 270,
+   "deficit": 90,
+   "kite_vertex": [],
+   "hats_at_apex": []
+  }
+ ],
+ "gaps": [
+  {
+   "k": 2,
+   "theta": 371.3572,
+   "angles": [
+    90,
+    240,
+    30,
+    120,
+    60
+   ],
+   "cones": [
+    510,
+    360,
+    570,
+    480,
+    540
+   ],
+   "representable": [
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 2,
+   "theta": 655.5,
+   "angles": [
+    120,
+    90,
+    90,
+    120,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    510,
+    480,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 2,
+   "theta": 655.5,
+   "angles": [
+    120,
+    180,
+    60,
+    120,
+    60
+   ],
+   "cones": [
+    480,
+    420,
+    540,
+    480,
+    540
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_rep": 5,
+   "n_hats": 4,
+   "deficit_sum": -660
+  },
+  {
+   "k": 3,
+   "theta": 433.197,
+   "angles": [
+    120,
+    90,
+    120,
+    90,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    480,
+    510,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 3,
+   "theta": 550.25,
+   "angles": [
+    90,
+    120,
+    120,
+    120,
+    90
+   ],
+   "cones": [
+    510,
+    480,
+    480,
+    480,
+    510
+   ],
+   "representable": [
+    false,
+    true,
+    true,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 3,
+   "theta": 615.25,
+   "angles": [
+    90,
+    120,
+    90,
+    120,
+    120
+   ],
+   "cones": [
+    510,
+    480,
+    510,
+    480,
+    480
+   ],
+   "representable": [
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 3,
+   "theta": 627.5,
+   "angles": [
+    120,
+    90,
+    90,
+    120,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    510,
+    480,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 3,
+   "theta": 642.75,
+   "angles": [
+    120,
+    120,
+    120,
+    90,
+    90
+   ],
+   "cones": [
+    480,
+    480,
+    480,
+    510,
+    510
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 362.481,
+   "angles": [
+    120,
+    180,
+    60,
+    120,
+    60
+   ],
+   "cones": [
+    480,
+    420,
+    540,
+    480,
+    540
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_rep": 5,
+   "n_hats": 4,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 385.75,
+   "angles": [
+    120,
+    90,
+    30,
+    240,
+    60
+   ],
+   "cones": [
+    480,
+    510,
+    570,
+    360,
+    540
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 413.25,
+   "angles": [
+    120,
+    120,
+    90,
+    120,
+    90
+   ],
+   "cones": [
+    480,
+    480,
+    510,
+    480,
+    510
+   ],
+   "representable": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 423.0,
+   "angles": [
+    90,
+    240,
+    30,
+    120,
+    60
+   ],
+   "cones": [
+    510,
+    360,
+    570,
+    480,
+    540
+   ],
+   "representable": [
+    false,
+    true,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 425.25,
+   "angles": [
+    120,
+    90,
+    120,
+    90,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    480,
+    510,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 432.75,
+   "angles": [
+    120,
+    90,
+    120,
+    120,
+    90
+   ],
+   "cones": [
+    480,
+    510,
+    480,
+    480,
+    510
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 435.0,
+   "angles": [
+    240,
+    60,
+    90,
+    120,
+    30
+   ],
+   "cones": [
+    360,
+    540,
+    510,
+    480,
+    570
+   ],
+   "representable": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 436.25,
+   "angles": [
+    120,
+    90,
+    150,
+    120,
+    60
+   ],
+   "cones": [
+    480,
+    510,
+    450,
+    480,
+    540
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 371.4577,
+   "angles": [
+    60,
+    120,
+    150,
+    120,
+    90
+   ],
+   "cones": [
+    540,
+    480,
+    450,
+    480,
+    510
+   ],
+   "representable": [
+    true,
+    true,
+    false,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 377.5,
+   "angles": [
+    120,
+    90,
+    120,
+    90,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    480,
+    510,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 381.5,
+   "angles": [
+    240,
+    30,
+    120,
+    90,
+    60
+   ],
+   "cones": [
+    360,
+    570,
+    480,
+    510,
+    540
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 386.0,
+   "angles": [
+    120,
+    90,
+    90,
+    120,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    510,
+    480,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 390.5,
+   "angles": [
+    240,
+    90,
+    60,
+    120,
+    30
+   ],
+   "cones": [
+    360,
+    510,
+    540,
+    480,
+    570
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    true,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 393.0,
+   "angles": [
+    120,
+    90,
+    120,
+    90,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    480,
+    510,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    true,
+    false,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 397.0,
+   "angles": [
+    120,
+    120,
+    120,
+    90,
+    90
+   ],
+   "cones": [
+    480,
+    480,
+    480,
+    510,
+    510
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    false,
+    false
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  },
+  {
+   "k": 5,
+   "theta": 401.0,
+   "angles": [
+    120,
+    90,
+    90,
+    120,
+    120
+   ],
+   "cones": [
+    480,
+    510,
+    510,
+    480,
+    480
+   ],
+   "representable": [
+    true,
+    false,
+    false,
+    true,
+    true
+   ],
+   "n_rep": 3,
+   "n_hats": 3,
+   "deficit_sum": -660
+  }
+ ],
+ "n_corners": 120,
+ "n_representable": 76,
+ "all_representable": [
+  {
+   "k": 2,
+   "theta": 655.5,
+   "angles": [
+    120,
+    180,
+    60,
+    120,
+    60
+   ],
+   "cones": [
+    480,
+    420,
+    540,
+    480,
+    540
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_rep": 5,
+   "n_hats": 4,
+   "deficit_sum": -660
+  },
+  {
+   "k": 4,
+   "theta": 362.481,
+   "angles": [
+    120,
+    180,
+    60,
+    120,
+    60
+   ],
+   "cones": [
+    480,
+    420,
+    540,
+    480,
+    540
+   ],
+   "representable": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   "n_rep": 5,
+   "n_hats": 4,
+   "deficit_sum": -660
+  }
+ ]
+}
