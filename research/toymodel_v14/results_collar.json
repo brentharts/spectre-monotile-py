@@ -1,0 +1,351 @@
+{
+ "inflation": 2.805883701475779,
+ "shapes": {
+  "1": {
+   "supertiles": 3905,
+   "arrangements": 2,
+   "sizes": [
+    8,
+    9
+   ]
+  },
+  "2": {
+   "supertiles": 496,
+   "arrangements": 2,
+   "sizes": [
+    62,
+    71
+   ]
+  },
+  "3": {
+   "supertiles": 63,
+   "arrangements": 2,
+   "sizes": [
+    488,
+    559
+   ]
+  },
+  "4": {
+   "supertiles": 8,
+   "arrangements": 2,
+   "sizes": [
+    3842,
+    4401
+   ]
+  },
+  "5": {
+   "supertiles": 1,
+   "arrangements": 1,
+   "sizes": [
+    34649
+   ]
+  }
+ },
+ "discs": [
+  {
+   "radius": 100.0,
+   "positions": 22797,
+   "tiles_per_disc": 39.28201079089354,
+   "patches": 112,
+   "H_P_bits": 6.538089545524092,
+   "levels": [
+    {
+     "j": 1,
+     "share_of_tiles_lost": 0.6153541214411421,
+     "classes": 37,
+     "bits_lost": 1.8049965809750335,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 2,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 6.538089545524092,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 3,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 6.538089545524092,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 4,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 6.538089545524092,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 5,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 6.538089545524092,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    }
+   ],
+   "C_next_is_function_of_C": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "bits_the_next_composition_needs_from_the_dropped_collar": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "radius": 150.0,
+   "positions": 20487,
+   "tiles_per_disc": 85.88441450676038,
+   "patches": 264,
+   "H_P_bits": 7.731327022950085,
+   "levels": [
+    {
+     "j": 1,
+     "share_of_tiles_lost": 0.4527233088227772,
+     "classes": 122,
+     "bits_lost": 1.1378598083795053,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 2,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 7.731327022950085,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 3,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 7.731327022950085,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 4,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 7.731327022950085,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 5,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 7.731327022950085,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    }
+   ],
+   "C_next_is_function_of_C": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "bits_the_next_composition_needs_from_the_dropped_collar": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "radius": 220.0,
+   "positions": 17706,
+   "tiles_per_disc": 184.3425392522309,
+   "patches": 522,
+   "H_P_bits": 8.834137804527762,
+   "levels": [
+    {
+     "j": 1,
+     "share_of_tiles_lost": 0.31679069255866094,
+     "classes": 328,
+     "bits_lost": 0.7715188598698077,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 2,
+     "share_of_tiles_lost": 0.9377227541070396,
+     "classes": 28,
+     "bits_lost": 7.479671876089667,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 3,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 8.834137804527762,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 4,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 8.834137804527762,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 5,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 8.834137804527762,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    }
+   ],
+   "C_next_is_function_of_C": [
+    false,
+    true,
+    true,
+    true
+   ],
+   "bits_the_next_composition_needs_from_the_dropped_collar": [
+    0.020777954849442892,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "radius": 320.0,
+   "positions": 13987,
+   "tiles_per_disc": 394.9356545363552,
+   "patches": 1146,
+   "H_P_bits": 9.899550882558854,
+   "levels": [
+    {
+     "j": 1,
+     "share_of_tiles_lost": 0.21455222833598692,
+     "classes": 841,
+     "bits_lost": 0.4127509652279251,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 2,
+     "share_of_tiles_lost": 0.7329034488813742,
+     "classes": 265,
+     "bits_lost": 2.334941233067581,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 3,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 9.899550882558854,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 4,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 9.899550882558854,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 5,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 9.899550882558854,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    }
+   ],
+   "C_next_is_function_of_C": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "bits_the_next_composition_needs_from_the_dropped_collar": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "radius": 470.0,
+   "positions": 10045,
+   "tiles_per_disc": 846.7844698855151,
+   "patches": 2211,
+   "H_P_bits": 10.80707309723445,
+   "levels": [
+    {
+     "j": 1,
+     "share_of_tiles_lost": 0.1524783239967317,
+     "classes": 1867,
+     "bits_lost": 0.286668899797192,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 2,
+     "share_of_tiles_lost": 0.5547435618596395,
+     "classes": 900,
+     "bits_lost": 1.298200738808843,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 3,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 10.80707309723445,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 4,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 10.80707309723445,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    },
+    {
+     "j": 5,
+     "share_of_tiles_lost": 1.0,
+     "classes": 1,
+     "bits_lost": 10.80707309723445,
+     "bits_needed_from_outside": 0.0,
+     "patches_with_more_than_one_composition": 0
+    }
+   ],
+   "C_next_is_function_of_C": [
+    true,
+    true,
+    true,
+    true
+   ],
+   "bits_the_next_composition_needs_from_the_dropped_collar": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

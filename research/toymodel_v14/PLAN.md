@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1, S2, S3 and S5 done (see `README.md`); S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1 to S3 and S5 to S8 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -45,4 +45,14 @@ Added after S3. The idea is that the substitution proof of aperiodicity is a com
 | S5 | forward and backward step words of the trace: closure of the alphabet under inverse, divergence of n-grams, nesting of levels, sense round each supertile, step lengths, writhe of the lifted curve | a difference between the two directions that survives dropping the hierarchy labels | the words agree once labels are dropped, or the difference is only that of one chosen order |
 
 Result: passes without labels; under a change of the order of the children the difference is reduced, not removed (see `README.md`). The order of visit and the lift are Definitions. Not a dynamical arrow: the tests that could make it one are listed in the README (collar lost on composing, order of gates in an echo, invertibility of the lifted knot).
+
+## 6. Revision 3: S6, S7, S8
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S6 `t14_collar.py` | discs in the level-5 patch: tiles dropped and bits lost, `H(P | C_j)`, on composing `j` times; `H(C_j | P)`; arrangements per supertile | composing loses bits and substituting none | composing a disc loses nothing, or substituting is not a function |
+| S7 `t14_gates.py` | Majorana circuit on the tile graph following the trace by a causal rule, forward and backward: inverse or not; drift in the tile's frame; flux signs of the order | a quantity that separates the directions and is not shared by shuffled orders | the backward circuit is the inverse and nothing else separates them |
+| S8 `t14_knot.py` | knot type of the closed lifted trace (Blender rule, and alternating); invertibility by SnapPy | a knot that differs from its reverse | unknot, or a knot equal to its reverse |
+
+Results: S6 passes (small in bits). S7: the backward circuit is exactly the inverse (the planned comparison of echoes is empty); the drift separates the directions for hierarchical orders, not specially for the trace; no flux. S8 fails both ways: unknot with the Blender rule, an invertible sum of small knots with the alternating lift. Figures: `t14_figures.py` writes `fig_trace.png`, `fig_collar.png`, `fig_gates.png`, `fig_knot.png` from the results files.
 

@@ -67,8 +67,58 @@ The Spectre patch of level `k` is built by the substitution of Smith et al. and 
 * **Steps come in a hierarchy of lengths (Exact per level).** The median step is 24.5 (edge 10); about 10% of steps are longer than three medians; each level adds 4 new steps and the longest grows by 3.26, 2.90, 2.84 per level (112.7, 367.7, 1068.3, 3030.7), towards the inflation factor `sqrt(4 + sqrt(15))` = 2.806. A long step marks the end of a supertile: the trace carries the clock of the hierarchy in its jumps.
 * **The lifted curve (Definition, Numeric).** With the height rule of the Blender code (up when the rotation changes by more than 90 degrees, down otherwise, plus a small term in the rotation) the planar trace has 14, 152, 1381 crossings at levels 2 to 4 and the lifted curve has writhe -4, 16, -175. The rule depends on the direction in which the curve is built: built from the other end the writhe is 4, -26, 211, which is not what reversing a fixed curve gives (the writhe of a fixed curve does not change on reversal). So the lift is itself a directed construction.
 
-**Reading.** The substitution is invertible on infinite tilings (unique composition), so nothing here is an arrow of the tiling as a shape. What is directed is the computation: the trace is a record from which its direction and the level reached can be read off locally, and each level contains the previous one as a prefix. That is the arrow of a proof or of a growing record, not yet a dynamical one. **Hypothesis** to test next: (a) composing a finite patch loses the tiles of a boundary collar while substituting loses nothing, which would give a count of bits lost per level going one way only; (b) the trace as a quantum walk or as the order of the gates of v13 (a pair move per step), where the question is whether the echo of S3 differs between the forward and the backward order; (c) whether the closed lifted curve is a knot that differs from its reverse, which no writhe can show.
+**Reading.** The substitution is invertible on infinite tilings (unique composition), so nothing here is an arrow of the tiling as a shape. What is directed is the computation: the trace is a record from which its direction and the level reached can be read off locally, and each level contains the previous one as a prefix. That is the arrow of a proof or of a growing record, not yet a dynamical one. **Hypotheses** tested in S6 to S8: (a) composing a finite patch loses the tiles of a boundary collar while substituting loses nothing, which would give a count of bits lost per level going one way only; (b) the trace as a quantum walk or as the order of the gates of v13 (a pair move per step), where the question is whether the echo of S3 differs between the forward and the backward order; (c) whether the closed lifted curve is a knot that differs from its reverse, which no writhe can show.
+
+![trace](fig_trace.png)
+
+*S5. (a) The trace at level 3, coloured by position. (b) The next tile seen from the current tile, for the trace (blue) and for the trace read backward (orange): no step is shared.*
+
+## S6: what composing loses (`t14_collar.py`, 3 checks)
+
+Discs are cut out of the level-5 patch (34649 tiles), one centred on every tile whose disc stays inside the patch (10045 to 22797 positions). A tile is in the disc when its centroid is; the disc's patch `P` is described in the frame of the central tile, without labels. Composing `j` times keeps the supertiles of height `j` that lie wholly in the disc, `C_j`, and drops the rest. All of these are **Definitions**.
+
+* **Substituting adds nothing (Exact per level).** All supertiles of one height are one arrangement of tiles, or two counting the one without the Mystic (3905, 496, 63, 8 supertiles at heights 1 to 4). A supertile determines its tiles.
+* **Composing is determined by the patch (Exact in the sample).** No patch occurred with two different sets of complete supertiles, at any radius and height: `H(C_j | P) = 0`.
+* **Composing drops a collar (Counted).** Share of the disc's tiles dropped at the first composition: 0.615, 0.453, 0.317, 0.215, 0.152 for radius 100, 150, 220, 320, 470 (edge 10; 39 to 847 tiles per disc), close to `70 / radius`. At the second: 1, 1, 0.94, 0.73, 0.56. At the third everything is dropped at these radii.
+* **In bits the loss is small until the supertile outgrows the disc (Numeric).** A disc holds few bits, because the tiling is rigid: `H(P)` = 6.54, 7.73, 8.83, 9.90, 10.81 bits (112 to 2211 different patches), about `2 log2(radius)`. The first composition loses `H(P | C_1)` = 1.80, 1.14, 0.77, 0.41, 0.29 bits; the second 2.33 and 1.30 bits at radius 320 and 470; once no supertile fits, all of `H(P)` is lost. The entropies are plug-in estimates over the positions; at radius 470 there are 2211 classes for 10045 positions, so the small values there are biased low.
+* **After the collar is dropped the next composition can be ambiguous (Counted).** At radius 220 two discs with the same complete height-1 supertiles have different complete height-2 supertiles (`H(C_2 | C_1)` = 0.02 bits; zero at the other radii). Composing twice needs tiles that composing once threw away.
+
+![collar](fig_collar.png)
+
+*S6. (a) A disc of radius 320: tiles by the number of compositions they survive. (b) Share of tiles dropped. (c) Bits lost.*
+
+**Reading.** The asymmetry is real and exact in kind: substitution is a function on patches, composition on a finite region is a function that forgets. In amount it is modest. The tile count grows by `lambda^2` = 7.87 per level, 2.98 bits of position per level, and a window of fixed size holds about `2 log2(radius)` bits whatever the level; composing erases them at the level where the supertile reaches the size of the window, not gradually. This is coarse-graining of a window, which loses information for any tiling; what is particular here is that the fine-graining direction loses none.
+
+## S7: the trace as an order of gates (`t14_gates.py`, 4 checks)
+
+One Majorana mode on every tile of the patch, coupled to the tiles sharing an edge with it (the free model of v13 level 2 moved from the sphere to the plane: a **Definition**; the pair moves of v13 live on a triangulated sphere and the trace on the plane, so the gauged model was not used). A gate rotates two modes by `theta`. The circuit follows a curve by a causal rule: when the curve arrives at a tile, the tile is coupled to each neighbour already visited, earliest first. `U_f` follows the trace, `U_b` the trace read from its other end.
+
+* **`U_b` is the inverse of `U_f`, for every graph and every order (Exact).** Two gates that share a tile are applied in opposite orders by the two circuits, and gates that share no tile commute. Checked to 1e-15 on the trace (71, 559, 4401 tiles) and on shuffled orders. I expected the causal rule to differ from its reverse; it does not. So the spectrum, the echo and the spread are identical for the two directions, and the comparison of echoes planned from S3 has nothing to compare: a **Negative**.
+* **Transport is one-way within a period (Numeric).** At `theta = 0.5`, 0.60 to 0.66 of the weight moved from tile to tile is not returned by the same circuit (the kernel `U_ji^2` against its transpose). This holds for shuffled orders too (0.65): it is a property of any sequential circuit.
+* **The drift in the tile's frame differs between the directions (Numeric).** The mean displacement after one period, seen from the starting tile's own frame, is 0.164, 0.109, 0.079 rms steps forward and 0.125, 0.053, 0.023 backward at levels 2, 3, 4; their difference is 0.057, 0.067, 0.070 rms steps and does not fall with size. For shuffled orders the difference falls with size (median 0.034 at 71 tiles, 0.013 at 559). For other orders of the children it is the same as for the trace (median 0.068, 5 to 95%: 0.018 to 0.122). So a tile can tell which way a hierarchical order runs, by about 7% of a step; the order of the construction is not special among hierarchical orders.
+* **The order does not choose a flux (Negative, closes S4 by this route).** Orienting every edge from the earlier tile to the later one gives each vertex where three tiles meet a sign (the three tiles in order go round it counterclockwise or clockwise); reading the curve backward changes every sign. The mean sign is +0.15, +0.01, -0.08, +0.11 at levels 2 to 5 (66, 678, 6020, 50296 vertices) and ranges from -0.36 to +0.20 over 300 orders of the children at level 3. No uniform flux, and no stable sign.
+
+![gates](fig_gates.png)
+
+*S7. Weight of a mode after one period of the circuit (a) and of its inverse (b), level 3, `theta = 0.5`. (c) Difference of the forward and backward drifts.*
+
+## S8: the lifted trace as a knot (`t14_knot.py`, 4 checks, needs `snappy`)
+
+The lifted trace is closed by a straight segment from its last point to its first (a **Definition**), its planar diagram is read off the crossings, and SnapPy simplifies and identifies it. The diagram code is checked on a trefoil, a figure-eight knot and an unknot given as curves, and the test for reversal on the knot 8_17, which differs from its reverse.
+
+* **With the height rule of the Blender code the curve is unknotted (Exact per level).** Levels 1 to 4 (0, 16, 160, 1407 crossings): every diagram simplifies to no crossings, built from either end. The reason is visible in the height: it rises 221 times and falls 337 times at level 3 and ends 13 below where it started, so the curve is close to a descending spiral. "Almost knotted" is the right description.
+* **The alternating lift is knotted, and the same as its reverse (Exact per level).** Taking the crossings alternately over and under needs no rule and is unique up to mirror image. Level 2: a sum of 4 trefoils. Level 3: 35 prime summands: 30 trefoils, one 5_1, two 8_15, two 9_18. Every summand is the same as its reverse (torus knots; SnapPy's symmetry group for 8_15 and 9_18), so the knot is. None is the same as its mirror image, and the hands are unequal: 4 trefoils of one hand at level 2; 26 of one and 4 of the other at level 3. Level 4 (1407 crossings) did not split into summands in 9 minutes and is not reported.
+
+![knot](fig_knot.png)
+
+*S8. (a) The lifted trace at level 2. (b) The height along the trace at level 3. (c) Prime summands of the alternating lift at level 3.*
+
+**Reading.** A **Negative** for a topological arrow: no knot here differs from its reverse. What the alternating knot does record is a hand, and the number of small loops the trace makes, which grows with the level.
+
+## Where S5 to S8 leave the arrow
+
+The record is directed (S5); composing a finite region forgets and substituting does not (S6); a circuit that follows the record is reversed exactly by following it backward (S7); the knot of the record is the same as its reverse (S8). So the arrow found is that of a record that grows and can be read only one way, with a matching loss when a finite region is coarse-grained. No dynamics here distinguishes the directions by anything stronger than a 7% drift in the tile's frame, which any hierarchical order gives.
 
 ## Not done
 
-S4 (whether anything in the tiling fixes the sign of the flux), the three tests listed under S5, and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.

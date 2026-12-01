@@ -1,0 +1,110 @@
+{
+ "1": {
+  "built_forward": {
+   "crossings": 0,
+   "knot": "unknot (no crossings)",
+   "writhe_closed": 0
+  },
+  "built_backward": {
+   "crossings": 0,
+   "knot": "unknot (no crossings)",
+   "writhe_closed": 0
+  }
+ },
+ "2": {
+  "built_forward": {
+   "crossings": 16,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": -2
+  },
+  "built_backward": {
+   "crossings": 16,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": 2
+  },
+  "alternating_lift": {
+   "crossings": 16,
+   "crossings_reduced": 12,
+   "alternating": true,
+   "summands": {
+    "trefoil 3_1": {
+     "count": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive_writhe": 4,
+     "negative_writhe": 0,
+     "crossings": 3
+    }
+   }
+  }
+ },
+ "3": {
+  "built_forward": {
+   "crossings": 160,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": 16
+  },
+  "built_backward": {
+   "crossings": 160,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": -26
+  },
+  "alternating_lift": {
+   "crossings": 160,
+   "crossings_reduced": 130,
+   "alternating": true,
+   "summands": {
+    "5_1": {
+     "count": 1,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive_writhe": 1,
+     "negative_writhe": 0,
+     "crossings": 5
+    },
+    "trefoil 3_1": {
+     "count": 30,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive_writhe": 4,
+     "negative_writhe": 26,
+     "crossings": 3
+    },
+    "8_15": {
+     "count": 2,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive_writhe": 0,
+     "negative_writhe": 2,
+     "crossings": 8
+    },
+    "9_18": {
+     "count": 2,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive_writhe": 0,
+     "negative_writhe": 2,
+     "crossings": 9
+    }
+   }
+  }
+ },
+ "4": {
+  "built_forward": {
+   "crossings": 1407,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": -173
+  },
+  "built_backward": {
+   "crossings": 1407,
+   "crossings_after_simplification": 0,
+   "knot": "unknot",
+   "writhe_closed": 209
+  }
+ }
+}
