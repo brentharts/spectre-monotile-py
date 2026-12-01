@@ -1,0 +1,33 @@
+# toymodel_v14: time asymmetry on the register (plan, revision 0)
+
+Status: S1 and S2 done (see `README.md`); S3 and S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+
+## 0. Why v14
+
+v13 ends with a register on any triangulated surface, a gauged joint model with every term defined, and a level-2 model with a gap. The oldest negative of the programme is untouched: nothing distinguishes a direction of time (requirement R6 of the qwla roadmap; `quantgravbits_arealaw.tex`, Conclusion). The only time-reversal-odd quantity found so far is the sign of the level-2 flux, which the tiling does not choose. Three references were proposed as ways in:
+
+| reference | what it says (as read from the abstract pages and a summary of the HTML) | what it suggests here |
+|---|---|---|
+| Castagnino, Lara, Lombardi, *The cosmological origin of time-asymmetry*, quant-ph/0211162 | the arrow is global and geometric: it needs a time-orientable spacetime and a cosmic time, and shows locally as a time-asymmetric energy flux; other arrows are defined after it | which global property of the surface does the flux need, and is there a local one-way flux? (S1) |
+| Mukherjee, Hance, *Limits of absoluteness of observed events in timelike scenarios*, arXiv:2510.26562 | a timelike Wigner's-friend scenario; absoluteness of events, no retrocausality, a time symmetry and a screening assumption give `|S| <= 2`; quantum mechanics gives `2 sqrt 2` | in the gauged model the matter is a standing record of the geometry: are tilings absolute events? (S2) |
+| Wolfson, *Quantum inaccessibility*, arXiv:2511.03843 | irreversibility from inaccessibility: reversed states exist but cannot be selected after a critical time `t_c = ln(delta_0 / l_hbar) / lambda`; Lanczos coefficients, hence the Krylov exponent, are the same forward and backward; a sigmoid fidelity decay is predicted | an echo experiment on the register: is reversal of a flip sequence operationally lost, and when? (S3) |
+
+## 1. Stages
+
+| stage | content | progress means | stop if |
+|---|---|---|---|
+| S1 (done) | **Orientation and flux** (`t14_orientation.py`). (a) Non-orientable surfaces through the double cover. (b) Modes on the rim of a cap at level 2 and their direction | (a) a count of invariant tilings; (b) a one-way rim current whose direction is the sign of the flux | (b) no modes in the gap, or no preferred direction |
+| S2 (done) | **Absoluteness of tilings** (`t14_friend.py`): the timelike inequality on the gauged K4 | `S` for an observer with pair moves and for one with tilings only | the gauge law forbids any operator conjugate to a bit (it does not) |
+| S3 | **Echo and Krylov growth.** Lanczos coefficients of a ring flip under the joint and gauged Hamiltonians on the 12-bit register and on the gauged octahedron; Loschmidt echo `|<psi| e^{iH't} e^{-iHt} |psi>|^2` for a perturbation of one coupling; compare the decay with the predicted sigmoid and extract a critical time | a decay law and a time scale as functions of the size of the perturbation; whether the register is chaotic at all (level statistics) | the register is integrable or too small for a Lyapunov regime (then report the echo only) |
+| S4 | **A flux that the surface chooses (Hypothesis).** The uniform flux needs an orientation of the faces; the hat fixes a hand, hence an orientation of the surface (S1a). Is there a rule that ties the sign of the flux to the hand of the hat, for instance through the four-bit term `chi4` at second order (v13: only even orders appear), or through the seam, where the rim current of S1b has a direction? | a `K`-odd quantity fixed by the tiling, or a proof that there is none at this level | the symmetry argument of the paper (`chi4` is `K`-even) already excludes it: then S4 is a **Negative** restated |
+
+## 2. Hypotheses kept apart
+
+* H14.1. The register exists only on orientable surfaces (S1a: **Exact** for the projective plane through the icosahedron; the general statement rests on "the hands never mix", verified on eight surfaces).
+* H14.2. The local expression of the flux is a one-way current on boundaries (S1b: **Numeric**); it is `K`-odd by construction, so it expresses the sign of the flux and does not explain it.
+* H14.3. Tilings are absolute for observers who see tilings only (S2: **Exact** on K4). This is the statement that such observers have commuting observables.
+* H14.4. No arrow follows from any of this. S3 can at most give an operational irreversibility, as in the reference.
+
+## 3. Rules
+
+As v2 to v13: define then compute; every stage has a test that can fail; a Negative is a deliverable; single-file modules with `--tests-only`; v13 modules are imported by path, nothing is copied; no commits unless asked.

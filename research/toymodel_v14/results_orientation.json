@@ -1,0 +1,75 @@
+{
+ "antipodal": {
+  "kites": 540,
+  "tilings_both_hands": 8192,
+  "per_hand": [
+   4096,
+   4096
+  ],
+  "antipodal_map_is_free": true,
+  "image_is_a_tiling_of_the_other_hand": 8192,
+  "invariant_tilings": 0
+ },
+ "rim": {
+  "(8,0) cap 3": {
+   "sites": 605,
+   "removed": 37,
+   "rim_sites": 24,
+   "flux_+1": {
+    "modes_in_gap": 7,
+    "their_weight_on_the_rim": 0.9032360493385128,
+    "packet_norm_in_gap": 0.17123939487694553,
+    "angular_rate": -0.490967380906174,
+    "angle_swept": -7.437859232198328
+   },
+   "flux_-1": {
+    "modes_in_gap": 7,
+    "their_weight_on_the_rim": 0.9032360493385129,
+    "packet_norm_in_gap": 0.17123939487694553,
+    "angular_rate": 0.49109664675205167,
+    "angle_swept": 7.345365923098034
+   },
+   "closed_sphere_gap": 1.732335558170198
+  },
+  "(12,0) cap 4": {
+   "sites": 1381,
+   "removed": 61,
+   "rim_sites": 30,
+   "flux_+1": {
+    "modes_in_gap": 7,
+    "their_weight_on_the_rim": 0.9369892982660574,
+    "packet_norm_in_gap": 0.25235781603555113,
+    "angular_rate": -0.4027928807492982,
+    "angle_swept": -6.04042245733579
+   },
+   "flux_-1": {
+    "modes_in_gap": 7,
+    "their_weight_on_the_rim": 0.9369892982660571,
+    "packet_norm_in_gap": 0.2523578160355512,
+    "angular_rate": 0.40254645156205965,
+    "angle_swept": 6.040019235670917
+   },
+   "closed_sphere_gap": 1.7183240320022173
+  },
+  "(16,0) cap 5": {
+   "sites": 2471,
+   "removed": 91,
+   "rim_sites": 36,
+   "flux_+1": {
+    "modes_in_gap": 9,
+    "their_weight_on_the_rim": 0.9319329775345123,
+    "packet_norm_in_gap": 0.24277137590896755,
+    "angular_rate": -0.32969055927276253,
+    "angle_swept": -4.938806012796432
+   },
+   "flux_-1": {
+    "modes_in_gap": 9,
+    "their_weight_on_the_rim": 0.931932977534512,
+    "packet_norm_in_gap": 0.24277137590896736,
+    "angular_rate": 0.3296905592727627,
+    "angle_swept": 4.938806012796434
+   },
+   "closed_sphere_gap": 1.7333047678193174
+  }
+ }
+}

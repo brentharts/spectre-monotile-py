@@ -1,0 +1,15 @@
+{
+ "S_with_pair_move": 2.82842712474619,
+ "anticommute_Zp": 0.0,
+ "anticommute_Zq": 0.0,
+ "commute_other_bits": 0.0,
+ "B_square_to_one": 2.220446049250313e-16,
+ "no_signalling_in_time": 0.0,
+ "anticommutes_iff_odd_number_of_moves_at_p": true,
+ "max_S_tiling_only_sampled": 1.0,
+ "pointwise_values_for_commuting_observables": [
+  2
+ ],
+ "S_record_made_and_undone": 2.8284271247461907,
+ "S_record_kept": 1.4142135623730954
+}
