@@ -9,6 +9,7 @@ Plan: `PLAN.md`. Uses the modules of `../toymodel_v13` by path. Labels as in v13
 | `t14_friend.py` | S2 | the timelike Wigner's-friend inequality on the gauged K4 register | 1 | `results_friend.json` |
 | `t14_overlap.py` | S9 | displacement between the two hands on the overlap of consecutive levels (proposal: `OVERLAP_DIRECTIONS.md`) | 4 | `results_overlap.json` |
 | `t14_discs.py` | S11 | the overlap of two levels in the discs of S6: what a window of it holds | 3 | `results_discs.json` |
+| `t14_lift.py` | S14 | the 4D lift of two levels: why their overlap does not repeat | 3 | `results_lift.json` |
 
 ## S1: orientation and a one-way flux (reference: Castagnino, Lara, Lombardi, quant-ph/0211162)
 
@@ -169,8 +170,40 @@ Proposed in `OVERLAP_DIRECTIONS.md`, after S9 showed that its vector is not loca
 
 *S11. (a) Step 5: `H(A)` and `H(J | A)` add up to `log2` of the number of positions at every radius. (b) `H(J | A)` on random subsets of the positions. (c) Different poses against positions sampled.*
 
-**Reading.** Compare S6: a disc of one level holds about `2 log2(radius)` bits whatever the size of the patch, because the tiling has finitely many patches of a given size. A disc of the overlap holds `log2` of the number of positions whatever its radius: it is an address. Two rigid tilings of opposite hands laid on each other make a pattern that, as far as counted, never repeats, and in which a window as small as one tile on one tile says where it is. That is local and it is not intensive, so it is not the quantity S9 lacked either. For the arrow: a window cannot tell the step, because every picture of step k is there at step k+1; a picture that is new at step k+1 gives a lower bound on the step. This is again the arrow of a record that grows (S5), now readable in a window. Not decided: whether the poses repeat in larger patches (counted to 19035 positions; the lift of S14 is the way to settle it).
+**Reading.** Compare S6: a disc of one level holds about `2 log2(radius)` bits whatever the size of the patch, because the tiling has finitely many patches of a given size. A disc of the overlap holds `log2` of the number of positions whatever its radius: it is an address. Two rigid tilings of opposite hands laid on each other make a pattern that, as far as counted, never repeats, and in which a window as small as one tile on one tile says where it is. That is local and it is not intensive, so it is not the quantity S9 lacked either. For the arrow: a window cannot tell the step, because every picture of step k is there at step k+1; a picture that is new at step k+1 gives a lower bound on the step. This is again the arrow of a record that grows (S5), now readable in a window. Whether the poses repeat in larger patches is settled by S14: they do not.
+
+## S14: why the overlap does not repeat (`t14_lift.py`, 3 checks)
+
+Proposed in `OVERLAP_DIRECTIONS.md`; S11 made it the question to settle. Every vertex of the patch (edge 1) is an element `x = p + q w + z (r + s w)` of `Z[zeta_12]` (`lift4d.py`), with Galois conjugate `x*` (`zeta -> zeta^5`). The lift is done here by splitting each coordinate into its rational and its `sqrt 3` part; it is checked to be unique and to reproduce the coordinates.
+
+* **Each level lies near a plane in the lift, and the plane has a slope (Numeric, levels 2 to 6).** `x* = c' conj(x) + const + u`, with no term in `x` (its coefficient is 0.002 at level 3 and below 0.0004 from level 4 on) and `u` bounded while the patch grows by 2.8 per level:
+
+| level | tiles | radius | `c'` | `abs(x*)` max | `abs(u)` max | `abs(u)` rms |
+|---|---|---|---|---|---|---|
+| 3 | 559 | 88 | 0.1648 - 0.4851 i | 44 | 3.723 | 1.820 |
+| 4 | 4401 | 263 | 0.1639 + 0.4902 i | 136 | 3.766 | 1.828 |
+| 5 | 34649 | 748 | 0.1637 - 0.4909 i | 386 | 3.787 | 1.829 |
+| 6 | 272791 | 2114 | 0.1637 + 0.4911 i | 1094 | 3.788 | 1.830 |
+
+  This is the statement of `lift4d.py` that the conjugate is not the internal space, with the slope made explicit: the internal coordinate is `u`. `abs(c')^2` is 0.26252, 0.26717, 0.26784, 0.26793 at levels 3 to 6; `2 - sqrt 3` = 0.26795. That it tends to this value is an observation, not derived.
+* **The mirror does not preserve the plane (Numeric; the reason is exact).** `c'` is replaced by its complex conjugate at each level. The mirror `x -> -conj(x)` commutes with the conjugation of the ring, so it sends the plane of slope `c'` to the plane of slope `conj(c')`, and these differ because `c'` is not real. Two consecutive levels lie near two different planes that meet in a point.
+* **So the pose of a new tile on an old tile drifts in proportion to the distance from that point (Numeric).** Let `d` be the lifted difference of the first vertices of the new and the old tile. Its physical part is bounded (at most 5.4); its conjugate is `d* = b conj(x) + const + bounded`:
+
+| step | positions | radius | `b` fitted | `b` predicted, `conj(c') - c'` | R2 | residual max | different `d` | same level: different `d` |
+|---|---|---|---|---|---|---|---|---|
+| 3 | 123 | 71 | 0.9568 i | 0.9753 i | 0.949 | 6.75 | 123 | 40 |
+| 4 | 1522 | 245 | -0.9806 i | -0.9811 i | 0.9973 | 6.83 | 1522 | 48 |
+| 5 | 19035 | 731 | 0.9819 i | 0.9820 i | 0.9997 | 7.49 | 19035 | 48 |
+
+  `abs(d*)` reaches 716 at step 5, against 6.24 for two neighbouring tiles of one level. The integer vector `d` is different at every position (19035 of 19035); for two tiles of one level it takes 48 values. S11 counted 18852 different poses from rounded coordinates; in the lift none coincide.
+* **One pose gives the position (Numeric).** Inverting the fit, the position of an old tile is read off the pose of the new tile lying on it with an error of 3.5 edges rms and 7.6 at most, in a patch of radius 731. The point where the two levels are in register is at (0.0, -2.2), within two or three edges of the origin of the construction at each step.
+
+![lift](fig_lift.png)
+
+*S14. (a) The internal coordinate `u` of the 34649 tiles of level 5. (b) `abs(d*)` of the pose against the distance from the register point, step 5. (c) Different lifted poses: a new tile on an old tile, and two tiles of one level.*
+
+**Reading.** The answer to "do the shapes repeat" is no, and for a reason: a level is a set of lattice points near a plane, the next level is near the mirror image of that plane, and the mirror image is a different plane because the slope is not real, which is the chirality of the tiling written in the lift. The number of ways a new tile lies on an old one grows with the area. So the overlap has no patch frequencies, and it is not a model set with window `W n R*(W)`; that alternative of the proposal is a **Negative**. What it has is a linear ruler: the misfit between the levels grows by 0.98 per tile edge away from one point near the origin, the same in every direction. This explains the address of S11 and the unbounded class counts of `OVERLAP.md`. For the arrow it adds a centre and no direction: the ruler measures distance from where the construction started, and it reads the same at every step.
 
 ## Not done
 
-S10 and S12 to S15 of `OVERLAP_DIRECTIONS.md`, S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S10, S12, S13 and S15 of `OVERLAP_DIRECTIONS.md`, a derivation of the slope `c'` (S14), S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.

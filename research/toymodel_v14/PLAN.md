@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1 to S3, S5 to S9 and S11 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1 to S3, S5 to S9, S11 and S14 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -71,3 +71,9 @@ Result: passes as written and fails as an arrow. `D` is exactly a boundary term 
 | S11 `t14_discs.py` | discs of S6 on levels k and k+1 together (k = 4, 5): classes and entropies of the old patch `A`, the new patch `B`, the joint `J`, the pose of the nearest new tile; subsamples; pictures of step k found at step k+1 | bits in the overlap that neither level holds alone, growing with the radius | the overlap in a disc is a function of the old patch |
 
 Result: neither as planned. The overlap is far from a function of the old patch, but every disc of it occurred once (19035 of 19035), so the entropies measure the number of positions and not the radius: one bit per doubling of the sample. 99% of the poses of one new tile on one old tile are different. A window of the overlap is an address. Every picture of step k recurs at step k+1 (**Exact** per level), so a window bounds the step from below and no more.
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S14 `t14_lift.py` | lift of levels 2 to 6 to `Z[zeta_12]`; fit of the conjugate against the position; lifted pose of a new tile on an old tile against position, steps 3 to 5; same-level control | a limiting distribution of fragment classes, or the overlap as a model set | the classes keep growing and no lattice description exists |
+
+Result: a third outcome. A lattice description exists and it shows why there are no frequencies: each level lies within 3.8 of a plane `x* = c' conj(x)`, `c'` = 0.1637 -+ 0.4911 i, the mirror conjugates `c'`, and the lifted pose of a new tile on an old one is `0.98 i conj(x)` plus a bounded term (R2 0.9997 at step 5). Every pose is different (19035 of 19035; 48 for two tiles of one level), and one pose gives the position to 7.6 edges. Open: `abs(c')^2` tends to 0.26793, and `2 - sqrt 3` = 0.26795; not derived.
