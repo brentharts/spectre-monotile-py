@@ -4,6 +4,8 @@
 
 **Revised November 29, 2026**, after the exact checks of [`toymodel_v13`](toymodel_v13/README.md) (51 tests). Section 1a says what changed; the pathway sections are marked *checked*, *corrected* or *conditional*.
 
+**Revised December 1, 2026**, after [`toymodel_v14`](toymodel_v14/README.md) (31 tests) and the overlap notes of the `spectre` repository ([`OVERLAP.md`](https://github.com/brentharts/spectre/blob/master/OVERLAP.md)). Section 1b says what they add. No pathway changes status; the three `.tex` notes carry a dated status paragraph each, and the manuscript has a new Appendix G.
+
 ---
 
 ## 1. Executive Summary
@@ -37,6 +39,29 @@ This document catalogues those open structural deficits and lays out three route
 
 ---
 
+## 1b. Status after `toymodel_v14` (December 1, 2026)
+
+v14 asked the question of gap 2.3: is there anything that distinguishes a direction of time? Labels as in v14: **Exact**, **Numeric**, **Counted**, **Negative**, **Definition**.
+
+| Item | Status | What the computation says |
+|---|---|---|
+| Gap 2.3: an arrow of time | **Negative**, with one positive residue | what is directed is a record that grows (the order of the substitution, S5; the nesting of overlaps); no dynamics distinguishes the directions (S7: the backward circuit is exactly the inverse; S8: every knot found equals its reverse; S3: no threshold in the echo) |
+| The register and orientation (S1) | **Exact** | on the 6-vertex projective plane none of the 8192 hat tilings of both hands is invariant under the antipodal map: the register exists only on orientable surfaces |
+| Pathway 1: surfaces with a rim (S1) | **Numeric** | 7 to 9 modes inside the bulk gap on the rim of a cap, with a one-way current whose direction is the sign of the flux; the uniform-gap hypothesis is about closed surfaces |
+| Pathway 1: the sign of the flux (S7) | **Negative** | the order of the substitution gives the tile graph no stable sign (+0.15, +0.01, -0.08, +0.11 at levels 2 to 5) |
+| Pathway 2: tilings as records (S2) | **Exact on K4** | the conjugate of a bit is the pair move and touches a neighbour; with it the timelike Wigner's-friend correlator reaches 2 sqrt 2, with tilings alone at most 2 |
+| Pathway 2: the gauged octahedron (S3) | **Numeric** | random-matrix level statistics (0.546 +- 0.027); echo half-life falls as eps^-1.40 |
+| Pathway 3: a counted perimeter effect (S6) | **Counted** | composing a disc into supertiles drops a collar whose share is close to 7 / radius (tile edges); a count of tiles, not an entropy of a state |
+| New: two levels have opposite hands (`OVERLAP.md`) | **Exact per level** | the substitution mirrors at every step; the overlap of level k and level k+1 splits into a mirror-symmetric paired part and an unpaired part (about half of the older level), and `R(O_k)` is contained in `O_(k+1)` |
+| New: a vector on the overlap (S9) | **Negative** | zero along the axis on the paired part (Exact), but a boundary term that falls per unit area and points to where the patch grows |
+| New: a window of the overlap is an address (S11) | **Counted** | every disc of the overlap occurs once (19035 of 19035); plug-in entropies measure the number of positions, one bit per doubling of the sample |
+| New: the reason (S14) | **Numeric**; exact for the mirror | each level lies within 3.79 of a plane `x* = c' conj(x)` in the lift to `Z[zeta_12]`, `c'` = 0.1637 -+ 0.4911 i; the mirror conjugates `c'`; the pose of a new tile on an old one drifts by 0.98 per tile edge (R2 0.9997) and gives the position to 7.6 edges |
+| Pathway 3: what this changes | **conditional, with one more assumption** | two levels differ by a uniform phason *strain*, not a step, and it does not resolve into ribbons; the bound needs a restriction on the admissible phason field. The protocol must count distinct configurations before estimating an entropy from samples |
+
+Open after v14: a derivation of `c'` (is `abs(c')^2` equal to `2 - sqrt 3` = 0.26795? it is 0.26793 at level 6); stages S10, S12, S13, S15 of [`toymodel_v14/OVERLAP_DIRECTIONS.md`](toymodel_v14/OVERLAP_DIRECTIONS.md).
+
+---
+
 ## 2. Diagnostic: What the Current Theory Is Missing
 
 While Appendix A of the manuscript identifies specific open technical problems (closing the composition-radius proof in Result 2, deriving coupling scales, and finding closed substrates with movable cone points), stepping back to view the model as a candidate theory of quantum gravity highlights six broader structural requirements that remain unfulfilled:
@@ -53,6 +78,7 @@ While Appendix A of the manuscript identifies specific open technical problems (
 ### 2.3 Lorentzian Structure and an Intrinsic Arrow of Time
 * Both the planar phason step ($z \mapsto z + \delta e$, which is symmetric under $\delta e \mapsto -\delta e$) and the closed-surface Hamiltonian $H_{\text{joint}}$ (which is strictly real in the tiling basis) are time-reversal invariant.
 * Consequently, the model is purely Euclidean/kinematic. Time-reversal symmetry breaking enters only externally when quantizing the puncture space at finite skein level $k$, where choosing the braiding convention fixes the uniform face flux $\Phi = \pm i$ [5, 6].
+* **Update (December 1):** tested in `toymodel_v14` and still open. The substitution has an order that can be read only one way (each level's step word is a prefix of the next, and the overlaps of consecutive levels are nested), and composing a finite region forgets while substituting does not; but no dynamics tried distinguishes the two directions, and the tiling gives no rule for the sign of $\Phi$. The overlap of a level with the next adds a centre (the misfit grows with distance from the origin of the construction), not a direction. See Section 1b.
 
 ### 2.4 Classical and Semiclassical Gravitational Dynamics
 * The framework does not yet recover the Einstein field equations or a Newtonian $1/r$ gravitational potential in any macroscopic limit.
@@ -113,7 +139,9 @@ $$G_p = (-1)^{1 - \sigma_p} \prod_{e \ni p} \tau_e^x = +1.$$
 
 ---
 
-### Pathway 3: Boundary-Anchored Phason Ribbons and Null-Cone Corner Modes (*conditional; nothing computed*)
+### Pathway 3: Boundary-Anchored Phason Ribbons and Null-Cone Corner Modes (*conditional; nothing computed for ribbon states*)
+
+*Added December 1:* the argument below assumes that a phason deformation of a disc resolves into finitely many ribbons crossing its boundary. The relative phason coordinate of two consecutive substitution levels is a computed counterexample to that as a general statement: it is a uniform strain of 0.98 per tile edge and has no sparse set of defect lines (Section 1b). The bound needs the admissible deformations restricted, for instance to bounded steps.
 
 #### Mathematical Mechanism
 In the planar Spectre tiling (Section 3), a global phason step $z \mapsto z + \delta e$ generates infinitely many open ribbons crossing the plane at a density of $\sim 0.017 R$ ribbons through a disc of radius $R$. Along an active ribbon, bump-and-dent pairs are created and destroyed at a constant rate ($0.24$ per unit length), which produces a volume law if global phason fluctuations are integrated over the bulk.
@@ -138,8 +166,9 @@ The following calculations were recommended; their status is given with each.
 
 1. **Exact Diagonalization on Scaled $k=2$ Majorana Graphs:** Construct the Hamiltonian $H_2 = -\frac{i}{2}\sum_{\langle pq \rangle} s_{pq} \gamma_p \gamma_q$ with uniform $\Phi = \pm i$ face flux on higher-genus kite triangulations or Harper–Samuelson inductively grown puncture graphs ($N = 12, 24, 48, \dots$) to test whether $\beta_2 \to 0$ and whether the gap stays open. **Done** for spheres with 4, 6 and 12 cone points up to $N = 4002$ (`toymodel_v13/t13_majorana_gap.py`): the gap stays open and $\beta_2 \to 0$ with $\alpha_2 \approx 0.073$. Not done: higher genus, cone points of negative curvature.
 2. **Gauged $H_{\text{joint}}$ on $GP(3,0)$:** Modify Eq. (6) on $GP(3,0)$ by replacing the passive projector $n_e$ with the $\mathbb{Z}_2$ Gauss-law constraint $G_p = (-1)^{1-\sigma_p} \prod_{e \ni p} \tau_e^x = +1$, and re-run the DMRG entanglement calculation (Result 9). **Done exactly on $K_4$ and the octahedron** (`toymodel_v13/t13_entropy.py`), with the corrections of Pathway 2; **not done** on the icosahedron ($2^{30}$ physical states).
-3. **Disc-Restricted Ribbon Counting:** Using your existing planar Spectre code (`spectre-monotile-py`), compute the mutual information $I(A : \bar{A})$ for a superposition of phason steps restricted to ribbons intersecting a circular boundary $\partial A$ of varying radius $R \in [20, 100]$, to test linear scaling with $R$. **Not done**; it first needs a definition of the quantum state (an ensemble of classical tilings has a Shannon entropy, not an entanglement entropy).
+3. **Disc-Restricted Ribbon Counting:** Using your existing planar Spectre code (`spectre-monotile-py`), compute the mutual information $I(A : \bar{A})$ for a superposition of phason steps restricted to ribbons intersecting a circular boundary $\partial A$ of varying radius $R \in [20, 100]$, to test linear scaling with $R$. **Not done**; it first needs a definition of the quantum state (an ensemble of classical tilings has a Shannon entropy, not an entanglement entropy). **Added December 1:** it also needs more samples than there are distinct disc configurations at the largest radius; `toymodel_v14/t14_discs.py` shows what happens otherwise (the entropy equals the logarithm of the sample size).
 4. **New:** quantum ground states of the joint and gauged models on registers other than the icosahedron (all their terms are now defined); a closed surface on which hats cover a cone point of negative curvature.
+5. **New (December 1):** derive the slope `c'` of the lift from the inflation matrix (`lift4d_matrix.py`); the two-level link (S10), the two-layer Majorana model (S12), a soft fidelity under shifts (S13) and the overlap along the Hat-to-Spectre family (S15), all in `toymodel_v14/OVERLAP_DIRECTIONS.md`.
 
 ---
 
