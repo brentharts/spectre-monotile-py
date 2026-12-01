@@ -421,6 +421,47 @@ not establish; the quantum-bit and backward-snap versions are `spectre_hat_quant
 
 The same flow in 3D, with `tau` vertical, is at the top of this file (`spectre_hat_time_3d.py`).
 
+### Two substitution levels drawn on each other
+
+The Spectre substitution mirrors the patch at every step, so level `k` and level `k+1`, drawn in the same frame with no
+offset, are made of tiles of opposite hands. Where their outlines cross, new small shapes appear. The first child of level
+`k+1` is the mirror image of level `k` in the line `x = 0`, so part of the overlap is mirror-symmetric (blue and orange
+below) and the rest has no partner at that step (pink); the partner arrives one step later.
+
+![level 1 on level 2](figures/overlap_1_2.png)
+
+The overlap never repeats. In discs cut out of it, every local picture occurs once (19035 of 19035 at level 5 on level 6),
+so the entropy of a sample of discs is the logarithm of the sample size, whatever the radius; one new tile lying on one
+old tile is already different at 99% of the positions.
+
+![discs of the overlap](figures/fig_discs.png)
+
+The reason is in the lift of the vertices to `Z[zeta_12]` (`lift4d.py`). Each level lies within 3.79 of a plane
+`x* = c' conj(x)` with `c' = 0.1637 -+ 0.4911 i`, the sign alternating with the level; the mirror sends that plane to the
+one with the conjugate slope, which is a different plane because `c'` is not real. So the misfit between a new tile and the
+old tile under it grows by 0.98 per tile edge away from one point near the origin, and reading it off one pair of tiles
+gives the position to within 7.6 tile edges in a patch of radius 731. Left panel: the bounded remainder of level 5 (the
+window).
+
+![the lift of two levels](figures/fig_lift.png)
+
+```
+# in a clone of github.com/brentharts/spectre (needs shapely)
+make overlap            # overlap_figs/, steps 1 to 4
+make overlap-offset     # which placements keep the mirror pairing
+
+# here, with SPECTRE_DIR pointing at that clone (default: a sibling folder)
+python3 research/toymodel_v14/t14_overlap.py    # S9: a displacement vector on the overlap (a negative)
+python3 research/toymodel_v14/t14_discs.py      # S11: the overlap in a window
+python3 research/toymodel_v14/t14_lift.py       # S14: the lift, about 2 min
+```
+
+None of this gives an arrow of time: what is directed is the nesting of the levels, and the misfit measures distance from
+where the construction started, the same in every direction. `|c'|^2` tends to 0.26793 and `2 - sqrt 3` is 0.26795; that
+is an observation, not derived. Notes: [`OVERLAP.md`](https://github.com/brentharts/spectre/blob/master/OVERLAP.md),
+[`research/toymodel_v14/README.md`](research/toymodel_v14/README.md) (S9, S11, S14) and Appendix G of
+`quantgravbits_arealaw.tex`.
+
 ### Makefile
 
 ```
