@@ -19,7 +19,7 @@
 
 \title{\textbf{Boundary Bounds on Entanglement from a Vertex Gauss Law on Monotile Edge Pair Qubits}}
 \author{Brent Hartshorn}
-\date{November 28, 2026; revised November 29, 2026}
+\date{November 28, 2026; revised November 29 and December 1, 2026}
 
 \begin{document}
 
@@ -48,6 +48,13 @@ While exact and unitary on the $2^{42}$-dimensional Hilbert space $\mathcal{H}_{
 In this paper, we show that both pathologies stem from treating the edge qubits $\tau_e$ as unconstrained matter variables rather than \textbf{gauge connection degrees of freedom} living on the links between curvature vertices.
 
 \paragraph{Status (revised November 29, 2026).} The statements of this note were tested by exact computation after it was written (\texttt{research/toymodel\_v13} in the repository, 51 checks; Appendix G of the main manuscript \cite{Hartshorn2026}). Statements that the checks confirm are marked \emph{checked}; statements that rest on an assumption are marked \emph{conditional}; statements that the checks refute have been corrected in place and the correction is stated.
+
+\paragraph{Status (revised December 1, 2026).} \texttt{research/toymodel\_v14} adds three statements about the gauged model; the proposition of Section~3 is unchanged.
+\begin{enumerate}
+    \item \textbf{The conjugate of a bit touches a neighbour, and with it the tiling is not an absolute record (exact on $K_4$; \texttt{t14\_friend.py}, S2).} A product of pair moves anticommutes with $Z_p$ iff it contains an odd number of moves at $p$; the simplest, $Y_{pq} = X_p\,\tau^z_{\langle pq\rangle}X_q$ up to a phase, also anticommutes with $Z_q$ and commutes with the other bits. This sharpens the remark of Section~2.2: there is no gauge-invariant operator conjugate to one bit alone on a closed surface, and $(Z_p, Y_{pq})$ is one logical qubit inside the register. In the timelike Wigner's-friend setting of Mukherjee and Hance (arXiv:2510.26562), with $A_0 = Z_p$, $A_1 = Y_{pq}$ and $B = (A_0 \pm A_1)/\sqrt2$, the sequential correlator reaches $S = 2\sqrt2$ on the $64$ physical states; an observer restricted to functions of the tiling never exceeds $2$; and if the bit is copied into an outside memory that is kept, $S = \sqrt2$. The Gauss law writes every bit into the fluxes of its links, but it does not by itself make the geometry classical.
+    \item \textbf{The gauged octahedron is chaotic (numeric; \texttt{t14\_echo.py}, S3).} At $\tilde\Gamma = 1$, $g = 0.5$, $J = 1$, $K_{\text{plaq}} = 0.4$, $\kappa = 0.3$ the ratio of consecutive level spacings in the sector invariant under all $48$ symmetries ($144$ levels) is $0.546 \pm 0.027$, at the random-matrix value $0.531$ and away from the Poisson value $0.386$. The Lanczos coefficients of a link flux grow with slope $1.21$ for $13$ steps and then saturate near $\|H\| = 17.2$; the half-life of a Loschmidt echo with one coupling off by $\epsilon$ falls as $\epsilon^{-1.40}$. This is consistent with correction (ii) of Section~3, that the boundary bound is a property of ground states and fails for random physical states: in a chaotic spectrum one expects states in the middle of the spectrum to behave like random ones. That expectation has not been computed here.
+    \item \textbf{``Closed surface'' means closed and orientable (exact; \texttt{t14\_orientation.py}, S1).} On the $6$-vertex projective plane, through its double cover by the icosahedron, none of the $8192$ hat tilings of both hands is invariant under the antipodal map, so there are no cone-point bits to gauge. The dimension count of Proposition~1 holds for any connected graph; the register it is applied to exists only on orientable surfaces.
+\end{enumerate}
 
 
 \section{Promoting Edge Pair Qubits to $\mathbb{Z}_2$ Gauge Links}

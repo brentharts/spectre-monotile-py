@@ -19,7 +19,7 @@
 
 \title{\textbf{A Conditional Perimeter Bound on Entanglement from Boundary-Anchored Phason Ribbons and Null-Cone Corner Modes}}
 \author{Brent Hartshorn}
-\date{November 28, 2026; revised November 29, 2026}
+\date{November 28, 2026; revised November 29 and December 1, 2026}
 
 \begin{document}
 
@@ -44,6 +44,8 @@ In this paper, we argue that this volume law is an artifact of integrating over 
 
 \paragraph{Status (revised November 29, 2026).} The statements of this note were tested by exact computation after it was written (\texttt{research/toymodel\_v13} in the repository, 51 checks; Appendix G of the main manuscript \cite{Hartshorn2026}). Statements that the checks confirm are marked \emph{checked}; statements that rest on an assumption are marked \emph{conditional}; statements that the checks refute have been corrected in place and the correction is stated.
 No part of this note has been computed; the checks of \texttt{toymodel\_v13} concern the closed-surface models. Everything below is \emph{conditional}.
+
+\paragraph{Status (revised December 1, 2026).} \texttt{research/toymodel\_v14} and the overlap notes of the \texttt{spectre} repository (\texttt{OVERLAP.md}) computed four things on the planar Spectre patch that bear on this note. None of them constructs the Hilbert space of ribbon states, so the note stays \emph{conditional}; they are collected in Section~\ref{sec:v14} and referred to where they apply. In short: (i) composing a disc into supertiles drops a collar whose share falls as the inverse radius, a counted perimeter effect in the classical tiling (S6); (ii) in the lift to $\mathbb{Z}[\zeta_{12}]$ each level of the patch lies within $3.79$ of a plane, which gives the internal coordinate of this note explicitly (S14); (iii) laying a level on the next one is not a phason shift but a uniform phason \emph{strain} of size $0.98$ per tile edge together with a mirror, and its local pictures never repeat (S11, S14); (iv) plug-in entropies of ensembles of discs saturate at the logarithm of the number of samples, which changes the protocol of the last section (S11).
 
 \section{Subregion Restriction and Boundary-Anchored Phason Ribbons}
 
@@ -179,9 +181,34 @@ Together with the level-$2$ Majorana/skein scaling (Pathway 1) and the cone-poin
 \end{tabular}
 \end{table}
 
+\section{What \texttt{toymodel\_v14} adds (December 1, 2026)}
+\label{sec:v14}
+
+Labels as in the repository: \emph{exact per level} (checked on every patch computed), \emph{counted}, \emph{numeric}, \emph{definition}. Scripts: \texttt{research/toymodel\_v14/t14\_collar.py}, \texttt{t14\_trace.py}, \texttt{t14\_discs.py}, \texttt{t14\_lift.py}; \texttt{spectre\_overlap.py} and \texttt{spectre\_overlap\_offset.py} in \texttt{brentharts/spectre}.
+
+\paragraph{A counted perimeter effect (S6).} Discs are cut out of the level-$5$ patch ($34649$ tiles) and composed into supertiles; a tile whose supertile sticks out of the disc is dropped. The share of tiles dropped at the first composition is $0.615$, $0.453$, $0.317$, $0.215$, $0.152$ at radius $10$, $15$, $22$, $32$, $47$ tile edges, close to $7/\text{radius}$: the number of tiles lost grows with the perimeter. In bits the loss is small ($1.80$ down to $0.29$ bits) because a disc of the rigid tiling holds only about $2\log_2(\text{radius})$ bits. This is the classical counterpart of the statement that the data of a disc that cannot be reconstructed from inside sit in a collar; it is a count of tiles, not an entanglement entropy, and it holds for the supertile hierarchy, not for ribbons.
+
+\paragraph{The internal coordinate, explicitly (S14).} Every vertex of the patch is $x = p + q\omega + z(r + s\omega)$ with integers $(p,q,r,s)$, $\omega = e^{i\pi/3}$, $z = e^{i\pi/6}$. With $x^*$ its Galois conjugate ($\zeta_{12}\mapsto\zeta_{12}^5$), a fit on levels $2$ to $6$ (up to $272791$ tiles) gives
+\begin{equation}
+    x^* = c'\,\overline{x} + \text{const} + u, \qquad c' = 0.1637 \mp 0.4911\,i, \qquad |u| \le 3.79 ,
+\end{equation}
+with the sign of $\operatorname{Im} c'$ alternating with the level and no term in $x$. The bounded remainder $u$ (rms $1.83$) is an internal coordinate of the cut-and-project description; its image for level $5$ is the fractal window. It should agree with the phase $z$ of Section~1 up to a linear change of coordinates; that identification has not been checked. $|c'|^2$ is $0.26793$ at level $6$, and $2-\sqrt3 = 0.26795$; this is an observation, not derived.
+
+\paragraph{Two levels differ by a phason strain, not a shift (S11, S14).} The substitution mirrors at every step, and the mirror $x\mapsto-\overline{x}$ commutes with the conjugation of the ring, so it sends the plane of slope $c'$ to the plane of slope $\overline{c'}$. Laying level $k$ on level $k+1$ with no offset, the lifted difference $d$ between a new tile and the old tile it lies on has bounded physical part ($\le 5.4$) and
+\begin{equation}
+    d^* = (\overline{c'} - c')\,\overline{x} + \text{const} + \text{bounded}, \qquad |\overline{c'} - c'| = 0.98 ,
+\end{equation}
+fitted with $R^2 = 0.9997$ on $19035$ positions at step $5$. In the language of this note the relative phason coordinate is not a constant $\delta$ but grows by $0.98$ per tile edge away from one point near the origin: a uniform phason strain. For comparison, the phason steps of Results 1--5 are $\delta \le 0.06$. Consequences, all counted: the tiles of the two levels have opposite hands, so no tile is shared and the symmetric difference of this note is not defined for the pair; the integer vector $d$ is different at every one of the $19035$ positions, against $48$ values for two neighbouring tiles of one level; and the position of a tile can be read off $d$ to within $7.6$ edges in a patch of radius $731$. So this configuration lies outside the ribbon picture: it has no sparse set of defect lines, and a window of it is an address. The local phason shift $\delta(x)$ of Definition~1 is assumed to resolve into finitely many ribbons crossing $\partial A$; a linear $\delta(x)$ is a computed example of a non-constant $\delta(x)$ that does not. A bound of the form $S(A)\le c\,|\partial A|$ therefore needs, besides the two assumptions named in the abstract, a restriction on the admissible $\delta(x)$ (bounded variation across $A$, or $|\delta|\le\delta_{\max}$ as in Theorem~1 with the strain excluded).
+
+\paragraph{The hierarchical clock (S5).} The row of Table~\ref{tab:chandrasekaran_dictionary} that pairs the affine clock with the supertile level has a counted version: visiting the tiles in the order of the substitution, the longest step grows by $3.26$, $2.90$, $2.84$ per level, towards the inflation factor $\lambda = 2.806$, and the step word of level $k$ is a prefix of that of level $k+1$. The order of visit is a definition, and nothing here is a causal structure.
+
+\paragraph{Not changed.} No Hilbert space of ribbon states, no operator $V_{\partial A}$, and no entropy of a quantum state have been computed. Pathway 3 remains conditional.
+
 \section{Numerical Verification Protocol in `spectre-monotile-py`}
 
 To test the assumptions numerically with the existing planar Spectre pipeline, we propose the following three-step computational experiment (not run; note that step 2 must first define the state whose entropy is computed, since an ensemble of classical configurations gives a Shannon entropy of the ensemble, not an entanglement entropy) on discs of radius $R \in \{20, 40, 60, 80, 100\}$:
+
+\emph{Added December 1, 2026.} The experience of \texttt{t14\_discs.py} (S11) fixes a second requirement. There the plug-in entropy of discs of the two-level overlap was $\log_2$ of the number of positions at every radius, and rose by one bit for each doubling of the sample, because every disc occurred once. The same will happen in step 2 below: an empirical $\rho_{D_R}$ built from $M_{\text{ens}} = 200$ samples has entropy at most $\ln 200 = 5.3$ nats whatever $R$ is, so the fit of step 3 measures the sample once the discs are large enough to be distinct. The number of samples must exceed the number of distinct disc configurations at the largest radius (to be counted first, as a function of $R$ and $\delta_{\max}$), and the entropy should be reported on nested subsamples to show that it has converged.
 \begin{enumerate}
     \item \textbf{Ensemble of Phason Shifts:} Fix a generic internal phase $z_0$ and generate $M_{\text{ens}} \sim 200$ phason shifts $z_0 + \delta_m e_m$ uniformly distributed inside a window disc $|\delta_m| \le \delta_{\max} = 0.06$. For each sample $m$, enumerate all tiles within radius $R_{\text{max}} = 110$ and identify the symmetric difference clusters $\mathcal{T}(z_0) \triangle \mathcal{T}(z_0 + \delta_m e_m)$.
     \item \textbf{Subregion Collar Extraction:} For concentric sub-discs $A = D_R$ ($R \le 100$), record the induced binary configuration of bump-and-dent pair qubits $\{\tau_e\}_{e \subset D_R}$ and construct the empirical reduced density matrix $\rho_{D_R} = \frac{1}{M_{\text{ens}}} \sum_{m=1}^{M_{\text{ens}}} |\tau^{(m)}_{D_R}\rangle\langle \tau^{(m)}_{D_R}|$ (or its coherent superposition $|\Psi_{\text{phason}}\rangle = \frac{1}{\sqrt{M_{\text{ens}}}} \sum_m |\tau^{(m)}\rangle$ traced over $\mathbb{R}^2 \setminus D_R$).

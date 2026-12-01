@@ -18,7 +18,7 @@
 
 \title{\textbf{A Conditional Boundary Bound on Entanglement from Level-2 Skein Quantization and the Temperley--Lieb Puncture Tower}}
 \author{Brent Hartshorn}
-\date{November 28, 2026; revised November 29, 2026}
+\date{November 28, 2026; revised November 29 and December 1, 2026}
 
 \begin{document}
 
@@ -54,6 +54,14 @@ Crucially, numerical evaluation of the bipartition entanglement entropy $S(R) \a
 The objective of this paper is to explain why this collapse occurs, how the $N = 12$ construction might generalize to arbitrarily large triangulations ($N \to \infty$), and under which assumptions holding $k = 2$ fixed gives a boundary bound in the thermodynamic limit.
 
 \paragraph{Status (revised November 29, 2026).} The statements of this note were tested by exact computation after it was written (\texttt{research/toymodel\_v13} in the repository, 51 checks; Appendix G of the main manuscript \cite{Hartshorn2026}). Statements that the checks confirm are marked \emph{checked}; statements that rest on an assumption are marked \emph{conditional}; statements that the checks refute have been corrected in place and the correction is stated.
+
+\paragraph{Status (revised December 1, 2026).} \texttt{research/toymodel\_v14} adds three statements about the quadratic model of Section~2; none changes the conditional status of the theorem.
+\begin{enumerate}
+    \item \textbf{A boundary carries modes inside the gap (numeric; \texttt{t14\_orientation.py}, S1).} On icosahedral $(n,0)$ spheres with a cap removed ($605$, $1381$, $2471$ sites; rims of $24$, $30$, $36$ sites) the single-particle Hamiltonian $h = iA$ has $7$ to $9$ modes with $|E| < 1.5$, inside the bulk gap $1.73$, with $90$ to $94\%$ of their weight on the rim. A wave packet built from them travels round the rim in one direction at $1.88$ to $1.92$ sites per unit time, the same at the three sizes, and the direction reverses with the sign of the flux. So the hypothesis of a uniform gap in Theorem~1 is a hypothesis about \emph{closed} surfaces: on a surface with a rim the gap of the whole system is not bounded below by the bulk value, and a region $R$ that meets the rim is not covered by the theorem. Whether the gap closes as the rim grows, and the entropy of such a region, have not been computed.
+    \item \textbf{The sign of the flux is still a convention (negative; \texttt{t14\_gates.py}, S7).} Section~2.1 fixes $\Phi_\triangle = \pm i$ by the over/under convention of the braiding. One candidate rule from the tiling was tested on the planar Spectre patch: orient every edge of the tile graph from the tile visited earlier by the substitution to the one visited later. The mean sign at the vertices where three tiles meet is $+0.15$, $+0.01$, $-0.08$, $+0.11$ at levels $2$ to $5$ and ranges from $-0.36$ to $+0.20$ over $300$ orders of the children: no uniform flux and no stable sign. In the same model (one Majorana mode per tile, a definition, not the skein Hamiltonian) a circuit that follows the order of the substitution is inverted exactly by the circuit that follows it backwards.
+    \item \textbf{The register needs an orientable surface (exact; \texttt{t14\_orientation.py}, S1).} The uniform flux presupposes an orientation of the faces. On the $6$-vertex projective plane, through its double cover by the icosahedron, all $8192$ hat tilings of both hands were enumerated: the antipodal map sends each to a tiling of the other hand and none to itself, so the projective plane carries no register. The sequences $\{G_n\}$ of Theorem~1 should be read as oriented, as its statement already says.
+\end{enumerate}
+A two-layer version of the quadratic model, one layer for each of two consecutive substitution levels of the planar patch, is proposed in \texttt{toymodel\_v14/OVERLAP\_DIRECTIONS.md} (stage S12) and has not been computed.
 
 
 \section{Algebraic Collapse at Level $k = 2$: From Skeins to Free Majoranas}
