@@ -1,6 +1,6 @@
 # toymodel_v14: the overlap of consecutive levels, and where it could go (proposal, revision 0)
 
-Status: **proposal**. S9 has been run (`t14_overlap.py`, `README.md` §S9): passes as written, a **Negative** as an arrow. S10 to S15 have not been computed. The facts it starts from are computed in
+Status: **proposal**. S9 has been run (`t14_overlap.py`, `README.md` §S9): passes as written, a **Negative** as an arrow. S11 has been run (`t14_discs.py`, `README.md` §S11): every window of the overlap occurred once, so it is an address and its entropy measures the sample, not the radius. S10 and S12 to S15 have not been computed. The facts it starts from are computed in
 the `spectre` repository and are quoted with their labels there; everything under "Proposed stages" is a **Hypothesis** with a
 test that can fail. Labels as in `PLAN.md`: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**; **Counted** and
 **Derived** are the labels of the `spectre` repository. Nothing here is a derivation of gravity or of an arrow of time.

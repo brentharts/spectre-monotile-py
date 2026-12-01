@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1 to S3 and S5 to S9 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1 to S3, S5 to S9 and S11 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -65,3 +65,9 @@ Proposal and stages S9 to S15: `OVERLAP_DIRECTIONS.md`. It starts from `OVERLAP.
 | S9 `t14_overlap.py` | `D = sum of area * (c(new tile) - c(old tile))` over the paired and the unpaired fragments, steps 1 to 4, and under offsets | zero along the axis on the paired part, non-zero with a stable direction on the unpaired part | no stable direction, or only a restatement of which level is larger |
 
 Result: passes as written and fails as an arrow. `D` is exactly a boundary term of the overlap, falls per unit area (0.74, 0.14, 0.05, 0.01 on the unpaired part), and points to where the patch grows. H14.5 is a **Negative** as a local quantity. Kept: the along-axis part of `D` on the paired part vanishes exactly when the glide of the placement does.
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S11 `t14_discs.py` | discs of S6 on levels k and k+1 together (k = 4, 5): classes and entropies of the old patch `A`, the new patch `B`, the joint `J`, the pose of the nearest new tile; subsamples; pictures of step k found at step k+1 | bits in the overlap that neither level holds alone, growing with the radius | the overlap in a disc is a function of the old patch |
+
+Result: neither as planned. The overlap is far from a function of the old patch, but every disc of it occurred once (19035 of 19035), so the entropies measure the number of positions and not the radius: one bit per doubling of the sample. 99% of the poses of one new tile on one old tile are different. A window of the overlap is an address. Every picture of step k recurs at step k+1 (**Exact** per level), so a window bounds the step from below and no more.

@@ -1,0 +1,748 @@
+{
+ "edge": 10.0,
+ "discs": [
+  {
+   "positions": 1522,
+   "log2_positions": 10.571752643503546,
+   "classes_A": 10,
+   "classes_B": 149,
+   "classes_J": 1522,
+   "poses": 1506,
+   "H_A": 3.0877449987915897,
+   "H_B": 6.445295230857664,
+   "H_AB": 8.989436643283515,
+   "H_J": 10.571752643503546,
+   "H_pose": 10.550231692450875,
+   "H_J_given_A": 7.484007644711956,
+   "H_J_given_AB": 1.5823160002200307,
+   "H_pose_given_A": 7.484007644711956,
+   "I_A_B": 0.5436035863657391,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 4,
+   "radius": 30.0,
+   "old_tiles_per_disc": 2.552562417871222,
+   "new_tiles_per_disc": 3.443495400788436,
+   "share_paired": 0.23390275952693823,
+   "subsamples": [
+    {
+     "positions": 190,
+     "H_J_given_A": 4.5165484286876865,
+     "H_J_given_AB": 0.3181255418566537,
+     "poses": 189.7,
+     "H_A": 3.0533071796432623,
+     "H_pose": 7.566697713594108
+    },
+    {
+     "positions": 380,
+     "H_J_given_A": 5.49255758630233,
+     "H_J_given_AB": 0.5875136599142854,
+     "poses": 378.6,
+     "H_A": 3.07729802202862,
+     "H_pose": 8.562487187278318
+    },
+    {
+     "positions": 761,
+     "H_J_given_A": 6.482262888279147,
+     "H_J_given_AB": 0.9802098593419297,
+     "poses": 756.7,
+     "H_A": 3.0894897552244003,
+     "H_pose": 9.560302928489978
+    },
+    {
+     "positions": 1522,
+     "H_J_given_A": 7.484007644711956,
+     "H_J_given_AB": 1.5823160002200307,
+     "poses": 1506.0,
+     "H_A": 3.0877449987915897,
+     "H_pose": 10.550231692450875
+    }
+   ],
+   "paired": {
+    "positions": 356,
+    "classes_A": 10,
+    "classes_J": 356,
+    "poses": 345,
+    "H_A": 3.0564485777599284,
+    "H_J_given_A": 5.41928485320647,
+    "H_J_given_AB": 0.6679429943234902,
+    "H_pose": 8.411815207645715
+   },
+   "unpaired": {
+    "positions": 1166,
+    "classes_A": 10,
+    "classes_J": 1166,
+    "poses": 1161,
+    "H_A": 3.0956883421995043,
+    "H_J_given_A": 7.091663731000993,
+    "H_J_given_AB": 1.3370584891804285,
+    "H_pose": 10.17877574386945
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9710144927536232,
+   "paired_distances_to_axis": 356
+  },
+  {
+   "positions": 1157,
+   "log2_positions": 10.17617314910749,
+   "classes_A": 45,
+   "classes_B": 650,
+   "classes_J": 1157,
+   "poses": 1155,
+   "H_A": 5.197898276935915,
+   "H_B": 9.019901714191699,
+   "H_AB": 10.110909730780499,
+   "H_J": 10.17617314910749,
+   "H_pose": 10.172715932167126,
+   "H_J_given_A": 4.978274872171574,
+   "H_J_given_AB": 0.06526341832699067,
+   "H_pose_given_A": 4.978274872171574,
+   "I_A_B": 4.1068902603471145,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 4,
+   "radius": 60.0,
+   "old_tiles_per_disc": 12.64390665514261,
+   "new_tiles_per_disc": 13.787381158167674,
+   "share_paired": 0.22990492653414002,
+   "subsamples": [
+    {
+     "positions": 145,
+     "H_J_given_A": 2.2231364984892945,
+     "H_J_given_AB": 0.007156857759366852,
+     "poses": 145.0,
+     "H_A": 4.95677259152564,
+     "H_pose": 7.179909090014934
+    },
+    {
+     "positions": 289,
+     "H_J_given_A": 3.0678060498536897,
+     "H_J_given_AB": 0.016262975778546185,
+     "poses": 288.7,
+     "H_A": 5.107119632646988,
+     "H_pose": 8.172849557933207
+    },
+    {
+     "positions": 578,
+     "H_J_given_A": 4.005767365683396,
+     "H_J_given_AB": 0.03319848075353047,
+     "poses": 577.45,
+     "H_A": 5.169158316817283,
+     "H_pose": 9.17302256831383
+    },
+    {
+     "positions": 1157,
+     "H_J_given_A": 4.978274872171574,
+     "H_J_given_AB": 0.06526341832699067,
+     "poses": 1155.0,
+     "H_A": 5.197898276935915,
+     "H_pose": 10.172715932167126
+    }
+   ],
+   "paired": {
+    "positions": 266,
+    "classes_A": 45,
+    "classes_J": 266,
+    "poses": 264,
+    "H_A": 5.1157288838328645,
+    "H_J_given_A": 2.9395535516683244,
+    "H_J_given_AB": 0.03759398496240607,
+    "H_pose": 8.040244841516225
+   },
+   "unpaired": {
+    "positions": 891,
+    "classes_A": 45,
+    "classes_J": 891,
+    "poses": 891,
+    "H_A": 5.212298940686974,
+    "H_J_given_A": 4.586982680834948,
+    "H_J_given_AB": 0.05022995230321392,
+    "H_pose": 9.799281621521923
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9924242424242424,
+   "paired_distances_to_axis": 266
+  },
+  {
+   "positions": 806,
+   "log2_positions": 9.654636028527968,
+   "classes_A": 112,
+   "classes_B": 747,
+   "classes_J": 806,
+   "poses": 804,
+   "H_A": 6.575564026090139,
+   "H_B": 9.501677948484364,
+   "H_AB": 9.654636028527968,
+   "H_J": 9.654636028527968,
+   "H_pose": 9.64967324937164,
+   "H_J_given_A": 3.0790720024378286,
+   "H_J_given_AB": 0.0,
+   "H_pose_given_A": 3.0790720024378286,
+   "I_A_B": 6.422605946046534,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 4,
+   "radius": 100.0,
+   "old_tiles_per_disc": 39.30397022332506,
+   "new_tiles_per_disc": 38.326302729528535,
+   "share_paired": 0.21339950372208435,
+   "subsamples": [
+    {
+     "positions": 101,
+     "H_J_given_A": 0.8398431554771106,
+     "H_J_given_AB": 0.0,
+     "poses": 101.0,
+     "H_A": 5.818368327274683,
+     "H_pose": 6.658211482751794
+    },
+    {
+     "positions": 202,
+     "H_J_given_A": 1.4202619870123567,
+     "H_J_given_AB": 0.0,
+     "poses": 201.9,
+     "H_A": 6.2379494957394375,
+     "H_pose": 7.657221383741894
+    },
+    {
+     "positions": 403,
+     "H_J_given_A": 2.1864053737097544,
+     "H_J_given_AB": 0.0,
+     "poses": 402.35,
+     "H_A": 6.468230654818212,
+     "H_pose": 8.651410222076354
+    },
+    {
+     "positions": 806,
+     "H_J_given_A": 3.0790720024378286,
+     "H_J_given_AB": 0.0,
+     "poses": 804.0,
+     "H_A": 6.575564026090139,
+     "H_pose": 9.64967324937164
+    }
+   ],
+   "paired": {
+    "positions": 172,
+    "classes_A": 93,
+    "classes_J": 172,
+    "poses": 170,
+    "H_A": 6.4038656992053955,
+    "H_J_given_A": 1.0223990554967024,
+    "H_J_given_AB": 0.0,
+    "H_pose": 7.4030089407486095
+   },
+   "unpaired": {
+    "positions": 634,
+    "classes_A": 110,
+    "classes_J": 634,
+    "poses": 634,
+    "H_A": 6.570058303928733,
+    "H_J_given_A": 2.7382807262106743,
+    "H_J_given_AB": 0.0,
+    "H_pose": 9.308339030139408
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9882352941176471,
+   "paired_distances_to_axis": 172
+  },
+  {
+   "positions": 501,
+   "log2_positions": 8.968666793195208,
+   "classes_A": 202,
+   "classes_B": 496,
+   "classes_J": 501,
+   "poses": 501,
+   "H_A": 7.391575551954347,
+   "H_B": 8.948706713354888,
+   "H_AB": 8.968666793195208,
+   "H_J": 8.968666793195208,
+   "H_pose": 8.968666793195208,
+   "H_J_given_A": 1.5770912412408613,
+   "H_J_given_AB": 0.0,
+   "H_pose_given_A": 1.5770912412408613,
+   "I_A_B": 7.371615472114026,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 4,
+   "radius": 150.0,
+   "old_tiles_per_disc": 85.88023952095809,
+   "new_tiles_per_disc": 86.18562874251496,
+   "share_paired": 0.17365269461077845,
+   "subsamples": [
+    {
+     "positions": 63,
+     "H_J_given_A": 0.276851656775221,
+     "H_J_given_AB": 0.0,
+     "poses": 63.0,
+     "H_A": 5.700428266724694,
+     "H_pose": 5.977279923499918
+    },
+    {
+     "positions": 125,
+     "H_J_given_A": 0.5377617074565684,
+     "H_J_given_AB": 0.0,
+     "poses": 125.0,
+     "H_A": 6.428022577205519,
+     "H_pose": 6.965784284662088
+    },
+    {
+     "positions": 250,
+     "H_J_given_A": 0.9642866773341232,
+     "H_J_given_AB": 0.0,
+     "poses": 250.0,
+     "H_A": 7.001497607327963,
+     "H_pose": 7.965784284662087
+    },
+    {
+     "positions": 501,
+     "H_J_given_A": 1.5770912412408613,
+     "H_J_given_AB": 0.0,
+     "poses": 501.0,
+     "H_A": 7.391575551954347,
+     "H_pose": 8.968666793195208
+    }
+   ],
+   "paired": {
+    "positions": 87,
+    "classes_A": 77,
+    "classes_J": 87,
+    "poses": 87,
+    "H_A": 6.213058438377463,
+    "H_J_given_A": 0.22988505747126453,
+    "H_J_given_AB": 0.0,
+    "H_pose": 6.442943495848728
+   },
+   "unpaired": {
+    "positions": 414,
+    "classes_A": 194,
+    "classes_J": 414,
+    "poses": 414,
+    "H_A": 7.400356419378103,
+    "H_J_given_A": 1.2931305381212228,
+    "H_J_given_AB": 0.0,
+    "H_pose": 8.693486957499326
+   },
+   "paired_poses_with_one_distance_to_axis": 1.0,
+   "paired_distances_to_axis": 87
+  },
+  {
+   "positions": 19035,
+   "log2_positions": 14.216366949449624,
+   "classes_A": 10,
+   "classes_B": 180,
+   "classes_J": 19035,
+   "poses": 18852,
+   "H_A": 3.074038451048805,
+   "H_B": 6.468060330024551,
+   "H_AB": 9.486587503921037,
+   "H_J": 14.216366949449622,
+   "H_pose": 14.197099553205748,
+   "H_J_given_A": 11.142328498400817,
+   "H_J_given_AB": 4.729779445528585,
+   "H_pose_given_A": 11.139911897402655,
+   "I_A_B": 0.05551127715231985,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 5,
+   "radius": 30.0,
+   "old_tiles_per_disc": 2.54809561334384,
+   "new_tiles_per_disc": 3.456579984239559,
+   "share_paired": 0.3070133963750985,
+   "subsamples": [
+    {
+     "positions": 2379,
+     "H_J_given_A": 8.142250281553299,
+     "H_J_given_AB": 2.0873477821298905,
+     "poses": 2376.05,
+     "H_A": 3.073889274871837,
+     "H_pose": 11.213659522797563
+    },
+    {
+     "positions": 4759,
+     "H_J_given_A": 9.14065234094964,
+     "H_J_given_AB": 2.8987397958186283,
+     "poses": 4748.1,
+     "H_A": 3.0757903982108505,
+     "H_pose": 12.211861944875974
+    },
+    {
+     "positions": 9518,
+     "H_J_given_A": 10.144422353590514,
+     "H_J_given_AB": 3.795368638485639,
+     "poses": 9472.7,
+     "H_A": 3.072020385569977,
+     "H_pose": 13.206919967110153
+    },
+    {
+     "positions": 19035,
+     "H_J_given_A": 11.142328498400817,
+     "H_J_given_AB": 4.729779445528585,
+     "poses": 18852.0,
+     "H_A": 3.074038451048805,
+     "H_pose": 14.197099553205748
+    }
+   ],
+   "paired": {
+    "positions": 5844,
+    "classes_A": 10,
+    "classes_J": 5844,
+    "poses": 5733,
+    "H_A": 3.0788845638626907,
+    "H_J_given_A": 9.433855898940806,
+    "H_J_given_AB": 3.1554918553640476,
+    "H_pose": 12.474623610048164
+   },
+   "unpaired": {
+    "positions": 13191,
+    "classes_A": 10,
+    "classes_J": 13191,
+    "poses": 13154,
+    "H_A": 3.0718383434804712,
+    "H_J_given_A": 10.615427974453333,
+    "H_J_given_AB": 4.226876822000408,
+    "H_pose": 13.681656432405793
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9808128379556951,
+   "paired_distances_to_axis": 5769
+  },
+  {
+   "positions": 17226,
+   "log2_positions": 14.072300115928337,
+   "classes_A": 45,
+   "classes_B": 1849,
+   "classes_J": 17226,
+   "poses": 17112,
+   "H_A": 5.186183241620908,
+   "H_B": 9.775020519275353,
+   "H_AB": 13.339120490128364,
+   "H_J": 14.07230011592834,
+   "H_pose": 14.059064309589084,
+   "H_J_given_A": 8.886116874307431,
+   "H_J_given_AB": 0.7331796257999752,
+   "H_pose_given_A": 8.886116874307431,
+   "I_A_B": 1.622083270767897,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 5,
+   "radius": 60.0,
+   "old_tiles_per_disc": 12.638395448740276,
+   "new_tiles_per_disc": 13.808893533031464,
+   "share_paired": 0.3033786137234413,
+   "subsamples": [
+    {
+     "positions": 2153,
+     "H_J_given_A": 5.896690497769478,
+     "H_J_given_AB": 0.13525573959217702,
+     "poses": 2150.9,
+     "H_A": 5.175442106397757,
+     "H_pose": 11.07018183779473
+    },
+    {
+     "positions": 4306,
+     "H_J_given_A": 6.89199090921134,
+     "H_J_given_AB": 0.24732042759405512,
+     "poses": 4299.15,
+     "H_A": 5.180141694955893,
+     "H_pose": 12.068950997107317
+    },
+    {
+     "positions": 8613,
+     "H_J_given_A": 7.8866591660476075,
+     "H_J_given_AB": 0.4344740624939961,
+     "poses": 8583.2,
+     "H_A": 5.18564094988073,
+     "H_pose": 13.065380343491322
+    },
+    {
+     "positions": 17226,
+     "H_J_given_A": 8.886116874307431,
+     "H_J_given_AB": 0.7331796257999752,
+     "poses": 17112.0,
+     "H_A": 5.186183241620908,
+     "H_pose": 14.059064309589084
+    }
+   ],
+   "paired": {
+    "positions": 5226,
+    "classes_A": 45,
+    "classes_J": 5226,
+    "poses": 5157,
+    "H_A": 5.181792031965346,
+    "H_J_given_A": 7.169699377354675,
+    "H_J_given_AB": 0.30966725567519937,
+    "H_pose": 12.325084979928517
+   },
+   "unpaired": {
+    "positions": 12000,
+    "classes_A": 45,
+    "classes_J": 12000,
+    "poses": 11974,
+    "H_A": 5.187801097001218,
+    "H_J_given_A": 8.362945688382023,
+    "H_J_given_AB": 0.5589158171389332,
+    "H_pose": 13.546413452049908
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9866201279813845,
+   "paired_distances_to_axis": 5178
+  },
+  {
+   "positions": 15335,
+   "log2_positions": 13.904540546154381,
+   "classes_A": 112,
+   "classes_B": 5931,
+   "classes_J": 15335,
+   "poses": 15268,
+   "H_A": 6.538277061420092,
+   "H_B": 11.952043601793065,
+   "H_AB": 13.851584680485347,
+   "H_J": 13.90454054615438,
+   "H_pose": 13.89580236552184,
+   "H_J_given_A": 7.366263484734287,
+   "H_J_given_AB": 0.05295586566903232,
+   "H_pose_given_A": 7.366263484734287,
+   "I_A_B": 4.638735982727811,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 5,
+   "radius": 100.0,
+   "old_tiles_per_disc": 39.28053472448647,
+   "new_tiles_per_disc": 38.32983371372677,
+   "share_paired": 0.3017280730355396,
+   "subsamples": [
+    {
+     "positions": 1917,
+     "H_J_given_A": 4.401512017015721,
+     "H_J_given_AB": 0.006520605112153799,
+     "poses": 1915.95,
+     "H_A": 6.503122604652428,
+     "H_pose": 10.90353916000931
+    },
+    {
+     "positions": 3834,
+     "H_J_given_A": 5.381415041380064,
+     "H_J_given_AB": 0.012868987839325996,
+     "poses": 3829.3,
+     "H_A": 6.523219580288087,
+     "H_pose": 11.902182874145982
+    },
+    {
+     "positions": 7668,
+     "H_J_given_A": 6.371680266619597,
+     "H_J_given_AB": 0.026757170791612505,
+     "poses": 7651.45,
+     "H_A": 6.532954355048555,
+     "H_pose": 12.900317981083901
+    },
+    {
+     "positions": 15335,
+     "H_J_given_A": 7.366263484734287,
+     "H_J_given_AB": 0.05295586566903232,
+     "poses": 15268.0,
+     "H_A": 6.538277061420092,
+     "H_pose": 13.89580236552184
+    }
+   ],
+   "paired": {
+    "positions": 4627,
+    "classes_A": 112,
+    "classes_J": 4627,
+    "poses": 4577,
+    "H_A": 6.52301552741839,
+    "H_J_given_A": 5.652845856146906,
+    "H_J_given_AB": 0.01772206613356353,
+    "H_pose": 12.154249107792658
+   },
+   "unpaired": {
+    "positions": 10708,
+    "classes_A": 112,
+    "classes_J": 10708,
+    "poses": 10695,
+    "H_A": 6.544059129028257,
+    "H_J_given_A": 6.842342294612521,
+    "H_J_given_AB": 0.03658707858711452,
+    "H_pose": 13.383973332493971
+   },
+   "paired_poses_with_one_distance_to_axis": 0.989075813851868,
+   "paired_distances_to_axis": 4594
+  },
+  {
+   "positions": 13632,
+   "log2_positions": 13.734709620225837,
+   "classes_A": 264,
+   "classes_B": 9861,
+   "classes_J": 13632,
+   "poses": 13598,
+   "H_A": 7.73413530319906,
+   "H_B": 13.068048571267331,
+   "H_AB": 13.73104177985025,
+   "H_J": 13.734709620225837,
+   "H_pose": 13.72972135731504,
+   "H_J_given_A": 6.000574317026778,
+   "H_J_given_AB": 0.003667840375587872,
+   "H_pose_given_A": 6.000574317026778,
+   "I_A_B": 7.071142094616141,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 5,
+   "radius": 150.0,
+   "old_tiles_per_disc": 85.88270246478874,
+   "new_tiles_per_disc": 86.26723884976526,
+   "share_paired": 0.299662558685446,
+   "subsamples": [
+    {
+     "positions": 1704,
+     "H_J_given_A": 3.0958057316091803,
+     "H_J_given_AB": 0.000704225352111898,
+     "poses": 1703.65,
+     "H_A": 7.6389038886166585,
+     "H_pose": 10.734298822103773
+    },
+    {
+     "positions": 3408,
+     "H_J_given_A": 4.039496760685615,
+     "H_J_given_AB": 0.0008802816901408939,
+     "poses": 3405.95,
+     "H_A": 7.695212859540223,
+     "H_pose": 11.733506568582643
+    },
+    {
+     "positions": 6816,
+     "H_J_given_A": 5.0132441975466,
+     "H_J_given_AB": 0.0017899061032861318,
+     "poses": 6807.5,
+     "H_A": 7.721465422679235,
+     "H_pose": 12.732215488770441
+    },
+    {
+     "positions": 13632,
+     "H_J_given_A": 6.000574317026778,
+     "H_J_given_AB": 0.003667840375587872,
+     "poses": 13598.0,
+     "H_A": 7.73413530319906,
+     "H_pose": 13.72972135731504
+    }
+   ],
+   "paired": {
+    "positions": 4085,
+    "classes_A": 261,
+    "classes_J": 4085,
+    "poses": 4058,
+    "H_A": 7.68901810961159,
+    "H_J_given_A": 4.307102253421455,
+    "H_J_given_AB": 0.0,
+    "H_pose": 11.982901268785799
+   },
+   "unpaired": {
+    "positions": 9547,
+    "classes_A": 264,
+    "classes_J": 9547,
+    "poses": 9540,
+    "H_A": 7.750163391674728,
+    "H_J_given_A": 5.47066835230653,
+    "H_J_given_AB": 0.003351838273804475,
+    "H_pose": 13.219365314736468
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9933464760965993,
+   "paired_distances_to_axis": 4060
+  },
+  {
+   "positions": 11615,
+   "log2_positions": 13.50370153369617,
+   "classes_A": 522,
+   "classes_B": 10693,
+   "classes_J": 11615,
+   "poses": 11597,
+   "H_A": 8.823818333083183,
+   "H_B": 13.334161038953072,
+   "H_AB": 13.503184960299699,
+   "H_J": 13.50370153369617,
+   "H_pose": 13.50060209331735,
+   "H_J_given_A": 4.679883200612986,
+   "H_J_given_AB": 0.0005165733964709318,
+   "H_pose_given_A": 4.679883200612986,
+   "I_A_B": 8.654794411736557,
+   "share_of_positions_with_unique_J": 1.0,
+   "k": 5,
+   "radius": 220.0,
+   "old_tiles_per_disc": 184.340680154972,
+   "new_tiles_per_disc": 185.4628497632372,
+   "share_paired": 0.29195006457167455,
+   "subsamples": [
+    {
+     "positions": 1452,
+     "H_J_given_A": 1.9310370966163812,
+     "H_J_given_AB": 6.887052341593147e-05,
+     "poses": 1451.65,
+     "H_A": 8.572788641379372,
+     "H_pose": 10.50334364433184
+    },
+    {
+     "positions": 2904,
+     "H_J_given_A": 2.785409262276494,
+     "H_J_given_AB": 0.00017217630853982868,
+     "poses": 2903.05,
+     "H_A": 8.718416475719257,
+     "H_pose": 11.503171468023302
+    },
+    {
+     "positions": 5808,
+     "H_J_given_A": 3.7126344498910724,
+     "H_J_given_AB": 0.00020661157024735033,
+     "poses": 5802.5,
+     "H_A": 8.791191288104677,
+     "H_pose": 12.50193179860181
+    },
+    {
+     "positions": 11615,
+     "H_J_given_A": 4.679883200612986,
+     "H_J_given_AB": 0.0005165733964709318,
+     "poses": 11597.0,
+     "H_A": 8.823818333083183,
+     "H_pose": 13.50060209331735
+    }
+   ],
+   "paired": {
+    "positions": 3391,
+    "classes_A": 494,
+    "classes_J": 3391,
+    "poses": 3373,
+    "H_A": 8.74693624784089,
+    "H_J_given_A": 2.9805588211845393,
+    "H_J_given_AB": 0.0,
+    "H_pose": 11.716878731661822
+   },
+   "unpaired": {
+    "positions": 8224,
+    "classes_A": 522,
+    "classes_J": 8224,
+    "poses": 8224,
+    "H_A": 8.840311373954927,
+    "H_J_given_A": 4.165313175238952,
+    "H_J_given_AB": 0.0002431906614788204,
+    "H_pose": 13.005624549193879
+   },
+   "paired_poses_with_one_distance_to_axis": 0.9946635042988438,
+   "paired_distances_to_axis": 3375
+  }
+ ],
+ "nesting": [
+  {
+   "k": 3,
+   "radius": 30.0,
+   "poses_k": 122,
+   "poses_k1": 1506,
+   "poses_found_again": 1.0,
+   "discs_k": 123,
+   "discs_k1": 1522,
+   "discs_found_again": 1.0
+  },
+  {
+   "k": 4,
+   "radius": 30.0,
+   "poses_k": 1506,
+   "poses_k1": 18852,
+   "poses_found_again": 1.0,
+   "discs_k": 1522,
+   "discs_k1": 19035,
+   "discs_found_again": 1.0
+  },
+  {
+   "k": 4,
+   "radius": 60.0,
+   "poses_k": 1155,
+   "poses_k1": 17112,
+   "poses_found_again": 1.0,
+   "discs_k": 1157,
+   "discs_k1": 17226,
+   "discs_found_again": 1.0
+  }
+ ]
+}

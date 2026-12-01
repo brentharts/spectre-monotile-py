@@ -8,6 +8,7 @@ Plan: `PLAN.md`. Uses the modules of `../toymodel_v13` by path. Labels as in v13
 | `t14_echo.py` | S3 | level statistics, Krylov growth and the Loschmidt echo on the 12-bit register and on the gauged octahedron | 3 | `results_echo.json` |
 | `t14_friend.py` | S2 | the timelike Wigner's-friend inequality on the gauged K4 register | 1 | `results_friend.json` |
 | `t14_overlap.py` | S9 | displacement between the two hands on the overlap of consecutive levels (proposal: `OVERLAP_DIRECTIONS.md`) | 4 | `results_overlap.json` |
+| `t14_discs.py` | S11 | the overlap of two levels in the discs of S6: what a window of it holds | 3 | `results_discs.json` |
 
 ## S1: orientation and a one-way flux (reference: Castagnino, Lara, Lombardi, quant-ph/0211162)
 
@@ -144,6 +145,32 @@ Proposed in `OVERLAP_DIRECTIONS.md`. Level `k` of the patch is drawn on level `k
 
 **Reading.** The stage passes as it was written (zero along the axis on the paired part, non-zero with a roughly stable direction on the unpaired part), and the expected weakness holds in full: `D` is carried by the tiles on the edge of the overlap, it vanishes per unit area, and it points to where the newer level is. It restates which level is larger. A **Negative** for H14.5 as an intensive, local quantity. What survives is the exact statement about the mirror: the along-axis part of `D(S)` is a clean detector of the glide, which is the one parameter of the placement that matters (`OVERLAP.md` §4).
 
+## S11: the overlap in a window (`t14_discs.py`, 3 checks)
+
+Proposed in `OVERLAP_DIRECTIONS.md`, after S9 showed that its vector is not local. The discs of S6 are run on two levels at once: a disc of radius `r` centred on a tile `c` of the older level, with `A` the old tiles in it seen from `c` (the patch of S6), `B` the new tiles in it seen from the new tile nearest the centre, `J` both together seen from `c` (the overlap in the disc), and the *pose*, the nearest new tile seen from `c`. Positions: the old tiles whose disc stays inside both levels (1522 to 501 at step 4, 19035 to 11615 at step 5, which uses the level-6 patch of 272791 tiles). All **Definitions**; edge 10 as in S6.
+
+* **The overlap in a disc is not a function of the older level's patch (Counted).** The stop condition is not met, at any radius.
+* **Every disc of the overlap occurred once (Counted).** At both steps and every radius the number of different `J` equals the number of positions (19035 of 19035 at radius 30, step 5). So the planned entropies are not estimates of anything intrinsic: `H(J)` is `log2` of the number of positions and `H(J | A) = log2(positions) - H(A)`. On random subsets of the positions it rises by one bit per doubling (radius 30, step 5: 8.14, 9.14, 10.14, 11.14 bits for 2379, 4759, 9518, 19035 positions).
+
+| step 5, radius | positions | old tiles per disc | classes of `A` | `H(A)` | classes of `J` | `H(J given A)` | different poses |
+|---|---|---|---|---|---|---|---|
+| 30 | 19035 | 2.5 | 10 | 3.07 | 19035 | 11.14 | 18852 |
+| 60 | 17226 | 12.6 | 45 | 5.19 | 17226 | 8.89 | 17112 |
+| 100 | 15335 | 39.3 | 112 | 6.54 | 15335 | 7.37 | 15268 |
+| 150 | 13632 | 85.9 | 264 | 7.73 | 13632 | 6.00 | 13598 |
+| 220 | 11615 | 184.3 | 522 | 8.82 | 11615 | 4.68 | 11597 |
+
+* **The pose of one new tile on one old tile already does this (Counted).** 18852 different poses in 19035 positions at step 5 (99.0%), 1506 in 1522 at step 4 (98.9%): twelve times the positions, twelve times the poses. The number of ways a new tile lies on an old one shows no sign of being finite. `H(A)` here agrees with S6 (3.07, 5.19, 6.54, 7.73, 8.82 against 6.54, 7.73, 8.83 at radius 100, 150, 220 there).
+* **Bits that neither level holds alone exist where they can be measured (Numeric).** At radius 30, where `B` has few classes (180), `H(J | A, B)` = 4.73 bits at step 5 and also grows with the sample (2.09, 2.90, 3.80, 4.73). At larger radii `B` is itself nearly unique (9861 classes in 13632 positions at radius 150, because its disc is centred on an old tile), and `H(J | A, B)` = 0 there is saturation, not a result.
+* **On the paired part the pose gives the distance to the mirror axis (Counted).** 97 to 100% of the poses that occur on the paired part occur at a single distance from `x = 0` (98.1 to 99.5% at step 5).
+* **Every local picture of one step occurs at the next (Exact per level).** The keys are taken in the old tile's own frame, so a picture and its mirror image have the same key. All 122 poses of step 3 are among the 1506 of step 4, all 1506 of step 4 among the 18852 of step 5; the same for whole discs (123 of 123, 1522 of 1522 at radius 30; 1157 of 1157 at radius 60). This is `R(O_k)` contained in `O_(k+1)` of `OVERLAP.md`, read without a frame.
+
+![discs](fig_discs.png)
+
+*S11. (a) Step 5: `H(A)` and `H(J | A)` add up to `log2` of the number of positions at every radius. (b) `H(J | A)` on random subsets of the positions. (c) Different poses against positions sampled.*
+
+**Reading.** Compare S6: a disc of one level holds about `2 log2(radius)` bits whatever the size of the patch, because the tiling has finitely many patches of a given size. A disc of the overlap holds `log2` of the number of positions whatever its radius: it is an address. Two rigid tilings of opposite hands laid on each other make a pattern that, as far as counted, never repeats, and in which a window as small as one tile on one tile says where it is. That is local and it is not intensive, so it is not the quantity S9 lacked either. For the arrow: a window cannot tell the step, because every picture of step k is there at step k+1; a picture that is new at step k+1 gives a lower bound on the step. This is again the arrow of a record that grows (S5), now readable in a window. Not decided: whether the poses repeat in larger patches (counted to 19035 positions; the lift of S14 is the way to settle it).
+
 ## Not done
 
-S10 to S15 of `OVERLAP_DIRECTIONS.md`, S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S10 and S12 to S15 of `OVERLAP_DIRECTIONS.md`, S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
