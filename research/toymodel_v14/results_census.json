@@ -1,0 +1,508 @@
+{
+ "levels": {
+  "2": {
+   "crossings": 16,
+   "pieces": 8,
+   "summands": 4,
+   "table": {
+    "3_1": {
+     "count": 4,
+     "crossings": 3,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 4,
+     "negative": 0
+    }
+   },
+   "same_as_reverse": true
+  },
+  "3": {
+   "crossings": 160,
+   "pieces": 66,
+   "summands": 35,
+   "table": {
+    "3_1": {
+     "count": 30,
+     "crossings": 3,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 4,
+     "negative": 26
+    },
+    "8_15": {
+     "count": 2,
+     "crossings": 8,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 2
+    },
+    "9_18": {
+     "count": 2,
+     "crossings": 9,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 2
+    },
+    "5_1": {
+     "count": 1,
+     "crossings": 5,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "on_closing_segment": 1
+    }
+   },
+   "same_as_reverse": true
+  },
+  "4": {
+   "crossings": 1407,
+   "pieces": 439,
+   "summands": 249,
+   "table": {
+    "3_1": {
+     "count": 222,
+     "crossings": 3,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 161,
+     "negative": 61,
+     "on_closing_segment": 4
+    },
+    "8_15": {
+     "count": 6,
+     "crossings": 8,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 6,
+     "negative": 0
+    },
+    "9_18": {
+     "count": 8,
+     "crossings": 9,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 8,
+     "negative": 0
+    },
+    "5_1": {
+     "count": 2,
+     "crossings": 5,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 2,
+     "negative": 0
+    },
+    "6_2": {
+     "count": 2,
+     "crossings": 6,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 2,
+     "negative": 0
+    },
+    "alternating, 16 crossings, volume 30.0066": {
+     "count": 2,
+     "crossings": 16,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 2,
+     "negative": 0,
+     "copies_same_as_first": 2,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 72 crossings, volume 146.5501": {
+     "count": 2,
+     "crossings": 72,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 2,
+     "copies_same_as_first": 2,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 96 crossings, volume 214.0696": {
+     "count": 1,
+     "crossings": 96,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "5_2": {
+     "count": 1,
+     "crossings": 5,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 1
+    },
+    "K11a244": {
+     "count": 1,
+     "crossings": 11,
+     "symmetry_order": 2,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 26 crossings, volume 44.4362": {
+     "count": 1,
+     "crossings": 26,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "on_closing_segment": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 95 crossings, volume 204.7710": {
+     "count": 1,
+     "crossings": 95,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "on_closing_segment": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    }
+   },
+   "same_as_reverse": false
+  }
+ },
+ "rules": [
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 15",
+   "ups": 52,
+   "downs": 18,
+   "net": 5.709999999999993,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 45",
+   "ups": 46,
+   "downs": 24,
+   "net": 4.110000000000002,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 75",
+   "ups": 27,
+   "downs": 43,
+   "net": -1.4900000000000007,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 90",
+   "ups": 27,
+   "downs": 43,
+   "net": -1.4900000000000007,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 105",
+   "ups": 27,
+   "downs": 43,
+   "net": -1.4900000000000007,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 135",
+   "ups": 21,
+   "downs": 49,
+   "net": -2.8900000000000015,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule, threshold 165",
+   "ups": 20,
+   "downs": 50,
+   "net": -3.4900000000000015,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "Blender rule without the tilt term",
+   "ups": 19,
+   "downs": 51,
+   "net": -3.2000000000000015,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "height = rotation of the tile",
+   "ups": 55,
+   "downs": 15,
+   "net": 30.007000000000005,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 2,
+   "rule": "height = cos(rotation)",
+   "ups": 43,
+   "downs": 27,
+   "net": -0.1339045962155614,
+   "crossings": 16,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 15",
+   "ups": 406,
+   "downs": 152,
+   "net": 46.24000000000025,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 45",
+   "ups": 355,
+   "downs": 203,
+   "net": 31.04000000000009,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 75",
+   "ups": 221,
+   "downs": 337,
+   "net": -12.159999999999965,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 90",
+   "ups": 221,
+   "downs": 337,
+   "net": -12.159999999999965,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 105",
+   "ups": 221,
+   "downs": 337,
+   "net": -12.159999999999965,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 135",
+   "ups": 194,
+   "downs": 364,
+   "net": -21.760000000000073,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule, threshold 165",
+   "ups": 180,
+   "downs": 378,
+   "net": -27.16000000000016,
+   "crossings": 160,
+   "after": 9,
+   "knot": "knotted",
+   "volume": 1.9372389150643822e-06
+  },
+  {
+   "level": 3,
+   "rule": "Blender rule without the tilt term",
+   "ups": 148,
+   "downs": 410,
+   "net": -26.200000000000102,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "height = rotation of the tile",
+   "ups": 239,
+   "downs": 319,
+   "net": -149.9442,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 3,
+   "rule": "height = cos(rotation)",
+   "ups": 357,
+   "downs": 201,
+   "net": 1.8665834037844387,
+   "crossings": 160,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 15",
+   "ups": 3062,
+   "downs": 1338,
+   "net": 315.97000000000577,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 45",
+   "ups": 2663,
+   "downs": 1737,
+   "net": 206.36999999999634,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 75",
+   "ups": 1647,
+   "downs": 2753,
+   "net": -122.42999999999535,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 90",
+   "ups": 1647,
+   "downs": 2753,
+   "net": -122.42999999999535,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 105",
+   "ups": 1647,
+   "downs": 2753,
+   "net": -122.42999999999535,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 135",
+   "ups": 1411,
+   "downs": 2989,
+   "net": -191.22999999998964,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule, threshold 165",
+   "ups": 1292,
+   "downs": 3108,
+   "net": -236.42999999998693,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "Blender rule without the tilt term",
+   "ups": 1279,
+   "downs": 3121,
+   "net": -184.19999999999382,
+   "crossings": 1407,
+   "after": 0,
+   "knot": "unknot"
+  },
+  {
+   "level": 4,
+   "rule": "height = rotation of the tile",
+   "ups": 3441,
+   "downs": 959,
+   "net": 30.440000000000005,
+   "crossings": 1407,
+   "after": 55,
+   "knot": "knotted",
+   "volume": 54.37476262138191
+  },
+  {
+   "level": 4,
+   "rule": "height = cos(rotation)",
+   "ups": 2737,
+   "downs": 1663,
+   "net": -0.12957459621556144,
+   "crossings": 1407,
+   "after": 64,
+   "knot": "knotted",
+   "volume": 60.80837202218274
+  }
+ ]
+}

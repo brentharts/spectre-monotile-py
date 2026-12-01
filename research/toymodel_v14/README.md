@@ -110,17 +110,17 @@ One Majorana mode on every tile of the patch, coupled to the tiles sharing an ed
 The lifted trace is closed by a straight segment from its last point to its first (a **Definition**), its planar diagram is read off the crossings, and SnapPy simplifies and identifies it. The diagram code is checked on a trefoil, a figure-eight knot and an unknot given as curves, and the test for reversal on the knot 8_17, which differs from its reverse.
 
 * **With the height rule of the Blender code the curve is unknotted (Exact per level).** Levels 1 to 4 (0, 16, 160, 1407 crossings): every diagram simplifies to no crossings, built from either end. The reason is visible in the height: it rises 221 times and falls 337 times at level 3 and ends 13 below where it started, so the curve is close to a descending spiral. "Almost knotted" is the right description.
-* **The alternating lift is knotted, and the same as its reverse (Exact per level).** Taking the crossings alternately over and under needs no rule and is unique up to mirror image. Level 2: a sum of 4 trefoils. Level 3: 35 prime summands: 30 trefoils, one 5_1, two 8_15, two 9_18. Every summand is the same as its reverse (torus knots; SnapPy's symmetry group for 8_15 and 9_18), so the knot is. None is the same as its mirror image, and the hands are unequal: 4 trefoils of one hand at level 2; 26 of one and 4 of the other at level 3. Level 4 (1407 crossings) did not split into summands in 9 minutes and is not reported.
+* **The alternating lift is knotted, and the same as its reverse (Exact per level).** Taking the crossings alternately over and under needs no rule and is unique up to mirror image. Level 2: a sum of 4 trefoils. Level 3: 35 prime summands: 30 trefoils, one 5_1, two 8_15, two 9_18. Every summand is the same as its reverse (torus knots; SnapPy's symmetry group for 8_15 and 9_18), so the knot is. None is the same as its mirror image, and the hands are unequal: 4 trefoils of one hand at level 2; 26 of one and 4 of the other at level 3. Level 4 was split later (S16): there the knot is not the same as its reverse.
 
 ![knot](fig_knot.png)
 
 *S8. (a) The lifted trace at level 2. (b) The height along the trace at level 3. (c) Prime summands of the alternating lift at level 3.*
 
-**Reading.** A **Negative** for a topological arrow: no knot here differs from its reverse. What the alternating knot does record is a hand, and the number of small loops the trace makes, which grows with the level.
+**Reading.** At levels 2 and 3 a **Negative** for a topological arrow: no knot there differs from its reverse. What the alternating knot does record is a hand, and the number of small loops the trace makes, which grows with the level. Superseded at level 4 by S16.
 
 ## Where S5 to S8 leave the arrow
 
-The record is directed (S5); composing a finite region forgets and substituting does not (S6); a circuit that follows the record is reversed exactly by following it backward (S7); the knot of the record is the same as its reverse (S8). So the arrow found is that of a record that grows and can be read only one way, with a matching loss when a finite region is coarse-grained. No dynamics here distinguishes the directions by anything stronger than a 7% drift in the tile's frame, which any hierarchical order gives.
+The record is directed (S5); composing a finite region forgets and substituting does not (S6); a circuit that follows the record is reversed exactly by following it backward (S7); the knot of the record is the same as its reverse at levels 2 and 3 (S8) and differs from it at level 4 (S16). So the arrow found is that of a record that grows and can be read only one way, with a matching loss when a finite region is coarse-grained. No dynamics here distinguishes the directions by anything stronger than a 7% drift in the tile's frame, which any hierarchical order gives.
 
 ## S9: a vector on the overlap of two levels (`t14_overlap.py`, 4 checks, needs `shapely` and the `spectre` repository)
 
@@ -204,6 +204,19 @@ Proposed in `OVERLAP_DIRECTIONS.md`; S11 made it the question to settle. Every v
 
 **Reading.** The answer to "do the shapes repeat" is no, and for a reason: a level is a set of lattice points near a plane, the next level is near the mirror image of that plane, and the mirror image is a different plane because the slope is not real, which is the chirality of the tiling written in the lift. The number of ways a new tile lies on an old one grows with the area. So the overlap has no patch frequencies, and it is not a model set with window `W n R*(W)`; that alternative of the proposal is a **Negative**. What it has is a linear ruler: the misfit between the levels grows by 0.98 per tile edge away from one point near the origin, the same in every direction. This explains the address of S11 and the unbounded class counts of `OVERLAP.md`. For the arrow it adds a centre and no direction: the ruler measures distance from where the construction started, and it reads the same at every step.
 
+## S16: the knots of the trace, level by level (`t14_census.py`, 5 checks, needs `snappy`)
+
+Written up in `TRACE_KNOTS.md`, with the plan that follows from it (stages K1 to K6). The alternating knot of the closed trace is split into prime summands on its crossing sequence, which reaches level 4.
+
+* **The height rule of the Blender code gives the unknot for thresholds 15 to 135 degrees at levels 2 to 4 (Counted).** A height that does not drift (the rotation of the tile, or its cosine) knots at level 4.
+* **Prime summands (Exact per level; SnapPy).** 4, 35, 249 at levels 2, 3, 4: trefoils (4, 30, 222) and, from level 3, 5_1, 8_15, 9_18; at level 4 also 5_2, 6_2, K11a244 and five knots of 16, 26, 72, 95, 96 crossings.
+* **Hands alternate (Counted).** Trefoils of the two hands: 4 and 0, 4 and 26, 161 and 61.
+* **At level 4 the knot differs from its reverse (Numeric).** The summands of 16, 26, 72, 95 and 96 crossings have no symmetry, K11a244 has two and none that reverses it; the copies of one kind are the same oriented knot. Four of the six kinds do not touch the closing segment. They lie along the long steps of the trace.
+
+![census](fig_knot_census.png)
+
+**Reading.** A topological invariant that separates the two directions of the record exists from level 4. A large knot without symmetry is the generic case, so this measures complexity until the controls of `TRACE_KNOTS.md` (K1, K2) say otherwise; it separates the directions and names neither.
+
 ## Not done
 
-S10, S12, S13 and S15 of `OVERLAP_DIRECTIONS.md`, a derivation of the slope `c'` (S14), S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S10, S12, S13 and S15 of `OVERLAP_DIRECTIONS.md`, a derivation of the slope `c'` (S14), S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), stages K1 to K6 of `TRACE_KNOTS.md` (the knot census at level 5, controls, mirror against reverse, the two-level link, a step that is not reversible), a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.

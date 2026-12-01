@@ -77,3 +77,12 @@ Result: neither as planned. The overlap is far from a function of the old patch,
 | S14 `t14_lift.py` | lift of levels 2 to 6 to `Z[zeta_12]`; fit of the conjugate against the position; lifted pose of a new tile on an old tile against position, steps 3 to 5; same-level control | a limiting distribution of fragment classes, or the overlap as a model set | the classes keep growing and no lattice description exists |
 
 Result: a third outcome. A lattice description exists and it shows why there are no frequencies: each level lies within 3.8 of a plane `x* = c' conj(x)`, `c'` = 0.1637 -+ 0.4911 i, the mirror conjugates `c'`, and the lifted pose of a new tile on an old one is `0.98 i conj(x)` plus a bounded term (R2 0.9997 at step 5). Every pose is different (19035 of 19035; 48 for two tiles of one level), and one pose gives the position to 7.6 edges. Open: `abs(c')^2` tends to 0.26793, and `2 - sqrt 3` = 0.26795; not derived.
+
+## 8. Revision 5: S16, the knots of the trace, and the stages K1 to K6
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S16 `t14_census.py` | prime summands of the alternating knot of the closed trace, levels 2 to 4, by splitting the crossing sequence; SnapPy symmetry group of each; relation between copies; the Blender height rule with other thresholds and two other heights | a summand that differs from its reverse and is not cancelled by its reverse | every summand the same as its reverse, as at levels 2 and 3 |
+
+Result: passes at level 4 (five kinds of summand with no symmetry, 16 to 96 crossings; copies have the same direction). This corrects the reading of S8, which stopped at level 3. Caveat recorded with the result: a large knot without symmetry is generic. Write-up and next stages (K1 level 5 and growth law, K2 controls, K3 mirror against reverse across levels, K4 two-level link, K5 a step that is not reversible, K6 bilayer): `TRACE_KNOTS.md` §7. Figures: `t14_knot_figures.py`.
+
