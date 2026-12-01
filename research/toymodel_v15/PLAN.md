@@ -1,0 +1,53 @@
+# toymodel_v15: dynamics (plan, revision 0)
+
+Status: S1 done (see `README.md`); S2 to S10 planned. Labels as in v13 and v14: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time. Every stage has a test that can fail. Single-file modules with `--tests-only`; other repositories by environment variable (`SPECTRE_DIR`); v14 modules are imported from `../toymodel_v14`.
+
+## 0. Why v15
+
+v13 gave the model its kinematics (ring flips, the gauge-invariant pair move, Majorana hopping) and static tests. v14 looked for an arrow and found it only in records: a directed step word (S5), a loss on composing (S6), a knot that differs from its reverse from level 4 (S16); every dynamics tried was unitary and reversed exactly (S3, S7). The notes on `quantgravbits_arealaw.tex` (2026-12-01) list where dynamics could come from. v15 takes them in order of cost and keeps one rule from v14: an arrow that is put in by hand (a measurement, a discarded collar, a complex phase) is labelled as such, and the question asked of each stage is what the tiling adds to it.
+
+## 1. References read for this plan
+
+Read from the arXiv abstract pages, and for the first also about the first half of the PDF through a machine summary; not read in full. Statements here should be checked against the papers before they are quoted.
+
+| reference | what it says (as read) | use here |
+|---|---|---|
+| Seifnashri and Shao, *Non-Invertible Quantum Cellular Automata I*, arXiv:2611.22928 (the INSPIRE record 3230627 is the same paper) | a non-invertible QCA is a quantum channel on the algebra of local operators that is locality-preserving on intervals, dualizable (its dual for the trace is again locality-preserving; equivalent to trace-preserving) and pure (extremal among completely positive maps). Automorphisms are the invertible case. Example: the Kramers-Wannier map `X_j -> Z_(j-1) Z_j`, `Z_j Z_(j+1) -> X_j`, whose dual is itself composed with a translation. Conjecture: every such channel comes from dualizable defects or dualizable sequential circuits; a sequential circuit that is not dualizable can fail to be locality-preserving. Section 6: higher dimensions, including Wegner duality | S2. The Gauss-law gauging of v13 is a map of this Kramers-Wannier and Wegner kind; the sweeps of v14 S7 and of S1 here are sequential circuits. Their three conditions are a test that a map of ours can pass or fail |
+| Holdhusen, McAmis and Rahmani, *Classical Cellular Automaton for Measurement-Only Entanglement Transitions*, arXiv:2609.28743 | a chain measured by single-site and long-range Bell measurements stays a product of Bell pairs and single qubits; the entropy is given by a classical matching, the outcomes change labels only; volume-law, fractal and area-law regimes | S1 (done): the same mechanism for Majorana pairs on the tile graph. S5: competing measurements and a transition |
+| Bailey and Lindsey, *A Game of Life on Penrose tilings*, arXiv:1708.09301 | local rules on multigrid quasiperiodic tilings equivalent to Conway's Life; a glider on a Penrose tiling | S3: a local classical rule on the Spectre tile graph and on the cone-point register |
+| Grandjean and Grente, *Descriptive complexity for minimal time of cellular automata*, arXiv:1902.05720 | logical characterisations (Horn fragments of existential second-order logic) of the real-time classes of one-dimensional cellular automata, through grid circuits | S10: "the substitution needs something that computes" made into a question about the complexity of the trace word |
+| Grente, slides *Conjunctive grammars, cellular automata and logic* (LACL, 7 December 2021; with Grandjean and Terrier) | conjunctive grammars over a unary alphabet are recognised in real time by cellular automata; in general by real-time two-dimensional one-way automata; whether all conjunctive languages are real-time is open | S10 |
+
+Not in the list and quoted from memory, to be checked before use: Nahum and Skinner (2020) on measurement-only dynamics of Majorana pairings as loop models.
+
+## 2. Stages
+
+| stage | content | measure | progress means | stop if |
+|---|---|---|---|---|
+| S1 (done) | **Measurement sweeps along the trace.** v14 S7 with the rotation of a pair of modes replaced by the measurement of its parity. The state stays a pairing; the sweep is a map on pairings | exhaustive at level 1; transient, period, share of modes forgotten, entropy of discs at levels 2 to 4; forward against backward; other orders | a dynamics that is not reversible, exact at 4401 tiles, with something the order of the tiling fixes | the sweep is a bijection, or everything measured is the same for shuffled orders |
+| S2 | **Is any map of the model a non-invertible QCA?** Candidates: (a) the gauging map of the Gauss law of v13, from vertex bits to links (`X_p ->` star of `tau^x`, `Z_p Z_q -> tau^z_pq`); (b) composing (v14 S6) as the dual of substituting; (c) the sweep of S1 with outcomes averaged | on K4 and the octahedron, exactly: completely positive and unital, trace-preserving (dualizable), range of the map and of its dual on operators supported on a face, extremality (rank of the Choi matrix) | (a) passes all three and is not an automorphism: the gauging is a non-invertible symmetry in their sense, with a fusion rule to compute | (a) fails locality on a closed surface for the reason their Section 6 gives for Wegner duality (loops to membranes): then record which condition fails; (c) is expected not to be pure |
+| S3 | **A local classical rule.** (a) Life-like rules on the Spectre tile graph (neighbours by shared edge or by shared vertex). (b) On the cone-point register: flip a ring when a local condition on the neighbouring bits holds, each flip moving `V` by the exact term of the paper | number of states with no predecessor in small patches (exhaustive at level 1, sampled above); entropy per tile against time; existence of moving finite patterns; a second-order reversible version as control | a rule whose irreversibility rate (bits lost per tile and step) is intensive and differs from the same rule on a periodic graph of the same degree distribution | the rates are those of a random graph with the same degrees: then the tiling adds nothing local |
+| S4 | **A seam that moves.** v13 fixed the missing cone point. Let it hop: a term that exchanges the hole with a neighbouring cone point through the seam link | on the icosahedral register with 11 punctures: is there a local move between the tilings with the hole at `p` and at `q` (count of tiles changed); spectrum of the hopping model; does the hole carry the zero mode | a hop that changes a bounded number of hats, and a band for the hole | every hop re-tiles a number of hats that grows with the patch (as the planar ribbons do) |
+| S5 | **Competing measurements.** S1 with a second kind of measurement at rate `q`: on-tile parities with the outside (or pair moves `Y_pq` on the gauged register) | entropy of discs against boundary and area as `q` varies; the regimes of Holdhusen et al. | a transition, and the paper's bound `S <= boundary x ln 2` holding on one side of it | no transition at the sizes reached |
+| S6 | **Two layers** (S12 of v14's `OVERLAP_DIRECTIONS.md`): one mode per tile of each of two consecutive levels, coupled by fragment area; measurements or rotations between layers | modes on the unpaired frontier; a `K`-odd quantity fixed by which layer is older | as stated there | as stated there |
+| S7 | **A drive that is odd under time reversal.** The flux sign of the level-2 model is free (v13, v14 S7). Put it in by a complex pair-move amplitude and ask what chirality then does | rim current and its dependence on the hand of the tiling (`chi4`); whether the hand selects a sign of the response at first order | a response linear in the hand | zero by the symmetry argument of the paper's Section 6 (expected; then it is that argument restated with a drive) |
+| S8 | **One state space for links and Majoranas.** The Gauss-law links and the level-2 punctures are two descriptions of the cone points | a model on K4 with both, and the operator that maps pair moves to bilinears `i g_p g_q` | an algebra homomorphism, exact on K4 | none exists that respects the Gauss law |
+| S9 | **Creation and annihilation of punctures** (`N <-> N + 2`) with a geometric move, and a step along a null direction | deferred until S4 says whether a hole can move at all | | |
+| S10 | **How hard is the trace to compute?** The step word of v14 S5 is produced by the substitution. Is it an automatic sequence (step `i` a finite-state function of the digits of `i` in the numeration of the hierarchy)? | size of the minimal automaton reading the address of a tile and writing its step; the same for the backward word | a finite automaton for forward and none of the same size for backward, or the reverse: an asymmetry of computation, which is the form of the original idea | both automatic with the same number of states (then the word is as easy backward as forward) |
+
+Suggested order: S2 and S10 (exact, small), then S3, then S4. S5 to S9 depend on what those show.
+
+## 3. Left over from v14
+
+K1 to K4 of `toymodel_v14/TRACE_KNOTS.md` (the knot census at level 5, controls, mirror against reverse across levels, the two-level link) are unchanged and independent of this plan.
+
+## 4. Hypotheses kept apart
+
+* H15.1. The measurement dynamics forgets its start at a rate set by the tile graph and not by the order (S1 controls decide).
+* H15.2. The gauging map of the model is a non-invertible symmetry in the sense of Seifnashri and Shao (S2).
+* H15.3. The trace is easier to compute forward than backward (S10).
+* H15.4. No stage gives an arrow that was not put in by a measurement, a discarded region or a complex phase.
+
+## 5. Rules
+
+No commits unless asked. Numbers quoted in the paper come from the results files here. A stage that fails is written up as a **Negative** with the number that failed it.
