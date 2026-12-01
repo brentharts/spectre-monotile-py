@@ -1,6 +1,6 @@
 # toymodel_v15: dynamics (plan, revision 0)
 
-Status: S1 done (see `README.md`); S2 to S10 planned. Labels as in v13 and v14: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time. Every stage has a test that can fail. Single-file modules with `--tests-only`; other repositories by environment variable (`SPECTRE_DIR`); v14 modules are imported from `../toymodel_v14`.
+Status: S1, S2 and S10 done (see `README.md`); S3 to S9 planned. Labels as in v13 and v14: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time. Every stage has a test that can fail. Single-file modules with `--tests-only`; other repositories by environment variable (`SPECTRE_DIR`); v14 modules are imported from `../toymodel_v14`.
 
 ## 0. Why v15
 
@@ -51,3 +51,19 @@ K1 to K4 of `toymodel_v14/TRACE_KNOTS.md` (the knot census at level 5, controls,
 ## 5. Rules
 
 No commits unless asked. Numbers quoted in the paper come from the results files here. A stage that fails is written up as a **Negative** with the number that failed it.
+
+## 6. Revision 1: S2 and S10
+
+S2: the gauging map passes the first and third conditions exactly (one isometry; local on connected regions) and the second up to one operator, the flip of all spins, on a closed finite surface. On K4 it is the paper's Gauss-law model on flat states. H15.2 holds with that exception. Open: a second map from links to the vertices of a finer graph, so that the gauging can be iterated.
+
+S10: both words are computed by a finite automaton (rotations) plus the same counter (lengths). H15.3 is a **Negative**: no asymmetry of computation; the small difference at the construction's order (28 against 25 states) has the opposite sign for 34 of 40 other orders.
+
+Next: S3 (a local classical rule), S4 (a seam that moves), and the iteration of S2.
+
+## 7. Revision 2: the puncture
+
+S2 extended: with one bit removed the gauging map is unitary and not local (strings to the hole, range = distance), which is v13 S4 read as a map. Closed: local and not invertible. Written up at the top of the repository in `NONINVERTIBLE_GAUGING.md`, with three next tests: gauging followed by subdivision as an automaton in scale; a sequential circuit for `D` along the trace; a hole that hops (S4).
+S2b (`t15_sequential.py`): the map as a two-layer reversible circuit along the trace on the tile graph. The emptying layer runs against the order; the trace has 7, 45, 317, 2333 roots forward and 8, 63, 496, 3905 backward (the number of height-1 supertiles); every tile is within 6 (3) steps of a root. Dense roots make the map invertible and local.
+S2c (`t15_limits.py`): the limits. (A) `H_gauge` at `J = kappa = 0` on flat states is the transverse-field Ising model of the register graph (pair move = coupling, `g` = field): a duality, not a symmetry; iterating `phi* phi` is a projection. (B) The circuit along the trace has range 1 and its inverse range at most 7 (4 backward): dualizable; one root: inverse range 10, 30, 85, 243. (C) Over all 40320 orders, forward has fewer roots in 59% at level 3; the trace is in the best 12%.
+S2d (`t15_open.py`): (1) ground states with `J`, `kappa` keep 0.82 to 1 of their weight on the flat sector; (2) Ising crossover at `g` = 2.1, 3.7, 5.9 `Gamma` on K4, octahedron, icosahedron, the default `g = 0.5 Gamma` being on the pair-move side; (3) S4 done: a hole that hops without changing a flux has a band `t x overlap` (overlap 0.95 to 1), moves coherently, and holds 2 to 4 times the charge of a closed vertex when `g` dominates; (4) refinement to the midpoint subdivision embeds states and charges but no fine pair move preserves the image: a **Negative** for an automaton in scale.
+

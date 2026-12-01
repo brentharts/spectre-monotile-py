@@ -29,6 +29,115 @@ One Majorana mode on every tile of a Spectre patch, as in v14 S7. There a pair o
 
 **Reading.** This is the first dynamics in the series that is not reversible, and it is exact at thousands of tiles. Its arrow is put in by hand: a measurement forgets. What the tiling and its order add: a cycle whose length grows with the level (2, 22, 420), a residue of modes that remember, and a difference between the states reached by forward and by backward sweeps, although the two forget at the same rate. Limits: pairings only (no superpositions of pairings), outcomes ignored, one random start for the cycle, discs about one centre.
 
+## S2: the gauging map as a non-invertible cellular automaton (`t15_gauging.py`, 5 checks)
+
+Full account: [`NONINVERTIBLE_GAUGING.md`](../../NONINVERTIBLE_GAUGING.md) at the top of the repository.
+
+Seifnashri and Shao (arXiv:2611.22928) ask three things of a map of local operators: completely positive, unital and locality-preserving on connected regions; dualizable (its dual for the trace is again such a map; the same as trace-preserving); pure (not a mixture). Their model case is the Kramers-Wannier map of a chain. The map tested here is its analogue on a graph with a bit on every vertex and a link on every edge:
+
+`D |s> = |domain walls of s>`, so that `D X_p = A_p D` and `D Z_p Z_q = tau^z_pq D` (`A_p` the product of `tau^x` on the links at `p`), and `phi(a) = D a D^+ / 2` on the flat link states (every closed loop of `tau^z` equal to +1). All statements are **Exact** on K4 (16 to 8 dimensions) and the octahedron (64 to 32), by matrices over all Pauli strings.
+
+* **It is the paper's model.** On the states of K4 that obey the Gauss law `G_p = -Z_p A_p` and are flat (8 of them), the bit `-Z_p` and the pair move `Y_pq = X_p X_q tau^z_pq` have the same traces of all 1024 products as `phi(X_p)` and `phi(Z_p Z_q)`: the same representation. With `X` and `Z` exchanged on the vertices, the gauged model's bits and pair moves are the image of a plain spin model under `phi`.
+* **Completely positive, unital, pure.** `phi(a) = V^+ a V` with one isometry `V = D^+ / sqrt 2` from the flat states onto the even spin states; its Choi matrix has rank 1 (K4).
+* **Not invertible.** `phi` is zero exactly on the strings with an odd number of `Z` (the charged ones), multiplicative on the others, and onto all operators of the flat sector. `D^+ D = 1 + eta` with `eta` the flip of all spins, and `D D^+ = 2` on the flat sector.
+* **Locality.** `X_p` goes to the star of `p` and `Z_p Z_q` to a string of links. On the icosahedron (over F_2) the string can be brought onto the links at `p` and `q` for all 60 pairs at distance 1 and 2 and for none of the 6 antipodal pairs: local on connected regions, not on disconnected ones, as for Kramers-Wannier.
+* **Dualizable up to one operator.** `phi` preserves the trace of every Pauli string except one: the flip of all spins has trace 0 and its image is the identity. So the dual, `phi*(b) = D^+ b D`, sends the identity to `1 + eta`. On a closed finite surface the second condition fails by exactly the global symmetry operator; on operators that leave one vertex alone it holds.
+* **Fusion.** `phi* phi (a) = (1 + eta) a (1 + eta) / 2` and `phi phi* (b) = 2 b`.
+* **The sweep of S1 is not pure.** A parity measurement with the outcome forgotten has Choi rank 2.
+* **With one bit removed the map is invertible and not local.** Remove the bit of one vertex and keep its links (the seam of v13 S4). Then `D` is unitary onto the flat states, nothing is erased, `Z_p` goes to the string of links from `p` to the hole and the flip of all spins to the star of the hole. A link operator equivalent to that string has at least as many links as the distance to the hole: 1, 2, 3 for 5, 5, 1 bits of the icosahedron. These are the dressed single flips, the second flux sector and the seam flux of v13 S4.
+
+![gauging](fig_gauging.png)
+
+*S2. (a) Closed octahedron register. (b) One bit removed. (c) Icosahedron, closed: pairs whose image stays on the links at the two bits, by distance.*
+
+**Reading.** The gauging that turns ring flips into pair moves is a non-invertible map of exactly the kind the reference defines: one isometry, no randomness, local, and it forgets the charged operators. H15.2 holds with the stated exception, which is a finite-size effect of a closed surface (the reference works on an infinite chain, where the flip of all spins is not a local operator). This is a statement about a map between two descriptions, not yet a dynamics: `phi` goes from vertices to links, and to iterate it one needs a second map from links to the vertices of a larger graph. The (3,0) subdivision of v13 is a candidate, not tried.
+
+## S2b: the gauging map as a sequential circuit along the trace (`t15_sequential.py`, 3 checks)
+
+Spins on the tiles of a Spectre patch, links between tiles that share an edge. Two layers of reversible gates: (1) every link takes up the wall between its two spins; (2) every tile, the last visited first, empties its spin into its parent, a neighbour visited before it (**Definition**: the most recent one). A tile with no earlier neighbour has no parent: a root.
+
+* **The circuit does the map (Exact, as a linear map over F_2; octahedron, and tile graphs of levels 2 and 3 both ways).** Afterwards the links hold the domain walls and only the roots hold a spin. With one root this is the unitary map of S2 with the root as the hole; the non-invertible map of the closed surface is this circuit followed by forgetting the root.
+* **Layer 2 has to run against the curve (Exact).** Run along the curve it does not empty the spins: a parent must still be full when its child is emptied. The inverse, from walls back to spins, runs along the curve, roots first. So gauging and ungauging are sweeps in opposite directions.
+* **The trace has many roots, fewer forward than backward (Exact per level).**
+
+| level | tiles | supertiles of height 1 | roots, forward | roots, backward | largest distance to a root, forward / backward | longest chain |
+|---|---|---|---|---|---|---|
+| 2 | 71 | 8 | 7 | 8 | 4 / 3 | 20 |
+| 3 | 559 | 63 | 45 | 63 | 6 / 3 | 68 |
+| 4 | 4401 | 496 | 317 | 496 | 6 / 3 | 222 |
+| 5 | 34649 | 3905 | 2333 | 3905 | 6 / 3 | 737 |
+
+  Read backward, exactly one tile of every height-1 supertile arrives touching nothing visited before. Read forward this happens less often (0.88, 0.71, 0.64, 0.60 of the supertiles): 6.7% of the tiles at level 5 against 11.3%.
+* **Other orders (Counted, level 3, 100 orders of the children).** Roots forward 17 to 103 (median 66), backward 46 to 122 (median 71); forward has fewer in 59 of 100. Shuffled orders: 93 to 108. The trace (45 and 63) has few roots both ways, and the sign of the difference is not a property of hierarchical orders.
+
+**Reading.** Along the trace the gauging circuit is the many-hole case of S2: invertible, with every erased operator turned into a string to a root at most 6 tiles away forward (3 backward), at the price of keeping one spin in about 15. So dense holes give back both invertibility and locality; a closed register has neither hole nor string and forgets. The direction enters twice: the circuit must run against the order, and the order has fewer roots forward. The first is true of any order; the second is a property of this one.
+
+## S2c: the three limits of S2 and S2b (`t15_limits.py`, 4 checks)
+
+S2 ended with three things not checked. They are now.
+
+**A. Which Hamiltonian the map carries: a duality, not a symmetry (Exact, K4 and the octahedron, three sets of couplings each).** In the basis of link fluxes the paper's `H_gauge` with `J = kappa = 0` commutes with every triangle term `B_f`, and on the flat sector its spectrum is, to 1e-14, that of
+
+`-Gamma sum_<pq> Z_p Z_q - (g/2) sum_p X_p + g V/2 - K F` on the even sector:
+
+the transverse-field Ising model on the register graph. The pair move is the Ising coupling and the cost `g` of a pair-bearing cone point is the transverse field. So `phi` does not map `H_gauge` to itself; it maps it to a different and simpler model. The `J` term (and with it the dipole term) does not stay in the flat sector: `tau^x_e` changes `B_f` on the two triangles at `e` (norm of the leak 1.04 and 2.94 at `J = 0.3`). **Argument:** on a family of registers the competition between `Gamma` and `g`, on flat states and without the matter terms, is therefore the Ising transition of the register graph; not computed here.
+
+**Iterating the map stops after one step (Exact).** `phi* phi` applied twice is twice `phi* phi`: up to the factor it is a projection (onto the operators that commute with the flip of all spins), so going back and forth between bits and links is not an evolution. The reference's two-dimensional case has the same form (their `D o D = E`).
+
+**B. The circuit along the trace is locality-preserving in both directions (Exact over F_2, levels 2 and 3; depth of the tree at levels 4 and 5).** The circuit of S2b has range 1: every output depends on inputs at distance at most 1. Its inverse has range 4, 6 forward and 3, 4 backward at levels 2, 3, bounded by the depth of the tree plus one, and the depth is 6 forward and 3 backward at levels 4 and 5 too. So with the roots of the trace the map is an ordinary invertible automaton, and its dual in the sense of the reference is its inverse, the same gates in the opposite order: dualizable. With one root at the first tile the circuit still has range 1 and its inverse has range 10, 30, 85, 243 at levels 2 to 5 (the eccentricity of the root): locality-preserving from one side only, which is the reference's example of a sequential circuit that is not dualizable (their Section 5.3, as read from a machine summary).
+
+**C. Roots of the trace against all orders (Counted, exhaustive).** For all 40320 orders of the 8 children:
+
+| level | trace, forward / backward | forward: min, median, max | backward: min, median, max | forward fewer | equal | backward fewer | orders with no more forward roots than the trace |
+|---|---|---|---|---|---|---|---|
+| 2 | 7 / 8 | 1, 11, 19 | 2, 12, 22 | 21022 | 3944 | 15354 | 4902 |
+| 3 | 45 / 63 | 1, 68, 113 | 15, 74, 145 | 23662 | 568 | 16090 | 4778 |
+
+  So forward has fewer roots for 59% of the orders at level 3, the trace is in the best 12% forward and is not extreme, and there are orders with a single forward root at level 3: for those the patch grows with every tile touching what is there. Roots of the trace by level, 2 to 6: 7, 45, 317, 2333, 17683 forward; 8, 63, 496, 3905, 30744 backward (the number of height-1 supertiles, which obeys `a(k+1) = 8 a(k) - a(k-1)`; the forward count does not). The ratio forward to backward is 0.875, 0.714, 0.639, 0.597, 0.575.
+
+**Reading.** The three limits close as follows. The map is a duality between the gauged model and an Ising model, not a symmetry of `H_gauge`, and it cannot be iterated into an evolution. The circuit along the trace is dualizable, because with roots at a fixed density it is an ordinary local invertible map; the single-root circuit is the non-dualizable kind. And "fewer roots forward" is a majority property of hierarchical orders (59%), not a law, and not special to the construction.
+
+## S2d: four open items of the gauging map (`t15_open.py`, 4 checks)
+
+**1. Ground states with the matter terms stay mostly flat (Numeric; v13's `H_gauge` on K4 and the octahedron, 48 sets of couplings each).** Weight of the ground state on the flat sector (`B_f = +1` for every triangle), `Gamma = 1`:
+
+| | `J = 0` | `J = 0.3` | `J = 1` | v13's couplings (`J = 1`, `kappa = 0.3`, `g = 0.5`) at `K` = 0.1, 0.4, 1, 3 |
+|---|---|---|---|---|
+| K4 | 0.960 to 1 | 0.995 to 1 | 0.958 to 0.998 | 0.965, 0.978, 0.989, 0.997 |
+| octahedron | 0.997 to 1 | 0.980 to 1 | 0.820 to 0.995 | 0.820, 0.898, 0.955, 0.990 |
+
+  So the Ising description of S2c holds for at least 0.82 of the ground state everywhere tried, and for 0.90 at v13's default couplings on the octahedron. The loss is set by `J / K`. (At `J = 0` the weight is below 1 only through `kappa`.)
+
+**2. The registers sit on the pair-move side of the Ising crossover (Numeric).** For `-Gamma sum Z Z - h sum X`, `h = g / 2`, on the even sector, the curvature `-d2 E0 / dh2` peaks at `h` = 1.06, 1.84, 2.94 for K4, the octahedron and the icosahedron (degree 3, 4, 5), that is `g` = 2.1, 3.7, 5.9 `Gamma`. v13's default is `g = 0.5 Gamma`. These are crossovers of 4, 6 and 12 spins, not transitions; for large triangulated registers the critical field of the triangular lattice applies (near `h = 4.8 Gamma`, quoted from memory, to be checked).
+
+**3. A hole that hops (Definition; Exact diagonalisation).** In the flux basis the model with the bit of vertex `r` missing has the same states as the closed one; the charge at `r` is simply not counted. Let the position of the hole be a variable and let it hop to a neighbour with amplitude `t`, changing no flux: this re-tiles the two cone points and nothing else, so the hop is local, unlike a planar ribbon.
+  * **The hop is almost free.** The ground states for the hole at neighbouring vertices overlap by 0.952 to 0.999 (four sets of couplings, both graphs), and the lowest band of the full model is `E_0 - t x overlap x` (eigenvalues of the adjacency matrix) with an error below 0.012 `t` at `t = 0.05`; the next level is 2.8 to 3.6 above.
+  * **It moves coherently and comes back.** On the octahedron, started at one vertex, the hole is at the opposite vertex with probability 0.75 after 22 units of `1 / Gamma` and back at the start with 0.73 after 60; the tight-binding curve agrees to 0.006.
+  * **The hole holds charge.** Probability that the links at the hole carry odd flux, against a vertex of the closed model: 0.31 against 0.10 and 0.45 against 0.21 at `g = 4 Gamma` (K4, octahedron); 0.05 against 0.013 and 0.09 against 0.02 at `Gamma = 0.2`, `g = 2`; about one half for both at `g = 0.5 Gamma`. The energy is lower with the hole by 0.05 to 1.26.
+  * This is a dynamics, and it is reversible. With S2: the strings of the erased operators end on the hole and move with it.
+
+**4. Gauging followed by subdivision: states pass, moves do not (Exact, K4 to its midpoint subdivision, 10 vertices and 24 links).** The links of a register are the new vertices of its midpoint subdivision. The map that copies each flux onto the two halves of its link and puts none on the 12 inner links sends all 64 physical states to physical states, keeps the charge of every old vertex and leaves every new vertex uncharged. But none of the 24 pair moves of the fine register maps the image into itself; a coarse pair move is two fine ones (the two halves, all 6 links), passing through a state with a charge on the midpoint. So the refinement is an embedding of states that does not intertwine the dynamics: not an automaton in scale. A **Negative** for the hypothesis of `NONINVERTIBLE_GAUGING.md`.
+
+![open](fig_open.png)
+
+*S2d. (a) Weight of the ground state on the flat sector against the triangle term, octahedron, `g = 0.5`, `kappa = 0.3`. (b) Curvature of the Ising ground energy on three registers; dashed: v13's default. (c) The hole on the octahedron in time.*
+
+**Reading.** The duality to an Ising model is a good description of the model as the paper uses it (1), and the paper's couplings are on the side where pair moves dominate (2). The first reversible dynamics of the geometry itself is the hopping hole (3): cheap, local and coherent. An evolution in scale by gauging and subdividing does not exist in the simple form tried (4).
+
+## S10: how hard is the trace to compute (`t15_address.py`, 3 checks)
+
+Each tile has an address: the child chosen at each level, from the top, and a last digit for the two tiles of the Mystic. The forward word gives at each tile the pose of the next tile seen from it; the backward word the pose of the previous one (v14 S5). The measure is the number of Myhill-Nerode classes per digit, for the function from address to step: the states an automaton needs at that digit. Addresses that are no tile, and the end of the curve, get outputs of their own (**Definitions**).
+
+* **The rotation of the step is computed by a finite automaton, both ways (Exact per level, levels 2 to 5).** Reading from the top, the classes per digit are 1, 4, 7, 8, 8, 8 forward and 1, 4, 6, 6, 6, 8 backward at level 5, the middle values repeating as the level grows. Reading from the bottom: up to 26 forward and 25 backward.
+* **The full step needs a counter, the same one both ways (Exact per level).** Classes per digit 1, 4, 8, 12, 16, 20 for both words: 4 more states per level, because a step out of a supertile of height `h` has a length of its own (v14 S5).
+* **Backward is slightly simpler for the order of the construction, and that is not typical (Counted, level 4).** Total states for the rotation: 28 forward, 25 backward. For 40 other orders of the children: 33 forward and 36 backward in the median; forward is smaller in 34 and backward in 6. The order of the construction is near the simplest of them (5th percentile 29 and 31).
+
+![address](fig_address.png)
+
+*S10. States needed per digit of the address, level 5: (a) for the rotation of the step, (b) for the full step. (c) Total states for the forward and backward words at level 4: the order of the construction and 40 other orders of the children.*
+
+**Reading.** A **Negative** for H15.3. The trace is as easy to compute backward as forward: a finite automaton for the rotations and the same counter for the lengths. The small difference that exists goes the other way for the construction's own order and has no fixed sign over other orders. "The substitution needs something that computes" is true and symmetric: the same machine reads the record in either direction.
+
 ## Not done
 
-S2 to S10 of `PLAN.md`.
+S3 and S5 to S9 of `PLAN.md` (S4 is done as S2d, item 3); the Ising model on larger registers; the hole together with the level-2 Majorana mode of v13.

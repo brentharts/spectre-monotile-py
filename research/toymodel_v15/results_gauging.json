@@ -1,0 +1,154 @@
+{
+ "K4": {
+  "graph": "K4",
+  "vertices": 4,
+  "links": 6,
+  "dim_vertices": 16,
+  "dim_flat": 8,
+  "image_of_D_is_the_flat_sector": true,
+  "DtD_is_1_plus_eta": true,
+  "DDt_is_twice_identity_on_flat": true,
+  "unital": true,
+  "zero_exactly_on_charged_strings": true,
+  "image_is_stars_and_link_strings": true,
+  "strings_whose_image_has_a_trace": [
+   [
+    15,
+    0
+   ]
+  ],
+  "only_the_global_flip_breaks_trace_preservation": true,
+  "dual_of_identity_is_1_plus_eta": true,
+  "fusion_dual_after_phi": true,
+  "fusion_phi_after_dual": true,
+  "multiplicative_on_symmetric_operators": true,
+  "onto_all_operators_of_the_flat_sector": true,
+  "choi_rank": 1
+ },
+ "octahedron": {
+  "graph": "octahedron",
+  "vertices": 6,
+  "links": 12,
+  "dim_vertices": 64,
+  "dim_flat": 32,
+  "image_of_D_is_the_flat_sector": true,
+  "DtD_is_1_plus_eta": true,
+  "DDt_is_twice_identity_on_flat": true,
+  "unital": true,
+  "zero_exactly_on_charged_strings": true,
+  "image_is_stars_and_link_strings": true,
+  "strings_whose_image_has_a_trace": [
+   [
+    63,
+    0
+   ]
+  ],
+  "only_the_global_flip_breaks_trace_preservation": true,
+  "dual_of_identity_is_1_plus_eta": true,
+  "fusion_dual_after_phi": true,
+  "fusion_phi_after_dual": true,
+  "multiplicative_on_symmetric_operators": true,
+  "onto_all_operators_of_the_flat_sector": true
+ },
+ "gauss_law_on_K4": {
+  "rank_of_physical_flat_projector": 8,
+  "pair_moves_commute_with_the_laws": true,
+  "same_traces_of_all_1024_products": true
+ },
+ "choi_rank_of_a_forgotten_parity_measurement": 2,
+ "punctured": {
+  "K4": {
+   "graph": "K4",
+   "hole": 3,
+   "bits": 3,
+   "dim_spins": 8,
+   "dim_flat": 8,
+   "D_is_one_to_one_onto_the_flat_sector": true,
+   "D_is_unitary": true,
+   "X_p_goes_to_the_star_of_p": true,
+   "Z_p_Z_q_goes_to_the_link": true,
+   "Z_p_goes_to_a_string_from_p_to_the_hole": true,
+   "flip_of_all_spins_goes_to_the_star_of_the_hole": true,
+   "strings_killed": 0,
+   "strings_with_a_trace_other_than_identity": 0
+  },
+  "octahedron": {
+   "graph": "octahedron",
+   "hole": 5,
+   "bits": 5,
+   "dim_spins": 32,
+   "dim_flat": 32,
+   "D_is_one_to_one_onto_the_flat_sector": true,
+   "D_is_unitary": true,
+   "X_p_goes_to_the_star_of_p": true,
+   "Z_p_Z_q_goes_to_the_link": true,
+   "Z_p_goes_to_a_string_from_p_to_the_hole": true,
+   "flip_of_all_spins_goes_to_the_star_of_the_hole": true,
+   "strings_killed": 0,
+   "strings_with_a_trace_other_than_identity": 0
+  }
+ },
+ "icosahedron_string_from_p_to_hole": {
+  "distance_and_least_links": {
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    1,
+    1
+   ],
+   "3": [
+    3,
+    3
+   ],
+   "4": [
+    1,
+    1
+   ],
+   "5": [
+    2,
+    2
+   ],
+   "6": [
+    1,
+    1
+   ],
+   "7": [
+    2,
+    2
+   ],
+   "8": [
+    1,
+    1
+   ],
+   "9": [
+    1,
+    1
+   ],
+   "10": [
+    2,
+    2
+   ],
+   "11": [
+    2,
+    2
+   ]
+  },
+  "least_links_equals_distance": true
+ },
+ "icosahedron_Z_p_Z_q_onto_links_at_p_and_q": {
+  "2": {
+   "pairs": 30,
+   "local": 30
+  },
+  "1": {
+   "pairs": 30,
+   "local": 30
+  },
+  "3": {
+   "pairs": 6,
+   "local": 0
+  }
+ }
+}
