@@ -1,0 +1,283 @@
+{
+ "levels": [
+  {
+   "k": 2,
+   "tiles": 71,
+   "labels": {
+    "Psi": 10,
+    "Delta": 8,
+    "Pi": 7,
+    "Phi": 14,
+    "Sigma": 8,
+    "Gamma1": 8,
+    "Gamma2": 8,
+    "Xi": 6,
+    "Lambda": 1,
+    "Theta": 1
+   },
+   "reflected_steps": 0,
+   "alphabet": 23,
+   "alphabet_closed_under_inverse": 0,
+   "steps_whose_inverse_occurs": 0.0,
+   "JS_forward_backward_n1": 0.9999999999999996,
+   "JS_two_halves_n1": 0.1733253167767645,
+   "JS_forward_backward_n2": 0.9999999999999998,
+   "JS_two_halves_n2": 0.291458684303176,
+   "JS_forward_backward_n3": 0.9999999999999988,
+   "JS_two_halves_n3": 0.4047846588614502,
+   "step_length": {
+    "median": 24.494717797925333,
+    "mean": 30.200255540259974,
+    "max": 112.67695683235326,
+    "share_above_3_medians": 0.08571428571428572
+   },
+   "crossings": 14,
+   "writhe_built_forward": -4,
+   "writhe_built_backward": 4
+  },
+  {
+   "k": 3,
+   "tiles": 559,
+   "labels": {
+    "Psi": 86,
+    "Delta": 63,
+    "Phi": 110,
+    "Sigma": 63,
+    "Gamma1": 63,
+    "Gamma2": 63,
+    "Xi": 48,
+    "Pi": 47,
+    "Lambda": 8,
+    "Theta": 8
+   },
+   "reflected_steps": 0,
+   "alphabet": 27,
+   "alphabet_closed_under_inverse": 0,
+   "steps_whose_inverse_occurs": 0.0,
+   "JS_forward_backward_n1": 1.0000000000000002,
+   "JS_two_halves_n1": 0.00837641553749581,
+   "JS_forward_backward_n2": 1.0000000000000004,
+   "JS_two_halves_n2": 0.0170073979649446,
+   "JS_forward_backward_n3": 0.9999999999999992,
+   "JS_two_halves_n3": 0.026878921260638667,
+   "step_length": {
+    "median": 24.494717797925333,
+    "mean": 33.54316341106828,
+    "max": 367.74769315523923,
+    "share_above_3_medians": 0.0967741935483871
+   },
+   "crossings": 152,
+   "writhe_built_forward": 16,
+   "writhe_built_backward": -26
+  },
+  {
+   "k": 4,
+   "tiles": 4401,
+   "labels": {
+    "Psi": 684,
+    "Delta": 496,
+    "Phi": 866,
+    "Sigma": 496,
+    "Gamma1": 496,
+    "Gamma2": 496,
+    "Xi": 370,
+    "Pi": 371,
+    "Lambda": 63,
+    "Theta": 63
+   },
+   "reflected_steps": 0,
+   "alphabet": 31,
+   "alphabet_closed_under_inverse": 0,
+   "steps_whose_inverse_occurs": 0.0,
+   "JS_forward_backward_n1": 1.0000000000000002,
+   "JS_two_halves_n1": 0.0005738969927499855,
+   "JS_forward_backward_n2": 1.0000000000000004,
+   "JS_two_halves_n2": 0.0011428630594210966,
+   "JS_forward_backward_n3": 1.0000000000000002,
+   "JS_two_halves_n3": 0.0018399501266493589,
+   "step_length": {
+    "median": 24.494717797925333,
+    "mean": 34.83138696248398,
+    "max": 1068.2990718717301,
+    "share_above_3_medians": 0.09818181818181818
+   },
+   "crossings": 1381,
+   "writhe_built_forward": -175,
+   "writhe_built_backward": 211
+  },
+  {
+   "k": 5,
+   "tiles": 34649,
+   "labels": {
+    "Psi": 5392,
+    "Delta": 3905,
+    "Phi": 6818,
+    "Sigma": 3905,
+    "Gamma1": 3905,
+    "Gamma2": 3905,
+    "Xi": 2914,
+    "Pi": 2913,
+    "Lambda": 496,
+    "Theta": 496
+   },
+   "reflected_steps": 0,
+   "alphabet": 35,
+   "alphabet_closed_under_inverse": 0,
+   "steps_whose_inverse_occurs": 0.0,
+   "JS_forward_backward_n1": 0.9999999999999997,
+   "JS_two_halves_n1": 6.498505209722171e-05,
+   "JS_forward_backward_n2": 1.0000000000000002,
+   "JS_two_halves_n2": 0.0001302855393889492,
+   "JS_forward_backward_n3": 0.9999999999999996,
+   "JS_two_halves_n3": 0.00019659671981788412,
+   "step_length": {
+    "median": 24.494717797925333,
+    "mean": 35.311005409652694,
+    "max": 3030.6630810014167,
+    "share_above_3_medians": 0.09836065573770492
+   }
+  }
+ ],
+ "sibling_orders": {
+  "k": 3,
+  "orders": 300,
+  "JS_n1_min": 0.4343934401427485,
+  "JS_n1_median": 0.7598566308243728,
+  "JS_n2_min": 0.7737881508078994,
+  "orders_with_JS_n1_equal_1": 1
+ },
+ "circulation_sign": {
+  "2": {
+   "1": {
+    "1": 8
+   },
+   "2": {
+    "-1": 1
+   }
+  },
+  "3": {
+   "1": {
+    "-1": 63
+   },
+   "2": {
+    "1": 8
+   },
+   "3": {
+    "-1": 1
+   }
+  },
+  "4": {
+   "1": {
+    "1": 496
+   },
+   "2": {
+    "-1": 63
+   },
+   "3": {
+    "1": 8
+   },
+   "4": {
+    "-1": 1
+   }
+  }
+ },
+ "prefix": {
+  "1->2": {
+   "is_prefix": true,
+   "occurrences_forward": 7,
+   "occurrences_backward": 0
+  },
+  "2->3": {
+   "is_prefix": true,
+   "occurrences_forward": 7,
+   "occurrences_backward": 0
+  },
+  "3->4": {
+   "is_prefix": true,
+   "occurrences_forward": 7,
+   "occurrences_backward": 0
+  }
+ },
+ "variants": {
+  "2": {
+   "geometry": {
+    "alphabet": 8,
+    "closed_under_inverse": 0,
+    "JS": [
+     0.9999999999999999,
+     1.0,
+     0.9999999999999997
+    ]
+   },
+   "rotation": {
+    "alphabet": 7,
+    "closed_under_inverse": 5,
+    "JS": [
+     0.6422985711813178,
+     0.9855072463768118,
+     0.9999999999999998
+    ]
+   }
+  },
+  "3": {
+   "geometry": {
+    "alphabet": 12,
+    "closed_under_inverse": 0,
+    "JS": [
+     1.0,
+     0.9999999999999998,
+     0.9999999999999996
+    ]
+   },
+   "rotation": {
+    "alphabet": 7,
+    "closed_under_inverse": 5,
+    "JS": [
+     0.6326639660240528,
+     0.9820466786355475,
+     0.9999999999999999
+    ]
+   }
+  },
+  "4": {
+   "geometry": {
+    "alphabet": 16,
+    "closed_under_inverse": 0,
+    "JS": [
+     1.0000000000000002,
+     1.0000000000000002,
+     1.0000000000000002
+    ]
+   },
+   "rotation": {
+    "alphabet": 7,
+    "closed_under_inverse": 5,
+    "JS": [
+     0.6317642457166209,
+     0.9820413730393273,
+     1.0
+    ]
+   }
+  },
+  "5": {
+   "geometry": {
+    "alphabet": 20,
+    "closed_under_inverse": 0,
+    "JS": [
+     1.0000000000000002,
+     1.0,
+     0.9999999999999994
+    ]
+   },
+   "rotation": {
+    "alphabet": 7,
+    "closed_under_inverse": 5,
+    "JS": [
+     0.6316205513731484,
+     0.9819897826651657,
+     1.0
+    ]
+   }
+  }
+ }
+}

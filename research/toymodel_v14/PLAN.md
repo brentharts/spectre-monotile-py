@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1, S2 and S3 done (see `README.md`); S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1, S2, S3 and S5 done (see `README.md`); S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -35,3 +35,14 @@ As v2 to v13: define then compute; every stage has a test that can fail; a Negat
 ## 4. Revision 1: S3
 
 `t14_echo.py`: the gauged octahedron has random-matrix level statistics (`<r>` = 0.546), linear Krylov growth for about 13 steps, and a sigmoid echo whose half-life falls as `eps^-1.4`; the 12-bit register is intermediate and shows revivals. No logarithmic critical time: at 4096 states there is no Lyapunov regime. H14.4 stands. Each model takes about 15 minutes on two cores.
+
+## 5. Revision 2: S5, the trace of the substitution
+
+Added after S3. The idea is that the substitution proof of aperiodicity is a computation with an order, and that the order can be drawn as a curve through the tiles (the trace of `spectre_tiles_blender.py` in the `spectre` repository, found through `SPECTRE_DIR`).
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S5 | forward and backward step words of the trace: closure of the alphabet under inverse, divergence of n-grams, nesting of levels, sense round each supertile, step lengths, writhe of the lifted curve | a difference between the two directions that survives dropping the hierarchy labels | the words agree once labels are dropped, or the difference is only that of one chosen order |
+
+Result: passes without labels; under a change of the order of the children the difference is reduced, not removed (see `README.md`). The order of visit and the lift are Definitions. Not a dynamical arrow: the tests that could make it one are listed in the README (collar lost on composing, order of gates in an echo, invertibility of the lifted knot).
+
