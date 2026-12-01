@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1 and S2 done (see `README.md`); S3 and S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1, S2 and S3 done (see `README.md`); S4 planned. Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -18,7 +18,7 @@ v13 ends with a register on any triangulated surface, a gauged joint model with 
 |---|---|---|---|
 | S1 (done) | **Orientation and flux** (`t14_orientation.py`). (a) Non-orientable surfaces through the double cover. (b) Modes on the rim of a cap at level 2 and their direction | (a) a count of invariant tilings; (b) a one-way rim current whose direction is the sign of the flux | (b) no modes in the gap, or no preferred direction |
 | S2 (done) | **Absoluteness of tilings** (`t14_friend.py`): the timelike inequality on the gauged K4 | `S` for an observer with pair moves and for one with tilings only | the gauge law forbids any operator conjugate to a bit (it does not) |
-| S3 | **Echo and Krylov growth.** Lanczos coefficients of a ring flip under the joint and gauged Hamiltonians on the 12-bit register and on the gauged octahedron; Loschmidt echo `|<psi| e^{iH't} e^{-iHt} |psi>|^2` for a perturbation of one coupling; compare the decay with the predicted sigmoid and extract a critical time | a decay law and a time scale as functions of the size of the perturbation; whether the register is chaotic at all (level statistics) | the register is integrable or too small for a Lyapunov regime (then report the echo only) |
+| S3 (done) | **Echo and Krylov growth.** Lanczos coefficients of a ring flip under the joint and gauged Hamiltonians on the 12-bit register and on the gauged octahedron; Loschmidt echo `|<psi| e^{iH't} e^{-iHt} |psi>|^2` for a perturbation of one coupling; compare the decay with the predicted sigmoid and extract a critical time | a decay law and a time scale as functions of the size of the perturbation; whether the register is chaotic at all (level statistics) | the register is integrable or too small for a Lyapunov regime (then report the echo only) |
 | S4 | **A flux that the surface chooses (Hypothesis).** The uniform flux needs an orientation of the faces; the hat fixes a hand, hence an orientation of the surface (S1a). Is there a rule that ties the sign of the flux to the hand of the hat, for instance through the four-bit term `chi4` at second order (v13: only even orders appear), or through the seam, where the rim current of S1b has a direction? | a `K`-odd quantity fixed by the tiling, or a proof that there is none at this level | the symmetry argument of the paper (`chi4` is `K`-even) already excludes it: then S4 is a **Negative** restated |
 
 ## 2. Hypotheses kept apart
@@ -31,3 +31,7 @@ v13 ends with a register on any triangulated surface, a gauged joint model with 
 ## 3. Rules
 
 As v2 to v13: define then compute; every stage has a test that can fail; a Negative is a deliverable; single-file modules with `--tests-only`; v13 modules are imported by path, nothing is copied; no commits unless asked.
+
+## 4. Revision 1: S3
+
+`t14_echo.py`: the gauged octahedron has random-matrix level statistics (`<r>` = 0.546), linear Krylov growth for about 13 steps, and a sigmoid echo whose half-life falls as `eps^-1.4`; the 12-bit register is intermediate and shows revivals. No logarithmic critical time: at 4096 states there is no Lyapunov regime. H14.4 stands. Each model takes about 15 minutes on two cores.

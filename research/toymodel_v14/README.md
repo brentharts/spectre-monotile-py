@@ -5,6 +5,7 @@ Plan: `PLAN.md`. Uses the modules of `../toymodel_v13` by path. Labels as in v13
 | script | stage | content | checks | result file |
 |---|---|---|---|---|
 | `t14_orientation.py` | S1 | tilings of a non-orientable surface through its double cover; rim modes of the level-2 model and their direction | 2 | `results_orientation.json` |
+| `t14_echo.py` | S3 | level statistics, Krylov growth and the Loschmidt echo on the 12-bit register and on the gauged octahedron | 3 | `results_echo.json` |
 | `t14_friend.py` | S2 | the timelike Wigner's-friend inequality on the gauged K4 register | 1 | `results_friend.json` |
 
 ## S1: orientation and a one-way flux (reference: Castagnino, Lara, Lombardi, quant-ph/0211162)
@@ -34,6 +35,26 @@ In the gauged model the Gauss law writes every bit into the fluxes of its links,
 
 So the absoluteness of the tiling holds for observers who see tilings, and fails by the standard margin for one who can apply a pair move. This is the algebra of one logical qubit `(Z_p, Y_pq)` inside the register and adds no dynamics; its use is to say which of the reference's assumptions the model is positioned to test (absoluteness, through who has access to pair moves), and that the Gauss law does not by itself make geometry classical.
 
+## S3: echo and Krylov growth (reference: Wolfson, arXiv:2511.03843)
+
+The reference attributes irreversibility to inaccessibility: the reversed state exists but cannot be selected after a critical time that grows only as the logarithm of the resolution, and it predicts a sigmoid echo. Two models with 4096 states each were tested exactly: **GEO**, the 12 bits of the icosahedral register (`Gamma = g = J = 1`), and **GAUGE**, the gauged octahedron in the flux basis (`Gamma = 1`, `g = 0.5`, `J = 1`, `K = 0.4`, `kappa = 0.3`).
+
+| | GEO (bits only) | GAUGE (gauged links) |
+|---|---|---|
+| levels in the fully symmetric sector | 82 | 144 |
+| spacing ratio `<r>` (Poisson 0.386, random-matrix 0.531) | 0.470 +- 0.032 | **0.546 +- 0.027** |
+| Lanczos `b_n` of a local operator, `n` = 1 to 12 | 2.0, 1.9, 2.3, 4.2, 4.4, 5.6, 6.0, 7.1, 7.4, 8.6, 8.6, 10.1 | 2.3, 2.9, 4.7, 8.0, 9.7, 10.7, 12.5, 13.4, 14.0, 14.4, 15.5, 16.5 |
+| initial slope of `b_n` | 0.71 (still rising at `n` = 20) | 1.21 (to `n` = 13, then flat near `||H||` = 17.2) |
+| echo half-life at `eps` = 0.1, 0.2, 0.5, 1 | not reached, 25.7, 7.5, 3.5 | 21.1, 7.5, 2.0, 0.85 |
+| half-life law `t_half ~ eps^-p` | `p` = 1.24 (3 points) | **`p` = 1.40** (4 points, rms 0.05 in the logarithm) |
+| half-life law `t_half ~ ln(1/eps)` | relative rms 0.45 | relative rms 1.67 |
+
+* **The gauged model is chaotic by the usual test, the bit register is in between (Numeric).** In the sector invariant under all 48 symmetries of the octahedron the spacing ratio is at the random-matrix value; for the 12 bits (120 symmetries, 82 levels) it lies between the two limits, and its echo has revivals (at `eps = 1` it falls below one half and returns to 0.8), so no decay law is quoted for it beyond the half-lives.
+* **Krylov growth.** The Lanczos coefficients of a link's flux grow about linearly, slope 1.21, until they saturate near the norm of the Hamiltonian after 13 steps: the operator space of 12 links is exhausted quickly. For a static Hamiltonian `b_n(-L) = b_n(L)` identically (checked), so the reference's equality of forward and backward growth holds here trivially and distinguishes nothing.
+* **The echo of the gauged model is fitted best by a broad sigmoid, and its time scale is a power of the error, not a logarithm.** Reversing with one pair-move coupling off by `eps`, the echo is better fitted by the reference's sigmoid than by a Gaussian or an exponential for `eps <= 0.5` (rms 0.003 to 0.018 against 0.03 to 0.08; the sigmoid has two parameters, the others one), and by a Gaussian at `eps = 1`. The fitted sigmoid is broad, not a threshold: its width exceeds its centre for `eps <= 0.2` (centre 8.6, width 26.6 at `eps = 0.1`) and is equal to it at `eps = 0.5`. The half-life falls as `eps^-1.40`, between the perturbative `eps^-1` and the golden-rule `eps^-2`; a logarithmic law is excluded on this range.
+
+**Reading.** The model shows the ordinary sensitivity of a small chaotic system to an imperfect reversal, with no threshold that is independent of the error. The logarithmic critical time of the reference belongs to a semiclassical regime with a Lyapunov exponent and a resolution scale; 4096 states have neither (the Krylov sequence ends after about 13 steps). So S3 gives **no operational arrow** on registers of this size: a **Negative** for the reference's mechanism here, not for the reference. What could change it is size (the registers of v13 on larger triangulations, where exact echoes are out of reach and a Krylov or tensor-network method would be needed).
+
 ## Not done
 
-S3 (echo and Krylov growth, after Wolfson, arXiv:2511.03843) and S4 (whether anything in the tiling fixes the sign of the flux). The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S4 (whether anything in the tiling fixes the sign of the flux), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
