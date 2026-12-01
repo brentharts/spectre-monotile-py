@@ -462,6 +462,10 @@ is an observation, not derived. Notes: [`OVERLAP.md`](https://github.com/brentha
 [`research/toymodel_v14/README.md`](research/toymodel_v14/README.md) (S9, S11, S14) and Appendix G of
 `quantgravbits_arealaw.tex`.
 
+The step from the cone-point bits to the Gauss-law links, read as a map of operators, is a non-invertible cellular
+automaton on a closed register and an invertible, non-local one when a bit is removed:
+[`NONINVERTIBLE_GAUGING.md`](NONINVERTIBLE_GAUGING.md) (`research/toymodel_v15`).
+
 ### Makefile
 
 ```
