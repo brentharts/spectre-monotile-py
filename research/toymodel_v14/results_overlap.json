@@ -1,0 +1,265 @@
+{
+ "edge": 1.0,
+ "steps": [
+  {
+   "k": 1,
+   "paired": 15,
+   "unpaired": 18,
+   "area_S": 38.7846,
+   "area_U": 25.1603,
+   "D_S": [
+    -15.631743,
+    -0.0
+   ],
+   "D_U": [
+    15.407723,
+    -10.334591
+   ],
+   "mean_d_S": [
+    -0.40304,
+    -0.0
+   ],
+   "mean_d_U": [
+    0.61238,
+    -0.41075
+   ],
+   "abs_D_U": 18.5527,
+   "angle_D_U": -33.85,
+   "patch_shift": [
+    8.1418,
+    -4.6827
+   ],
+   "angle_patch_shift": -29.91,
+   "mirror_pairs": true,
+   "boundary_identity_error": 3.552713678800501e-15,
+   "tiles_cut_old": 3,
+   "tiles_old_in_overlap": 9,
+   "tiles_cut_new": 13,
+   "tiles_new_in_overlap": 16,
+   "tiles_cut_U": [
+    5,
+    6,
+    8,
+    8
+   ],
+   "mean_abs_d": 2.3537
+  },
+  {
+   "k": 2,
+   "paired": 55,
+   "unpaired": 204,
+   "area_S": 90.8538,
+   "area_U": 309.4159,
+   "D_S": [
+    -18.790455,
+    0.0
+   ],
+   "D_U": [
+    26.626767,
+    -32.60135
+   ],
+   "mean_d_S": [
+    -0.20682,
+    0.0
+   ],
+   "mean_d_U": [
+    0.08605,
+    -0.10536
+   ],
+   "abs_D_U": 42.0931,
+   "angle_D_U": -50.76,
+   "patch_shift": [
+    10.4215,
+    -19.7463
+   ],
+   "angle_patch_shift": -62.18,
+   "mirror_pairs": true,
+   "boundary_identity_error": 3.126388037344441e-13,
+   "tiles_cut_old": 22,
+   "tiles_old_in_overlap": 59,
+   "tiles_cut_new": 52,
+   "tiles_new_in_overlap": 76,
+   "tiles_cut_U": [
+    18,
+    47,
+    41,
+    59
+   ],
+   "mean_abs_d": 2.4734,
+   "growth_abs_D_U": 2.269,
+   "growth_area_U": 12.298,
+   "growth_tiles_cut": 4.625
+  },
+  {
+   "k": 3,
+   "paired": 785,
+   "unpaired": 1533,
+   "area_S": 1177.3775,
+   "area_U": 2193.5983,
+   "D_S": [
+    -119.836642,
+    0.0
+   ],
+   "D_U": [
+    96.737737,
+    -65.420632
+   ],
+   "mean_d_S": [
+    -0.10178,
+    0.0
+   ],
+   "mean_d_U": [
+    0.0441,
+    -0.02982
+   ],
+   "abs_D_U": 116.7821,
+   "angle_D_U": -34.07,
+   "patch_shift": [
+    53.7699,
+    -37.4083
+   ],
+   "angle_patch_shift": -34.83,
+   "mirror_pairs": true,
+   "boundary_identity_error": 1.6910917111090384e-12,
+   "tiles_cut_old": 72,
+   "tiles_old_in_overlap": 447,
+   "tiles_cut_new": 216,
+   "tiles_new_in_overlap": 520,
+   "tiles_cut_U": [
+    80,
+    307,
+    132,
+    333
+   ],
+   "mean_abs_d": 2.5,
+   "growth_abs_D_U": 2.774,
+   "growth_area_U": 7.089,
+   "growth_tiles_cut": 3.892
+  },
+  {
+   "k": 4,
+   "paired": 4056,
+   "unpaired": 12771,
+   "area_S": 5845.0627,
+   "area_U": 18150.1215,
+   "D_S": [
+    -106.491027,
+    -0.0
+   ],
+   "D_U": [
+    174.800936,
+    -136.311589
+   ],
+   "mean_d_S": [
+    -0.01822,
+    -0.0
+   ],
+   "mean_d_U": [
+    0.00963,
+    -0.00751
+   ],
+   "abs_D_U": 221.6669,
+   "angle_D_U": -37.95,
+   "patch_shift": [
+    90.2783,
+    -155.9456
+   ],
+   "angle_patch_shift": -59.93,
+   "mirror_pairs": true,
+   "boundary_identity_error": 1.3955059330328368e-11,
+   "tiles_cut_old": 332,
+   "tiles_old_in_overlap": 3094,
+   "tiles_cut_new": 847,
+   "tiles_new_in_overlap": 3357,
+   "tiles_cut_U": [
+    266,
+    2350,
+    631,
+    2537
+   ],
+   "mean_abs_d": 2.5032,
+   "growth_abs_D_U": 1.898,
+   "growth_area_U": 8.274,
+   "growth_tiles_cut": 4.094
+  }
+ ],
+ "offsets_step2": [
+  {
+   "k": 2,
+   "angle": 0.0,
+   "dx": 0.0,
+   "dy": 0.0,
+   "axis": 90.0,
+   "glide": 0.0,
+   "D_S_along_axis": 0.0,
+   "D_S_across_axis": 18.790455,
+   "area_S": 90.8538
+  },
+  {
+   "k": 2,
+   "angle": 0.0,
+   "dx": 1.3,
+   "dy": 0.0,
+   "axis": 90.0,
+   "glide": 0.0,
+   "D_S_along_axis": -0.0,
+   "D_S_across_axis": 5.989321,
+   "area_S": 80.9925
+  },
+  {
+   "k": 2,
+   "angle": 30.0,
+   "dx": 0.0,
+   "dy": 0.0,
+   "axis": 105.0,
+   "glide": 0.0,
+   "D_S_along_axis": 0.0,
+   "D_S_across_axis": -16.970062,
+   "area_S": 90.6756
+  },
+  {
+   "k": 2,
+   "angle": 17.0,
+   "dx": 0.0,
+   "dy": 0.0,
+   "axis": 98.5,
+   "glide": 0.0,
+   "D_S_along_axis": -0.0,
+   "D_S_across_axis": -15.499533,
+   "area_S": 91.6351
+  },
+  {
+   "k": 2,
+   "angle": 0.0,
+   "dx": 0.0,
+   "dy": 0.2,
+   "axis": 90.0,
+   "glide": 0.2,
+   "D_S_along_axis": -0.237078,
+   "D_S_across_axis": 18.074615,
+   "area_S": 90.7171
+  },
+  {
+   "k": 2,
+   "angle": 0.0,
+   "dx": 0.0,
+   "dy": 1.3,
+   "axis": 90.0,
+   "glide": 1.3,
+   "D_S_along_axis": -5.008996,
+   "D_S_across_axis": 10.565388,
+   "area_S": 87.9841
+  },
+  {
+   "k": 2,
+   "angle": 17.0,
+   "dx": 0.8,
+   "dy": -0.4,
+   "axis": 98.5,
+   "glide": 0.513854,
+   "D_S_along_axis": -4.465136,
+   "D_S_across_axis": -10.747091,
+   "area_S": 84.5107
+  }
+ ]
+}

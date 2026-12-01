@@ -7,6 +7,7 @@ Plan: `PLAN.md`. Uses the modules of `../toymodel_v13` by path. Labels as in v13
 | `t14_orientation.py` | S1 | tilings of a non-orientable surface through its double cover; rim modes of the level-2 model and their direction | 2 | `results_orientation.json` |
 | `t14_echo.py` | S3 | level statistics, Krylov growth and the Loschmidt echo on the 12-bit register and on the gauged octahedron | 3 | `results_echo.json` |
 | `t14_friend.py` | S2 | the timelike Wigner's-friend inequality on the gauged K4 register | 1 | `results_friend.json` |
+| `t14_overlap.py` | S9 | displacement between the two hands on the overlap of consecutive levels (proposal: `OVERLAP_DIRECTIONS.md`) | 4 | `results_overlap.json` |
 
 ## S1: orientation and a one-way flux (reference: Castagnino, Lara, Lombardi, quant-ph/0211162)
 
@@ -119,6 +120,30 @@ The lifted trace is closed by a straight segment from its last point to its firs
 
 The record is directed (S5); composing a finite region forgets and substituting does not (S6); a circuit that follows the record is reversed exactly by following it backward (S7); the knot of the record is the same as its reverse (S8). So the arrow found is that of a record that grows and can be read only one way, with a matching loss when a finite region is coarse-grained. No dynamics here distinguishes the directions by anything stronger than a 7% drift in the tile's frame, which any hierarchical order gives.
 
+## S9: a vector on the overlap of two levels (`t14_overlap.py`, 4 checks, needs `shapely` and the `spectre` repository)
+
+Proposed in `OVERLAP_DIRECTIONS.md`. Level `k` of the patch is drawn on level `k + 1` with no offset (`OVERLAP.md` and `spectre_overlap.py` of the `spectre` repository). The two levels have opposite hands; a fragment is a piece of an old tile cut by a new one. The overlap splits into a paired part `S_k`, mirror-symmetric in `x = 0`, and an unpaired part `U_k`. For a fragment `F` of old tile `a` and new tile `b` let `d(F) = c(b) - c(a)` (centroids) and `D(X)` the sum of `area(F) d(F)` over the fragments of `X` (a **Definition**; tile edge 1).
+
+* **`D(S_k)` has no component along the axis (Exact per level).** The mirror sends a paired fragment with displacement `(dx, dy)` to one with `(dx, -dy)`; checked as an equality of multisets at steps 1 to 3 and as `D_y(S_k) = 0` at steps 1 to 4. Under the offsets of `spectre_overlap_offset.py` the along-axis part is zero when the glide is zero (shift across the axis, rotations by 30 and 17 degrees) and not otherwise (-0.24, -5.01, -4.47 for glides 0.2, 1.3, 0.51 at step 2).
+* **`D` is a boundary term, for any set of fragments (Exact per level).** The sum of `area(F) c(F)` is one integral whichever level it is grouped by, so `D = sum_b area(b n X)(c(b) - c(b n X)) - sum_a area(a n X)(c(a) - c(a n X))`, and a tile lying wholly inside `X` contributes nothing (identity checked to 1e-11). At step 4, 332 of 3094 old tiles and 847 of 3357 new tiles in the overlap are cut by its edge. This was not in the proposal and it decides the reading.
+* **`D(U_k)` is not zero, and per unit area it falls (Counted).**
+
+| step | `D(S_k)` | `D(U_k)` | `abs D(S_k)` / area | `abs D(U_k)` / area | direction of `D(U_k)` | direction from centroid of `P_k` to centroid of `P_(k+1)` |
+|---|---|---|---|---|---|---|
+| 1 | (-15.6, 0) | (15.4, -10.3) | 0.403 | 0.737 | -33.9 | -29.9 |
+| 2 | (-18.8, 0) | (26.6, -32.6) | 0.207 | 0.136 | -50.8 | -62.2 |
+| 3 | (-119.8, 0) | (96.7, -65.4) | 0.102 | 0.053 | -34.1 | -34.8 |
+| 4 | (-106.5, 0) | (174.8, -136.3) | 0.018 | 0.012 | -38.0 | -59.9 |
+
+  `abs D(U_k)` grows by 2.27, 2.77, 1.90 per step, against 12.3, 7.1, 8.3 for the area of `U_k` and 4.6, 3.9, 4.1 for the number of cut tiles: slower than the edge of the overlap, as a sum of vectors with cancelling directions would.
+* **Its direction is that of the growth of the patch (Counted).** Between -34 and -51 degrees at the four steps; the direction from the centroid of the older level to that of the newer one is between -30 and -62, within 4, 11, 1, 22 degrees of it.
+
+![overlap](fig_overlap.png)
+
+*S9. (a) Displacements of the 140 largest fragments at step 2 (old tile to new tile). (b) `abs D` per unit area. (c) Direction of `D(U_k)` and of the shift of the patch.*
+
+**Reading.** The stage passes as it was written (zero along the axis on the paired part, non-zero with a roughly stable direction on the unpaired part), and the expected weakness holds in full: `D` is carried by the tiles on the edge of the overlap, it vanishes per unit area, and it points to where the newer level is. It restates which level is larger. A **Negative** for H14.5 as an intensive, local quantity. What survives is the exact statement about the mirror: the along-axis part of `D(S)` is a clean detector of the glide, which is the one parameter of the placement that matters (`OVERLAP.md` §4).
+
 ## Not done
 
-S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.
+S10 to S15 of `OVERLAP_DIRECTIONS.md`, S4 beyond the route tried in S7 (a flux fixed by the tiling and not by an order), the alternating knot at level 4, a circuit of the gauged pair moves on a register that carries a trace (the sphere registers of v13 have no substitution), and larger registers for S3. The references were read from their arXiv abstract pages and from machine summaries of the HTML of two of them, not in full; the statements about them in `PLAN.md` should be checked against the papers before they are quoted.

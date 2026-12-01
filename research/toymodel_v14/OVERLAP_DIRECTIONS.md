@@ -1,6 +1,6 @@
 # toymodel_v14: the overlap of consecutive levels, and where it could go (proposal, revision 0)
 
-Status: **proposal only**. Nothing in this file has been computed in this repository. The facts it starts from are computed in
+Status: **proposal**. S9 has been run (`t14_overlap.py`, `README.md` §S9): passes as written, a **Negative** as an arrow. S10 to S15 have not been computed. The facts it starts from are computed in
 the `spectre` repository and are quoted with their labels there; everything under "Proposed stages" is a **Hypothesis** with a
 test that can fail. Labels as in `PLAN.md`: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**; **Counted** and
 **Derived** are the labels of the `spectre` repository. Nothing here is a derivation of gravity or of an arrow of time.
@@ -85,6 +85,8 @@ Kept apart from the stages because no test is proposed yet.
 
 * H14.5. The unpaired part carries a direction that the paired part cannot (S9). Expected weakness: it may only restate
   which level is larger.
+  **Result:** it does only that. `D` is a boundary term of the overlap, vanishes per unit area and points to where the
+  patch grows (`README.md` §S9).
 * H14.6. Two levels together have a link invariant that separates relative directions (S10). Reversing both components is
   time reversal and leaves every link invariant unchanged, so at best this separates the direction of one level relative
   to the other.

@@ -1,6 +1,6 @@
 # toymodel_v14: time asymmetry on the register (plan, revision 0)
 
-Status: S1 to S3 and S5 to S8 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
+Status: S1 to S3 and S5 to S9 done (see `README.md`); S4 answered in the negative by one route (S7). Labels as in v13: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
 ## 0. Why v14
 
@@ -56,3 +56,12 @@ Result: passes without labels; under a change of the order of the children the d
 
 Results: S6 passes (small in bits). S7: the backward circuit is exactly the inverse (the planned comparison of echoes is empty); the drift separates the directions for hierarchical orders, not specially for the trace; no flux. S8 fails both ways: unknot with the Blender rule, an invertible sum of small knots with the alternating lift. Figures: `t14_figures.py` writes `fig_trace.png`, `fig_collar.png`, `fig_gates.png`, `fig_knot.png` from the results files.
 
+## 7. Revision 4: the overlap of consecutive levels (S9 onwards)
+
+Proposal and stages S9 to S15: `OVERLAP_DIRECTIONS.md`. It starts from `OVERLAP.md`, `spectre_overlap.py` and `spectre_overlap_offset.py` of the `spectre` repository (found through `SPECTRE_DIR`).
+
+| stage | measure | pass | fail |
+|---|---|---|---|
+| S9 `t14_overlap.py` | `D = sum of area * (c(new tile) - c(old tile))` over the paired and the unpaired fragments, steps 1 to 4, and under offsets | zero along the axis on the paired part, non-zero with a stable direction on the unpaired part | no stable direction, or only a restatement of which level is larger |
+
+Result: passes as written and fails as an arrow. `D` is exactly a boundary term of the overlap, falls per unit area (0.74, 0.14, 0.05, 0.01 on the unpaired part), and points to where the patch grows. H14.5 is a **Negative** as a local quantity. Kept: the along-axis part of `D` on the paired part vanishes exactly when the glide of the placement does.
