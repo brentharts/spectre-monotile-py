@@ -148,7 +148,20 @@ The pair move is the Ising coupling; the cost `g` of a pair-bearing cone point i
 
 *Figure 4. (a) Weight of the ground state on the flat sector, octahedron, matter terms on. (b) Curvature of the Ising ground energy on three registers; dashed: the default coupling. (c) The hopping hole on the octahedron.*
 
-**Still not shown.** A time evolution with a direction: the hopping hole is unitary. The Ising model on registers larger than 12 bits. The hole together with the unpaired Majorana mode of the level-2 model (`toymodel_v13` S5). **Not claimed:** that the index theory of the reference applies; that any of this selects a direction of time.
+## 6b. Larger registers, the hole with the unpaired mode, and a direction
+
+(`research/toymodel_v15/t15_more.py`, 4 checks; Figure 5.)
+
+* **Larger registers (Numeric).** On nine triangulated spheres of 4 to 20 bits the Ising crossover of section 6 moves from `g = 2.1 Gamma` to `g = 7.2 Gamma`, one curve for the tetrahedral, octahedral and icosahedral families, not converged at 20 bits. The default `g = 0.5 Gamma` is further on the pair-move side the larger the register.
+* **The hole with the unpaired Majorana mode (Exact; tetrahedron, octahedron, icosahedron).** In the level-2 model `H = -(i/4) sum A_pq g_p g_q`, with `A^2 = -z`, cut off the mode at the hole. In the fermion parity of the closed ground state the hole is free: the ground state is the closed one for every position, the hop is `t`. In the other parity the hole carries the unpaired mode, which sits on its neighbours; the hop is `-+ i t A / sqrt z`, the phase round every face is `pi/2`, the band is two flat levels `+-t`, and a hole started at a vertex is found there with probability `cos^2(t tau)`, at each neighbour with `sin^2(t tau) / z`, and never further. The mode cages the hole.
+  On four registers with vertices of two degrees (8 to 16 bits), where `A^2` is not a multiple of the identity, the cage is not exact: the hole with the mode still feels a flux near `pi/2` per face and has a band 2.4 to 3.7 times narrower than the free one, but it escapes its neighbours (probability 0.84 to 0.90 on three of the four). The exact cage belongs to the tetrahedron, octahedron and icosahedron.
+* **A hand, not an arrow (Exact).** In the caged sector the current round the neighbours of the start has one sign at all times and the opposite sign for the opposite flux, while the probabilities are the same for both. The hand is the sign of `Phi`; time reversal together with the mirror is a symmetry.
+
+![larger registers and the caged hole](research/toymodel_v15/fig_more.png)
+
+*Figure 5. (a) `g / Gamma` at the Ising crossover against the size of the register. (b) Icosahedron: the hole at its start and beyond the neighbours of its start, with and without the mode. (c) The current round the neighbours of the start, for the two signs of the flux.*
+
+**Where the search for a direction stands.** The dynamics found so far are of three kinds: unitary with a real Hamiltonian, reversible; unitary with a flux, handed, reversible together with the mirror; and irreversible because a measurement or a discarded region is put in. The gauging map of this note is a fourth thing, a map that forgets without randomness, and it is not an evolution (section 6). A process that would use it as a step in time is the closing of a hole: in the spin description that erases the single flips, in the flux description it erases nothing (section 6a). Which description is the model is a choice, not a computation. **Not claimed:** that the index theory of the reference applies; that any of this selects a direction of time.
 
 ## 7. References
 
@@ -169,5 +182,6 @@ python3 research/toymodel_v15/t15_gauging.py      # 5 checks, then the tables ab
 python3 research/toymodel_v15/t15_sequential.py   # 3 checks, the circuit and the roots of the trace (needs SPECTRE_DIR)
 python3 research/toymodel_v15/t15_limits.py       # 4 checks; the Ising duality, ranges, all 40320 orders; about 2 min
 python3 research/toymodel_v15/t15_open.py         # 4 checks; flat weight, Ising crossover, hopping hole, refinement; about 5 min
+python3 research/toymodel_v15/t15_more.py         # 4 checks; registers to 20 bits (about 7 min), the hole with the Majorana mode
 python3 research/toymodel_v15/t15_figures.py      # the three figures (needs SPECTRE_DIR for figures 2 and 3)
 ```
