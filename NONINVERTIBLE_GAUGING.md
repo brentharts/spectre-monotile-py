@@ -152,7 +152,7 @@ The pair move is the Ising coupling; the cost `g` of a pair-bearing cone point i
 
 (`research/toymodel_v15/t15_more.py`, 4 checks; Figure 5.)
 
-* **Larger registers (Numeric).** On nine triangulated spheres of 4 to 20 bits the Ising crossover of section 6 moves from `g = 2.1 Gamma` to `g = 7.2 Gamma`, one curve for the tetrahedral, octahedral and icosahedral families, not converged at 20 bits. The default `g = 0.5 Gamma` is further on the pair-move side the larger the register.
+* **Larger registers (Numeric).** On nine triangulated spheres of 4 to 20 bits the Ising crossover of section 6 moves from `g = 2.1 Gamma` to `g = 7.2 Gamma`, one curve for the tetrahedral, octahedral and icosahedral families, not converged at 20 bits. The default `g = 0.5 Gamma` is further on the pair-move side the larger the register. By Monte Carlo (`t15_qmc.py`, checked against exact diagonalisation at 12 and 20 bits to 0.02 in the Binder ratio) the Binder curves of icosahedral registers of 12, 42, 92 and 162 bits cross at `h` = 4.77, 4.83, 4.88: the transition of large registers is near `g = 9.7 Gamma`, about twenty times the default.
 * **The hole with the unpaired Majorana mode (Exact; tetrahedron, octahedron, icosahedron).** In the level-2 model `H = -(i/4) sum A_pq g_p g_q`, with `A^2 = -z`, cut off the mode at the hole. In the fermion parity of the closed ground state the hole is free: the ground state is the closed one for every position, the hop is `t`. In the other parity the hole carries the unpaired mode, which sits on its neighbours; the hop is `-+ i t A / sqrt z`, the phase round every face is `pi/2`, the band is two flat levels `+-t`, and a hole started at a vertex is found there with probability `cos^2(t tau)`, at each neighbour with `sin^2(t tau) / z`, and never further. The mode cages the hole.
   On four registers with vertices of two degrees (8 to 16 bits), where `A^2` is not a multiple of the identity, the cage is not exact: the hole with the mode still feels a flux near `pi/2` per face and has a band 2.4 to 3.7 times narrower than the free one, but it escapes its neighbours (probability 0.84 to 0.90 on three of the four). The exact cage belongs to the tetrahedron, octahedron and icosahedron.
 * **A hand, not an arrow (Exact).** In the caged sector the current round the neighbours of the start has one sign at all times and the opposite sign for the opposite flux, while the probabilities are the same for both. The hand is the sign of `Phi`; time reversal together with the mirror is a symmetry.
@@ -160,6 +160,12 @@ The pair move is the Ising coupling; the cost `g` of a pair-bearing cone point i
 ![larger registers and the caged hole](research/toymodel_v15/fig_more.png)
 
 *Figure 5. (a) `g / Gamma` at the Ising crossover against the size of the register. (b) Icosahedron: the hole at its start and beyond the neighbours of its start, with and without the mode. (c) The current round the neighbours of the start, for the two signs of the flux.*
+
+**Four further stages (`research/toymodel_v15/t15_s6_s9.py`, 5 checks).** Two layers of consecutive levels: which is the older is a gauge choice, and no flux depends on it (Exact; a Negative). A phase on single pair moves can be rotated away; a phase that depends on a third bit, together with a field on the hand `chi4`, gives a circulation `-0.04 mu lambda` on the icosahedron, zero unless both are present (Numeric): the hand selects a sign at second order. On K4 the pair moves dressed by fluxes carry the algebra of the Majorana bilinears on the 8 states fixed by four commuting constraints, each a plaquette flip times fluxes (Exact): links and level-2 modes are one state space. Two holes at level 2 gain 0.45 at distance 1, falling by 4.4 per two links, and their modes split by twice that (Exact).
+
+**The four items left over (`research/toymodel_v15/t15_left.py`, 7 checks).** Rules of the Life kind on the tile graph forget a finite share of the bits in one step (2.3 of 18 when all tiles are updated at once, 4.0 tile after tile along the trace, 4.5 in a random order; mean of 224 rules, Exact), and along the trace 0.02 bits less than against it (55 of 68 windows); at scale they give the classes of the triangular lattice for 220 of the 224 rules. The threshold of the competing measurements is 0.68 on the tile patches and on a triangular torus, 0.64 to 0.66 on a square one (Numeric; a Negative for the tiling). The dressed pair moves carry the algebra of the Majorana bilinears on every triangulated sphere tried, 4 to 162 bits, with `F - 1` independent and consistent face constraints, each a plaquette flip times fluxes (Exact); this is the edge-operator part of the encodings of [8] and [9], and `n/2 - 1` qubits stay idle. Two holes on one link are made from the closed level-2 ground state by one parity measurement (probability 0.7, fidelity 0.995 with the ground state of the register with the two holes) or by turning off the other links at the two bits, without closing the gap; a single hole closes it (Exact).
+
+![left over](research/toymodel_v15/fig_left.png)
 
 **Where the search for a direction stands.** The dynamics found so far are of three kinds: unitary with a real Hamiltonian, reversible; unitary with a flux, handed, reversible together with the mirror; and irreversible because a measurement or a discarded region is put in. The gauging map of this note is a fourth thing, a map that forgets without randomness, and it is not an evolution (section 6). A process that would use it as a step in time is the closing of a hole: in the spin description that erases the single flips, in the flux description it erases nothing (section 6a). Which description is the model is a choice, not a computation. **Not claimed:** that the index theory of the reference applies; that any of this selects a direction of time.
 
@@ -171,9 +177,11 @@ Read from the arXiv abstract pages; [1] also through a machine summary of about 
 2. H. A. Kramers and G. H. Wannier, *Statistics of the two-dimensional ferromagnet*, Phys. Rev. 60, 252 (1941).
 3. F. J. Wegner, *Duality in generalized Ising models and phase transitions without local order parameters*, J. Math. Phys. 12, 2259 (1971).
 4. W. Holdhusen, B. M. McAmis and A. Rahmani, *Classical Cellular Automaton for Measurement-Only Entanglement Transitions*, [arXiv:2609.28743](https://arxiv.org/abs/2609.28743) (2026). `holdhusen2026`. Used in v15 S1.
-5. D. A. Bailey and K. A. Lindsey, *A Game of Life on Penrose tilings*, [arXiv:1708.09301](https://arxiv.org/abs/1708.09301) (2017). `bailey2017`. For v15 S3, not done.
+5. D. A. Bailey and K. A. Lindsey, *A Game of Life on Penrose tilings*, [arXiv:1708.09301](https://arxiv.org/abs/1708.09301) (2017). `bailey2017`. Rules of this kind on the Spectre tile graph: v15 L1.
 6. E. Grandjean and T. Grente, *Descriptive complexity for minimal time of cellular automata*, [arXiv:1902.05720](https://arxiv.org/abs/1902.05720) (2019). `grandjean2019`. Background for v15 S10.
 7. T. Grente, *Conjunctive grammars, cellular automata and logic*, [slides](https://cana.lis-lab.fr/slides/20211207-Grente.pdf), 7 December 2021. `grente2021`.
+8. S. B. Bravyi and A. Yu. Kitaev, *Fermionic quantum computation*, Ann. Phys. 298, 210 (2002), [arXiv:quant-ph/0003137](https://arxiv.org/abs/quant-ph/0003137). `bravyi2002`. Bibliographic data checked by search; the comparison with v15 L3 is from memory of the construction.
+9. Y.-A. Chen, A. Kapustin and D. Radicevic, *Exact bosonization in two spatial dimensions and a new class of lattice gauge theories*, Ann. Phys. 393, 234 (2018), [arXiv:1711.00515](https://arxiv.org/abs/1711.00515). `chen2018`. Abstract read; volume and page from memory.
 
 ## 8. Reproduce
 
@@ -183,5 +191,8 @@ python3 research/toymodel_v15/t15_sequential.py   # 3 checks, the circuit and th
 python3 research/toymodel_v15/t15_limits.py       # 4 checks; the Ising duality, ranges, all 40320 orders; about 2 min
 python3 research/toymodel_v15/t15_open.py         # 4 checks; flat weight, Ising crossover, hopping hole, refinement; about 5 min
 python3 research/toymodel_v15/t15_more.py         # 4 checks; registers to 20 bits (about 7 min), the hole with the Majorana mode
+python3 research/toymodel_v15/t15_qmc.py          # 3 checks; Monte Carlo for registers of 42 to 162 bits; about 6 min
+python3 research/toymodel_v15/t15_s6_s9.py       # 5 checks; two layers, a drive, links and Majoranas, two holes; about 3 min
+python3 research/toymodel_v15/t15_left.py        # 7 checks; Life-like rules, threshold on lattices, links beyond K4, creating two holes; about 15 min
 python3 research/toymodel_v15/t15_figures.py      # the three figures (needs SPECTRE_DIR for figures 2 and 3)
 ```
