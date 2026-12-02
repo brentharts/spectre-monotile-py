@@ -166,6 +166,104 @@ the transverse-field Ising model on the register graph. The pair move is the Isi
 
 **Where the search for a direction stands.** Every dynamics in v14 and v15 is one of three kinds: unitary with a real Hamiltonian (S3, S7 of v14; the hopping hole) and reversible; unitary with a flux, handed and reversible with the mirror (v14 S1; this stage); or irreversible because a measurement or a discarded region is put in (v15 S1, v14 S6). The non-invertible gauging (S2) is a fourth kind, a map that forgets without randomness, but it is not an evolution (S2c). What has not been tried is a process that uses that map as a step in time: closing a hole. In the flux description closing a hole forgets nothing (S2d); in the spin description it erases the single flips. Whether a physical process is described by the second is the open question, and it is a question about which description is the model, not a computation.
 
+## S2f: the Ising model of the register beyond 20 bits (`t15_qmc.py`, 3 checks)
+
+Monte Carlo for `-sum Z Z - h sum X` on triangulated spheres: the Suzuki-Trotter mapping to a classical Ising model on (register) x (imaginary time), Swendsen-Wang updates, time step 0.05, inverse temperature 8 (**Definitions**). Measured: the Binder ratio `U = 1 - <m^4> / (3 <m^2>^2)` of the magnetisation of a time slice, for `h` from 3 to 6.
+
+* **Check against exact diagonalisation (Numeric).** At 12 and 20 bits `U` from the Monte Carlo differs from the exact ground-state value by at most 0.015 and 0.022 over the whole range (statistical error 0.005); the Monte Carlo is slightly high, the cost of the time step and the temperature.
+* **The curves cross near `h = 4.8` (Numeric).** Icosahedral registers of 12 (exact), 42, 92 and 162 bits: the curves of consecutive sizes cross at `h` = 4.77, 4.83, 4.88, that is `g` = 9.5 to 9.8 `Gamma`. With the systematic difference above and a grid step of 0.2 these are good to about 0.1. The crossing drifts upward slowly with the size.
+
+  So the Ising transition of large icosahedral registers is near `g = 9.7 Gamma`, about twenty times the default `g = 0.5 Gamma`, and close to the value remembered for the flat triangular lattice (`h` near 4.8, still to be checked against a source). The curvature peak of S2e (7.2 `Gamma` at 20 bits) is a different estimator and approaches from below.
+
+## S3: a local classical rule on the tile graph (`t15_rules.py`, 4 checks with S5)
+
+One bit per tile, neighbours = tiles sharing an edge (4 to 7 of them). Two linear rules: `P`, the new bit is the sum of the neighbours' bits mod 2; `Q`, the same plus the tile's own bit. For these, irreversibility is exact: one step loses as many bits as the nullity over F_2 of the adjacency matrix (plus the identity for `Q`), and what survives `t` steps is the rank of its `t`-th power. Checked by exhaustion on the 9 tiles of level 1.
+
+| level | tiles | `P`: bits lost in one step / in the end (steps) | `Q`: the same | same degrees, edges rewired (min, median, max of bits lost in one step) |
+|---|---|---|---|---|
+| 2 | 71 | 1 / 1 (1) | 2 / 2 (1) | `P`: 1, 1, 5; `Q`: 0, 1, 3 |
+| 3 | 559 | 1 / 1 (1) | 1 / 2 (2) | `P`: 1, 1, 1; `Q`: 0, 1, 2 |
+| 4 | 4401 | 1 / 7 (7) | 1 / 4 (4) | `P`: 1, 1, 3; `Q`: 0, 0.5, 1 |
+
+  **A Negative (Exact).** The linear rules are almost reversible: of 4401 bits, one is lost in a step and at most seven ever. The loss is not a rate per tile, and graphs with the same degrees and random edges lose the same. By the stop condition of `PLAN.md`, the tiling adds nothing to a local linear rule. Rules of the Life kind (Bailey and Lindsey) are not linear and were not tried; nothing here says they would differ from a random graph of the same degrees.
+
+## S5: competing measurements (`t15_rules.py`)
+
+Two Majorana modes on every tile. Each step measures the parity of the two modes of one tile (probability `q`) or of one mode of each of two neighbouring tiles (probability `1 - q`), all at random. The state stays a pairing (S1); the entanglement of a disc is half a bit per pair cut. 60 sweeps to settle, 12 samples; levels 4 and 5 (4401 and 34649 tiles). (**Numeric.**)
+
+| `q` | bits per edge cut, discs of radius 100, 220, 470, 700, 1000, 1400 (level 5) | mean distance between paired modes |
+|---|---|---|
+| 0 | 0.37, 0.47, 0.56, 0.61, 0.66, 0.68 | 120 |
+| 0.4 | 0.31, 0.35, 0.41, 0.44, 0.47, 0.50 | 81 |
+| 0.6 | 0.19, 0.20, 0.22, 0.23, 0.25, 0.26 | 41 |
+| 0.64 | 0.12, 0.17, 0.19, 0.19, 0.20, 0.20 | 31 |
+| 0.68 | 0.13, 0.13, 0.13, 0.14, 0.13, 0.13 | 20 |
+| 0.8 | 0.06, 0.05, 0.05, 0.06, 0.06, 0.05 | 8.7 |
+
+* **Two regimes.** For `q` of 0.68 and above the entanglement of a disc is proportional to its boundary: a boundary law, with 0.13, 0.11, 0.05, 0.02 bits per edge cut at `q` = 0.68, 0.7, 0.8, 0.9. For `q` of 0.6 and below the entanglement per edge cut grows with the radius, roughly as its logarithm (0.37 to 0.68 over a factor 14 of radius at `q = 0`): more than a boundary law, less than a volume law. The change is between 0.64 and 0.68.
+* Both regimes are below one bit per edge cut at these sizes; at `q = 0` the growth has not stopped at the largest disc.
+* Limits: one patch, discs about one centre, the largest disc within a factor 2 of the patch; 60 sweeps may not be enough at small `q` (the mean pair length is larger at level 5 than at level 4). The same model on a periodic lattice is in the literature on measurement-only Majorana dynamics (Nahum and Skinner, from memory, to be checked); no comparison of the threshold was made, so nothing is claimed about what the tiling adds.
+
+![rules](fig_rules.png)
+
+*S5 and S2f. (a) Entanglement per edge cut against the radius of the disc, level 5, for several `q`. (b) Mean distance between paired modes against `q`. (c) Binder ratio of the register's Ising model for four sizes; dotted: the crossings.*
+
+## S6 to S9 (`t15_s6_s9.py`, 5 checks; S6 needs `spectre_overlap.py` from the `spectre` repository)
+
+### S6: two layers, a Negative (Exact)
+
+One Majorana mode per tile of two consecutive levels (9 and 71 tiles; 71 and 559), coupled between the layers by the area of the overlap of the two tiles (v14 S9), the bond pointing from the older level to the newer; within a layer by shared edges, with a sign rule (the order of the trace, or random signs).
+
+* **"Which layer is the older" is a choice of gauge.** Reversing every bond between the layers is the same as changing the sign of every mode of one layer. The spectrum and the flux through every triangle that has tiles of both layers (45 and 479 of them) are unchanged, for both sign rules. Any closed path crosses between the layers an even number of times, so the direction of those bonds drops out of every flux.
+* The coupling between the layers alone is real after a change of phase of one layer: it has no part that is odd under complex conjugation.
+* The ten lowest modes are not on the unpaired frontier: 0.10 and 0.17 of their weight on 0.18 and 0.17 of the tiles.
+
+  So no quantity odd under conjugation is fixed by which level came first. By the stop condition of `PLAN.md` this is the second **Negative** for a flux fixed by the tiling (the first was v14 S7).
+
+### S7: a drive that is odd under time reversal (Exact symmetries; Numeric response)
+
+On the Ising form of the gauged model (S2c) on the icosahedron, `H0 = -sum Z Z - (g/2) sum X`, in the sector of even charge. The hand is the paper's `chi4` (120 paths from a vertex to its antipode; a bit is `X` here): odd under the mirror, real. The circulation `J` is the sum over the faces of the triple product of the three spins: odd under the mirror and under conjugation.
+
+* **A phase on single links is not a drive.** `D = sum_<pq> (Y_p Z_q + Z_p Y_q)` is gauge-invariant, even under the mirror and imaginary: a pair move whose phase depends on the bits at its two ends. But `H0 + lambda D` is `H0` with other couplings after a rotation of every spin about `X` (spectra equal to 1e-8), and `J` and `chi4` do not change under that rotation. The circulation is zero to 1e-7 for every field tried. A complex pair-move amplitude of this kind can be transformed away.
+* **A phase that depends on a third bit is.** `D2 = sum over faces and corners X_a (Y_b Z_c + Z_b Y_c)`: the phase of the pair move on `bc` depends also on the bit at the third corner of the face. Then, with a field `mu` on the hand:
+
+| | `mu = 0`, `lambda = 0.1` | `mu = 0.05`, `lambda = 0` | `mu = 0.05`, `lambda = 0.1` | `mu = -0.05`, `lambda = 0.1` | `mu = 0.05`, `lambda = -0.1` |
+|---|---|---|---|---|---|
+| circulation, `g = 2` | 0 | 0 | -1.84e-4 | +1.84e-4 | +1.84e-4 |
+| circulation, `g = 8` | 0 | 0 | -1.94e-4 | +1.94e-4 | +1.94e-4 |
+
+  The circulation is `-0.037 mu lambda` (`g = 2`) and `-0.039 mu lambda` (`g = 8`): zero unless both are present, odd in each. `chi4` itself does not respond to the drive alone (0 to 1e-7), as the symmetry argument of the paper says.
+
+  So the hand does select the sign of a circulation, at second order: a hand and a drive that is odd under time and even under the mirror together give a quantity odd under both, as the symmetries allow. The coefficient is small. This is still not an arrow: the drive is put in, and reversing it reverses the circulation.
+
+### S8: one state space for links and Majoranas (Exact, K4)
+
+On the six link fluxes of K4, let `S_pq` be the pair move on `pq` times the fluxes of the links that share a vertex with `pq` and come before it in a fixed order (**Definition**; any order works).
+
+* The `S_pq` are Hermitian, square to one, and anticommute exactly when their links share a vertex: the algebra of the bilinears `i g_p g_q`.
+* For the Majoranas the product round a face is a number. Here it is an operator, `i` times the plaquette flip times one or three fluxes; the four of them are Hermitian after the factor `-i`, commute with each other and with every `S_pq`. Setting them to the Majorana value leaves 8 of the 64 states.
+* On those 8 states the `S_pq` have the same traces of all 64 products as the bilinears of four Majoranas, and `-(1/2) sum A_pq S_pq` has the levels `-sqrt 3, 0, sqrt 3` of the level-2 model with the same proportions.
+
+  So the level-2 model lives on the links: a Majorana bilinear is a pair move dressed by fluxes, and the constraint that makes this exact ties each plaquette flip to fluxes (a flux attachment). The Gauss law is untouched, since everything is written in fluxes. Not done: the same on the octahedron and icosahedron, where the order of the links has to be chosen with the faces in mind; the relation of the constraint to `K_plaq`.
+
+### S9: two holes (Exact for the Majoranas; exact diagonalisation for the gauged model)
+
+* **Level-2 Majoranas, icosahedral registers of 12, 42, 92, 162 bits.** One hole costs 1.07 to 1.19 (`sqrt(5)/2` = 1.118 on the icosahedron). Two holes gain energy by being close, and their two unpaired modes split by twice that:
+
+| distance between the holes | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| energy gained (162 bits) | 0.452 | 0.062 | 0.049 | 0.013 | 0.011 | 0.0031 | 0.0026 | 0.0004 |
+| splitting of the two modes | 0.853 | 0.143 | 0.100 | 0.026 | 0.023 | 0.0063 | 0.0052 | 0.0009 |
+
+  The fall is by about 4.4 for every two links, a length of 1.4 links, the scale of the gap of v13. A pair of neighbouring holes costs 1.8 instead of 2.2. On the 12-bit icosahedron two holes at distance 2 or 3 gain nothing and keep two exact zero modes.
+* **Gauged model, octahedron.** One hole lowers the energy (by 0.08, 1.26, 0.08 for three sets of couplings: the charge there is not paid for). Two holes: energy relative to two single holes -0.007 (neighbours) and +0.066 (opposite) at v13's couplings; -0.21 and -0.18 at `g = 4`; -0.24 and -0.17 at `Gamma = 0.2`, `g = 2`. They attract where `g` dominates.
+
+  So holes come more cheaply in pairs, and at level 2 a pair is bound by its two modes over about one link. Creation of holes two at a time is what the level-2 model favours; a move of the geometry that does it was not constructed.
+
+![s6 to s9](fig_s6_s9.png)
+
+*(a) S7: circulation against the field on the hand, at drive 0.1, for the drive on faces and on links. (b) S9: energy gained by two holes and splitting of their modes against their distance, 162 bits.*
+
 ## S10: how hard is the trace to compute (`t15_address.py`, 3 checks)
 
 Each tile has an address: the child chosen at each level, from the top, and a last digit for the two tiles of the Mystic. The forward word gives at each tile the pose of the next tile seen from it; the backward word the pose of the previous one (v14 S5). The measure is the number of Myhill-Nerode classes per digit, for the function from address to step: the states an automaton needs at that digit. Addresses that are no tile, and the end of the curve, get outputs of their own (**Definitions**).
@@ -180,6 +278,67 @@ Each tile has an address: the child chosen at each level, from the top, and a la
 
 **Reading.** A **Negative** for H15.3. The trace is as easy to compute backward as forward: a finite automaton for the rotations and the same counter for the lengths. The small difference that exists goes the other way for the construction's own order and has no fixed sign over other orders. "The substitution needs something that computes" is true and symmetric: the same machine reads the record in either direction.
 
+## L1 to L4: the four stages left over (`t15_left.py`, 7 checks; about 15 min)
+
+`python3 t15_left.py [--tests-only] [--only L1,L1w,L2,L3,L4]` writes `results_left.json`.
+
+### L1: rules of the Life kind on the tile graph (Exact on windows; Numeric at scale)
+
+One bit per tile; the new bit depends on the old bit and on the number of live neighbours. The family: born on a non-empty subset of {1, 2, 3}, survives on a subset of {0, ..., 4}; 224 rules, Life's own B3/S23 among them.
+
+* **What one step forgets (Exact, by listing all states).** On the first 18 tiles of the level-2 trace, mean over the 224 rules of 18 minus log2 of the number of images: 2.32 bits when all tiles are updated at once; 4.04 when they are updated one after the other along the trace; 4.09 against the trace; 4.54 in a random order (12 orders). For B3/S23: 3.33, 6.50, 6.19, and 5.97 to 6.98.
+* **Along the trace loses a little less than against it (Exact per window; Counted).** On the 68 connected windows of 16 consecutive tiles of the level-3 trace (every third start), the mean over the rules of "along minus against" is negative in 55 windows and positive in 13; mean -0.021 bits, standard error 0.003. The windows repeat: there are 16 distinct values, 11 of them negative, and the commonest window (26 of 68) gives -0.038. Rule by rule, along loses less in 8308 cases and against in 6045 of 15232. The effect is about half a percent of what is lost and has no fixed sign for a single rule or window.
+* **The reversible family (Exact).** For `x_i -> x_i + [live neighbours in B]`, tile after tile, the sweep against the trace is the inverse of the sweep along it, so nothing is lost (test). The damage from one flipped bit after 1 to 4 sweeps is the same along and against within the errors at level 4 (linear rule: 340 +- 9 and 338 tiles after 4 sweeps; B = {3}: 56 +- 2 and 54), and larger than for a random order (121 and 44).
+* **At scale the tile graph behaves as a lattice of degree 6 (Numeric).** After 300 steps from a random start on the level-4 graph (4401 tiles), 4 rules are dead, 18 frozen and 202 active. A triangular torus of 4356 sites gives the same three numbers and the same class for 220 of the 224 rules. The tile graph with its edges rewired gives 11, 37, 176 and agrees for 192.
+
+**Reading.** A rule of the Life kind forgets at a finite rate per tile, unlike the linear rules of S3. That rate depends on the order of the updates far more than on its direction (0.5 bits between the trace and a random order, 0.02 between the trace and its reverse). The small preference for the forward direction is one more form of the fact that the trace read backwards is a different word (v14 S5); it is a property of the order, and the rule itself does nothing that the triangular lattice does not do.
+
+### L2: the threshold of S5 on periodic lattices (Numeric)
+
+One estimator for every graph: the number of pairs joining two strips, each a quarter of the system wide and a quarter apart. Where pairs are short it falls with the size and where they are long it grows, so the curves of two sizes cross at the threshold. 40 samples per point, `q` in steps of 0.02.
+
+| graph | sizes | crossings |
+|---|---|---|
+| tile patches | levels 3, 4, 5 (559 to 34649 tiles) | 0.676, 0.678 |
+| triangular torus (degree 6) | L = 24, 48, 96 | 0.669, 0.677 |
+| square torus (degree 4) | L = 24, 48, 96 | 0.638, 0.659 |
+
+The statistical error of a crossing is about 0.01. The threshold on the tile graph is that of the triangular lattice; the square lattice is lower by 0.02 to 0.04 and still drifting. It agrees with the window 0.64 to 0.68 that S5 read off discs. **Negative** for anything special to the tiling.
+
+### L3: links and Majoranas beyond K4 (Exact)
+
+`S_pq` = (pair move on the link pq) x (fluxes of the earlier links sharing a vertex with pq). All checks are by the algebra of Pauli strings with phases, so the size of the register does not matter.
+
+| register | bits | links | independent face constraints | states left | copies of each parity sector | fluxes in one constraint |
+|---|---|---|---|---|---|---|
+| K4 | 4 | 6 | 3 | 2^3 | 2 | 1 to 3 |
+| octahedron | 6 | 12 | 7 | 2^5 | 4 | 1 to 3 |
+| icosahedron | 12 | 30 | 19 | 2^11 | 32 | 1 to 4 |
+| icosahedral, 42 | 42 | 120 | 79 | 2^41 | 2^20 | 1 to 6 |
+| icosahedral, 92 | 92 | 270 | 179 | 2^91 | 2^45 | 1 to 8 |
+| icosahedral, 162 | 162 | 480 | 319 | 2^161 | 2^80 | 1 to 7 |
+
+* On every register the `S_pq` are Hermitian, square to 1, and anticommute exactly when the two links share a vertex: the algebra of `i g_p g_q`.
+* The product round a face, `+i` for the Majoranas, is a plaquette flip times fluxes. These constraints commute with every `S_pq` and with each other; `F - 1` of the `F` are independent, and the dependent product is `+1`, not `-1` (the test that could fail), so `2^(n-1)` states are left for `n` bits.
+* The fermion parity (the product of the `S_pq` over a perfect matching) is not fixed by the constraints: both parities occur.
+* Dense check on the octahedron: 32 states, the levels -3, -1, 1, 3 of the level-2 model, each with 4 times its Majorana multiplicity.
+
+**Limits.** The constrained space is larger than the Majorana space by `n/2 - 1` qubits that the `S_pq` do not touch. This construction is the edge-operator part of the encoding of Bravyi and Kitaev (2002) and of the two-dimensional bosonization of Chen, Kapustin and Radicevic (2018), with one Majorana per vertex in place of two; it is not new, and those papers have no idle qubits. What it adds here is the dictionary: a Majorana bilinear of the level-2 model is a pair move dressed by fluxes, and its Gauss law is a plaquette flip times fluxes.
+
+### L4: a move that creates two holes (Exact at level 2; exact diagonalisation for the gauged model)
+
+Level-2 model on icosahedral registers of 12 to 162 bits.
+
+* **Cutting off one bit closes the gap; cutting off two linked bits does not.** Turn off the links at a bit by a factor `1 - s`. For one bit the gap falls to zero at `s = 1` (the bit and the rim each keep an unpaired mode). For two neighbouring bits, their own link kept, the gap falls from 1.78 to 0.95 (degrees 5 and 6) or 0.79 (degrees 6 and 6) at 162 bits and is nowhere smaller than at the end. The closed register is joined to the register with two holes and a dimer by a path without a level crossing.
+* **One measurement does it.** Measure the parity `i g_a g_b` of a link in the closed ground state. The outcome that the dimer wants comes with probability 0.69 to 0.72. The rest is then the ground state of the register with the two holes with fidelity 0.995 (exactly 1 on 12 bits), 0.016 above its energy, where the gap is 0.79 to 0.95. The other outcome leaves the rest with the other parity: orthogonal to that ground state, 0.85 to 1.03 above it, one excitation.
+* **Gauged model, octahedron.** Scaling the charges of two bits to zero keeps the gap open for the three sets of couplings of S9: 3.15 to 2.88, 2.58 to 2.85, 1.61 to 0.67 for neighbours; 3.15 to 3.40 for opposite bits.
+
+**Reading.** A pair of holes on one link is what a single parity measurement of S1 makes, and what a smooth local change of couplings makes without closing the gap. A single hole can be made by neither without leaving a free mode. Separating the two holes afterwards costs the binding of S9. The move is on the couplings or by a measurement; a move of the triangulation itself (for instance one step of the substitution) that does this was not found, and the irreversibility is again that of the measurement.
+
+![left over](fig_left.png)
+
+*(a) L1: bits lost in one step on 18 tiles, mean of 224 rules. (b) L1: bits lost along the trace minus against it, 68 windows. (c) L2: pairs joining two far strips against q, tile patches and triangular tori. (d) L4: gap while links are turned off, 162 bits.*
+
 ## Not done
 
-S3 and S5 to S9 of `PLAN.md` (S4 is done as S2d, item 3); the Ising crossover beyond 20 bits (Monte Carlo); larger registers for the hole with the mode (free-fermion methods).
+Every stage of `PLAN.md` and every item left over from it has been run. Open ends inside them: L1's direction effect on windows larger than 18 tiles and for other orders of the children; the threshold of L2 to better than 0.01; a version of L3 without idle qubits; a move of the triangulation that creates two holes.

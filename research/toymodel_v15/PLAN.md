@@ -1,6 +1,6 @@
 # toymodel_v15: dynamics (plan, revision 0)
 
-Status: S1, S2 and S10 done (see `README.md`); S3 to S9 planned. Labels as in v13 and v14: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time. Every stage has a test that can fail. Single-file modules with `--tests-only`; other repositories by environment variable (`SPECTRE_DIR`); v14 modules are imported from `../toymodel_v14`.
+Status: S1 to S10 and the four items left over (L1 to L4) done (see `README.md`). Labels as in v13 and v14: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time. Every stage has a test that can fail. Single-file modules with `--tests-only`; other repositories by environment variable (`SPECTRE_DIR`); v14 modules are imported from `../toymodel_v14`.
 
 ## 0. Why v15
 
@@ -68,3 +68,36 @@ S2c (`t15_limits.py`): the limits. (A) `H_gauge` at `J = kappa = 0` on flat stat
 S2d (`t15_open.py`): (1) ground states with `J`, `kappa` keep 0.82 to 1 of their weight on the flat sector; (2) Ising crossover at `g` = 2.1, 3.7, 5.9 `Gamma` on K4, octahedron, icosahedron, the default `g = 0.5 Gamma` being on the pair-move side; (3) S4 done: a hole that hops without changing a flux has a band `t x overlap` (overlap 0.95 to 1), moves coherently, and holds 2 to 4 times the charge of a closed vertex when `g` dominates; (4) refinement to the midpoint subdivision embeds states and charges but no fine pair move preserves the image: a **Negative** for an automaton in scale.
 S2e (`t15_more.py`): (I) Ising crossover on nine registers of 4 to 20 bits: `g / Gamma` from 2.1 to 7.2, still rising. (II) Hole with the level-2 Majoranas: free in the parity of the closed ground state; in the other parity it carries the unpaired mode, hops with `-+ i t A / sqrt z`, has two flat bands and never leaves the neighbours of its start. (III) The current there has a hand set by the sign of the flux; reversible with the mirror: a **Negative** for an arrow. Three kinds of dynamics so far: real unitary, handed unitary, and irreversible by a measurement put in.
 
+## 8. Revision 3: S3, S5 and the Ising model by Monte Carlo
+
+S3 (`t15_rules.py`): the two linear rules lose 1 bit per step out of 4401 and at most 7 ever; rewired graphs of the same degrees lose the same. **Negative**: no rate per tile, nothing from the tiling. Life-like rules not tried.
+
+S5 (`t15_rules.py`): two modes per tile, on-tile against between-tile parity measurements. Boundary law for `q >= 0.68`; entanglement per edge cut growing with the logarithm of the radius for `q <= 0.6`; change between 0.64 and 0.68. No comparison with a periodic lattice.
+
+S2f (`t15_qmc.py`): Binder curves of icosahedral registers of 12, 42, 92, 162 bits cross at `h` = 4.77, 4.83, 4.88: the Ising transition of the register is near `g = 9.7 Gamma`.
+
+K4 of v14 (the two-level link) closed as not defined: the curve of level `k` is, with a reflection, exactly the start of the curve of level `k + 1` (`toymodel_v14/TRACE_KNOTS.md`).
+
+## 9. Revision 4: S6 to S9
+
+S6: **Negative**. Which layer is the older is a gauge choice; no flux depends on it; low modes are not on the unpaired frontier.
+
+S7: a phase on single links can be rotated away (no response). A phase depending on a third bit gives, with a field on the hand, a circulation `-0.04 mu lambda`: the hand selects its sign at second order. H15.4 stands: the drive is put in.
+
+S8: passes on K4. Pair moves dressed by fluxes carry the algebra of the Majorana bilinears on 8 of 64 states fixed by four commuting constraints (plaquette flip times fluxes).
+
+S9: two holes gain 0.45 at distance 1 at level 2, falling by 4.4 per two links; their modes split by twice that. In the gauged model holes lower the energy and attract where `g` dominates.
+
+Left: Life-like rules; S5 on a periodic lattice; S8 beyond K4; a geometric move creating two holes.
+
+## 10. Revision 5: the four items left over (`t15_left.py`)
+
+L1, Life-like rules: one step forgets a finite share of the bits (2.3 of 18 at once, 4.0 tile after tile along the trace, 4.5 in a random order; 224 rules). Along the trace loses 0.02 bits less than against it (55 of 68 windows). At scale the tile graph gives the classes of the triangular lattice (220 of 224 rules). The rule does nothing special to the tiling; the direction shows only through the order of updates, weakly.
+
+L2: the threshold is 0.68 on the tile patches and on the triangular torus, 0.64 to 0.66 on the square torus. **Negative** for a threshold special to the tiling.
+
+L3: the dressed pair moves carry the bilinear algebra on every triangulated sphere tried (4 to 162 bits), with `F - 1` independent, consistent face constraints. `n/2 - 1` qubits stay idle. Known as the Bravyi-Kitaev and Chen-Kapustin-Radicevic encodings.
+
+L4: two holes on one link are made by one parity measurement (probability 0.7, fidelity 0.995) or by turning off links without closing the gap; one hole is not. No move of the triangulation was found.
+
+Nothing is left on the list. H15.4 stands: every irreversibility found is put in by a measurement or a discard, and the directions found are those of an order (the trace) and of a hand.

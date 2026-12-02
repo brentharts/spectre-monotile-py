@@ -295,13 +295,157 @@ def fig_more():
     plt.close(fig)
 
 
+def fig_rules():
+    res = json.load(open(os.path.join(HERE, "results_rules.json")))
+    qmc = json.load(open(os.path.join(HERE, "results_qmc.json")))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 3.0), gridspec_kw={"wspace": 0.55})
+    ax = axs[0]
+    c5 = res["competition"]["5"]
+    rows = {r["q"]: r for r in c5["rows"] + res["competition_fine_level_5"]["rows"]}
+    qs = [0.0, 0.2, 0.4, 0.6, 0.64, 0.68, 0.8]
+    for q, col in zip(qs, plt.cm.viridis(np.linspace(0.0, 0.92, len(qs)))):
+        ax.plot(c5["radii"], rows[q]["bits_per_edge_cut"], "-o", ms=3, lw=1, color=col, label=f"{q:g}")
+    ax.set_xscale("log")
+    ax.set_xlabel("radius of the disc (edge = 10)")
+    ax.set_ylabel("entanglement per edge cut (bits)")
+    ax.set_ylim(0, 0.8)
+    ax.legend(title="share of on-tile measurements", loc="upper center", bbox_to_anchor=(0.45, -0.22), ncol=4, columnspacing=0.7, handlelength=1.0, handletextpad=0.3)
+    ax.set_title("Competing measurements")
+    letter(ax, "a")
+
+    ax = axs[1]
+    allrows = sorted(rows.values(), key=lambda r: r["q"])
+    ax.plot([r["q"] for r in allrows], [r["mean_pair_length"] for r in allrows], "-o", ms=3, lw=1, color=BLUE)
+    ax.axvspan(0.64, 0.68, color=GREY, alpha=0.35, lw=0)
+    ax.set_yscale("log")
+    ax.set_xlabel("share of on-tile measurements")
+    ax.set_ylabel("mean distance between paired modes")
+    ax.text(0.66, 0.9, "growth with\nthe radius stops", transform=ax.get_xaxis_transform(), ha="center", va="top", fontsize=7, color="#555555")
+    ax.set_title("34649 tiles")
+    letter(ax, "b")
+
+    ax = axs[2]
+    by = {(r["bits"], r["method"]): r for r in qmc["sizes"]}
+    for (n, method), col in zip(((12, "exact"), (42, "monte carlo"), (92, "monte carlo"), (162, "monte carlo")), plt.cm.viridis([0.05, 0.4, 0.65, 0.9])):
+        r = by[(n, method)]
+        ax.plot(qmc["h"], r["U"], "-o", ms=2.5, lw=1, color=col, label=f"{n} bits" + (" (exact)" if method == "exact" else ""))
+    for c in qmc["crossings"]:
+        if c["h"]:
+            ax.axvline(c["h"], color=DARK, lw=0.4, ls=":")
+    ax.set_xlabel("transverse field h = g / 2 (Gamma = 1)")
+    ax.set_ylabel("Binder ratio of the magnetisation")
+    ax.set_ylim(0, 0.7)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncol=2, columnspacing=0.8)
+    ax.set_title("Ising model of the register")
+    letter(ax, "c")
+    fig.savefig(os.path.join(HERE, "fig_rules.png"))
+    plt.close(fig)
+
+
+def fig_s6_s9():
+    res = json.load(open(os.path.join(HERE, "results_s6_s9.json")))
+    fig, axs = plt.subplots(1, 2, figsize=(7.2, 3.0), gridspec_kw={"wspace": 0.4})
+    ax = axs[0]
+    for key, col, mk in (("S7", BLUE, "o"), ("S7_g8", ORANGE, "s")):
+        r = res[key]
+        pts = sorted((x["mu"], x["circulation"]) for x in r["face_drive"] if abs(x["lambda"] - 0.1) < 1e-9)
+        ax.plot([p[0] for p in pts], [1e4 * p[1] for p in pts], "-" + mk, ms=4, lw=1, color=col, label=f"phase on faces, g = {r['g']:g}")
+        pts = sorted((x["mu"], x["circulation"]) for x in r["link_drive"] if abs(x["lambda"] - 0.1) < 1e-9)
+        ax.plot([p[0] for p in pts], [1e4 * p[1] for p in pts], ":" + mk, ms=3, lw=1, color=GREY, label=f"phase on links, g = {r['g']:g}")
+    ax.axhline(0, color=DARK, lw=0.5)
+    ax.set_xlabel("field on the hand, mu (drive 0.1)")
+    ax.set_ylabel("circulation (units of 1e-4)")
+    ax.legend(loc="upper right")
+    ax.set_title("The hand turns a drive into a circulation")
+    letter(ax, "a")
+
+    ax = axs[1]
+    r = res["S9"]["majorana"][-1]
+    d = sorted(int(k) for k in r["by_distance"])
+    b = [-r["by_distance"][str(k)]["binding_mean"] for k in d]
+    sp_ = [r["by_distance"][str(k)]["splitting_mean"] for k in d]
+    keep = [i for i in range(len(d)) if b[i] > 1e-6]
+    ax.plot([d[i] for i in keep], [b[i] for i in keep], "-o", ms=4, lw=1, color=BLUE, label="energy gained by two holes")
+    ax.plot([d[i] for i in keep], [sp_[i] for i in keep], "-s", ms=4, lw=1, color=ORANGE, label="splitting of their two modes")
+    ax.set_yscale("log")
+    ax.set_xlabel("distance between the holes (links)")
+    ax.set_ylabel("energy (level-2 units)")
+    ax.legend(loc="upper right")
+    ax.set_title(f"Two holes, {r['bits']} bits")
+    letter(ax, "b")
+    fig.savefig(os.path.join(HERE, "fig_s6_s9.png"))
+    plt.close(fig)
+
+
+def fig_left():
+    res = json.load(open(os.path.join(HERE, "results_left.json")))
+    fig, axs = plt.subplots(2, 2, figsize=(7.2, 5.6), gridspec_kw={"wspace": 0.42, "hspace": 0.55})
+    ax = axs[0, 0]
+    r = res["L1"]["exact"][0]["mean_bits_lost"]
+    names = ["all tiles at once", "tile after tile, along the trace", "tile after tile, against the trace", "tile after tile, random order"]
+    vals = [r["all_at_once"], r["along"], r["against"], r["random_orders"]]
+    ax.barh(range(4), vals, color=[GREY, BLUE, ORANGE, GREY], height=0.6)
+    for i, v in enumerate(vals):
+        ax.text(v + 0.06, i, f"{v:.2f}", va="center", fontsize=7)
+    ax.set_yticks(range(4))
+    ax.set_yticklabels(names)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 5.4)
+    ax.set_xlabel("bits lost in one step, of 18 (mean of 224 rules)")
+    ax.set_title("Life-like rules: what one step forgets")
+    letter(ax, "a")
+
+    ax = axs[0, 1]
+    w = [x["mean_of_along_minus_against"] for x in res["L1_windows"]["windows"]]
+    ax.hist(w, bins=np.arange(-0.0625, 0.0751, 0.005), color=BLUE)
+    ax.axvline(0, color=DARK, lw=0.6)
+    ax.set_xlabel("bits lost along the trace minus against it")
+    ax.set_ylabel("windows of 16 tiles (of 68)")
+    ax.set_title("Along the trace loses a little less")
+    letter(ax, "b")
+
+    ax = axs[1, 0]
+    for key, cmap, lab in (("tiles", plt.cm.Blues, "tiles, level"), ("triangular", plt.cm.Oranges, "triangular, L =")):
+        sizes = sorted(res["L2"][key], key=int)
+        for sz, c in zip(sizes, cmap([0.45, 0.7, 0.95])):
+            rows = [x for x in res["L2"][key][sz]["rows"] if 0.58 <= x["q"] <= 0.74]
+            ax.plot([x["q"] for x in rows], [x["pairs_between_far_strips"] for x in rows], "-o" if key == "tiles" else "--s", ms=3, lw=1, color=c, label=f"{lab} {sz}")
+    ax.set_xlabel("share q of on-tile measurements")
+    ax.set_ylabel("pairs joining two far strips")
+    ax.set_ylim(-0.5, 19.5)
+    ax.legend(loc="upper right", ncol=2, columnspacing=1.0, handlelength=2.2)
+    ax.set_title("Same threshold on tiles and on a lattice")
+    letter(ax, "c")
+
+    ax = axs[1, 1]
+    r = res["L4"]["majorana"][-1]
+    s_ = r["s"]
+    ax.plot(s_, r["one_hole_gap_along_the_path"], "-", lw=1.2, color=GREY, label="one bit cut off")
+    for x, col, ls in zip(r["pairs"], (BLUE, ORANGE), ("-", "--")):
+        ax.plot(s_, x["gap_along_the_path"], ls, lw=1.2, color=col, label=f"two linked bits, degrees {x['degrees_of_the_two_bits'][0]} and {x['degrees_of_the_two_bits'][1]}")
+    ax.set_ylim(0, 2.6)
+    ax.set_xlabel("share s of the links turned off")
+    ax.set_ylabel("gap (level-2 units)")
+    ax.legend(loc="upper left")
+    ax.set_title(f"Cutting bits off, {r['bits']} bits (link of the pair kept)")
+    letter(ax, "d")
+    fig.savefig(os.path.join(HERE, "fig_left.png"))
+    plt.close(fig)
+
+
 if __name__ == "__main__":
+    fig_left()
+    print("wrote fig_left.png")
     fig_gauging()
     print("wrote fig_gauging.png")
     fig_open()
     print("wrote fig_open.png")
     fig_more()
     print("wrote fig_more.png")
+    fig_rules()
+    print("wrote fig_rules.png")
+    fig_s6_s9()
+    print("wrote fig_s6_s9.png")
     fig_measure()
     print("wrote fig_measure.png")
     fig_address()
