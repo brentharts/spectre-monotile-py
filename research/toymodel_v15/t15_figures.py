@@ -246,11 +246,62 @@ def fig_open():
     plt.close(fig)
 
 
+def fig_more():
+    res = json.load(open(os.path.join(HERE, "results_more.json")))
+    fig, axs = plt.subplots(1, 3, figsize=(7.2, 2.9), gridspec_kw={"wspace": 0.6})
+    ax = axs[0]
+    fam = {"tetrahedron": (GREY, "^"), "octahedron": (BLUE, "o"), "icosahedron": (ORANGE, "s")}
+    seen = set()
+    for r in res["ising"]:
+        name = r["surface"].split()[0]
+        col, mk = fam[name]
+        ax.plot(r["bits"], r["g_over_Gamma"], mk, ms=5, color=col, label=None if name in seen else f"from the {name}")
+        seen.add(name)
+    ax.axhline(0.5, color=DARK, lw=0.7, ls="--")
+    ax.text(20, 0.62, "g = 0.5 Gamma", fontsize=7, color=DARK, ha="right")
+    ax.set_xlabel("bits of the register")
+    ax.set_ylabel("g / Gamma at the Ising crossover")
+    ax.set_ylim(0, 8)
+    ax.set_xticks([4, 8, 12, 16, 20])
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24))
+    ax.set_title("Crossover against size")
+    letter(ax, "a")
+
+    r = res["hole_majorana"]["icosahedron"]
+    p = r["probability"]
+    ax = axs[1]
+    ax.plot(p["times"], p["start_free"], "-", lw=1.1, color=GREY, label="no mode: at the start")
+    ax.plot(p["times"], p["beyond_free"], "--", lw=1.1, color=GREY, label="no mode: beyond the neighbours")
+    ax.plot(p["times"], p["start_bound"], "-", lw=1.3, color=BLUE, label="with the mode: at the start")
+    ax.plot(p["times"], p["beyond_bound"], "--", lw=1.3, color=ORANGE, label="with the mode: beyond the neighbours")
+    ax.set_xlabel("time (1 / t)")
+    ax.set_ylabel("probability of the hole's position")
+    ax.set_ylim(-0.03, 1.05)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24))
+    ax.set_title("The mode cages the hole")
+    letter(ax, "b")
+
+    ax = axs[2]
+    c = r["circulation"]
+    ax.plot(c["times"], c["flux_plus"], "-", lw=1.2, color=BLUE, label="flux of one sign")
+    ax.plot(c["times"], c["flux_minus"], "-", lw=1.2, color=ORANGE, label="flux of the other sign")
+    ax.axhline(0, color=DARK, lw=0.5)
+    ax.set_xlabel("time (1 / t)")
+    ax.set_ylabel("current round the neighbours\nof the start (units of t)")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.24))
+    ax.set_title("The current has a hand")
+    letter(ax, "c")
+    fig.savefig(os.path.join(HERE, "fig_more.png"))
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     fig_gauging()
     print("wrote fig_gauging.png")
     fig_open()
     print("wrote fig_open.png")
+    fig_more()
+    print("wrote fig_more.png")
     fig_measure()
     print("wrote fig_measure.png")
     fig_address()

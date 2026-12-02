@@ -124,6 +124,48 @@ the transverse-field Ising model on the register graph. The pair move is the Isi
 
 **Reading.** The duality to an Ising model is a good description of the model as the paper uses it (1), and the paper's couplings are on the side where pair moves dominate (2). The first reversible dynamics of the geometry itself is the hopping hole (3): cheap, local and coherent. An evolution in scale by gauging and subdividing does not exist in the simple form tried (4).
 
+## S2e: larger registers, the hole with the unpaired mode, and whether that is a direction (`t15_more.py`, 4 checks)
+
+**I. The Ising crossover on registers of up to 20 bits (Numeric).** Triangulated spheres from the tetrahedron, octahedron and icosahedron (`t13_square_sphere.Surface`), even sector, Lanczos.
+
+| register | bits | mean degree | `h` at the peak of `-d2 E0 / dh2` | `g / Gamma` | `h` / mean degree |
+|---|---|---|---|---|---|
+| tetrahedron (1,0) | 4 | 3.00 | 1.05 | 2.10 | 0.349 |
+| octahedron (1,0) | 6 | 4.00 | 1.84 | 3.67 | 0.459 |
+| tetrahedron (1,1) | 8 | 4.50 | 2.29 | 4.59 | 0.510 |
+| tetrahedron (2,0) | 10 | 4.80 | 2.69 | 5.38 | 0.560 |
+| icosahedron (1,0) | 12 | 5.00 | 2.94 | 5.88 | 0.588 |
+| octahedron (1,1) | 14 | 5.14 | 3.17 | 6.33 | 0.616 |
+| tetrahedron (2,1) | 16 | 5.25 | 3.37 | 6.73 | 0.641 |
+| octahedron (2,0) | 18 | 5.33 | 3.45 | 6.91 | 0.648 |
+| tetrahedron (3,0) | 20 | 5.40 | 3.60 | 7.20 | 0.667 |
+
+  The crossover moves up with the size, one curve for the three families, and has not converged at 20 bits. `g = 0.5 Gamma` is below it by a factor of 4 to 14: the registers are further on the pair-move side the larger they are. (The triangular-lattice value, from memory near `h = 4.8`, would be 0.8 in the last column.) A search turned up a recent paper on the transverse-field Ising model on spherical lattices, arXiv:2610.12663, not read.
+
+**II. The hole and the unpaired Majorana mode (Exact; tetrahedron, octahedron, icosahedron).** Level-2 model `H = -(i/4) sum A_pq g_p g_q`, `A` a Kasteleyn orientation with `A^2 = -z` (`z` the degree: 3, 4, 5; checked). With the hole at `r` the mode at `r` is cut off (**Definition**); the 11 (5, 3) others have one unpaired mode, all of it on the neighbours of the hole. The hole hops with amplitude `t` and changes nothing else. There are two sectors of fermion parity.
+
+* **In the parity of the closed ground state the hole is free.** The ground state with the hole is the closed ground state itself, for every position (overlap 1, no phase), at an energy `sqrt(z) / 2` higher. The band is `-t` times the adjacency spectrum. Reason: the closed ground state is an eigenstate of every term `i g_r (A g)_r` separately.
+* **In the other parity the hole carries the mode and is caged.** The hop between neighbours is `-+ i t A_(r'r) / sqrt z`: the hole inherits the orientation of the model, with phase `pi/2` round every face (`-pi/2` for the other sign of the flux). Since `A^2 = -z` the band is two flat levels `+-t`. A hole started at a vertex is found there with probability `cos^2(t tau)`, at each neighbour with `sin^2(t tau) / z`, and never further (to 1e-30), against 0.75 and 0.87 beyond the neighbours in the free sector on the octahedron and icosahedron.
+* The full model (position times Fock space) has these bands to 0.05 `t` at `t = 0.02`, an error of second order.
+* **On registers with vertices of two degrees the caging is not exact (Exact diagonalisation; four registers of 8 to 16 bits).** There `A^2` is not a multiple of the identity.
+
+| register | bits | degrees | free sector: overlap of neighbours | band width / `t` | with the mode: overlap | phase per face / `pi` | band width / `t` | largest probability beyond the neighbours |
+|---|---|---|---|---|---|---|---|---|
+| tetrahedron (1,1) | 8 | 3, 6 | 0.95 to 0.96 | 6.38 | 0 to 0.53 | -0.88 to 0.98 | 1.85 (2 levels) | 0.00 |
+| tetrahedron (2,0) | 10 | 3, 6 | 0.97 | 6.95 | 0.18 to 0.58 | 0.44 to 0.67 | 2.84 | 0.90 |
+| octahedron (1,1) | 14 | 4, 6 | 0.98 to 0.99 | 8.14 | 0.19 to 0.51 | 0.50 | 2.22 | 0.84 |
+| tetrahedron (2,1) | 16 | 3, 6 | 0.98 to 0.99 | 7.72 | 0.29 to 0.63 | 0.38 to 0.59 | 2.55 | 0.88 |
+
+  The free sector stays nearly free (overlap 0.95 to 0.99, no phase). With the mode the hole still feels a flux near `pi/2` per face and its band is 2.4 to 3.7 times narrower, but it is no longer flat and the hole escapes its neighbours (0.84 to 0.90), except on the 8-bit register. The unpaired mode has 0.5 to 1 of its weight on the neighbours of the hole. So the exact cage belongs to the registers with `A^2 = -z` (tetrahedron, octahedron, icosahedron); in general the mode slows the hole and gives it a flux.
+
+**III. Is that a direction of time? (Exact.)** In the caged sector the current round the neighbours of the starting vertex has one sign at all times (largest 1.15, 1.00, 0.89 `t` on the three graphs) and the opposite sign for the opposite flux. The probabilities are identical for the two signs. So the motion has a hand, the hand is the sign of `Phi`, which is odd under both the mirror and complex conjugation, and reversing time together with the mirror is a symmetry. This is the rim current of v14 S1 again, now for the geometry: it expresses the sign of the flux and does not select it. A **Negative** for an arrow.
+
+![more](fig_more.png)
+
+*S2e. (a) `g / Gamma` at the Ising crossover against the size of the register; dashed: the default coupling. (b) Icosahedron: probability that the hole is at its start, and beyond the neighbours of its start, with and without the mode. (c) Current round the neighbours of the start for the two signs of the flux.*
+
+**Where the search for a direction stands.** Every dynamics in v14 and v15 is one of three kinds: unitary with a real Hamiltonian (S3, S7 of v14; the hopping hole) and reversible; unitary with a flux, handed and reversible with the mirror (v14 S1; this stage); or irreversible because a measurement or a discarded region is put in (v15 S1, v14 S6). The non-invertible gauging (S2) is a fourth kind, a map that forgets without randomness, but it is not an evolution (S2c). What has not been tried is a process that uses that map as a step in time: closing a hole. In the flux description closing a hole forgets nothing (S2d); in the spin description it erases the single flips. Whether a physical process is described by the second is the open question, and it is a question about which description is the model, not a computation.
+
 ## S10: how hard is the trace to compute (`t15_address.py`, 3 checks)
 
 Each tile has an address: the child chosen at each level, from the top, and a last digit for the two tiles of the Mystic. The forward word gives at each tile the pose of the next tile seen from it; the backward word the pose of the previous one (v14 S5). The measure is the number of Myhill-Nerode classes per digit, for the function from address to step: the states an automaton needs at that digit. Addresses that are no tile, and the end of the curve, get outputs of their own (**Definitions**).
@@ -140,4 +182,4 @@ Each tile has an address: the child chosen at each level, from the top, and a la
 
 ## Not done
 
-S3 and S5 to S9 of `PLAN.md` (S4 is done as S2d, item 3); the Ising model on larger registers; the hole together with the level-2 Majorana mode of v13.
+S3 and S5 to S9 of `PLAN.md` (S4 is done as S2d, item 3); the Ising crossover beyond 20 bits (Monte Carlo); larger registers for the hole with the mode (free-fermion methods).
