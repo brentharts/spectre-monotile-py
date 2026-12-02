@@ -104,7 +104,7 @@ def fig_census():
     r3, located, (Pc, cr, seq) = C.census(P)
     X = crossing_points(Pc, cr)
     fig = plt.figure(figsize=(7.2, 4.0))
-    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.05], wspace=0.25)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1, 1.05], wspace=0.42)
     ax = fig.add_subplot(gs[0])
     ax.add_collection(LineCollection(np.stack([Pc[:-1], Pc[1:]], axis=1), colors="#c9c9c9", linewidths=0.5))
     styles = {"3_1": ("o", None), "5_1": ("s", GREEN), "8_15": ("^", PURPLE), "9_18": ("D", DARK)}
@@ -146,7 +146,7 @@ def fig_census():
         sp.set_visible(False)
     ax.xaxis.tick_top()
     ax.set_title("Number of each prime summand", pad=18)
-    ax.text(0.0, -0.04, "orange, bold: differs from its reverse", transform=ax.transAxes, fontsize=7, color=ORANGE, va="top")
+    ax.text(0.0, -0.04, "orange, bold: differs from its reverse;  grey: not decided", transform=ax.transAxes, fontsize=7, color=ORANGE, va="top")
     letter(ax, "b")
     fig.savefig(os.path.join(HERE, "fig_knot_census.png"))
     plt.close(fig)

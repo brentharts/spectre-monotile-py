@@ -2,6 +2,8 @@
 
 Status: computed. Scripts `t14_knot.py` (S8) and `t14_census.py` (S16, 5 checks), figures `t14_knot_figures.py`, results `results_knot.json` and `results_census.json`. Both need the `snappy` package and the `spectre` repository (`SPECTRE_DIR`). Labels as in `PLAN.md`: **Exact**, **Numeric**, **Counted**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of an arrow of time.
 
+**Later (section 7a).** Level 5 is done, other orders of the children were tried, and consecutive levels were compared: the knot of the trace is the least knotted of 45 orders, and its summands recur as mirror images and never as reverses.
+
 **What changed since S8.** S8 reported that the knot of the trace is the same as its reverse, at levels 2 and 3, and could not split level 4. That holds at levels 2 and 3 and fails at level 4: there the knot has prime summands with no symmetry at all, and it differs from its reverse. Section 5 says what that is worth and what it is not.
 
 ## 1. The curve
@@ -95,7 +97,7 @@ How this was checked:
 * It is expected, not surprising, for a complicated curve: a large knot taken at random has no symmetry. The surprise is the other way round, that levels 2 and 3 have only symmetric summands. So "differs from its reverse" at level 4 says that the trace has become complicated enough, not that it carries a designed arrow.
 * It tells the two directions apart and does not name one. No invariant used here assigns a sign to "forward"; the knot and its reverse are simply different knots.
 * It depends on the alternating lift (a **Definition**, canonical up to mirror image) and, for two of the summands, on the closing segment. It does not depend on the height rule, which gives the unknot.
-* Not yet known: whether it holds at level 5 and above (the level-5 census was started and did not finish in the time available), and whether it holds for other orders of the children (S5 and S7 found that properties of the trace are shared by other hierarchical orders).
+* Since settled (section 7a): it holds at level 5; and it holds for every other order of the children tried, already at level 3, so it is not special to the trace. What is special is that the trace is the least knotted.
 
 ## 6. Where this leaves the arrow
 
@@ -115,6 +117,36 @@ Each stage is a **Hypothesis** with a test that can fail. Ordered by cost; K1 an
 | K6 | **Bilayer** (S12 of `OVERLAP_DIRECTIONS.md`), unchanged | as proposed there | as proposed there | as proposed there |
 
 Suggested order: K1 and K2 first (hours of computing, no new code beyond a loop), then K3, which is the one that could turn "different" into "related by a rule". K5 is the only route here to dynamics and the one most likely to end as a boundary term.
+
+## 7a. K1, K2 and K3, done
+
+(`t14_census_controls.py`, results in `results_census_controls.json`; the level-5 column of `fig_knot_census.png`.)
+
+**K1. Level 5 (Exact for the count; Numeric for the symmetry groups).** 34649 tiles, 11426 crossings, 1843 prime summands: 1666 trefoils (613 positive, 1053 negative), one figure-eight knot, 13 of 5_1, 8 of 5_2, 14 of 6_2, 39 of 8_15, 57 of 9_18, and 45 larger ones. The summands of level 4 that avoid the closing segment recur: K11a244 6 times (1 at level 4), the 16-crossing knot of volume 30.0066 15 times (2), the 72-crossing knot 8 times (2), the 96-crossing knot 3 times (1). The two that touch the closing segment at level 4 (26 and 95 crossings) do not recur. New at level 5: knots of 16, 29, 37, 75, 93, 116, 239 crossings with no symmetry, and two of 895 and 920 crossings whose symmetry groups did not finish. Prime summands by level: 4, 35, 249, 1843 (ratios 8.8, 7.1, 7.4; trefoils 7.5, 7.4, 7.5; tiles 7.87); neither count obeys the recurrence `a(k+1) = 8 a(k) - a(k-1)` of the tiles. The knot differs from its reverse; 0.19 of the crossings are in summands known to differ from their reverse and 0.16 more in the two undecided ones.
+
+**K2. Other orders of the children (Counted; 44 orders at level 3).** The run stopped inside SnapPy on the 45th of 60 orders; 44 are reported.
+
+| | trace | 44 other orders: min, median, max |
+|---|---|---|
+| crossings | 160 | 192, 465, 1294 |
+| prime summands | 35 | 6, 38, 57 |
+| largest summand (crossings) | 9 | 20, 112, 497 |
+| knot the same as its reverse | yes | 0 of 44 |
+
+  For 26 of the 44 the curve passes through a point twice and every point was moved by at most 0.01 (edge 10) to make the crossings definite; which way such a point resolves is then arbitrary, so the individual rows depend on that choice and the totals should be read as orders of magnitude.
+
+  So the answer to "is the level-4 result special to the trace" is the reverse of what K2 allowed for. Differing from its reverse is the generic case and is reached by every other order tried already at level 3. What is special to the order of the construction is how little it is knotted: the fewest crossings of the 45, small summands only, and the only knot equal to its reverse at level 3. This fits S5 (the only order fully directed on single steps, 1 in 300), v15 S10 (among the simplest to compute) and v15 S2b (few roots).
+
+**K3. Mirror, never reverse (Numeric; `relation()` checked on 9_32).** Each summand without symmetry that occurs at levels 4 and 5, compared with its first copy at level 4:
+
+| summand | copies at level 4 | copies at level 5 |
+|---|---|---|
+| K11a244 | 1 same | 3 same, 3 mirror |
+| 16 crossings, volume 30.0066 | 2 same | 4 same, 11 mirror |
+| 72 crossings | 2 same | 8 mirror |
+| 96 crossings | 1 same | 3 mirror |
+
+  Never the reverse, and never the reverse of the mirror image, in 32 copies. The reflection of the substitution acts on the summands as a mirror alone: the direction of travel along the record is the same in every copy, at both levels. The "progress" condition of K3 holds. It is the knot-level form of S5's nesting (the word of level `k` occurs forward 7 times in level `k + 1` and never backward), and it says that the hand and the direction of the record are independent: one alternates with the level, the other never changes.
 
 ## 8. Not claimed
 

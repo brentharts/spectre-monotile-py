@@ -198,6 +198,234 @@
     }
    },
    "same_as_reverse": false
+  },
+  "5": {
+   "crossings": 11426,
+   "pieces": null,
+   "summands": 1843,
+   "table": {
+    "3_1": {
+     "count": 1666,
+     "crossings": 3,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 613,
+     "negative": 1053,
+     "on_closing_segment": 1
+    },
+    "8_15": {
+     "count": 39,
+     "crossings": 8,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 7,
+     "negative": 32
+    },
+    "9_18": {
+     "count": 57,
+     "crossings": 9,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 13,
+     "negative": 44
+    },
+    "5_1": {
+     "count": 13,
+     "crossings": 5,
+     "symmetry_order": null,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 3,
+     "negative": 10,
+     "on_closing_segment": 1
+    },
+    "alternating, 93 crossings, volume 201.0891": {
+     "count": 3,
+     "crossings": 93,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 3,
+     "copies_same_as_first": 3,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "6_2": {
+     "count": 14,
+     "crossings": 6,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 3,
+     "negative": 11
+    },
+    "alternating, 16 crossings, volume 30.0066": {
+     "count": 15,
+     "crossings": 16,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 4,
+     "negative": 11,
+     "copies_same_as_first": 11,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 4
+    },
+    "alternating, 72 crossings, volume 146.5501": {
+     "count": 8,
+     "crossings": 72,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 8,
+     "copies_same_as_first": 8,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 96 crossings, volume 214.0696": {
+     "count": 3,
+     "crossings": 96,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 3,
+     "copies_same_as_first": 3,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "5_2": {
+     "count": 8,
+     "crossings": 5,
+     "symmetry_order": 4,
+     "invertible": true,
+     "amphicheiral": false,
+     "positive": 3,
+     "negative": 5
+    },
+    "K11a244": {
+     "count": 6,
+     "crossings": 11,
+     "symmetry_order": 2,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 3,
+     "negative": 3,
+     "copies_same_as_first": 3,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 3
+    },
+    "alternating, 37 crossings, volume 70.1100": {
+     "count": 2,
+     "crossings": 37,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 2,
+     "copies_same_as_first": 2,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 116 crossings, volume 246.1900": {
+     "count": 2,
+     "crossings": 116,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 2,
+     "copies_same_as_first": 2,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 920 crossings, volume 2144.2563": {
+     "count": 1,
+     "crossings": 920,
+     "symmetry_order": null,
+     "invertible": null,
+     "amphicheiral": null,
+     "positive": 0,
+     "negative": 1
+    },
+    "alternating, 75 crossings, volume 163.3186": {
+     "count": 1,
+     "crossings": 75,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "4_1": {
+     "count": 1,
+     "crossings": 4,
+     "symmetry_order": 8,
+     "invertible": true,
+     "amphicheiral": true,
+     "positive": 0,
+     "negative": 1,
+     "on_closing_segment": 1
+    },
+    "alternating, 239 crossings, volume 547.0767": {
+     "count": 1,
+     "crossings": 239,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 1,
+     "on_closing_segment": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 895 crossings, volume 2082.7380": {
+     "count": 1,
+     "crossings": 895,
+     "symmetry_order": null,
+     "invertible": null,
+     "amphicheiral": null,
+     "positive": 0,
+     "negative": 1,
+     "on_closing_segment": 1
+    },
+    "alternating, 16 crossings, volume 25.9547": {
+     "count": 1,
+     "crossings": 16,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 1,
+     "negative": 0,
+     "on_closing_segment": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    },
+    "alternating, 29 crossings, volume 53.1263": {
+     "count": 1,
+     "crossings": 29,
+     "symmetry_order": 1,
+     "invertible": false,
+     "amphicheiral": false,
+     "positive": 0,
+     "negative": 1,
+     "on_closing_segment": 1,
+     "copies_same_as_first": 1,
+     "copies_reverse_of_first": 0,
+     "copies_mirror_of_first": 0
+    }
+   },
+   "same_as_reverse": false
   }
  },
  "rules": [

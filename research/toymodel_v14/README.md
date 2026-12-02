@@ -215,7 +215,9 @@ Written up in `TRACE_KNOTS.md`, with the plan that follows from it (stages K1 to
 
 ![census](fig_knot_census.png)
 
-**Reading.** A topological invariant that separates the two directions of the record exists from level 4. A large knot without symmetry is the generic case, so this measures complexity until the controls of `TRACE_KNOTS.md` (K1, K2) say otherwise; it separates the directions and names neither.
+* **Level 5, other orders, and mirror against reverse (`t14_census_controls.py`; `TRACE_KNOTS.md` section 7a).** Level 5: 1843 prime summands, 1666 of them trefoils; the level-4 summands that avoid the closing segment recur (6, 15, 8 and 3 copies). Of 44 other orders of the children at level 3, every one gives a knot that differs from its reverse, with 192 to 1294 crossings against the trace's 160 and largest summands of 20 to 497 crossings against 9: the order of the construction is the least knotted. In 32 copies at levels 4 and 5 a summand without symmetry recurs as itself or as its mirror image, never as its reverse.
+
+**Reading.** A topological invariant that separates the two directions of the record exists from level 4. A large knot without symmetry is the generic case, and the controls confirm it: every other order tried differs from its reverse a level earlier. It separates the directions and names neither. What the construction's order has that the others lack is simplicity.
 
 ## Not done
 

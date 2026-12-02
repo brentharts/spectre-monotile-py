@@ -1,0 +1,1440 @@
+{
+ "trace_level_5": {
+  "summary": {
+   "crossings": 11426,
+   "summands": 1843,
+   "same_as_reverse": false,
+   "kinds_that_differ_from_their_reverse": 11,
+   "summands_that_differ_from_their_reverse": 43,
+   "crossings_in_them": 2114,
+   "undecided_kinds": 2,
+   "largest_summand": 920,
+   "trefoils": [
+    613,
+    1053
+   ]
+  },
+  "table": {
+   "3_1": {
+    "count": 1666,
+    "crossings": 3,
+    "symmetry_order": null,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 613,
+    "negative": 1053,
+    "on_closing_segment": 1
+   },
+   "8_15": {
+    "count": 39,
+    "crossings": 8,
+    "symmetry_order": 4,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 7,
+    "negative": 32
+   },
+   "9_18": {
+    "count": 57,
+    "crossings": 9,
+    "symmetry_order": 4,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 13,
+    "negative": 44
+   },
+   "5_1": {
+    "count": 13,
+    "crossings": 5,
+    "symmetry_order": null,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 3,
+    "negative": 10,
+    "on_closing_segment": 1
+   },
+   "alternating, 93 crossings, volume 201.0891": {
+    "count": 3,
+    "crossings": 93,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 3,
+    "copies_same_as_first": 3,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "6_2": {
+    "count": 14,
+    "crossings": 6,
+    "symmetry_order": 4,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 3,
+    "negative": 11
+   },
+   "alternating, 16 crossings, volume 30.0066": {
+    "count": 15,
+    "crossings": 16,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 4,
+    "negative": 11,
+    "copies_same_as_first": 11,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 4
+   },
+   "alternating, 72 crossings, volume 146.5501": {
+    "count": 8,
+    "crossings": 72,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 8,
+    "copies_same_as_first": 8,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "alternating, 96 crossings, volume 214.0696": {
+    "count": 3,
+    "crossings": 96,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 3,
+    "copies_same_as_first": 3,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "5_2": {
+    "count": 8,
+    "crossings": 5,
+    "symmetry_order": 4,
+    "invertible": true,
+    "amphicheiral": false,
+    "positive": 3,
+    "negative": 5
+   },
+   "K11a244": {
+    "count": 6,
+    "crossings": 11,
+    "symmetry_order": 2,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 3,
+    "negative": 3,
+    "copies_same_as_first": 3,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 3
+   },
+   "alternating, 37 crossings, volume 70.1100": {
+    "count": 2,
+    "crossings": 37,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 2,
+    "copies_same_as_first": 2,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "alternating, 116 crossings, volume 246.1900": {
+    "count": 2,
+    "crossings": 116,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 2,
+    "copies_same_as_first": 2,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "alternating, 920 crossings, volume 2144.2563": {
+    "count": 1,
+    "crossings": 920,
+    "symmetry_order": null,
+    "invertible": null,
+    "amphicheiral": null,
+    "positive": 0,
+    "negative": 1
+   },
+   "alternating, 75 crossings, volume 163.3186": {
+    "count": 1,
+    "crossings": 75,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 1,
+    "negative": 0,
+    "copies_same_as_first": 1,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "4_1": {
+    "count": 1,
+    "crossings": 4,
+    "symmetry_order": 8,
+    "invertible": true,
+    "amphicheiral": true,
+    "positive": 0,
+    "negative": 1,
+    "on_closing_segment": 1
+   },
+   "alternating, 239 crossings, volume 547.0767": {
+    "count": 1,
+    "crossings": 239,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 1,
+    "on_closing_segment": 1,
+    "copies_same_as_first": 1,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "alternating, 895 crossings, volume 2082.7380": {
+    "count": 1,
+    "crossings": 895,
+    "symmetry_order": null,
+    "invertible": null,
+    "amphicheiral": null,
+    "positive": 0,
+    "negative": 1,
+    "on_closing_segment": 1
+   },
+   "alternating, 16 crossings, volume 25.9547": {
+    "count": 1,
+    "crossings": 16,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 1,
+    "negative": 0,
+    "on_closing_segment": 1,
+    "copies_same_as_first": 1,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   },
+   "alternating, 29 crossings, volume 53.1263": {
+    "count": 1,
+    "crossings": 29,
+    "symmetry_order": 1,
+    "invertible": false,
+    "amphicheiral": false,
+    "positive": 0,
+    "negative": 1,
+    "on_closing_segment": 1,
+    "copies_same_as_first": 1,
+    "copies_reverse_of_first": 0,
+    "copies_mirror_of_first": 0
+   }
+  },
+  "seconds": 489.1
+ },
+ "level_3": {
+  "trace": {
+   "crossings": 160,
+   "summands": 35,
+   "same_as_reverse": true,
+   "kinds_that_differ_from_their_reverse": 0,
+   "summands_that_differ_from_their_reverse": 0,
+   "crossings_in_them": 0,
+   "undecided_kinds": 0,
+   "largest_summand": 9,
+   "trefoils": [
+    4,
+    26
+   ]
+  },
+  "orders": [
+   {
+    "rank": [
+     1,
+     0,
+     2,
+     5,
+     3,
+     4,
+     6,
+     7
+    ],
+    "crossings": 283,
+    "summands": 19,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 7,
+    "crossings_in_them": 124,
+    "undecided_kinds": 0,
+    "largest_summand": 40,
+    "trefoils": [
+     4,
+     4
+    ],
+    "moved_into_general_position": true,
+    "seconds": 5.4
+   },
+   {
+    "rank": [
+     7,
+     5,
+     0,
+     1,
+     3,
+     4,
+     6,
+     2
+    ],
+    "crossings": 675,
+    "summands": 40,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 329,
+    "undecided_kinds": 0,
+    "largest_summand": 209,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 19.0
+   },
+   {
+    "rank": [
+     3,
+     6,
+     2,
+     5,
+     7,
+     0,
+     1,
+     4
+    ],
+    "crossings": 527,
+    "summands": 54,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 6,
+    "summands_that_differ_from_their_reverse": 8,
+    "crossings_in_them": 244,
+    "undecided_kinds": 0,
+    "largest_summand": 59,
+    "trefoils": [
+     15,
+     8
+    ],
+    "moved_into_general_position": true,
+    "seconds": 6.3
+   },
+   {
+    "rank": [
+     3,
+     0,
+     2,
+     1,
+     4,
+     6,
+     5,
+     7
+    ],
+    "crossings": 235,
+    "summands": 19,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 2,
+    "summands_that_differ_from_their_reverse": 2,
+    "crossings_in_them": 36,
+    "undecided_kinds": 0,
+    "largest_summand": 20,
+    "trefoils": [
+     3,
+     10
+    ],
+    "moved_into_general_position": true,
+    "seconds": 2.4
+   },
+   {
+    "rank": [
+     3,
+     5,
+     2,
+     4,
+     7,
+     6,
+     0,
+     1
+    ],
+    "crossings": 401,
+    "summands": 24,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 6,
+    "summands_that_differ_from_their_reverse": 7,
+    "crossings_in_them": 171,
+    "undecided_kinds": 0,
+    "largest_summand": 59,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 6.7
+   },
+   {
+    "rank": [
+     5,
+     0,
+     6,
+     1,
+     4,
+     3,
+     2,
+     7
+    ],
+    "crossings": 405,
+    "summands": 23,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 4,
+    "crossings_in_them": 126,
+    "undecided_kinds": 0,
+    "largest_summand": 47,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.4
+   },
+   {
+    "rank": [
+     7,
+     1,
+     2,
+     6,
+     5,
+     0,
+     3,
+     4
+    ],
+    "crossings": 654,
+    "summands": 38,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 418,
+    "undecided_kinds": 0,
+    "largest_summand": 281,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 50.2
+   },
+   {
+    "rank": [
+     3,
+     1,
+     5,
+     7,
+     2,
+     0,
+     4,
+     6
+    ],
+    "crossings": 1119,
+    "summands": 33,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 16,
+    "summands_that_differ_from_their_reverse": 18,
+    "crossings_in_them": 937,
+    "undecided_kinds": 0,
+    "largest_summand": 379,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 47.0
+   },
+   {
+    "rank": [
+     2,
+     1,
+     5,
+     3,
+     6,
+     4,
+     7,
+     0
+    ],
+    "crossings": 312,
+    "summands": 12,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 1,
+    "summands_that_differ_from_their_reverse": 1,
+    "crossings_in_them": 127,
+    "undecided_kinds": 0,
+    "largest_summand": 127,
+    "trefoils": [
+     1,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 1.2
+   },
+   {
+    "rank": [
+     3,
+     2,
+     4,
+     1,
+     5,
+     7,
+     0,
+     6
+    ],
+    "crossings": 468,
+    "summands": 42,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 4,
+    "crossings_in_them": 146,
+    "undecided_kinds": 0,
+    "largest_summand": 61,
+    "trefoils": [
+     2,
+     0
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.0
+   },
+   {
+    "rank": [
+     1,
+     2,
+     0,
+     4,
+     6,
+     5,
+     3,
+     7
+    ],
+    "crossings": 364,
+    "summands": 28,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 4,
+    "crossings_in_them": 100,
+    "undecided_kinds": 0,
+    "largest_summand": 32,
+    "trefoils": [
+     2,
+     3
+    ],
+    "moved_into_general_position": false,
+    "seconds": 2.6
+   },
+   {
+    "rank": [
+     3,
+     1,
+     5,
+     7,
+     6,
+     0,
+     2,
+     4
+    ],
+    "crossings": 462,
+    "summands": 33,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 226,
+    "undecided_kinds": 0,
+    "largest_summand": 114,
+    "trefoils": [
+     2,
+     5
+    ],
+    "moved_into_general_position": true,
+    "seconds": 5.0
+   },
+   {
+    "rank": [
+     2,
+     5,
+     3,
+     4,
+     0,
+     6,
+     7,
+     1
+    ],
+    "crossings": 282,
+    "summands": 40,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 3,
+    "summands_that_differ_from_their_reverse": 3,
+    "crossings_in_them": 68,
+    "undecided_kinds": 0,
+    "largest_summand": 28,
+    "trefoils": [
+     10,
+     3
+    ],
+    "moved_into_general_position": true,
+    "seconds": 2.7
+   },
+   {
+    "rank": [
+     2,
+     0,
+     3,
+     6,
+     4,
+     5,
+     1,
+     7
+    ],
+    "crossings": 457,
+    "summands": 42,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 228,
+    "undecided_kinds": 0,
+    "largest_summand": 137,
+    "trefoils": [
+     8,
+     7
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.0
+   },
+   {
+    "rank": [
+     4,
+     7,
+     1,
+     0,
+     6,
+     5,
+     3,
+     2
+    ],
+    "crossings": 689,
+    "summands": 43,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 8,
+    "summands_that_differ_from_their_reverse": 8,
+    "crossings_in_them": 372,
+    "undecided_kinds": 0,
+    "largest_summand": 62,
+    "trefoils": [
+     1,
+     1
+    ],
+    "moved_into_general_position": true,
+    "seconds": 6.0
+   },
+   {
+    "rank": [
+     1,
+     7,
+     6,
+     5,
+     4,
+     2,
+     0,
+     3
+    ],
+    "crossings": 496,
+    "summands": 43,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 7,
+    "summands_that_differ_from_their_reverse": 9,
+    "crossings_in_them": 285,
+    "undecided_kinds": 0,
+    "largest_summand": 140,
+    "trefoils": [
+     3,
+     8
+    ],
+    "moved_into_general_position": false,
+    "seconds": 5.9
+   },
+   {
+    "rank": [
+     1,
+     7,
+     6,
+     0,
+     5,
+     4,
+     3,
+     2
+    ],
+    "crossings": 403,
+    "summands": 45,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 8,
+    "summands_that_differ_from_their_reverse": 8,
+    "crossings_in_them": 182,
+    "undecided_kinds": 0,
+    "largest_summand": 41,
+    "trefoils": [
+     2,
+     3
+    ],
+    "moved_into_general_position": false,
+    "seconds": 4.2
+   },
+   {
+    "rank": [
+     4,
+     6,
+     1,
+     5,
+     0,
+     2,
+     7,
+     3
+    ],
+    "crossings": 601,
+    "summands": 31,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 9,
+    "crossings_in_them": 416,
+    "undecided_kinds": 0,
+    "largest_summand": 211,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": false,
+    "seconds": 6.5
+   },
+   {
+    "rank": [
+     2,
+     3,
+     5,
+     4,
+     7,
+     6,
+     0,
+     1
+    ],
+    "crossings": 223,
+    "summands": 27,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 1,
+    "summands_that_differ_from_their_reverse": 1,
+    "crossings_in_them": 22,
+    "undecided_kinds": 0,
+    "largest_summand": 22,
+    "trefoils": [
+     9,
+     7
+    ],
+    "moved_into_general_position": false,
+    "seconds": 1.7
+   },
+   {
+    "rank": [
+     6,
+     0,
+     2,
+     7,
+     1,
+     3,
+     4,
+     5
+    ],
+    "crossings": 600,
+    "summands": 41,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 7,
+    "summands_that_differ_from_their_reverse": 7,
+    "crossings_in_them": 353,
+    "undecided_kinds": 0,
+    "largest_summand": 126,
+    "trefoils": [
+     1,
+     2
+    ],
+    "moved_into_general_position": true,
+    "seconds": 4.3
+   },
+   {
+    "rank": [
+     4,
+     3,
+     0,
+     2,
+     7,
+     5,
+     1,
+     6
+    ],
+    "crossings": 778,
+    "summands": 37,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 7,
+    "summands_that_differ_from_their_reverse": 10,
+    "crossings_in_them": 575,
+    "undecided_kinds": 0,
+    "largest_summand": 321,
+    "trefoils": [
+     4,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 11.9
+   },
+   {
+    "rank": [
+     0,
+     7,
+     2,
+     6,
+     4,
+     5,
+     1,
+     3
+    ],
+    "crossings": 549,
+    "summands": 36,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 322,
+    "undecided_kinds": 0,
+    "largest_summand": 206,
+    "trefoils": [
+     1,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 4.6
+   },
+   {
+    "rank": [
+     1,
+     2,
+     6,
+     5,
+     3,
+     0,
+     4,
+     7
+    ],
+    "crossings": 482,
+    "summands": 46,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 274,
+    "undecided_kinds": 0,
+    "largest_summand": 166,
+    "trefoils": [
+     1,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 5.4
+   },
+   {
+    "rank": [
+     7,
+     5,
+     6,
+     3,
+     1,
+     2,
+     4,
+     0
+    ],
+    "crossings": 237,
+    "summands": 10,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 1,
+    "summands_that_differ_from_their_reverse": 1,
+    "crossings_in_them": 58,
+    "undecided_kinds": 0,
+    "largest_summand": 58,
+    "trefoils": [
+     2,
+     0
+    ],
+    "moved_into_general_position": false,
+    "seconds": 0.5
+   },
+   {
+    "rank": [
+     5,
+     6,
+     3,
+     0,
+     1,
+     4,
+     2,
+     7
+    ],
+    "crossings": 649,
+    "summands": 52,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 303,
+    "undecided_kinds": 0,
+    "largest_summand": 179,
+    "trefoils": [
+     5,
+     2
+    ],
+    "moved_into_general_position": true,
+    "seconds": 3.8
+   },
+   {
+    "rank": [
+     2,
+     3,
+     1,
+     0,
+     6,
+     5,
+     4,
+     7
+    ],
+    "crossings": 295,
+    "summands": 39,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 2,
+    "summands_that_differ_from_their_reverse": 2,
+    "crossings_in_them": 38,
+    "undecided_kinds": 0,
+    "largest_summand": 23,
+    "trefoils": [
+     10,
+     20
+    ],
+    "moved_into_general_position": false,
+    "seconds": 2.4
+   },
+   {
+    "rank": [
+     4,
+     7,
+     1,
+     2,
+     6,
+     0,
+     5,
+     3
+    ],
+    "crossings": 576,
+    "summands": 46,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 7,
+    "summands_that_differ_from_their_reverse": 8,
+    "crossings_in_them": 332,
+    "undecided_kinds": 0,
+    "largest_summand": 172,
+    "trefoils": [
+     6,
+     10
+    ],
+    "moved_into_general_position": true,
+    "seconds": 8.0
+   },
+   {
+    "rank": [
+     7,
+     5,
+     4,
+     2,
+     1,
+     6,
+     0,
+     3
+    ],
+    "crossings": 695,
+    "summands": 38,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 3,
+    "summands_that_differ_from_their_reverse": 11,
+    "crossings_in_them": 489,
+    "undecided_kinds": 0,
+    "largest_summand": 305,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 28.8
+   },
+   {
+    "rank": [
+     5,
+     0,
+     4,
+     6,
+     3,
+     7,
+     2,
+     1
+    ],
+    "crossings": 388,
+    "summands": 36,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 1,
+    "summands_that_differ_from_their_reverse": 1,
+    "crossings_in_them": 104,
+    "undecided_kinds": 0,
+    "largest_summand": 104,
+    "trefoils": [
+     5,
+     8
+    ],
+    "moved_into_general_position": false,
+    "seconds": 1.7
+   },
+   {
+    "rank": [
+     1,
+     5,
+     6,
+     4,
+     2,
+     3,
+     7,
+     0
+    ],
+    "crossings": 250,
+    "summands": 13,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 2,
+    "summands_that_differ_from_their_reverse": 2,
+    "crossings_in_them": 31,
+    "undecided_kinds": 0,
+    "largest_summand": 19,
+    "trefoils": [
+     1,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 1.8
+   },
+   {
+    "rank": [
+     7,
+     6,
+     5,
+     4,
+     2,
+     0,
+     3,
+     1
+    ],
+    "crossings": 309,
+    "summands": 26,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 2,
+    "summands_that_differ_from_their_reverse": 2,
+    "crossings_in_them": 119,
+    "undecided_kinds": 0,
+    "largest_summand": 111,
+    "trefoils": [
+     7,
+     13
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.1
+   },
+   {
+    "rank": [
+     7,
+     6,
+     5,
+     0,
+     2,
+     4,
+     3,
+     1
+    ],
+    "crossings": 452,
+    "summands": 38,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 161,
+    "undecided_kinds": 0,
+    "largest_summand": 52,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 4.1
+   },
+   {
+    "rank": [
+     6,
+     4,
+     1,
+     7,
+     3,
+     0,
+     2,
+     5
+    ],
+    "crossings": 620,
+    "summands": 38,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 308,
+    "undecided_kinds": 0,
+    "largest_summand": 157,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 6.9
+   },
+   {
+    "rank": [
+     2,
+     5,
+     1,
+     3,
+     6,
+     0,
+     4,
+     7
+    ],
+    "crossings": 503,
+    "summands": 16,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 7,
+    "crossings_in_them": 252,
+    "undecided_kinds": 0,
+    "largest_summand": 141,
+    "trefoils": [
+     0,
+     2
+    ],
+    "moved_into_general_position": false,
+    "seconds": 7.0
+   },
+   {
+    "rank": [
+     4,
+     3,
+     7,
+     2,
+     5,
+     6,
+     0,
+     1
+    ],
+    "crossings": 503,
+    "summands": 55,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 5,
+    "summands_that_differ_from_their_reverse": 5,
+    "crossings_in_them": 223,
+    "undecided_kinds": 0,
+    "largest_summand": 157,
+    "trefoils": [
+     11,
+     10
+    ],
+    "moved_into_general_position": false,
+    "seconds": 6.4
+   },
+   {
+    "rank": [
+     0,
+     2,
+     1,
+     3,
+     4,
+     7,
+     5,
+     6
+    ],
+    "crossings": 298,
+    "summands": 36,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 4,
+    "crossings_in_them": 118,
+    "undecided_kinds": 0,
+    "largest_summand": 44,
+    "trefoils": [
+     16,
+     6
+    ],
+    "moved_into_general_position": false,
+    "seconds": 2.4
+   },
+   {
+    "rank": [
+     7,
+     5,
+     3,
+     2,
+     0,
+     6,
+     4,
+     1
+    ],
+    "crossings": 1144,
+    "summands": 43,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 24,
+    "summands_that_differ_from_their_reverse": 37,
+    "crossings_in_them": 1060,
+    "undecided_kinds": 0,
+    "largest_summand": 344,
+    "trefoils": [
+     1,
+     4
+    ],
+    "moved_into_general_position": true,
+    "seconds": 27.5
+   },
+   {
+    "rank": [
+     4,
+     5,
+     2,
+     3,
+     6,
+     1,
+     0,
+     7
+    ],
+    "crossings": 192,
+    "summands": 6,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 1,
+    "summands_that_differ_from_their_reverse": 1,
+    "crossings_in_them": 58,
+    "undecided_kinds": 0,
+    "largest_summand": 58,
+    "trefoils": [
+     1,
+     1
+    ],
+    "moved_into_general_position": true,
+    "seconds": 0.6
+   },
+   {
+    "rank": [
+     3,
+     6,
+     7,
+     1,
+     5,
+     2,
+     0,
+     4
+    ],
+    "crossings": 399,
+    "summands": 29,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 3,
+    "summands_that_differ_from_their_reverse": 3,
+    "crossings_in_them": 174,
+    "undecided_kinds": 0,
+    "largest_summand": 142,
+    "trefoils": [
+     6,
+     15
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.6
+   },
+   {
+    "rank": [
+     5,
+     1,
+     0,
+     4,
+     3,
+     7,
+     6,
+     2
+    ],
+    "crossings": 361,
+    "summands": 57,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 2,
+    "summands_that_differ_from_their_reverse": 2,
+    "crossings_in_them": 40,
+    "undecided_kinds": 0,
+    "largest_summand": 21,
+    "trefoils": [
+     9,
+     11
+    ],
+    "moved_into_general_position": false,
+    "seconds": 3.0
+   },
+   {
+    "rank": [
+     4,
+     7,
+     0,
+     3,
+     1,
+     2,
+     5,
+     6
+    ],
+    "crossings": 438,
+    "summands": 45,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 8,
+    "summands_that_differ_from_their_reverse": 8,
+    "crossings_in_them": 238,
+    "undecided_kinds": 0,
+    "largest_summand": 46,
+    "trefoils": [
+     14,
+     14
+    ],
+    "moved_into_general_position": true,
+    "seconds": 5.5
+   },
+   {
+    "rank": [
+     3,
+     5,
+     0,
+     7,
+     2,
+     4,
+     1,
+     6
+    ],
+    "crossings": 1294,
+    "summands": 36,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 22,
+    "summands_that_differ_from_their_reverse": 31,
+    "crossings_in_them": 1234,
+    "undecided_kinds": 0,
+    "largest_summand": 497,
+    "trefoils": [
+     0,
+     0
+    ],
+    "moved_into_general_position": true,
+    "seconds": 66.8
+   },
+   {
+    "rank": [
+     1,
+     3,
+     4,
+     6,
+     5,
+     0,
+     2,
+     7
+    ],
+    "crossings": 598,
+    "summands": 57,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 3,
+    "summands_that_differ_from_their_reverse": 7,
+    "crossings_in_them": 274,
+    "undecided_kinds": 0,
+    "largest_summand": 209,
+    "trefoils": [
+     6,
+     38
+    ],
+    "moved_into_general_position": false,
+    "seconds": 5.6
+   },
+   {
+    "rank": [
+     0,
+     5,
+     4,
+     6,
+     1,
+     2,
+     3,
+     7
+    ],
+    "crossings": 517,
+    "summands": 42,
+    "same_as_reverse": false,
+    "kinds_that_differ_from_their_reverse": 4,
+    "summands_that_differ_from_their_reverse": 4,
+    "crossings_in_them": 148,
+    "undecided_kinds": 0,
+    "largest_summand": 48,
+    "trefoils": [
+     10,
+     17
+    ],
+    "moved_into_general_position": true,
+    "seconds": 2.7
+   }
+  ],
+  "note": "44 of 60 orders; the run stopped in SnapPy on the 45th"
+ },
+ "mirror_or_reverse": {
+  "11 crossings": {
+   "level_4": {
+    "same": 1
+   },
+   "level_5": {
+    "mirror": 3,
+    "same": 3
+   }
+  },
+  "16 crossings, volume 30.0066": {
+   "level_4": {
+    "same": 2
+   },
+   "level_5": {
+    "mirror": 11,
+    "same": 4
+   }
+  },
+  "72 crossings, volume 146.5501": {
+   "level_4": {
+    "same": 2
+   },
+   "level_5": {
+    "mirror": 8
+   }
+  },
+  "96 crossings, volume 214.0696": {
+   "level_4": {
+    "same": 1
+   },
+   "level_5": {
+    "mirror": 3
+   }
+  }
+ }
+}
