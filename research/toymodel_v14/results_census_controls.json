@@ -1436,5 +1436,22 @@
     "mirror": 3
    }
   }
+ },
+ "two_level_overlap": {
+  "2": {
+   "points": 71,
+   "largest_distance": 4.322062729257126e-14,
+   "with_a_reflection": true
+  },
+  "3": {
+   "points": 559,
+   "largest_distance": 2.3437142008433856e-13,
+   "with_a_reflection": true
+  },
+  "4": {
+   "points": 4401,
+   "largest_distance": 5.084229945850415e-13,
+   "with_a_reflection": true
+  }
  }
 }

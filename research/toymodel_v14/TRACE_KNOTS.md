@@ -148,6 +148,8 @@ Suggested order: K1 and K2 first (hours of computing, no new code beyond a loop)
 
   Never the reverse, and never the reverse of the mirror image, in 32 copies. The reflection of the substitution acts on the summands as a mirror alone: the direction of travel along the record is the same in every copy, at both levels. The "progress" condition of K3 holds. It is the knot-level form of S5's nesting (the word of level `k` occurs forward 7 times in level `k + 1` and never backward), and it says that the hand and the direction of the record are independent: one alternates with the level, the other never changes.
 
+**K4. The two-level link is not defined (Exact).** The curve of level `k`, reflected and moved rigidly, is the beginning of the curve of level `k + 1` to 1e-13 (levels 2, 3, 4; 71, 559, 4401 points). The two curves therefore coincide along the whole of the shorter one and do not form a link diagram; lifting one level above the other gives a split link. What can be said about one level inside the next is K1 and K3: its summands recur, as mirror images.
+
 ## 8. Not claimed
 
 That the level-4 result holds at higher levels. That it is special to the order of the construction. That a knot differing from its reverse is an arrow of time: it is a property of a curve. That the alternating lift is the only natural one. The identification of knots and symmetry groups is SnapPy's (numerical hyperbolic structures, canonical triangulations); it has not been certified with interval arithmetic.

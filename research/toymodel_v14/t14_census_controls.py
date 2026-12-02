@@ -5,10 +5,12 @@ K2.  The census of t14_census.py for other orders of the children of a supertile
      supertile), at levels 3 and 4: how many prime summands, and does the knot differ from its reverse?
 K3.  Consecutive levels have opposite hands.  Each summand without symmetry that occurs at levels 4 and 5 is
      compared with its first copy at level 4: the same, its reverse, its mirror image or the reverse of that.
+K4.  The two-level link: is the curve of level k the beginning of the curve of level k + 1 (then the two
+     curves coincide along it and do not form a link diagram)?
 K1.  The census of the trace at level 5 (--level5; slow: the symmetry groups of large summands may not finish,
      and are then left undecided).
 
-    python3 t14_census_controls.py [--tests-only] [--level3 N] [--level4 N] [--level5] [--k3]
+    python3 t14_census_controls.py [--tests-only] [--level3 N] [--level4 N] [--level5] [--k3] [--k4]
 """
 from __future__ import annotations
 
@@ -116,6 +118,30 @@ def mirror_or_reverse(kinds=((11, None), (16, 30.0066), (72, 146.5501), (96, 214
     return out
 
 
+def two_level_overlap(k):
+    """K4: is the curve of level k, moved rigidly (a reflection allowed), the beginning of the curve of level k + 1?  Largest distance between the points."""
+    A, B = K.points(k), K.points(k + 1)[:len(K.points(k))]
+    best = None
+    for refl in (1, -1):
+        A2 = A * np.array([1, refl])
+        a0, b0 = A2.mean(0), B.mean(0)
+        H = (A2 - a0).T @ (B - b0)
+        U, S, Vt = np.linalg.svd(H)
+        R = Vt.T @ U.T
+        if np.linalg.det(R) < 0:
+            Vt[-1] *= -1
+            R = Vt.T @ U.T
+        dev = float(np.max(np.linalg.norm((A2 - a0) @ R.T + b0 - B, axis=1)))
+        if best is None or dev < best[0]:
+            best = (dev, refl == -1)
+    return {"points": len(A), "largest_distance": best[0], "with_a_reflection": best[1]}
+
+
+def test_level_k_curve_is_the_start_of_level_k_plus_1():
+    r = two_level_overlap(2)
+    assert r["largest_distance"] < 1e-6, r
+
+
 def test_identity_order_is_the_trace():
     assert np.allclose(points_for(3, list(range(8))), K.points(3))
     s = summary(K.census(K.points(3))[0])
@@ -124,10 +150,16 @@ def test_identity_order_is_the_trace():
 
 def main(argv):
     test_identity_order_is_the_trace()
-    print("ok   test_identity_order_is_the_trace\n1 checks passed", flush=True)
+    test_level_k_curve_is_the_start_of_level_k_plus_1()
+    print("ok   test_identity_order_is_the_trace\nok   test_level_k_curve_is_the_start_of_level_k_plus_1\n2 checks passed", flush=True)
     if "--tests-only" in argv or K.spherogram is None:
         return
     out = json.load(open(PATH)) if os.path.exists(PATH) else {}
+    if "--k4" in argv:
+        out = json.load(open(PATH)) if os.path.exists(PATH) else {}
+        out["two_level_overlap"] = {str(k): two_level_overlap(k) for k in (2, 3, 4)}
+        print("the curve of level k as the start of level k + 1:", out["two_level_overlap"], flush=True)
+        json.dump(out, open(PATH, "w"), indent=1)
     if "--k3" in argv:
         r = mirror_or_reverse()
         out = json.load(open(PATH)) if os.path.exists(PATH) else {}
