@@ -1,0 +1,98 @@
+{
+ "box": {
+  "sat": true,
+  "pairs": 28,
+  "failing": 0,
+  "control_failing": 34,
+  "control_pairs": 34
+ },
+ "torus ((7, 2, 3), (0, 1, 0), (0, 0, 1))": {
+  "cells": 7,
+  "bare_sat": true,
+  "sat": false
+ },
+ "torus ((7, 3, 5), (0, 1, 0), (0, 0, 1))": {
+  "cells": 7,
+  "bare_sat": true,
+  "sat": false
+ },
+ "torus ((2, 0, 0), (0, 7, 2), (0, 0, 1))": {
+  "cells": 14,
+  "bare_sat": true,
+  "sat": false
+ },
+ "torus ((7, 2, 0), (0, 1, 0), (0, 0, 2))": {
+  "cells": 14,
+  "bare_sat": true,
+  "sat": false
+ },
+ "torus ((14, 2, 3), (0, 1, 0), (0, 0, 1))": {
+  "cells": 14,
+  "bare_sat": true,
+  "sat": false
+ },
+ "torus ((7, 6, 1), (0, 2, 1), (0, 0, 1))": {
+  "cells": 14,
+  "bare_sat": true,
+  "sat": false
+ },
+ "3-torus 4x4x4 with 1 open 2x2x2 block(s)": {
+  "cells": 56,
+  "tilings": 3
+ },
+ "3-torus 8x4x4 with 2 open 2x2x2 block(s)": {
+  "cells": 112,
+  "tilings": 9
+ },
+ "3-torus 12x4x4 with 3 open 2x2x2 block(s)": {
+  "cells": 168,
+  "tilings": 27
+ },
+ "3-torus 8x4x4 with 2 open 2x2x2 block(s) offset": {
+  "cells": 112,
+  "tilings": 0
+ },
+ "tesseract boundary 4 with its 16 vertices open": {
+  "cells": 448,
+  "bare_sat": true,
+  "sat": false
+ },
+ "boundary of the 4-box 2x2x2x4": {
+  "cells": 112,
+  "bare_sat": false,
+  "sat": null
+ },
+ "boundary of the 4-box 2x2x3x8": {
+  "cells": 280,
+  "bare_sat": false,
+  "sat": null
+ },
+ "boundary of the 4-box 2x2x5x5": {
+  "cells": 280,
+  "bare_sat": false,
+  "sat": null
+ },
+ "boundary of the 4-box 2x3x4x5": {
+  "cells": 308,
+  "bare_sat": true,
+  "sat": false
+ },
+ "boundary of the 4-box 3x3x4x4": {
+  "cells": 336,
+  "bare_sat": false,
+  "sat": null
+ },
+ "boundary of the 4-box 3x3x3x6": {
+  "cells": 378,
+  "bare_sat": false,
+  "sat": null
+ },
+ "3-torus 8x8x4 with 4 open 2x2x2 block(s)": {
+  "cells": 224,
+  "tilings": 81,
+  "lifted": [
+   672,
+   0
+  ]
+ }
+}

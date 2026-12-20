@@ -1,0 +1,118 @@
+{
+ "T1_orbit": true,
+ "T1_same_cells": true,
+ "T2_8x8x4_all_valid": 81,
+ "T2_8x8x8_sample_valid": 60,
+ "hierarchy_contact_classes": 17,
+ "contact_classes_between_superchairs": 6,
+ "non_hierarchy_classes_between_superchairs": 1,
+ "non_hierarchy_faces_per_plane": {
+  "axis x": [
+   [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     12
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "axis y": [
+   [
+    [
+     12
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     12
+    ]
+   ]
+  ],
+  "axis z": [
+   [
+    [
+     12
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     12
+    ],
+    [
+     0
+    ]
+   ],
+   [
+    [
+     0
+    ],
+    [
+     0
+    ],
+    [
+     0
+    ]
+   ]
+  ]
+ },
+ "law_is_exact": true,
+ "law": "per plane between superchairs along axis a (x=0, y=1, z=2): 12 non-hierarchy faces iff t_i = t_j != a, else 0"
+}

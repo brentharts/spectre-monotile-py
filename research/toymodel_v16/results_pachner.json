@@ -1,0 +1,2035 @@
+{
+ "bipyramid": {
+  "vertices": 5,
+  "legal_flips": 3,
+  "tested": 3,
+  "reports": [
+   {
+    "edge": [
+     2,
+     3
+    ],
+    "abcd": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "tilings": [
+     32,
+     32
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     4
+    ],
+    "abcd": [
+     2,
+     4,
+     1,
+     0
+    ],
+    "tilings": [
+     32,
+     32
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     4
+    ],
+    "abcd": [
+     3,
+     4,
+     0,
+     1
+    ],
+    "tilings": [
+     32,
+     32
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   }
+  ],
+  "all_pass": true,
+  "seconds": 0.1
+ },
+ "octahedron": {
+  "vertices": 6,
+  "legal_flips": 12,
+  "tested": 12,
+  "reports": [
+   {
+    "edge": [
+     0,
+     2
+    ],
+    "abcd": [
+     0,
+     2,
+     4,
+     5
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     3
+    ],
+    "abcd": [
+     0,
+     3,
+     5,
+     4
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     4
+    ],
+    "abcd": [
+     0,
+     4,
+     3,
+     2
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     5
+    ],
+    "abcd": [
+     0,
+     5,
+     2,
+     3
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     2
+    ],
+    "abcd": [
+     1,
+     2,
+     5,
+     4
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     3
+    ],
+    "abcd": [
+     1,
+     3,
+     4,
+     5
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     4
+    ],
+    "abcd": [
+     1,
+     4,
+     2,
+     3
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     5
+    ],
+    "abcd": [
+     1,
+     5,
+     3,
+     2
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     4
+    ],
+    "abcd": [
+     2,
+     4,
+     0,
+     1
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     5
+    ],
+    "abcd": [
+     2,
+     5,
+     1,
+     0
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     4
+    ],
+    "abcd": [
+     3,
+     4,
+     1,
+     0
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     5
+    ],
+    "abcd": [
+     3,
+     5,
+     0,
+     1
+    ],
+    "tilings": [
+     64,
+     64
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   }
+  ],
+  "all_pass": true,
+  "seconds": 1.5
+ },
+ "random sphere (10 vertices)": {
+  "vertices": 10,
+  "legal_flips": 18,
+  "tested": 18,
+  "reports": [
+   {
+    "edge": [
+     0,
+     2
+    ],
+    "abcd": [
+     0,
+     2,
+     6,
+     5
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     3
+    ],
+    "abcd": [
+     0,
+     3,
+     5,
+     6
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     5
+    ],
+    "abcd": [
+     0,
+     5,
+     2,
+     3
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     6
+    ],
+    "abcd": [
+     0,
+     6,
+     3,
+     2
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     4
+    ],
+    "abcd": [
+     2,
+     4,
+     6,
+     7
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     5
+    ],
+    "abcd": [
+     2,
+     5,
+     7,
+     0
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     6
+    ],
+    "abcd": [
+     2,
+     6,
+     0,
+     4
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     7
+    ],
+    "abcd": [
+     2,
+     7,
+     4,
+     5
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     5
+    ],
+    "abcd": [
+     3,
+     5,
+     0,
+     9
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     6
+    ],
+    "abcd": [
+     3,
+     6,
+     8,
+     0
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     9
+    ],
+    "abcd": [
+     3,
+     9,
+     5,
+     8
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     6
+    ],
+    "abcd": [
+     4,
+     6,
+     2,
+     1
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     7
+    ],
+    "abcd": [
+     4,
+     7,
+     9,
+     2
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     9
+    ],
+    "abcd": [
+     4,
+     9,
+     1,
+     7
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     7
+    ],
+    "abcd": [
+     5,
+     7,
+     2,
+     9
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     9
+    ],
+    "abcd": [
+     5,
+     9,
+     7,
+     3
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     6,
+     9
+    ],
+    "abcd": [
+     6,
+     9,
+     8,
+     1
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     7,
+     9
+    ],
+    "abcd": [
+     7,
+     9,
+     4,
+     5
+    ],
+    "tilings": [
+     1024,
+     1024
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   }
+  ],
+  "all_pass": true,
+  "seconds": 174.3
+ },
+ "torus (7 vertices)": {
+  "vertices": 7,
+  "legal_flips": 0,
+  "tested": 0,
+  "reports": [],
+  "all_pass": true,
+  "seconds": 0.0
+ },
+ "genus 2 (11 vertices)": {
+  "vertices": 11,
+  "legal_flips": 3,
+  "tested": 3,
+  "reports": [
+   {
+    "edge": [
+     0,
+     1
+    ],
+    "abcd": [
+     0,
+     1,
+     5,
+     9
+    ],
+    "tilings": [
+     2048,
+     2048
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     -720,
+     -720,
+     -720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     3
+    ],
+    "abcd": [
+     0,
+     3,
+     12,
+     2
+    ],
+    "tilings": [
+     2048,
+     2048
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     -720,
+     -720,
+     -720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     3
+    ],
+    "abcd": [
+     1,
+     3,
+     4,
+     11
+    ],
+    "tilings": [
+     2048,
+     2048
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     -720,
+     -720,
+     -720
+    ]
+   }
+  ],
+  "all_pass": true,
+  "seconds": 122.3
+ },
+ "icosahedron": {
+  "vertices": 12,
+  "legal_flips": 30,
+  "tested": 30,
+  "reports": [
+   {
+    "edge": [
+     0,
+     1
+    ],
+    "abcd": [
+     0,
+     1,
+     2,
+     7
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     2
+    ],
+    "abcd": [
+     0,
+     2,
+     6,
+     1
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     5
+    ],
+    "abcd": [
+     0,
+     5,
+     7,
+     6
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     6
+    ],
+    "abcd": [
+     0,
+     6,
+     5,
+     2
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     0,
+     7
+    ],
+    "abcd": [
+     0,
+     7,
+     1,
+     5
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     2
+    ],
+    "abcd": [
+     1,
+     2,
+     0,
+     8
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     3
+    ],
+    "abcd": [
+     1,
+     3,
+     8,
+     7
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     7
+    ],
+    "abcd": [
+     1,
+     7,
+     3,
+     0
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     1,
+     8
+    ],
+    "abcd": [
+     1,
+     8,
+     2,
+     3
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     4
+    ],
+    "abcd": [
+     2,
+     4,
+     6,
+     8
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     6
+    ],
+    "abcd": [
+     2,
+     6,
+     0,
+     4
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     2,
+     8
+    ],
+    "abcd": [
+     2,
+     8,
+     4,
+     1
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     7
+    ],
+    "abcd": [
+     3,
+     7,
+     11,
+     1
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     8
+    ],
+    "abcd": [
+     3,
+     8,
+     1,
+     9
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     9
+    ],
+    "abcd": [
+     3,
+     9,
+     8,
+     11
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     3,
+     11
+    ],
+    "abcd": [
+     3,
+     11,
+     9,
+     7
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     6
+    ],
+    "abcd": [
+     4,
+     6,
+     2,
+     10
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     8
+    ],
+    "abcd": [
+     4,
+     8,
+     9,
+     2
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     9
+    ],
+    "abcd": [
+     4,
+     9,
+     10,
+     8
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     4,
+     10
+    ],
+    "abcd": [
+     4,
+     10,
+     6,
+     9
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     6
+    ],
+    "abcd": [
+     5,
+     6,
+     10,
+     0
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     7
+    ],
+    "abcd": [
+     5,
+     7,
+     0,
+     11
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     10
+    ],
+    "abcd": [
+     5,
+     10,
+     11,
+     6
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     5,
+     11
+    ],
+    "abcd": [
+     5,
+     11,
+     7,
+     10
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     6,
+     10
+    ],
+    "abcd": [
+     6,
+     10,
+     5,
+     4
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     7,
+     11
+    ],
+    "abcd": [
+     7,
+     11,
+     3,
+     5
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     8,
+     9
+    ],
+    "abcd": [
+     8,
+     9,
+     4,
+     3
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     9,
+     10
+    ],
+    "abcd": [
+     9,
+     10,
+     4,
+     11
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     9,
+     11
+    ],
+    "abcd": [
+     9,
+     11,
+     10,
+     3
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   },
+   {
+    "edge": [
+     10,
+     11
+    ],
+    "abcd": [
+     10,
+     11,
+     5,
+     9
+    ],
+    "tilings": [
+     4096,
+     4096
+    ],
+    "bijection": true,
+    "bits_kept": true,
+    "vertex_law": true,
+    "degree_change": [
+     -1,
+     -1,
+     1,
+     1
+    ],
+    "deficit_total": [
+     720,
+     720,
+     720
+    ]
+   }
+  ],
+  "all_pass": true,
+  "seconds": 1375.1
+ }
+}
