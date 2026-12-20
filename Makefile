@@ -56,7 +56,7 @@ all: check figures pdf  ## check + figures + pdf
 
 check: test verify  ## test + verify
 
-test:  ## run the self tests (bezierpy, spectre_operator, spectre_fields, spectre_fem, spectre_curvature, spectre_optimize, spectre_patch, spectre_diffract, spectre_fractal, chair44_unfold, chair44_slice, chair44_compare)
+test:  ## run the self tests (bezierpy, spectre_operator, spectre_fields, spectre_fem, spectre_curvature, spectre_optimize, spectre_patch, spectre_diffract, spectre_fractal, chair44_unfold, chair44_slice, chair44_compare, prime_sieve, prime_diffract, prime_zeta, spectre_colors, spectre_frobenius; spectre_colors needs python-sat)
 	$(PYTHON) bezierpy.py
 	$(PYTHON) spectre_operator.py --tests-only
 	$(PYTHON) spectre_fields.py --tests-only
@@ -77,6 +77,11 @@ test:  ## run the self tests (bezierpy, spectre_operator, spectre_fields, spectr
 	$(PYTHON) contact_operators.py --tests-only
 	$(PYTHON) lift4d.py --tests-only
 	$(PYTHON) lift4d_matrix.py --tests-only
+	$(PYTHON) prime_sieve.py --tests-only
+	$(PYTHON) prime_diffract.py --tests-only
+	$(PYTHON) prime_zeta.py --tests-only
+	$(PYTHON) spectre_colors.py --tests-only
+	$(PYTHON) spectre_frobenius.py --tests-only
 
 verify:  ## symbolic (SymPy) curves vs the numeric spectre.py
 	$(PYTHON) symspectre.py --verify --no-pdf --outdir $(BUILD)
@@ -95,6 +100,12 @@ figures:  ## rebuild every figure in figures/
 	$(PYTHON) chair44_slice.py --png $(SLICE_PNG)
 	$(PYTHON) chair44_compare.py --png $(COMPARE_PNG)
 	$(PYTHON) lift4d.py --png $(FIGDIR)/lift4d.png
+	$(PYTHON) prime_sieve.py --skip-tests --no-show --save $(FIGDIR)/prime_sieve.png
+	$(PYTHON) prime_sieve.py --skip-tests --no-show --n 50 --sqrt-cutoff --save $(FIGDIR)/prime_sieve_50.png
+	$(PYTHON) prime_diffract.py --skip-tests --no-show --save $(FIGDIR)/prime_diffract.png
+	$(PYTHON) prime_zeta.py --skip-tests --no-show --save $(FIGDIR)/prime_zeta.png
+	$(PYTHON) spectre_colors.py --skip-tests --no-show --save $(FIGDIR)/spectre_colors.png
+	$(PYTHON) spectre_frobenius.py --skip-tests --no-show --save $(FIGDIR)/spectre_frobenius.png
 
 pdf:  ## build/symspectre.pdf, the symbolic LaTeX document (needs pdflatex)
 	$(PYTHON) symspectre.py --outdir $(BUILD)
