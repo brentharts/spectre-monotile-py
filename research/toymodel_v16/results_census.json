@@ -1,0 +1,201 @@
+[
+ {
+  "complex": "double of one cube",
+  "cells": 112,
+  "cubes": 2,
+  "edge_degrees": {
+   "2": 24,
+   "4": 264
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^2",
+  "seconds": 2.6
+ },
+ {
+  "complex": "double of a 2x1x1 bar",
+  "cells": 224,
+  "cubes": 4,
+  "edge_degrees": {
+   "2": 32,
+   "4": 536
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^4",
+  "seconds": 6.3
+ },
+ {
+  "complex": "double of an L tromino",
+  "cells": 336,
+  "cubes": 6,
+  "edge_degrees": {
+   "2": 42,
+   "4": 804,
+   "6": 2
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^6",
+  "seconds": 8.5
+ },
+ {
+  "complex": "double of a 2x2x1 square",
+  "cells": 448,
+  "cubes": 8,
+  "edge_degrees": {
+   "2": 40,
+   "4": 1084
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^8",
+  "seconds": 11.6
+ },
+ {
+  "complex": "double of a T tetromino",
+  "cells": 448,
+  "cubes": 8,
+  "edge_degrees": {
+   "2": 52,
+   "4": 1072,
+   "6": 4
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^8",
+  "seconds": 12.3
+ },
+ {
+  "complex": "double of a 3D corner (tripod)",
+  "cells": 448,
+  "cubes": 8,
+  "edge_degrees": {
+   "2": 54,
+   "4": 1068,
+   "6": 6
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^8",
+  "seconds": 13.5
+ },
+ {
+  "complex": "double of a 2x2x2 cube",
+  "cells": 896,
+  "cubes": 16,
+  "edge_degrees": {
+   "2": 48,
+   "4": 2184
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^16",
+  "seconds": 30.3
+ },
+ {
+  "complex": "double of a 2x2x2 cube minus one",
+  "cells": 784,
+  "cubes": 14,
+  "edge_degrees": {
+   "2": 54,
+   "4": 1896,
+   "6": 6
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^14",
+  "seconds": 28.0
+ },
+ {
+  "complex": "boundary of the 4-box 1x1x1x1 superchairs, vertices open",
+  "cells": 448,
+  "cubes": 8,
+  "edge_degrees": {
+   "3": 64,
+   "4": 1056
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^8",
+  "seconds": 16.0
+ },
+ {
+  "complex": "boundary of the 4-box 2x1x1x1 superchairs, vertices open",
+  "cells": 784,
+  "cubes": 14,
+  "edge_degrees": {
+   "3": 80,
+   "4": 1872
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^14",
+  "seconds": 26.6
+ },
+ {
+  "complex": "boundary of the 4-box 2x2x1x1 superchairs, vertices open",
+  "cells": 1344,
+  "cubes": 24,
+  "edge_degrees": {
+   "3": 96,
+   "4": 3240
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^24",
+  "seconds": 48.2
+ },
+ {
+  "complex": "boundary of the 4-box 3x1x1x1 superchairs, vertices open",
+  "cells": 1120,
+  "cubes": 20,
+  "edge_degrees": {
+   "3": 96,
+   "4": 2688
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^20",
+  "seconds": 35.9
+ },
+ {
+  "complex": "2-sheet 8x4x4 torus",
+  "cells": 224,
+  "cubes": 4,
+  "edge_degrees": {
+   "4": 552
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^4",
+  "seconds": 8.8
+ },
+ {
+  "complex": "2-sheet 8x4x4 with slit",
+  "cells": 224,
+  "cubes": 4,
+  "edge_degrees": {
+   "4": 544,
+   "8": 4
+  },
+  "sat": true,
+  "constructed_are_tilings": true,
+  "other_tiling_exists": false,
+  "tilings": "3^4",
+  "seconds": 8.9
+ }
+]

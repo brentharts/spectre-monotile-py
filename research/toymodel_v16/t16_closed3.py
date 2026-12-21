@@ -368,7 +368,7 @@ def exposed(cx, geo, key, pl):
                 st = cx.step(cell, d)
                 if st is None:
                     continue
-                nb, _ = st
+                nb, nB = st
                 p2 = tuple(p[j] + (sg if j == i else 0) for j in range(3))
                 if p2 in pos:                                      # interior to the chair's own box; a contact with its own cell elsewhere
                     continue                                       # (a periodic image) is an exposed face and is checked like any other
@@ -391,7 +391,9 @@ def exposed(cx, geo, key, pl):
                         else:
                             tang = tuple(x % (q * S // 2) for x, q in zip(tang, cx.period))
                     sig.append((tang, s_off if cell < nb else -s_off))
-                out.append((frozenset((cell, nb)), frozenset(sig)))
+                # the face is named by its two sides, (cell, outward direction) each: two cells can share more than one face (on small tori,
+                # or a cell and its mirror on the double of a polycube), and naming a face by its pair of cells would merge those faces
+                out.append((frozenset(((cell, d), (nb, nB))), frozenset(sig)))
     return out
 
 

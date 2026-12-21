@@ -236,3 +236,171 @@ Verified: the construction on the 4-cube boundary (20 random director choices) a
 
 Run: `python3 t16_cubecx.py --tests-only` (about 2 minutes; full run about 5 minutes, `results_cubecx.json`).
 
+## S9: exactly one director per cube (`t16_census.py`)
+
+S8 proved at least `3^(cubes)` tilings on every closed oriented cube complex K_4. Equality means that no tiling has a chair crossing between cubes or a cube filled otherwise, which is one SAT question, far cheaper than counting: add a clause asking for some cube in none of its three fillings. UNSAT means exactly `3^(cubes)`.
+
+New complexes: **doubles of polycubes** (two copies of a polycube of superchair cubes glued along their boundary by the identity, the second with the opposite orientation; 3-spheres). Their edges have degree 2 (+180 degrees) where the polycube is convex and **degree 6 (−180 degrees)** at its reflex edges, a degree no earlier complex had; the tripod and the 2x2x2 cube minus one have a reflex corner, the 2x2x2 cube an interior vertex. Edge degrees are found by walking round every edge of cells.
+
+| complex | cells | cubes | edge degrees (cell edges) | tilings |
+|---|---|---|---|---|
+| double of one cube | 112 | 2 | 2: 24, 4: 264 | exactly 3^2 |
+| double of a 2x1x1 bar | 224 | 4 | 2: 32, 4: 536 | exactly 3^4 |
+| double of an L tromino | 336 | 6 | 2: 42, 4: 804, 6: 2 | exactly 3^6 |
+| double of a 2x2x1 square | 448 | 8 | 2: 40, 4: 1084 | exactly 3^8 |
+| double of a T tetromino | 448 | 8 | 2: 52, 4: 1072, 6: 4 | exactly 3^8 |
+| double of a 3D corner (tripod) | 448 | 8 | 2: 54, 4: 1068, 6: 6 | exactly 3^8 |
+| double of a 2x2x2 cube | 896 | 16 | 2: 48, 4: 2184 | exactly 3^16 |
+| double of a 2x2x2 cube minus one | 784 | 14 | 2: 54, 4: 1896, 6: 6 | exactly 3^14 |
+| boundary of the 4-box 1x1x1x1 superchairs | 448 | 8 | 3: 64, 4: 1056 | exactly 3^8 |
+| boundary of the 4-box 2x1x1x1 superchairs | 784 | 14 | 3: 80, 4: 1872 | exactly 3^14 |
+| boundary of the 4-box 2x2x1x1 superchairs | 1344 | 24 | 3: 96, 4: 3240 | exactly 3^24 |
+| boundary of the 4-box 3x1x1x1 superchairs | 1120 | 20 | 3: 96, 4: 2688 | exactly 3^20 |
+| 2-sheet 8x4x4 torus | 224 | 4 | 4: 552 | exactly 3^4 |
+| 2-sheet 8x4x4 with slit | 224 | 4 | 4: 544, 8: 4 | exactly 3^4 |
+
+**Result (Exact on these 14 complexes).** Every tiling is one of the director fillings: no chair ever crosses between cubes, and each cube is in one of its three fillings. So the count is exactly `3^(cubes of K)`, for edges of degree 2, 3, 4, 6 and 8, on complexes of up to 24 cubes (1344 cells), with all four director constructions also confirmed as tilings by the solver. Conjecture: equality holds on every closed oriented cube complex. The register of a cubulated 3-manifold is then exactly a 3-state director on each cube, and its energy, by S6 and S8, is
+
+    N_def(t) = 12 * sum over faces F of K between cubes A, B   [ t_A = t_B (carried across F) and perpendicular to F ] ,
+
+a director model on the dual graph of K, 12 chair faces per face of K.
+
+**A fix in the face encoding.** `exposed` named a face by its pair of cells, which merges faces when two cells share more than one (a cell and its mirror along an edge of a doubled polycube; small tori). Faces are now named by their two sides, (cell, outward direction) each. The merge could only over-constrain, so it never produced a false tiling; S4's negatives were re-run with the fix and stand (the six hole-free tori of volume 7 and 14 and the hole-free 4-box boundaries are still not tiled), and every other suite passes unchanged.
+
+Run: `python3 t16_census.py --tests-only` (under a minute; full run about 5 minutes, `results_census.json`).
+
+
+## S10: dynamical cubulations with the director register (Phase 11, stage 1; `t16_cubical.py`)
+
+By S8 and S9 the register of a closed cube complex K is exactly a director per cube, with defect count 12 for every square of K across which the two directors agree and lie in the square. So sums over histories can be run at the scale of K, and this section builds the engine for them: a Monte Carlo over cube complexes K of the 3-sphere with directors, weighted by a Regge term plus the director energy. It is the ensemble of a spatial slice; the foliated 4D histories of the plan are stage 2.
+
+**Moves (Exact).** The np-bubble moves of Funar (Ann. Sci. ENS 32, 1999): in the boundary of the 4-cube, the star of a facet, square, edge or vertex (1, 2, 3, 4 cubes) and its complement (7, 6, 5, 4); a move replaces a subcomplex of K isomorphic to one by the other. They preserve the parity of the number of cubes, and two cubulations of the same manifold are related by them exactly when their associated immersed hypersurfaces are cobordant (conjectured by Funar, proved by Adiprasito and Liu, arXiv:2001.01108); a run samples the move class of its start, the boundary of the 4-cube. A move is matched by labelling the template from one cube and propagating across squares; it is legal when every vertex and edge interior to the template has in K exactly its star there, and no face the replacement would create from old vertices already exists (needed for m = 5, 6, whose replacements are stars joining existing vertices). Faces are keyed by vertex sets, which excludes complexes in which two faces share all their vertices.
+
+**Weights.** `S = −k0 V + k3 N + beta N_def + eps (N − Nbar)^2`. On a closed 3-manifold of unit cubes `E = V + 2N`, so the Regge action `−kappa sum_e eps_e`, `eps_e = (4 − deg e) pi/2`, is `2 pi kappa (N − V)`: `k0 = 2 pi kappa` is the gravitational coupling, and `k3` is tuned during thermalization to its critical value (first estimate `4 k0/3 + 2.5`). New cubes get uniform directors; detailed balance gives the acceptance `min(1, N/N' 3^(8−2m) e^(−dS))`. Director moves: Metropolis on one cube.
+
+**Checks (Exact, `--tests-only`).**
+* Grown from the 4-cube boundary to 720 cubes with every move type accepted, K stays a closed 3-manifold (every square in two cubes, every vertex link a 2-sphere, `V − E + F − N = 0`, `F = 3N`).
+* Reversibility: after each applied move the inverse template matches exactly the new cubes (112 moves).
+* Proposal symmetry, the assumption behind the acceptance: on 41 applied moves the number of (cube, anchor facet, labelling) choices matching the removed cubes is `m |Aut|` and the number matching the new cubes `(8 − m) |Aut|`, with `|Aut|` = 48, 16, 12, 24 for the facet, square, edge and vertex templates (the stabilizers in the symmetry group of the 4-cube).
+* The director energy tracked through 6000 moves equals a fresh count.
+* **Back to the chairs.** Two complexes produced by the Monte Carlo (30 and 60 cubes), oriented consistently and filled cube by cube with the fillings of their directors: all 3240 chair faces across squares pass `c44core.fits` with the chair across carried into the cube's chart, and the contacts outside the hierarchy (216, 444) equal the engine's N_def. With one cube filled by mirror chairs all 72 of its faces across squares fail. So every state of the Monte Carlo is a decorated chair tiling of a curved 3-sphere, and its energy is the tiling's defect count.
+
+**First runs (Numeric).** Volumes 250, 500, 1000 cubes, 1000 sweeps of thermalization and 1000 of measurement (`results_cubical.json`; errors from 5 blocks, underestimates since the geometry acceptance is 0.1 to 5 percent):
+
+| k0 | Nbar | V/N | mean edge degree | mean distance in the dual graph |
+|---|---|---|---|---|
+| 0 | 250 / 500 / 1000 | 1.175 / 1.119 / 1.132 | 3.78 / 3.85 / 3.83 | 7.05 / 8.94 / 11.47 |
+| 4 | 250 / 500 / 1000 | 1.352 / 1.331 / 1.313 | 3.58 / 3.60 / 3.62 | 7.58 / 9.45 / 10.21 |
+| 8 | 250 / 500 / 1000 | 1.387 / 1.364 / 1.352 | 3.54 / 3.57 / 3.58 | 7.41 / 8.57 / 10.19 |
+| −4, 12, 16 | 500 | 1.142, 1.367, 1.380 | 3.82, 3.56, 3.55 | 8.35, 8.89, 8.83 |
+
+* Two regimes, with a crossover between k0 = 0 and 4: fewer vertices and edges of higher degree below it, more vertices above. The mean distance grows like `N^0.35` below and `N^0.22` above between 250 and 1000 cubes; at these sizes and correlation times no Hausdorff dimension is quoted. No sign of the crumpled phase of 3D dynamical triangulations (the largest vertex star stays at 34 to 110) nor of a branched polymer (which would give `N^0.5`). *(Superseded by S11: at 1000 to 8000 cubes the spectral dimension is 1.4 to 1.8 at every k0, so the geometries are low-dimensional; these short runs were also far shorter than the correlation times.)*
+* **The matter acts on the geometry.** At k0 = 4, N = 500, turning on the director energy orders the directors (defects per square 0.222 → 0.127, 0.070, 0.025, 0.0007, 0 for beta = 0.05, 0.1, 0.2, 0.5, 1) and lowers V/N from 1.331 ± 0.003 to 1.303, 1.313, 1.284, 1.268, 1.253 (mean edge degree 3.60 → 3.69): ordered matter favours fewer vertices, that is less positive curvature per edge. Above beta = 0.2 the geometry moves are rarely accepted (0.1 percent), so those points are not well sampled.
+
+**Reading.** Stage 1 of Phase 11 is built and validated: an ergodic-within-its-class Monte Carlo over cubulated 3-spheres carrying the director register, every state of which is a decorated chair tiling, with the Regge coupling and the matter coupling as parameters. It shows two geometric regimes and a back-reaction of the matter on the curvature. Not yet: the foliated 4D histories (stage 2: layers of 4-cubes between slices, so that a history's Regge action has hinges on squares), large volumes (the engine is Python, about 10^4 proposals per second; a port to C is the next practical step), and the pass criteria of Phase 11 (`d_H = 4`, spectral dimension running to 2), which are statements about stage 2.
+
+Run: `python3 t16_cubical.py --tests-only` (about 30 seconds); a run: `python3 t16_cubical.py --run --N 500 --k0 4 --beta 0 --eps 0.01 --therm 1000 --meas 1000 --every 20 --nsrc 20 --out run.json` (about 100 seconds).
+
+## S11: the engine in C; the spatial ensemble is low-dimensional (`cubical.c`, `t16_cubical_c.py`)
+
+**The engine.** `cubical.c` is S10's engine with the same moves, weights, acceptance and k3 tuning; its tables (the boundary of the 4-cube, the cube's symmetries, the seven templates) are generated from `t16_cubical.py` by `gen_cubical_tables.py`. Squares and edges sit in open-addressing hash tables; about 3 x 10^5 proposals per second, 30 times the Python engine. With `check = 1` it verifies at every measurement that the complex is a closed 3-manifold (every square in two cubes, every vertex link a 2-sphere, `V − E + F − N = 0`, `F = 3N`) and that the tracked N_def equals a fresh count; the tests run it so at volumes 250 to 2000.
+
+**Validation against the Python engine.** The two engines at the same fixed k3 (N about 60, 20000 sweeps; C over 8 seeds, Python one run):
+
+| k0, beta, k3 | C: N, V, N_def per square | Python |
+|---|---|---|
+| 0, 0, 2.6 | 62.17 ± 0.20, 73.88 ± 1.04, 0.2222 | 61.74 ± 0.53, 72.86 ± 0.64, 0.2224 |
+| 4, 0, 7.7 | 58.58 ± 0.35, 83.75 ± 1.50, 0.2218 | 58.63 ± 0.71, 83.59 ± 1.20, 0.2218 |
+| 4, 0.2, 7.5 | 53.01 ± 0.46, 75.71 ± 0.98, 0.0191 | 51.59 ± 0.43, 72.86 ± 1.06, 0.0201 |
+
+within 1 sigma at beta = 0 and about 2 sigma with the matter on (the single Python run's errors are underestimates). An earlier comparison with k3 tuned separately in each engine disagreed: the tuned k3 differs between runs, and at small volume V/N depends strongly on N. (`--validate` repeats this; `results_cubical_c_validation.json`.)
+
+**The scan (Numeric).** Volumes 1000, 2000, 4000, 8000 at k0 = 0, 2, 4, 6, 8, beta = 0; 5000 sweeps of thermalization and 10000 of measurement, 100 measurements each (`results_cubical_c.json`). Spectral dimension from the return probability `P(sigma)` of a lazy random walk on the dual graph (stay with probability 1/2, else to one of the 6 neighbours), `d_s = −2 d ln P / d ln sigma` over sigma = 10 to 30; the walk is far from saturation (`P(150) N` between 20 and 110), and the same estimator gives **3.11 on the cubic lattice**.
+
+| k0 | V/N (N = 8000) | mean edge degree | d_s(10..30) at N = 1000 / 2000 / 4000 / 8000 |
+|---|---|---|---|
+| 0 | 1.102 | 3.87 | 1.70 / 1.80 / 1.76 / 1.76 |
+| 2 | 1.199 | 3.75 | 1.59 / 1.53 / 1.53 / 1.57 |
+| 4 | 1.328 | 3.61 | 1.53 / 1.49 / 1.44 / 1.49 |
+| 6 | 1.353 | 3.58 | 1.56 / 1.55 / 1.49 / 1.53 |
+| 8 | 1.351 | 3.58 | 1.50 / 1.46 / 1.46 / 1.49 |
+
+* **The spatial ensemble is low-dimensional at every coupling**: `d_s` between 1.4 and 1.8, independent of the volume, against 3 for flat space; for k0 >= 4 it approaches the branched-polymer value 4/3, and the vertex-rich side (V/N about 1.35) is where it does. The mean dual distance does not settle into a power law (it is not monotone in N at k0 = 2 and 6), a sign that the large volumes are not equilibrated in their global shape: the geometry acceptance is 10^-4 to 10^-2, and only about 10^3 volume-changing 1 <-> 7 moves are accepted per run at N = 8000. No Hausdorff dimension is quoted.
+* **The matter.** At N = 4000, k0 = 4, turning on the director energy orders the directors (defects per square 0.222, 0.123, 0.021 at beta = 0, 0.05, 0.2) and lowers V/N (1.333, 1.324, 1.283), as S10 found at 500 cubes; it does not lift the spectral dimension (1.44, 1.45, 1.54).
+
+**Reading.** This is the cubical counterpart of a known result: Euclidean dynamical triangulations in 3 and 4 dimensions have no extended phase, only crumpled and branched-polymer-like geometries, and the causal (foliated) version of CDT was introduced to cure exactly that. The spatial ensemble of the register, with the Regge coupling and the director energy as its only couplings, behaves the same way here. So Phase 11's kill criterion ("only crumpled or branched-polymer phases") is met by the Euclidean slice ensemble, and the plan's construction, foliated histories with causal structure, is not optional. Stage 2 builds it: 3D slices joined by layers of 4-cubes, with moves that respect the foliation, and the pass criterion is a phase with `d_H = 4` and `d_s` running from 4 toward 2.
+
+Run: `python3 t16_cubical_c.py --tests-only` (builds `cubical`; checked runs and a short comparison, about 2 minutes); `--scan DIR` (about an hour on two cores); `--analyse DIR`.
+
+
+## S12: causal histories (Phase 11, stage 2; `t16_causal.py`)
+
+**The construction (Exact).** A history has T spatial slices `K_0 .. K_{T-1}` (cubulated 3-spheres, periodic in time). Between slice t and t+1 lies a layer of prisms `K_t x [t, t+1]`, one 4-cube per cube of `K_t`, so every region of space has time extent; on top of the prisms a sequence of np-bubble moves turns `K_t` into `K_{t+1}`. A move is exactly one 4-cube: the template X and its complement X' make up the boundary of a 4-cube, glued along X, leaving X' as the new surface. A history is therefore a cubulation of `S^3 x S^1` by unit 4-cubes, foliated with fixed spatial topology and no baby universes. (All 4-cells cannot be prisms: a layer made only of prisms is `K x I`, and the slices could never change.)
+
+**The action (Exact).** The 4D Regge action of unit 4-cubes has its hinges on squares, deficit `2 pi − n pi/2`, so `−kappa sum eps = −2 pi kappa F2 + 12 pi kappa N4`; with a cosmological term, `S = −k2 F2 + k4 N4`. Counting squares and 4-cubes on these histories, it splits into slices and moves:
+
+    S = sum_t [ −k2 (V_t + 5 N_t) + k4 N_t ]  +  sum over moves [ k4 − k2 s_m ],       s_m = 18, 13, 9, 6, 3, 1, 0  for m = 1 .. 7
+
+(a prism layer adds `N_t` 4-cubes and `E_t + F_t = V_t + 5 N_t` squares; a move adds one 4-cube and the `s_m` squares of X' that X lacks). Each slice contributes its own 3D Regge action with shifted couplings, and each move a fixed cost.
+
+**Updates.** Insert or delete a move with its inverse; shift a move across a slice (from the start of step t+1 to the end of step t, applied to `K_{t+1}`, or back); commute adjacent moves of a step whose vertex sets are disjoint. Each keeps every step consistent: applying step t's moves to `K_t` gives `K_{t+1}` with the same cube and vertex labels. Insertion hits a configuration with probability `|Aut_m| / (7 48 N_t)` as in S10. Tests: after 20000 updates every step is consistent, every slice a closed 3-manifold, and the dual graph of the 4D complex (4-cubes adjacent across common 3-cubes, built from the move records) is 8-regular, as a cubulation by 4-cubes must be.
+
+**All histories: a foam (Numeric).** With pairs inserted anywhere, a move followed at once by its inverse is two 4-cubes on the same 16 vertices, a degenerate pillow with no extent, and its insertion entropy `7 48 N / |Aut|` is large. In pilot runs (T = 8, N4 about 2000 to 9000, k2 = 0 to 5, k4 tuned) moves make up 60 to 90 percent of the 4-volume, slices collapse to the smallest 3-sphere (the double of one cube, 2 cubes) at every k2, and the spectral dimension of the 4D dual graph is 1.2 to 2.0.
+
+**Regular histories (Numeric).** Causal dynamical triangulations exclude degenerate configurations by working with simplicial manifolds. The cubical counterpart used here: no move is followed in its step by its exact inverse. Pairs are then inserted across a slice (the move at the end of step t, its inverse at the start of step t+1, the slice between them changed), so the two 4-cubes are separated by the prisms over the changed region. The slices stop collapsing (the smallest slice seen is 62 to 242 cubes; volumes spread evenly over T = 8), but moves still make up 60 to 70 percent of the 4-volume and the spectral dimension stays at 1.3 to 1.6 at every k2 and every scale measured (sigma = 5 to 60):
+
+| k2 | N4 | moves | slice volumes | d_s (5..15, 10..30, 20..60) |
+|---|---|---|---|---|
+| 0 | 2044 | 1324 | 62 to 134 | 1.50, 1.48, 1.62 |
+| 1 | 3016 | 1888 | 96 to 238 | 1.42, 1.39, 1.55 |
+| 3 | 5073 | 3648 | 96 to 257 | 1.32, 1.37, 1.49 |
+| 5 | 7646 | 4818 | 293 to 464 | 1.42, 1.38, 1.51 |
+
+(`results_causal.json`; pilot runs of 300 + 300 sweeps in the Python engine, k4 tuned during thermalization but not holding N4 at its target for k2 >= 1.)
+
+**Reading.** Stage 2 is built and its histories are genuine foliated cubulations of `S^3 x S^1` with an exact split of the 4D Regge action, but in this first form it **fails the pass test**: no phase with `d_H = 4`; the spectral dimension stays below 2 at every coupling, as the spatial ensemble's does (S11). Two structural reasons stand out. The slices carry the low-dimensional geometry of S11, and the prism layers add one dimension only on scales longer than the walk reaches at T = 8. And the moves, each a 4-cube attached at a single time, carry most of the 4-volume, so the history is mostly a foam of bubbles on the slices rather than an extended spacetime. What causal dynamical triangulations add, and this does not yet, is a stronger manifold condition (two 4-cells meeting in at most one face) and the tuning of the move entropy against the prism volume. The next tries, in order of cost: forbid any two 4-cubes of a step that share more than one 3-face; bound the moves per step relative to the slice; then larger volumes and T in C.
+
+Run: `python3 t16_causal.py --tests-only` (about 5 seconds); `python3 t16_causal.py --run --regular --T 8 --N4 2000 --k2 1 --eps 0.002 --therm 300 --meas 300 --out run.json` (about 2 minutes).
+
+## S13: manifold conditions, and where the dimension is lost
+
+S12's histories failed the pass test. Two manifold conditions of the kind causal dynamical triangulations rely on were tried here.
+
+**Regular slices (3D, C engine).** `cubical.c` takes a `regular` flag: a move is rejected if a new cube would share two squares with one neighbour (the 3D engine had allowed such non-regular gluings; S10 met one at the first 4 -> 4 move). The full manifold check, now including regularity, passes at every measurement. The regular ensemble is *lower*-dimensional than S11's on the vertex-rich side: at k0 = 4 and 8 essentially only 1 <-> 7 moves are accepted, which build stacked, tree-like 3-spheres, and the spectral dimension falls to 1.22 to 1.28, the branched-polymer value 4/3 (S11: 1.44 to 1.49), with distances growing faster (20.6 against 14.7 at N = 4000). At k0 = 0 it is 1.66 (S11: 1.76).
+
+**Strict histories (4D, `t16_causal.py --strict`).** Regular slices, and no two 4-cubes of a step sharing more than one 3-cube (a move consumes at most one cube that an earlier move of its step created), on top of S12's regular rule. Tests: after 20000 updates every condition holds and the 4D dual graph is 8-regular. Moves fall to about a quarter of the 4-volume. Pilot runs (T = 8, 300 + 300 sweeps; `results_causal_strict.json`):
+
+| k2 | N4 | d_s of the history (5..15, 10..30, 20..60) | |
+|---|---|---|---|
+| 5, 3, 1 | 8857, 5265, 710 | 1.58, 1.36, 1.49; 1.54, 1.34, 1.49; 1.59, 1.38, 1.52 | as before |
+| 0, −1 | 1953, 2002 | 1.93, 1.65, 1.65; 1.99, 1.66, 1.64 | |
+| −3 | 2026 / 3782 | 2.31, 2.14, 2.18 / 2.34, 2.14, 2.12 | above 2, flat in N4 |
+| −5 | 1977 / 3943 | 2.43, 2.18, 2.01 / 2.04, 1.84, 1.90 | |
+| −8 | 2056 / 4553 | 2.47, 2.39, 2.45 / 2.33, 2.08, 2.01 | |
+
+Negative k2 (each slice then weighted toward fewer vertices) lifts the spectral dimension of the history to about 2, the first time above 2 in this track, and it does not grow with the volume, so this is not a crumpled phase; the largest vertex star in any slice is 31 at k2 = −5 against 61 at k2 = 3. But it is far from 4.
+
+**Where the dimension is lost** *(corrected in S14: low-dimensional slices are not by themselves the obstacle)*. The largest slice of a strict history, on its own, has spectral dimension 1.84 at k2 = −5 and 1.40 at k2 = 3, and the history's is that plus a few tenths. Across S11, S12 and S13 the spatial 3-spheres made by np-bubble moves are low-dimensional under every condition and coupling tried, and the causal layering adds little on top. In causal dynamical triangulations the extended phase is a property of the whole history, whose slices are not distributed like the Euclidean 3D ensemble; here the action splits into a 3D Regge action per slice and a cost per move (S12), so the slices see little of the 4D structure beyond the move entropy.
+
+**Status.** The pass test of Phase 11 is not met by any version so far. Levers not yet tried: a separate coupling for timelike and spacelike squares (the counterpart of the asymmetry parameter of causal dynamical triangulations), which would let the time layers weigh against the slices; many more slices and larger volumes (the history engine is Python, and k4 tuning does not hold N4 at its target for k2 >= 1); and moves designed to keep slices extended.
+
+Run: `python3 t16_causal.py --tests-only` (about 6 seconds, now including strict mode); `./cubical N k0 beta eps therm meas every nsrc seed smax check - 1` for the regular 3D ensemble.
+
+## S14: separate couplings for timelike and spacelike squares; a correction
+
+**The asymmetry (Exact).** The squares of a history are timelike (an edge of a slice times the time interval: `E_t = V_t + 2 N_t` per prism layer) or spacelike (in a surface: the top copy of each slice, `F_t = 3 N_t`, and the `s_m` new squares of each move, whose 4-cube sits at a single time). With separate couplings, the counterpart of the asymmetry parameter of causal dynamical triangulations,
+
+    S = sum_t [ −k2t (V_t + 2 N_t) − 3 k2s N_t + k4 N_t ]  +  sum over moves [ k4 − k2s s_m ] ,
+
+which is S12's action at `k2t = k2s`. `k2t` alone weights each slice's vertices; `k2s` sets the move costs, and with them the move entropy that ties neighbouring slices together. (`t16_causal.py --k2t`; the test checks both forms of the slice action.)
+
+**The grid (Numeric).** Strict histories, T = 8, N4 about 2000, `k2s` = −3, 0, 3 against `k2t` = −5, −2, 0, 2 (`results_causal_asymmetry.json`). The highest spectral dimension of a history so far is at `k2s = −3, k2t = −2`: 2.77, 2.45, 2.08 over sigma = 5..15, 10..30, 20..60, well mixed (62000 accepted shifts), its largest slice alone 1.92, so at short scales the time direction adds about 0.85. Where few moves survive (`k2t >= 0`) the history is close to a product `K x S^1` with neighbouring slices equal in up to 60 percent of samples, which is not equilibrium. Across the grid the slices alone have spectral dimension 1.33 to 1.93, and the dimension of a history falls with scale (compact time, T = 8) instead of rising to 4.
+
+**Can the slices be extended? (3D, C engine.)**
+* **Negative k0** (−4, −8, −16; N = 2000, 4000): V/N reaches a floor at 1.10, the spectral dimension stays at 1.7 to 1.8 (sigma 10..30) and 1.4 to 1.6 (40..120), the largest vertex star 108 to 168: neither a crumpled nor an extended phase.
+* **A curvature-squared term** `gamma sum_e (4 − deg e)^2` (the cubical counterpart of an R^2 term; `cubical.c`, its bookkeeping checked against a fresh count): it flattens the edges (mean `(4 − deg)^2` per edge 2.3 at gamma = 0.1, 0.8 at gamma = 0.3 to 3) but not the geometry: the spectral dimension is 1.6 to 2.0 at short scales and 1.1 to 1.3 at long ones (chain-like), and above gamma = 1 the acceptance falls to 10^-4.
+
+**The correction.** In four-dimensional causal dynamical triangulations the spatial slices of the de Sitter phase also have a spectral dimension of about 1.5 at large diffusion times, below their Hausdorff dimension 3, while the spacetime spectral dimension runs to 4 at large scales and about 2 at short ones (Ambjorn, Gorlich, Jurkiewicz, Loll; see arXiv:1111.6938 and the review arXiv:1510.08719). So S13's reading, that the low dimension of the slices is what is lost, was wrong: slices of dimension 1.4 to 1.9 are what the successful phase has too. What separates the phases there is the volume profile: in the branched-polymer phase the volumes of neighbouring slices are uncorrelated, in the crumpled phase the volume sits in one slice, in the de Sitter phase it follows `cos^3 t`. Here, at T = 8, the correlation of neighbouring slice volumes is between −0.74 and +0.48 across the grid, negative where the histories are well mixed (alternating large and small slices) and positive only where they are near-frozen; no profile resembles the de Sitter one, but T = 8 and N4 = 2000 cannot show one.
+
+**Status.** Not passed. The asymmetry is in, and the obstacle is now understood to be the scale of the runs and the phase structure, not the slices: the test needs T of tens and N4 of 10^4 to 10^5, as in causal dynamical triangulations, with the slice-volume profile as the order parameter. That is a C engine for the histories, the next build.
+
