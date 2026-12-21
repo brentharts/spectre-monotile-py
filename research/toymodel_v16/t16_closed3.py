@@ -282,7 +282,13 @@ def tesseract_complex(n, sides=None):
                 c[i] = 2 * side
                 for j, x in zip(others, p):
                     c[j] = 2 * x + 1
-                cells.append((tuple(c), tuple(E[j] for j in others)))
+                ax = [E[j] for j in others]
+                # orient every facet as the boundary of the 4-box: (outward normal, axes) a positive basis of R^4.  The outward normal of x_i = 0
+                # is -e_i, of x_i = side +e_i, and det(e_i, e_others in order) = (-1)^i; flip two axes where the product is negative.  (Before
+                # this fix half the facets carried the opposite orientation, so their "proper" placements were mirror chairs.)
+                if (1 if side else -1) * (-1) ** i < 0:
+                    ax[0], ax[1] = ax[1], ax[0]
+                cells.append((tuple(c), tuple(ax)))
     return Complex(cells, None, "boundary of the 4-box %s" % "x".join(map(str, sides)))
 
 
@@ -527,10 +533,11 @@ def run_tests(geo, verbose=True):
               " as its unbranched control; chairs meet across the cut, every face passes the unfolded check, which bare chairs fail")
     cx = tesseract_with_vertex_holes(4)
     rb, rt = solve(cx, geo, rules=False), solve(cx, geo)
-    assert rb["sat"] and not rt["sat"]
+    assert rb["sat"] and rt["sat"]
     out[cx.name] = dict(cells=rt["cells"], bare_sat=rb["sat"], sat=rt["sat"])
     if verbose:
-        print("curved: the tesseract boundary (n = 4) with its 16 vertices open (448 cells) is tiled by bare chairs and not by the decorated chair")
+        print("curved: the tesseract boundary (n = 4) with its 16 vertices open (448 cells, 32 hinges of degree 3) is tiled by the decorated chair"
+              " (3^8 tilings: t16_cubecx.py; S4 reported none because of a facet-orientation bug, fixed in tesseract_complex)")
     if verbose:
         print("all tests passed")
     return out

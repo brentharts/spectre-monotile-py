@@ -52,10 +52,24 @@
   "cells": 112,
   "tilings": 0
  },
+ "double cover of the 8x4x4 torus, branch lines at x = 1, 5 (y = 1) [unbranched control], 2 open points": {
+  "cells": 224,
+  "tilings": 81,
+  "faces": 336,
+  "failing": 0,
+  "across_cut": 0
+ },
+ "double cover of the 8x4x4 torus, branch lines at x = 1, 5 (y = 1), 2 open points": {
+  "cells": 224,
+  "tilings": 81,
+  "faces": 336,
+  "failing": 0,
+  "across_cut": 24
+ },
  "tesseract boundary 4 with its 16 vertices open": {
   "cells": 448,
   "bare_sat": true,
-  "sat": false
+  "sat": true
  },
  "boundary of the 4-box 2x2x2x4": {
   "cells": 112,

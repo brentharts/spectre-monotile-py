@@ -1,0 +1,99 @@
+{
+ "pillow, axes through the holes, 8x4x4": {
+  "group_order": 2,
+  "quotient_cells": 56,
+  "superchairs_in_quotient": 1.0,
+  "bare": true,
+  "decorated_tilings": 3,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   192,
+   336
+  ]
+ },
+ "pillow, axes through the holes, 8x8x4": {
+  "group_order": 2,
+  "quotient_cells": 112,
+  "superchairs_in_quotient": 2.0,
+  "bare": true,
+  "decorated_tilings": 9,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   384,
+   672
+  ]
+ },
+ "pillow, axes on cube faces, 8x8x4": {
+  "group_order": 2,
+  "quotient_cells": 112,
+  "superchairs_in_quotient": 2.0,
+  "bare": true,
+  "decorated_tilings": 9,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   384,
+   672
+  ]
+ },
+ "pillow, axes through cube centres, 8x8x4": {
+  "group_order": 2,
+  "quotient_cells": 112,
+  "superchairs_in_quotient": 2.0,
+  "bare": true,
+  "decorated_tilings": 81,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   384,
+   672
+  ]
+ },
+ "quarter turn, axes through the holes, 8x8x4": {
+  "group_order": 4,
+  "quotient_cells": 56,
+  "superchairs_in_quotient": 1.0,
+  "bare": true,
+  "decorated_tilings": 3,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   384,
+   672
+  ]
+ },
+ "quarter turn, axes through cube centres, 8x8x4": {
+  "group_order": 4,
+  "quotient_cells": 56,
+  "superchairs_in_quotient": 1.0,
+  "bare": true,
+  "decorated_tilings": 3,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   384,
+   672
+  ]
+ },
+ "double of a superchair cube (S^3), 8x8x8": {
+  "group_order": 4,
+  "quotient_cells": 112,
+  "superchairs_in_quotient": 2.0,
+  "bare": true,
+  "decorated_tilings": 9,
+  "lifted_faces_failing": 0,
+  "bare_control_failing": [
+   768,
+   1344
+  ]
+ },
+ "off-lattice axes": [
+  {
+   "group": "pillow",
+   "sides": [
+    8,
+    8,
+    4
+   ],
+   "patterns": 64,
+   "bare": 64,
+   "decorated": 0
+  }
+ ]
+}

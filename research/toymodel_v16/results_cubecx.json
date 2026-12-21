@@ -1,0 +1,38 @@
+{
+ "C1": {
+  "faces_flipping_orientation": 0,
+  "directed_faces": 384
+ },
+ "C2": {
+  "cells": 448,
+  "sat": true,
+  "tilings": 6561,
+  "sat_tiling_is_constructed": true
+ },
+ "C3": {
+  "boundary of the 4-box 1x1x1x1 superchairs, vertices open": {
+   "cubes": 8,
+   "cells": 448,
+   "samples": 20,
+   "faces_checked": 13440,
+   "failing": 0,
+   "face_law_exact": true,
+   "bare_control_failing": [
+    596,
+    672
+   ]
+  },
+  "boundary of the 4-box 2x1x1x1 superchairs, vertices open": {
+   "cubes": 14,
+   "cells": 784,
+   "samples": 10,
+   "faces_checked": 11760,
+   "failing": 0,
+   "face_law_exact": true,
+   "bare_control_failing": [
+    1122,
+    1176
+   ]
+  }
+ }
+}
