@@ -1,0 +1,304 @@
+{
+ "note": "S20: the prism coupling delta (CAUSAL_DELTA) and the layer moves (t16_layer_moves.py); T = 10, N4 = 2000, k2s = 1, k2t = 0.5, po = 5, 2000 + 4000 sweeps unless stated",
+ "delta_scan": [
+  {
+   "delta": 0,
+   "k4": 6.44,
+   "prism": 6.44,
+   "shift_mean_abs_dS": 10.84,
+   "shifts_accepted": 136,
+   "moves_fraction": 0.27,
+   "largest_share": 0.533,
+   "largest_share_sd": 0.01,
+   "largest_slice_moved_of_199": 0
+  },
+  {
+   "delta": -1,
+   "k4": 7.17,
+   "prism": 6.17,
+   "shift_mean_abs_dS": 9.02,
+   "shifts_accepted": 328,
+   "moves_fraction": 0.24,
+   "largest_share": 0.628,
+   "largest_share_sd": 0.01,
+   "largest_slice_moved_of_199": 0
+  },
+  {
+   "delta": -2,
+   "k4": 7.95,
+   "prism": 5.95,
+   "shift_mean_abs_dS": 7.42,
+   "shifts_accepted": 1404,
+   "moves_fraction": 0.23,
+   "largest_share": 0.618,
+   "largest_share_sd": 0.01,
+   "largest_slice_moved_of_199": 0
+  },
+  {
+   "delta": -3,
+   "k4": 8.68,
+   "prism": 5.68,
+   "shift_mean_abs_dS": 6.14,
+   "shifts_accepted": 2763,
+   "moves_fraction": 0.24,
+   "largest_share": 0.661,
+   "largest_share_sd": 0.008,
+   "largest_slice_moved_of_199": 45
+  },
+  {
+   "delta": -4,
+   "k4": 9.41,
+   "prism": 5.41,
+   "shift_mean_abs_dS": 4.4,
+   "shifts_accepted": 22844,
+   "moves_fraction": 0.23,
+   "largest_share": 0.583,
+   "largest_share_sd": 0.033,
+   "largest_slice_moved_of_199": 103
+  },
+  {
+   "delta": -6,
+   "k4": 10.89,
+   "prism": 4.89,
+   "shift_mean_abs_dS": 1.6,
+   "shifts_accepted": 301066,
+   "moves_fraction": 0.23,
+   "largest_share": 0.87,
+   "largest_share_sd": 0.008,
+   "largest_slice_moved_of_199": 0
+  },
+  {
+   "delta": -6.5,
+   "k4": 11.39,
+   "prism": 4.89,
+   "shift_mean_abs_dS": 1.05,
+   "shifts_accepted": 398474,
+   "moves_fraction": 0.24,
+   "largest_share": 0.937,
+   "largest_share_sd": 0.014,
+   "largest_slice_moved_of_199": 177
+  },
+  {
+   "delta": -7,
+   "k4": 11.72,
+   "prism": 4.72,
+   "shift_mean_abs_dS": 0.44,
+   "shifts_accepted": 1190209,
+   "moves_fraction": 0.02,
+   "largest_share": 0.109,
+   "largest_share_sd": 0.004,
+   "largest_slice_moved_of_199": 183
+  },
+  {
+   "delta": -7.25,
+   "k4": 11.97,
+   "prism": 4.72,
+   "shift_mean_abs_dS": 0.44,
+   "shifts_accepted": 1142379,
+   "moves_fraction": 0.01,
+   "largest_share": 0.107,
+   "largest_share_sd": 0.003,
+   "largest_slice_moved_of_199": 183
+  },
+  {
+   "delta": -7.5,
+   "k4": 12.22,
+   "prism": 4.72,
+   "shift_mean_abs_dS": 0.43,
+   "shifts_accepted": 1047360,
+   "moves_fraction": 0.01,
+   "largest_share": 0.106,
+   "largest_share_sd": 0.002,
+   "largest_slice_moved_of_199": 183
+  },
+  {
+   "delta": -8,
+   "k4": 12.72,
+   "prism": 4.72,
+   "shift_mean_abs_dS": 0.43,
+   "shifts_accepted": 692130,
+   "moves_fraction": 0.0,
+   "largest_share": 0.103,
+   "largest_share_sd": 0.002,
+   "largest_slice_moved_of_199": 164
+  },
+  {
+   "delta": -10,
+   "k4": 14.71,
+   "prism": 4.71,
+   "shift_mean_abs_dS": 2.15,
+   "shifts_accepted": 13714,
+   "moves_fraction": 0.0,
+   "largest_share": 0.1,
+   "largest_share_sd": 0.0,
+   "largest_slice_moved_of_199": 2
+  }
+ ],
+ "two_starts": [
+  {
+   "delta": -6.75,
+   "start": -6,
+   "halves": [
+    0.111,
+    0.111
+   ],
+   "moves": 0.027
+  },
+  {
+   "delta": -6.75,
+   "start": -8,
+   "halves": [
+    0.111,
+    0.111
+   ],
+   "moves": 0.027
+  },
+  {
+   "delta": -6.9,
+   "start": -6,
+   "halves": [
+    0.109,
+    0.109
+   ],
+   "moves": 0.02
+  },
+  {
+   "delta": -6.9,
+   "start": -8,
+   "halves": [
+    0.109,
+    0.11
+   ],
+   "moves": 0.021
+  },
+  {
+   "delta": -6.6,
+   "start": -6,
+   "halves": [
+    0.938,
+    0.937
+   ],
+   "moves": 0.239,
+   "moved": "133/149",
+   "sorted": [
+    1428,
+    19,
+    13,
+    11,
+    9,
+    9,
+    9,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "delta": -6.6,
+   "start": -8,
+   "halves": [
+    0.113,
+    0.113
+   ],
+   "moves": 0.034,
+   "moved": "129/149",
+   "sorted": [
+    218,
+    209,
+    203,
+    198,
+    193,
+    190,
+    186,
+    183,
+    179,
+    173
+   ]
+  }
+ ],
+ "s17_question_at_delta_m4": [
+  {
+   "k2t": 0.5,
+   "started_at_k2t": 0,
+   "halves": [
+    0.892,
+    0.901
+   ],
+   "moves": 0.251,
+   "moved": "83/149",
+   "sorted": [
+    1345,
+    42,
+    36,
+    27,
+    10,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "k2t": 0.5,
+   "started_at_k2t": 2,
+   "halves": [
+    0.865,
+    0.864
+   ],
+   "moves": 0.245,
+   "moved": "99/149",
+   "sorted": [
+    1311,
+    83,
+    52,
+    21,
+    10,
+    8,
+    8,
+    8,
+    8,
+    8
+   ]
+  }
+ ],
+ "layer_moves": {
+  "k_splits": {
+   "1": 144,
+   "2": 7664,
+   "3": 140544
+  },
+  "refinement_1_to_9_by_m": {
+   "1": {
+    "bottoms": 8,
+    "refinable": 8
+   },
+   "2": {
+    "bottoms": 24,
+    "refinable": 24
+   },
+   "3": {
+    "bottoms": 32,
+    "refinable": 32
+   },
+   "4": {
+    "bottoms": 16,
+    "refinable": 16
+   },
+   "5": {
+    "bottoms": 32,
+    "refinable": 32
+   },
+   "6": {
+    "bottoms": 24,
+    "refinable": 24
+   },
+   "7": {
+    "bottoms": 8,
+    "refinable": 8
+   }
+  },
+  "orders_per_bottom": "at least 51 each (the search stops at 51)",
+  "note": "k = 4 not finished in 15 minutes; k and 10 - k are the same move read backwards"
+ }
+}

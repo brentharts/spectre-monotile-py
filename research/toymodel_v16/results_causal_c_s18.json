@@ -1,0 +1,390 @@
+{
+ "note": "S18: parallel tempering in k2t (server mode, t16_causal_pt.py), and the diagnostics that followed; k2s = 1 unless stated",
+ "pt_calibration": {
+  "T": 20,
+  "N4": 5000,
+  "ladder": [
+   0.0,
+   0.05,
+   0.1,
+   0.15,
+   0.2,
+   0.25,
+   0.3,
+   0.35,
+   0.4,
+   0.45,
+   0.5,
+   0.55,
+   0.6,
+   0.65,
+   0.7,
+   0.75,
+   0.8,
+   0.85,
+   0.9,
+   0.95,
+   1.0
+  ],
+  "k4": [
+   5.535199999999997,
+   5.715200000000004,
+   5.667199999999999,
+   5.687999999999998,
+   5.8200000000000065,
+   5.871999999999997,
+   6.064000000000001,
+   6.224799999999997,
+   6.291200000000001,
+   6.342399999999997,
+   6.527199999999998,
+   6.677600000000001,
+   6.766399999999999,
+   6.9032000000000036,
+   7.074400000000003,
+   7.204000000000008,
+   7.206400000000003,
+   7.3687999999999905,
+   7.538399999999996,
+   7.651199999999998,
+   7.663200000000002
+  ],
+  "warm": 200,
+  "blocks": 400,
+  "sweeps_per_block": 2,
+  "swap_acceptance": [
+   0.0,
+   0.0,
+   0.0,
+   0.08,
+   0.0,
+   0.025,
+   0.0,
+   0.03,
+   0.0,
+   0.115,
+   0.15,
+   0.07,
+   0.01,
+   0.03,
+   0.435,
+   0.0,
+   0.16,
+   0.145,
+   0.0,
+   0.0
+  ],
+  "round_trips": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "largest_share": [
+   0.25999809963944515,
+   0.23289065401956627,
+   0.17820790457464492,
+   0.21637192471943872,
+   0.22112128303746523,
+   0.34870580945998914,
+   0.2147461664600335,
+   0.4698516911567825,
+   0.6644525982278721,
+   0.6098336985734181,
+   0.6097962535393417,
+   0.6773891437139716,
+   0.8635362559962694,
+   0.828755871229198,
+   0.539836379863924,
+   0.7295891939797267,
+   0.8308222224626898,
+   0.8176603078637794,
+   0.8192155086140305,
+   0.7418492054899084,
+   0.607996582230512
+  ],
+  "minimal_slices": [
+   9.95,
+   7.9875,
+   7.9625,
+   8.9875,
+   9.85,
+   9.975,
+   7.975,
+   6.4875,
+   7.875,
+   9.9375,
+   9.9875,
+   8.725,
+   14.4875,
+   6.7875,
+   10.075,
+   10.2625,
+   10.675,
+   10.0375,
+   10.0375,
+   10.8375,
+   3.925
+  ]
+ },
+ "sigma_A_at_k2t_04": {
+  "N4": [
+   1000,
+   2000,
+   5000
+  ],
+  "sigma_A": [
+   28.3,
+   34.3,
+   55.8
+  ],
+  "mean_A": [
+   2535,
+   4870,
+   12104
+  ],
+  "autocorrelation_1_5_20_80_blocks": [
+   [
+    0.21,
+    0.13,
+    0.06,
+    -0.06
+   ],
+   [
+    0.23,
+    0.19,
+    0.08,
+    0.03
+   ],
+   [
+    0.1,
+    0.16,
+    0.09,
+    -0.03
+   ]
+  ]
+ },
+ "hysteresis_T10_N2000": [
+  {
+   "k2t": 0.25,
+   "started": "A",
+   "seed": 1,
+   "largest_share_halves": [
+    0.196,
+    0.196
+   ],
+   "minimal": 3.0
+  },
+  {
+   "k2t": 0.25,
+   "started": "A",
+   "seed": 2,
+   "largest_share_halves": [
+    0.27,
+    0.27
+   ],
+   "minimal": 5.0
+  },
+  {
+   "k2t": 0.25,
+   "started": "B",
+   "seed": 1,
+   "largest_share_halves": [
+    0.907,
+    0.907
+   ],
+   "minimal": 8.0
+  },
+  {
+   "k2t": 0.25,
+   "started": "B",
+   "seed": 2,
+   "largest_share_halves": [
+    0.95,
+    0.948
+   ],
+   "minimal": 8.7
+  },
+  {
+   "k2t": 0.5,
+   "started": "A",
+   "seed": 1,
+   "largest_share_halves": [
+    0.2,
+    0.2
+   ],
+   "minimal": 3.0
+  },
+  {
+   "k2t": 0.5,
+   "started": "A",
+   "seed": 2,
+   "largest_share_halves": [
+    0.27,
+    0.269
+   ],
+   "minimal": 5.0
+  },
+  {
+   "k2t": 0.5,
+   "started": "B",
+   "seed": 1,
+   "largest_share_halves": [
+    0.914,
+    0.913
+   ],
+   "minimal": 7.9
+  }
+ ],
+ "mixing_T10_N2000_k2t_line": {
+  "k2t": [
+   -1,
+   -0.5,
+   0,
+   0.25
+  ],
+  "largest_share": [
+   0.217,
+   0.228,
+   0.402,
+   0.463
+  ],
+  "largest_share_sd": [
+   0.0,
+   0.0,
+   0.001,
+   0.03
+  ],
+  "note": "4000 sweeps, 200 measurements: at -1 and -0.5 the profile is identical from first to last measurement; at 0 it moves rigidly (the same pattern shifted in time); k4 = 16.2 at k2t = -1 (insertions accepted 2012 of 1.5e6)"
+ },
+ "mixing_T10_N2000_beta_line": {
+  "beta": [
+   0,
+   0.1,
+   0.25,
+   0.5,
+   0.75
+  ],
+  "note": "k2s = beta, k2t = beta / 2",
+  "k4": [
+   0.975,
+   1.607,
+   2.551,
+   3.841,
+   5.046
+  ],
+  "insert_acceptance": [
+   0.027,
+   0.032,
+   0.028,
+   0.034,
+   0.074
+  ],
+  "largest_share": [
+   0.487,
+   0.65,
+   0.479,
+   0.807,
+   0.36
+  ],
+  "largest_share_sd": [
+   0.005,
+   0.005,
+   0.005,
+   0.002,
+   0.007
+  ]
+ },
+ "wang_landau_T10_N1000_k2t05": {
+  "coordinate": "x = sqrt(sum N_t^2) / N4bar",
+  "visited_bins": "56..71 (x = 0.56 to 0.71)",
+  "bias_at_edges": [
+   1015.6,
+   243.8
+  ],
+  "note": "the walker never entered the unbiased bins below 0.56 although the bias at the lowest visited bin reached about 1000: the obstruction is not along x"
+ },
+ "volume_tempering_test": {
+  "T": 10,
+  "N4bar": 1000,
+  "k2t": 0.5,
+  "k4": 6.398,
+  "eps": 2e-06,
+  "N4_range": [
+   232,
+   1162
+  ],
+  "start_profile": [
+   8,
+   8,
+   8,
+   8,
+   604,
+   32,
+   48,
+   8,
+   8,
+   8
+  ],
+  "profile_after_1500_blocks": [
+   8,
+   8,
+   8,
+   8,
+   48,
+   32,
+   60,
+   8,
+   8,
+   8
+  ],
+  "note": "collapses to about 240 cubes; the largest slice stays where it was"
+ },
+ "insertions_on_minimal_slices_T10_N2000": {
+  "k2t_05": {
+   "minimal": {
+    "propose_fail": 149329,
+    "regular_fail": 298267,
+    "sharing_fail": 0,
+    "metropolis_reject": 64546,
+    "accept": 10193
+   },
+   "larger": {
+    "propose_fail": 203528,
+    "regular_fail": 103960,
+    "sharing_fail": 5777,
+    "metropolis_reject": 32630,
+    "accept": 31185
+   }
+  },
+  "k2t_m1": {
+   "minimal": {
+    "accept": 5
+   },
+   "larger": {
+    "propose_fail": 522554,
+    "regular_fail": 211517,
+    "sharing_fail": 9250,
+    "metropolis_reject": 154814,
+    "accept": 2040
+   }
+  }
+ }
+}

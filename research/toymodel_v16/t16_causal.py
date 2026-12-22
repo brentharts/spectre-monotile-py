@@ -506,7 +506,7 @@ def run(a):
     for it in range((a.therm + a.meas) * sweep):
         kind, acc = H.sweep_step(a.k2, k4, a.eps, a.N4)
         stats[(kind, acc)] += 1
-        if it < a.therm * sweep:
+        if it < a.therm * sweep and not a.fixed_k4:
             tune_sum += H.N4()
             tune_n += 1
             if tune_n == 10 * sweep:
@@ -547,6 +547,7 @@ def main():
     ap.add_argument("--out", default="")
     ap.add_argument("--regular", action="store_true")
     ap.add_argument("--strict", action="store_true")
+    ap.add_argument("--fixed-k4", action="store_true", help="keep --k4 fixed (no tuning)")
     ap.add_argument("--k2t", type=float, default=None, help="coupling of timelike squares (default: k2, the spacelike one)")
     a = ap.parse_args()
     if a.tests_only or not a.run:

@@ -1,0 +1,301 @@
+{
+ "note": "S19: cluster slides (po = 5, 6): a tower of overlapping straddle pairs moved to the neighbouring slice in one update",
+ "checked_runs": [
+  "T 6 N4 800 (1, 2)",
+  "T 8 N4 3000 (1, 0.5)",
+  "T 10 N4 2000 (1, -1)",
+  "T 12 N4 4000 (0, 0)"
+ ],
+ "slide_acceptance_after_fix": {
+  "T6_k2s1_k2t2": [
+   [
+    55919,
+    3755
+   ],
+   [
+    56597,
+    3770
+   ]
+  ],
+  "T12_k2s0_k2t0": [
+   [
+    279792,
+    468
+   ],
+   [
+    281367,
+    468
+   ]
+  ],
+  "before_fix": {
+   "T6_k2s1_k2t2": [
+    [
+     55915,
+     3145
+    ],
+    [
+     56460,
+     5383
+    ]
+   ],
+   "note": "forward and backward unequal: the backward slide lacked the condition that A be disjoint from step t-1"
+  }
+ },
+ "balance": {
+  "T6_N600_k2s1_k2t2_mixes_5_6": {
+   "k4": 10.0431,
+   "N4": [
+    661.842,
+    3.202,
+    663.928,
+    5.514
+   ],
+   "moves": [
+    155.681,
+    0.805,
+    156.632,
+    1.567
+   ],
+   "largest_share": [
+    0.911,
+    0.001,
+    0.912,
+    0.001
+   ],
+   "equal_neighbours": [
+    0.526,
+    0.01,
+    0.539,
+    0.008
+   ]
+  },
+  "T12_N1200_k2s0_k2t0_mixes_5_6_after_fix": {
+   "k4": 0.9281,
+   "N4": [
+    1172.64,
+    5.817,
+    1155.526,
+    9.077
+   ],
+   "moves": [
+    419.346,
+    16.504,
+    373.279,
+    6.931
+   ],
+   "largest_share": [
+    0.724,
+    0.063,
+    0.618,
+    0.065
+   ],
+   "equal_neighbours": [
+    0.613,
+    0.047,
+    0.599,
+    0.051
+   ],
+   "note": "glassy: seeds scatter by 0.15 in the largest share; before the fix the largest share differed by 4.7 sigma"
+  },
+  "T4_N200_k2s1_k2t05_mixes_3_5_6": {
+   "N4": [
+    [
+     211.245,
+     4.419
+    ],
+    [
+     206.716,
+     1.877
+    ],
+    [
+     205.275,
+     1.407
+    ]
+   ],
+   "moves": [
+    [
+     73.856,
+     5.475
+    ],
+    [
+     65.82,
+     2.682
+    ],
+    [
+     63.767,
+     2.466
+    ]
+   ],
+   "largest_share": [
+    [
+     0.78,
+     0.032
+    ],
+    [
+     0.82,
+     0.004
+    ],
+    [
+     0.817,
+     0.004
+    ]
+   ],
+   "equal_neighbours": [
+    [
+     0.406,
+     0.035
+    ],
+    [
+     0.446,
+     0.007
+    ],
+    [
+     0.433,
+     0.008
+    ]
+   ],
+   "max_z": 1.7
+  },
+  "T4_N200_k2s0_k2t0_mixes_3_5_6": {
+   "k4": 3.5117,
+   "N4": [
+    [
+     133.244,
+     1.011
+    ],
+    [
+     132.402,
+     0.665
+    ],
+    [
+     130.873,
+     0.455
+    ]
+   ],
+   "moves": [
+    [
+     63.44,
+     6.419
+    ],
+    [
+     57.012,
+     7.207
+    ],
+    [
+     60.046,
+     5.25
+    ]
+   ],
+   "largest_share": [
+    [
+     0.605,
+     0.054
+    ],
+    [
+     0.631,
+     0.056
+    ],
+    [
+     0.607,
+     0.043
+    ]
+   ],
+   "equal_neighbours": [
+    [
+     0.566,
+     0.052
+    ],
+    [
+     0.501,
+     0.028
+    ],
+    [
+     0.476,
+     0.026
+    ]
+   ],
+   "max_z": 2.1
+  }
+ },
+ "slides_T10_N2000": {
+  "k2t_05": {
+   "accepted_fwd": 232,
+   "accepted_bwd": 231,
+   "tries_each": 560000,
+   "fails": {
+    "no_partner": 292514,
+    "closure": 824952
+   }
+  },
+  "k2t_0": {
+   "accepted_fwd": 27681,
+   "accepted_bwd": 27651,
+   "fails": {
+    "no_partner": 305773,
+    "closure": 582393
+   }
+  }
+ },
+ "mixing_T10_N2000_with_slides": {
+  "k2t": [
+   -1,
+   0,
+   0.25,
+   0.5
+  ],
+  "largest_share": [
+   0.25,
+   0.34,
+   0.402,
+   0.533
+  ],
+  "largest_share_sd": [
+   0.0,
+   0.001,
+   0.003,
+   0.01
+  ],
+  "largest_slice_moved": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "measurements": 200,
+  "sweeps": 4000
+ },
+ "hysteresis_T10_N2000_with_slides": [
+  {
+   "k2t": 0.25,
+   "started": "A",
+   "halves": [
+    0.348,
+    0.349
+   ]
+  },
+  {
+   "k2t": 0.25,
+   "started": "B",
+   "halves": [
+    0.827,
+    0.832
+   ]
+  },
+  {
+   "k2t": 0.5,
+   "started": "A",
+   "halves": [
+    0.345,
+    0.346
+   ]
+  },
+  {
+   "k2t": 0.5,
+   "started": "B",
+   "halves": [
+    0.917,
+    0.916
+   ]
+  }
+ ]
+}

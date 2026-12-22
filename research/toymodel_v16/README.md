@@ -404,3 +404,156 @@ which is S12's action at `k2t = k2s`. `k2t` alone weights each slice's vertices;
 
 **Status.** Not passed. The asymmetry is in, and the obstacle is now understood to be the scale of the runs and the phase structure, not the slices: the test needs T of tens and N4 of 10^4 to 10^5, as in causal dynamical triangulations, with the slice-volume profile as the order parameter. That is a C engine for the histories, the next build.
 
+
+## S15: the history engine in C, at the scale of causal dynamical triangulations (`causal.c`, `t16_causal_c.py`)
+
+**The engine.** `causal.c` is `t16_causal.py` in strict mode with S14's two couplings: the same updates, conditions, acceptance and k4 tuning, cube and vertex labels global and persistent, each slice with its own hash tables. About 3 x 10^5 updates per second. With `check = 1` it verifies at every measurement that each step applied to `K_t` gives `K_{t+1}`, that every slice is a closed regular 3-manifold, the strict conditions, and that the 4D dual graph is 8-regular; the tests run it so on three histories. Against the Python engine at the same fixed k4 (T = 4, N4 about 300, k2s = k2t = 0, k4 tuned first): N4 303.8 ± 4.4 against 306.2 ± 2.5, moves 114.5 ± 5.4 against 116.9 ± 8.1, mean slice 47.3 in both. (A second point, k2s = −3, k2t = −2, froze into a near-product history in both engines, agreeing within about 2 sigma.)
+
+**Indicators.** The slice-volume profile, each measurement centred on its centre of volume (circular in time) and then averaged; the correlation of neighbouring slice volumes; the share of the largest slice; the spectral dimension of the 4D dual graph over sigma windows up to 180 (not saturated: `P(180) N4` between 35 and 70). And one that S14 lacked: the fraction of neighbouring slices with *equal* volume. A step without moves leaves slice t+1 an exact copy of slice t, and a stretch of such copies is a frozen piece of history, not a smooth profile.
+
+**The scan (Numeric).** T = 20, N4 = 2 x 10^4, k2s = −3, −1, 0, 1 against k2t = −3, −1, 0, 2, 1000 + 1000 sweeps (`results_causal_c.json`).
+* Where the histories mix (equal neighbours at most 5 percent), the profiles are flat (peak over mean 1.1 to 1.6) and the neighbouring volumes weakly correlated (−0.24 to +0.42).
+* Two points look peaked (k2s = −3, k2t = 0 and 2: peak over mean 3.0, correlation +0.4 to +0.5), but 32 and 40 percent of their neighbouring slices are exact copies: frozen stretches, not a blob (a cos^3 fit leaves an rms residual of 65 to 75 percent of the mean).
+* The spectral dimension of the history is 1.3 to 2.5 at every point, highest at short scales, and falls toward 1.6 to 1.9 at sigma = 60 to 180.
+
+**Longer time, and finite size (Numeric).** At T = 40 one point, k2s = 1, k2t = 2, gave a smooth correlated profile at N4 = 2 x 10^4 (a broad hump of about 30 slices around 600 cubes with a thin region of 60 to 140; neighbour correlation +0.58; 9 percent copies), qualitatively like the de Sitter phase of causal dynamical triangulations. The test CDT uses for d_H, the growth of the blob's time extent like `N4^(1/d_H)`, then fails: at N4 = 10^4 the profile is frozen spikes (74 percent copies, most slices at the 8-cube minimum), at 2 x 10^4 the hump, at 4 x 10^4 and 8 x 10^4 flat and uncorrelated (correlation −0.01 and 0.00). Spectral dimension 1.3 to 1.7 at every size. (At the two largest sizes the k4 tuning did not hold the volume: N4 reached 7.4 x 10^4 and 1.6 x 10^5, so the effective couplings shifted; the tuning needs a larger gain or eps there.)
+
+**Status.** At the scale of causal dynamical triangulations, across 16 couplings at T = 20, four at T = 40 and a finite-size series, no de Sitter phase appears: the histories are flat and weakly correlated (like CDT's branched-polymer phase), frozen into copies, or smooth at one size only, and the spectral dimension never exceeds 2.5. The pass test of Phase 11 is not met. What would still be worth doing before calling the construction a negative result: fix the volume control at large N4; much longer runs at the points with correlated profiles; and moves that transfer volume between slices directly (CDT's moves change the volumes of two neighbouring slices at once, while here a slice changes only through a straddled pair of bubble moves), since slow mixing of the profile could hide a phase.
+
+Run: `python3 t16_causal_c.py --tests-only` (builds `causal`; checked runs and a short comparison, about 2 minutes); `./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed` for a run; `--analyse DIR`.
+
+## S16: volume control, the step as a partial order, and long runs (`causal.c` po = 1, `t16_causal_c.py`)
+
+**Why the volume control failed.** A trace of S15's k4 tuning at N4bar = 4 x 10^4: in the first 10 sweeps (k4 still at its start value) the history grows to 1.2 x 10^5 cubes, and after that it cannot shrink. At k4 = 121 per cube it loses 1600 cubes in 290 sweeps, while the tuner keeps raising k4 (to 380 and 410 by the end of thermalization in S15's runs at 4 x 10^4 and 8 x 10^4). So the tuner was not the problem: the history could not shed volume. A move could be cancelled only as the last move of its step against its exact inverse as the first of the next, and the steps held about 800 moves each, reordered one random adjacent swap at a time.
+
+**The step as a partial order (po = 1).** Moves with disjoint vertex sets commute, so a 4D history is a step modulo such commutations, not a list. Two consequences:
+* S15's list updates weighted each 4D history by its number of orderings of commuting moves. That is a spurious entropy favouring many independent moves in one step; the 4D cube complex does not know their order. The S12 to S15 ensembles carry this bias. The po updates weight each history once.
+* Every update can act on any *maximal* move of a step (vertex-disjoint from all later ones, so it can be commuted to the end) or any *minimal* one. Each move carries a maximal and a minimal flag, kept up to date when moves enter or leave a step; insertion, deletion and the shifts select uniformly among the flagged moves, and the acceptance carries the ratio of the numbers of extremal moves before and after. The strict rule becomes a property of the class: no step holds a move together with its exact inverse. The k4 tuning is also clamped (at most 1 per window).
+
+With these updates N4 settles at 40000 ± 50 from sweep 130 on at the same point (k4 = 10.1).
+
+**Checks.** Checked runs at three points (as in S15, plus: the flags and their counts against a full recomputation, and no inverse pair in any step). Detailed balance: two different update mixes (insertion and deletion 60 percent of updates, or 20 percent) at the same fixed k4 give the same N4 and move count (643.1 ± 4.0 against 641.9 ± 3.4, 151.0 ± 1.0 against 150.7 ± 0.9 at T = 6, k2s = 1, k2t = 2, six runs of 6000 sweeps each; `results_causal_c_validation.json`), as they must if every update is balanced against the same measure. At T = 6, k2s = k2t = 0 the largest-slice share is 0.91 in all six runs of the fast mix and in four of six of the slow one; the other two stay at about 0.5 (two big slices the slow mix does not merge within the run). The S15 comparison with `t16_causal.py` stays valid for po = 0.
+
+**Was a transfer move needed?** The plan was moves that transfer volume between neighbouring slices directly. The diagnosis above showed the bottleneck was the order of the list, and the po updates move volume between a slice and its neighbouring layers wherever an extremal move sits. A separate two-slice move was not added: a bump moves from slice u to slice u+1 as two shifts in sequence, which the po updates allow whenever the moves involved are extremal.
+
+**The scan (Numeric).** T = 20, N4 = 2 x 10^4, the 16 couplings of S15 plus six between k2t = 0.5 and 3 at k2s = 1 and 2 (`results_causal_c_s16.json`). Under the new measure there are three regions, as in CDT's phase diagram, but not CDT's de Sitter phase:
+* uncorrelated slices (k2t <= 0, apart from k2s = −3): neighbour correlation −0.36 to +0.17, no frozen copies, spectral dimension 2.0 to 2.5 (1.4 to 1.8 at k2s = 1), like CDT's phase A;
+* all volume in one slice (k2t >= 1 at k2s = 1, 2): largest share 0.91 to 0.99, the other slices at the 8-cube minimum, like CDT's phase B;
+* nearly no moves at negative k2s with k2t >= −1: the history close to a product K x S^1, with stretches of exact copies of slices.
+
+Between A and B (k2s = 1, k2t = 0.25 to 0.5) the volume sits in a few separate spikes: big slices of 700 to 7700 cubes between 8-cube slices, each built in one step and torn down in the next. No point has an extended, correlated profile without copies.
+
+**Long runs (Numeric).** 1200 + 12000 sweeps (10 times S15), 300 measurements:
+* k2s = −3, k2t = −1 (the highest spectral dimension of the scan, 3.1 at short scales, correlated profile): relaxes to the product. Moves 1 percent of the volume, 93 percent of neighbouring slices exact copies (99 percent in the second half), every slice 1000 to 1160 cubes. Spectral dimension 3.3 at every scale: a fixed 3D slice times a circle, not 4D.
+* k2s = 1, k2t = 2 at T = 40 (S15's smooth correlated profile): phase B. One slice holds 14800 of 20100 cubes, the other 39 have 8, identical in both halves of the run.
+* k2s = 1, k2t = 0.25 and 0.5 (the transition): the spikes stay where they are. The last measurement is the averaged profile shifted in time (a slice of 7652 cubes on average is 7638 at the end), and the two halves agree to two decimals. Here the profile does not mix: 150 of 1.05 x 10^8 proposed shifts were accepted; 95 x 10^6 were blocked because the move's exact inverse is in the target step (which the 4D regularity rule also forbids), and most of the rest fail the Metropolis step, since at these couplings a slice cube costs about +2.75 and the smallest bubble move about −12. Slices change only through insertion and deletion of fresh pairs, and a spike can neither travel nor split.
+
+**Status.** The volume control works and the updates are now correct for the 4D history and checked, but the pass test of Phase 11 is not met: across 22 couplings at T = 20 and four long runs, the histories are uncorrelated, condensed into one slice, nearly products, or (at the transition) frozen spikes. The spectral dimension never rises with scale. What remains untested: the transition region with updates that let a spike move or split (a bump moving two slices at once, a composite of two shifts accepted together), and larger T at the transition.
+
+Run: `python3 t16_causal_c.py --tests-only` (about 5 minutes); `./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed 0 1` for a run with the po updates.
+
+## S17: updates that move or split a spike, and hysteresis at the A-B transition (`causal.c` po = 3)
+
+**Two new updates.**
+* *Hop*: a cancellable pair straddling slice u (a maximal move of step u−1 and its exact inverse, minimal in step u) is deleted and a fresh pair straddling slice u+1 or u−1 is inserted, accepted together. Volume moves from one slice to its neighbour with the 4D volume nearly fixed. The acceptance is the product of S16's deletion and insertion ratios (the reverse hop picks the new pair among the maximal moves of its step, goes the other way, and proposes on slice u after the deletion).
+* *Relocation*: an empty step repeats a slice unchanged. One such repeat (uniformly among the E empty steps) is removed and the slice at a uniformly random position of the other T−1 is repeated instead. E is unchanged, so the proposal is symmetric and the acceptance is exp(−dS). Repeating one minimal slice instead of another costs nothing, so a spike between minimal slices could slide along time freely.
+
+po = 3 uses insertion, deletion, shifts, hops and relocations; po = 4 is another mix (35 percent hops, 15 percent relocations against 21 and 3).
+
+**Checks.** Checked runs at four points, two of them in the spiky region, with thousands of accepted relocations. Balance: mixes 3 and 4 at the same fixed k4 agree within 1.1 sigma in N4, moves, largest-slice share and fraction of equal neighbours, at T = 6 (k2s = 1, k2t = 2) and at T = 8 in the spiky region (k2s = 1, k2t = 0.5); `results_causal_c_s17.json`, and in the tests.
+
+**They do not free the spikes (Numeric).** At k2s = 1, k2t = 0.25 and 0.5 (T = 20, N4 = 2 x 10^4) the spike positions and sizes stay put across 26 measurements (about 1000 sweeps). The diagnostic run at k2t = 0.5: 48000 hops accepted out of 3.4 x 10^6, but no empty step at all during measurement, so relocation has nothing to act on (the minimal slices look alike but are different complexes, each step holds moves). The hops move small pairs among small slices; moving a spike pair by pair means a long uphill path, because the insertion entropy of a slice grows with its size, the same entropy that makes spikes form.
+
+**Hysteresis (Numeric).** The same couplings reached from both sides: the first 1200 thermalization sweeps at k2t = 0 (phase A) or k2t = 2 (phase B), then 1200 sweeps and the measurements at the target.
+
+| target k2t | started in | slices > 300 cubes | minimal slices | largest share | four largest slices |
+|---|---|---|---|---|---|
+| 0.25 | A | 13.0 | 4.0 | 0.11 | 1551, 1460, 1395, 1271 |
+| 0.25 | B | 8.0 | 8.0 | 0.26 | 3675, 2433, 2169, 2043 |
+| 0.5 | A | 12.6 | 4.0 | 0.12 | 1576, 1482, 1432, 1286 |
+| 0.5 | B | 4.0 | 10.9 | 0.31 | 4532, 3491, 3114, 2746 |
+
+Neither start drifts toward the other: the largest share is the same in the first and second halves of each run (15 to 31 measurements, runs stopped there). Starting from B the single condensate did split, into 4 to 8 spikes, within 1200 sweeps, so the updates can break a spike; but the A-side and B-side states then coexist without converging. The transition region is metastable on all time scales reached, the signature of a first-order transition (CDT's A-B and A-C transitions are first order too).
+
+**Status.** The transition cannot be settled with local updates: what sits there depends on where the history came from. The tool for this is a method that crosses the barrier itself, such as parallel tempering in k2t (replicas at neighbouring couplings swapping configurations), with the slice-volume statistics compared between the A-side and B-side branches. Nothing seen so far on either branch is an extended blob: the A branch has a dozen comparable slices with uncorrelated volumes, the B branch a few spikes between minimal slices.
+
+Run: `CAUSAL_K2T0=x ./causal ...` thermalizes the first half at k2t = x; `./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed 0 3` for hops and relocations.
+
+## S18: parallel tempering, and why the slice-volume profile does not equilibrate (`causal.c` server mode, `t16_causal_pt.py`)
+
+**Parallel tempering.** Each replica is a `causal` process in server mode (`CAUSAL_SERVE`): it runs blocks of sweeps at the couplings it is given and reports A = sum_t (V_t + 2 N_t) and N4. The coupling-dependent part of the action is −k2t A + k4 N4 (+ eps (N4 − N4bar)^2), so exchanging the couplings of two replicas is accepted with probability min(1, exp(−[(k2t_j − k2t_i)(A_j − A_i) + (k4_j − k4_i)(N4_i − N4_j)])). `t16_causal_pt.py` runs the ladder: each coupling's k4 is tuned during warm-up on whichever replica holds it and then fixed; swaps alternate between even and odd neighbour pairs; it records every replica's position on the ladder after every block, round trips between the two ends, and the slice volumes at every coupling. `--test`: four replicas, every one passes the full consistency check after the run, the ladder stays a permutation.
+
+**It does not connect the branches (Numeric).** T = 20, N4 = 5000, 21 replicas at k2t = 0, 0.05, ..., 1 (k2s = 1), 200 + 400 blocks of 2 sweeps: 9 of the 20 neighbour pairs never swapped, no replica made a round trip, and the largest-slice share is not monotonic along the ladder (0.86 at k2t = 0.60, 0.54 at 0.70, 0.83 at 0.80): every replica stays in its own arrangement. The spread of A within a replica (28, 34, 56 at N4 = 1000, 2000, 5000, decorrelating within a few blocks) asks for Δk2t of about 0.035, 0.03, 0.018. But a finer ladder would not help, because parallel tempering needs one end of the ladder where the histories mix, and there is none:
+* T = 10, N4 = 2000 shows the same hysteresis as S17 (largest share 0.20 to 0.27 started from A, 0.91 to 0.95 from B), and every run is frozen: the share agrees to three decimals between the halves.
+* Phase A is not a mixing end. At k2t = −1 and −0.5 the profile is identical slice by slice from the first measurement to the last, 4000 sweeps later. At k2t = −1 the tuned k4 is 16.2, a single inserted pair changes the action by about a hundred, and 2000 of 1.5 x 10^6 insertions are accepted: the history is effectively at very low temperature. At k2t = 0 the pattern moves only rigidly (shifted in time as a whole).
+* Weaker couplings are not a mixing end either. Along k2s = β, k2t = β/2 with β = 0, 0.1, 0.25, 0.5, 0.75 (β = 0: only entropy and the volume constraint) the largest share stays within ±0.007 during each run and jumps between runs (0.49, 0.65, 0.48, 0.81, 0.36): each run keeps the arrangement it formed.
+
+**Two other ways across, also blocked (Numeric).**
+* *Multicanonical (Wang-Landau) in x = sqrt(sum_t N_t^2)/N4bar* (`CAUSAL_WL`; small x = volume spread over many slices, x near 1 = one slice; T = 10, N4 = 1000, k2t = 0.5): the walker stays within x = 0.56 to 0.71. The bias at the lowest visited bin grew to about 1000, yet the unbiased bins just below were never entered. So the obstruction is not a free-energy barrier along x, which a bias would remove.
+* *Tempering in the volume constraint* (the A-like states are made whenever a history grows from scratch, so a weakly constrained replica might shrink, forget and regrow): at eps = 2 x 10^-6 the history collapses from about 1100 to about 240 cubes and the largest slice keeps its place (604 cubes shrink to 54, and the minimal slices stay minimal). The arrangement survives shrinking.
+
+**Not an artefact.** Minimal 8-cube slices do grow: at k2t = 0.5, 10193 insertions on them were accepted (of 5.2 x 10^5 proposals: half fail the slice-regularity rule, a quarter find no valid move, the rest fall to Metropolis, with dS about 5 for the smallest move). They grow and shrink back; what does not happen is volume moving between slices on any time scale reached.
+
+**Status.** Which branch is the equilibrium at the A-B transition cannot be decided with these updates. The arrangement of volume among the slices is effectively non-ergodic at every coupling, overall coupling strength and volume tried (T = 10 to 20, N4 = 1000 to 5000), and parallel tempering, a multicanonical bias and volume tempering all fail for that reason. The structural reason is the move set: a slice changes only through a pair of 3D bubble moves straddling it, and there is no local 4D move that passes volume from one slice to the next in a single step, the role played in CDT by the moves that mix the time and space directions. Supplying such moves, 4D cubical bubble moves restricted to keep the foliation, is the change that could make the profile ergodic; without it the de Sitter question is out of reach of this engine.
+
+Run: `python3 t16_causal_pt.py --test`; `python3 t16_causal_pt.py --T 20 --N4 5000 --ladder 0,0.05,...,1 --warm 200 --blocks 400 --sweeps 2 --every 5 --out FILE`; `CAUSAL_WL="lnf0 lnfmin check_sweeps" ./causal ...` for the multicanonical run; `results_causal_c_s18.json`.
+
+## S19: a 4D move that slides a bump to the neighbouring slice (`causal.c` po = 5, 6)
+
+**The move.** A straddle pair, a move a at the end of step t and its exact inverse b at the start of step t+1, is a small 4D bump on slice t+1. Sliding it to slice t+2 is one local 4D change: a moves to the end of step t+1, b to the start of step t+2, slice t+1 loses the bump and slice t+2 gains it. Volume passes from one slice to its neighbour in a single update. As two separate shifts the halfway state carries the bump on two slices (about +16 at the couplings of S16), so it never happened.
+
+Pairs on one slice that overlap (share vertices) form towers; a spike is a tower of nested pairs, and no single pair of a tower can leave it (only the outermost a is maximal in its step, only the innermost b in its own). So the update slides a *cluster*: the connected set, under vertex overlap, of the pairs on one slice that contains a seed. Conditions, which make the reverse slide act on the same cluster:
+* forward: the a's upward closed in step t, the b's isolated as a set in step t+1, the a's disjoint from the other moves of step t+1;
+* backward (the time mirror): the a's isolated in step t, the b's downward closed in step t+1, the b's disjoint from the other moves of step t, and the a's disjoint from every move of step t−1.
+
+The seed is a uniformly random maximal move of step t, so a cluster is picked with probability k/M (k of its moves maximal among M), and its reverse with k'/M' in the step that receives the a's; the acceptance is (k/M)(M'/k') exp(−dS). A lone pair is a cluster of one.
+
+**Checks.** Checked runs at four points (every step reaches the next slice, slices closed and regular, strict conditions, flags). Balance: the first version of the backward slide lacked the last condition (its reverse grows the cluster in step t−1). The two directions were then accepted unequally (3145 forward, 5383 backward at T = 6) and two update mixes disagreed by 4.7 sigma in the largest-slice share at T = 12. With the condition: 3755 against 3770, and the mixes agree. Three mixes that must share one equilibrium (S17's, which has no slides, and two with slides, 28 and 60 percent of updates) on a history small enough to mix (T = 4, N4 = 200): within 1.7 sigma at k2s = 1, k2t = 0.5, within 2.1 sigma at k2s = k2t = 0. There the slides help mixing: the scatter of the largest share between seeds falls from ±0.032 without slides to ±0.004 (`results_causal_c_s19.json`, and in the tests).
+
+**It does not unfreeze the profile (Numeric).** At T = 10, N4 = 2000, where every earlier run froze:
+* the slides are accepted 27700 times each way at k2t = 0 and 230 at k2t = 0.5 (in 5.6 x 10^5 tries each); most attempts fail the closure conditions, because the clusters overlap moves whose inverses are not in the next step;
+* the largest slice never changes place in 4000 sweeps at k2t = −1, 0, 0.25 or 0.5, and the profiles change by a few percent;
+* the hysteresis stays: largest share 0.35 started from phase A against 0.83 from B at k2t = 0.25, 0.35 against 0.92 at 0.5, equal in both halves.
+
+**Why.** A big slice is not mostly made of towers. Its volume is the running sum of the net moves of all the steps before it, moves whose inverses are several steps away or nowhere (the history's actual evolution), and those move only by shifts of single moves across a slice. A shift changes one slice by 8 − 2m cubes, which costs about k4 (8 − 2m) in action at these couplings, tens of units against an entropy gain of a few. The towers slide now; the net evolution is as rigid as before.
+
+**Status.** The genuinely 4D move asked for in S18 is built and balanced, and it does what it was designed for on towers, but it does not reach the part of the history that holds the volume. Within this model, two further directions remain: a 4D move acting on net moves, which reorganizes two consecutive steps (the cubical counterpart of CDT's moves that change no spatial slice), or a change of the action that brings an elementary update's cost down to order one. Both change the model, not just the sampler.
+
+Run: `./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed 0 5` (po = 5: insertion, deletion, shifts, hops, relocations, slides).
+
+## S20: a coupling that makes single shifts cheap, and the 4D moves inside a layer (`CAUSAL_DELTA`, `t16_layer_moves.py`)
+
+**Why single shifts were suppressed.** A shift of a move of type m across a slice changes that slice by 8 − 2m cubes and costs c_s (8 − 2m), with c_s = k4 − 3 k2s − k2t (2 + V/N) the effective action per slice cube: about 2 at the transition, so 10 to 15 for the common shifts (mean |dS| of shifts reaching the Metropolis step: 10.8 at k2s = 1, k2t = 0.5).
+
+**The prism coupling δ.** The history has two kinds of 4-cube: prisms over slice cubes, and the tilted 4-cubes of moves (every facet of a move is a bottom or a top, none timelike). CDT's asymmetry parameter weights its two kinds of 4-simplex differently; the counterpart here is an extra δ per prism. It is a new direction in coupling space, independent of k2s and k2t, and with k4 retuned to hold the volume, a negative δ lowers the cost of a slice cube relative to a move.
+
+**Scan (Numeric).** T = 10, N4 = 2000, k2s = 1, k2t = 0.5, all updates including slides (`results_causal_c_s20.json`):
+
+| δ | k4 | shift mean \|dS\| | shifts accepted | moves / N4 | largest share | largest slice moved |
+|---|---|---|---|---|---|---|
+| 0 | 6.44 | 10.8 | 136 | 0.27 | 0.53 | 0 of 199 |
+| −3 | 8.68 | 6.1 | 2763 | 0.24 | 0.66 | 45 |
+| −4 | 9.41 | 4.4 | 22844 | 0.23 | 0.58 | 103 |
+| −6.5 | 11.39 | 1.05 | 398474 | 0.24 | 0.94 | 177 |
+| −7 | 11.72 | 0.44 | 1.19 x 10^6 | 0.02 | 0.11 | 183 |
+| −8 | 12.72 | 0.43 | 692130 | 0.00 | 0.10 | 164 |
+| −10 | 14.71 | 2.15 | 13714 | 0.00 | 0.10 | 2 |
+
+Single shifts become cheap, and for the first time the big slices move: the largest slice changes place in most measurements for δ from −4 to −8.
+
+**Equilibrium is reached, and the S17 question has an answer (Numeric).**
+* At δ = −4, k2t = 0.5 reached from phase A (k2t = 0) and from phase B (k2t = 2) converges to the same state: one condensed slice (largest share 0.89 and 0.86, moves 0.25 of N4 in both, the condensate moving around). Where the dynamics mix, the spread A-like branch of S17 does not survive.
+* At δ = −6.75 and −6.9, histories started from the condensate (δ = −6) and from the flat phase (δ = −8) agree to three decimals.
+* At δ = −6.6 they do not: started condensed the history stays condensed (share 0.94, one slice of about 1430 cubes), started flat it stays flat (0.113, slices 173 to 218), and in both the largest slice moves freely. So there is a first-order transition between δ = −6.6 and −6.75, from a moving condensate (CDT's phase B) to a nearly static history: all slices about equal, moves only 2 to 3 percent of the volume.
+
+No extended blob appears on either side. Along δ the history goes from condensed to flat through a jump, not through a de Sitter phase.
+
+**The 4D moves inside a layer.** A 4D bubble move replaces a set X of 4-cubes of the boundary of a 5-cube by the complement Y. It changes no slice when X and Y can both be run inside one layer: as sequences of 3D bubble moves from the same bottom to the same top, each removing a star of a face of its 4-cube or the complement of one. `t16_layer_moves.py` searches all such splits and orderings exhaustively:
+* k = 1 (one move ↔ nine): 144 boundary splits work. Every move type m = 1 to 7, with every allowed bottom (8, 24, 32, 16, 32, 24, 8 of them), has a refinement into nine moves, with at least 51 orderings each.
+* k = 2 (two moves ↔ eight): 7664 splits; k = 3 (three ↔ seven): 140544. Two facets of a 5-cube share at most one 3-cube, so the regularity rule of the steps holds automatically.
+
+Not built into the engine: the reverse needs a 4D coordinate map of the moves' vertices to recognize nine moves as the rest of a 5-cube boundary. And the nine moves do not commute, so their orderings are different histories with the same 4D complex, which would bring back the overcounting removed in S16 unless the update sums over orderings. Since δ removes the frozen dynamics that motivated these moves, they are left as a design with its search.
+
+**Status.** The coupling direction asked for exists, makes single shifts cost order one, and with it the histories reach equilibrium: hysteresis gone where the dynamics mix, a real first-order transition located. The pass test of Phase 11 is still not met: no point along δ (at k2s = 1, k2t = 0.5, T = 10) shows an extended blob. Open: the (k2t, δ) plane near the condensate-to-flat transition, where a phase between the two could sit, and larger T and N4 there.
+
+Run: `CAUSAL_DELTA=d [CAUSAL_DELTA0=d0] ./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed 0 5`; `python3 t16_layer_moves.py [kmax]`.
