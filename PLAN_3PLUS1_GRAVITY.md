@@ -17,11 +17,12 @@ This plan continues Section 3 of `PLAN_2PLUS1_GRAVITY.md` (its Phases 8 to 12) a
 | The right measure | A step is a partial order of commuting moves, and a history is counted once, not once per ordering | README S16 | Exact; S12 to S15 ensembles carry the old bias |
 | Engine | `causal.c`: checked at every measurement (each step reaches the next slice, slices closed and regular, strict conditions, flags); detailed balance tested by agreeing update mixes; validated against the Python engine | README S15 to S20 | Numeric |
 | Phase structure | Uncorrelated slices (like CDT's phase A), one condensed slice (like B), near-products, frozen spikes; with the prism coupling δ the dynamics equilibrate, starts from A and B converge to the condensate, and a first-order transition separates a moving condensate from a flat, nearly static history (δ ≈ −6.7 at k2s = 1, k2t = 0.5) | README S16 to S20 | Numeric |
+| The construction itself | One dimension down (Phase 2) the same construction is not 2D CDT: steps can be arbitrarily deep, so the history between two slices hides any amount of time. Thin steps (one time unit per cell) are the fix, but freeze under the present updates | README S21 | Negative |
 | De Sitter phase | **Not found.** Spectral dimension never above about 3, never rising with scale; no extended blob at any coupling tried | README S15 to S20 | Negative so far |
 
 ## 2. What "working" means in 3+1
 
-1. **A de Sitter phase.** A region of couplings where the slice volumes form one extended blob: a profile close to `cos^3` of time (the Euclidean de Sitter solution), a time extent that grows like `N4^(1/4)` (Hausdorff dimension 4), and a spectral dimension near 4 at large scales falling toward 2 at short ones, as in CDT (Ambjørn, Jurkiewicz, Loll 2005).
+1. **A de Sitter phase.** (In the continuum and in string theory the same target is pursued by other routes; for example De Luca, Silverstein and Torroba construct an explicit metastable de Sitter vacuum of M-theory, arXiv:2612.30255. That is context for the target, not a method used here.) A region of couplings where the slice volumes form one extended blob: a profile close to `cos^3` of time (the Euclidean de Sitter solution), a time extent that grows like `N4^(1/4)` (Hausdorff dimension 4), and a spectral dimension near 4 at large scales falling toward 2 at short ones, as in CDT (Ambjørn, Jurkiewicz, Loll 2005).
 2. **A continuum limit.** A second-order transition bounding that phase, as CDT's B–C transition (Ambjørn, Jordan, Jurkiewicz, Loll 2011; first order for A–C, second order for B–C, arXiv:1205.1229).
 3. **Matter.** The directors as matter on the history, with a measurable back-reaction on the geometry.
 4. **A Newtonian limit.** Two heavy defects in the blob whose correlation follows the Newtonian potential.
@@ -44,10 +45,13 @@ Numbering restarts here. Phases 1 to 2 decide whether the construction can have 
 ### Phase 1. The coupling space with the prism coupling
 
 - **Construction.** Scans of (k2t, δ) at k2s = 1, and of k2s at fixed (k2t, δ), at T = 10 to 20 and N4 = 2000 to 8000, all updates (po = 5) with δ. At each point: two starts (from the condensate and from the flat side), the mobility of the largest slice, the centred profile, the correlation of neighbouring volumes, equal neighbours, the spectral dimension, and the histogram of the largest-slice share (two peaks at a first-order transition, one at a second-order one).
+- **Fisher information on the couplings** (after J. Lockwood's notes; see Section 7 of this plan). The Fisher matrix of the ensemble in its couplings (k2s, k2t, δ, k4) is the covariance matrix of their conjugates (the sums the action multiplies: Σ_t (V_t + 2 N_t), Σ_t N_t, Σ_moves s_m, N4), which the engine can record per measurement. Its peaks locate transition lines without choosing an order parameter in advance. The order of a transition is read from the connected fourth cumulant of the same quantities, normalized by the square of the Fisher information (Lockwood's split of a fourth moment into a Wick part built from the Fisher matrix and a connected cumulant): strongly negative where two phases coexist (first order), small with a size-independent limit at a continuous transition.
+- **Status of the diagnostic (README S23):** built and validated. On the 2D Potts benchmark it separates the continuous q = 2 transition (Fisher information growing slowly, g4 → 0) from the first-order q = 10 one (Fisher growing like the volume, g4 ≈ −1.3). On the histories it shows the condensate-to-flat δ transition to be first order: tunnelling with g4 = −1.43 at N4 = 500, coexisting phases without tunnelling at N4 = 1000, a jump in the slice fraction that does not shrink. That line therefore gives no continuum limit.
 - **Deliverable.** A phase diagram with the order of every transition line, at two volumes.
 - **Pass.** A region whose histories agree from both starts and have one extended blob: more than one slice above the mean, correlated neighbours, few equal neighbours, the largest slice moving. Then Phase 5.
 - **Kill.** Only condensate, flat or uncorrelated phases, with first-order boundaries everywhere at both volumes. Then Phases 3 and 4 change the model before any further scan.
 - **First target.** The neighbourhood of the condensate-to-flat transition at k2t = 0, 0.25, 1 (S20 located it only at k2t = 0.5).
+- **Status (README S21): paused.** Two points done (k2t = 0: condensates at δ = −5 and −6). The scan uses deep steps, which Phase 2 rules out; it resumes on thin layers (Phase 2b).
 
 ### Phase 2. Check the method on a case with a known answer
 
@@ -57,6 +61,13 @@ Every diagnostic in S15 to S20 was developed on this model alone. Nothing yet sh
 - **Pass.** The 1+1 cubical histories reproduce the exact results: the distribution of slice lengths and the Hausdorff dimension 2. Then the construction and the diagnostics are trusted.
 - **Kill.** A different universality class: then the cube-complex version of causal histories is not CDT in disguise, and the reason (the square cells, the bubble moves, the partial-order measure) has to be found before the 3+1 results mean anything.
 - **Cost.** Small: a few hundred lines of C, hours of Monte Carlo.
+- **Status (README S21): kill criterion met, reason found.** `causal2.c` (checked) gives, on histories of T = 200: at δ = 0 slices pinned at the minimum with 96 to 99 percent of the area in moves; at δ = −1 and −2, ⟨L²⟩/⟨L⟩² = 1.21 to 1.37 (2D CDT: 1.5) and a correlation length along time that grows much more slowly than ⟨L⟩ (ξ/⟨L⟩ from 0.22 to 0.085, and from 1.11 to 0.24, as ⟨L⟩ goes from 10 to 40). The reason: nothing limits the depth of a step, so the history between two slices hides time. Every 3+1 history of S12 to S20 has deep steps.
+
+### Phase 2b. Thin layers and their moves
+
+- **Construction.** Steps in which every move is independent of every other (a set of moves acting directly on the slice before it), so every cell spans one time unit, as in CDT. The present updates freeze such histories (S21), so the layers need moves of their own: updates that rewrite the cells of one layer, or two neighbouring layers, keeping every cell one time unit thick, together with a proof (or a numerical check) that they connect all thin histories with given slices at the two ends of a stretch. Build in 1+1 first.
+- **Pass.** In 1+1: the whole slice-length distribution of 2D CDT, L exp(−cL), which fixes every cumulant (⟨L²⟩/⟨L⟩² = 3/2, skewness √2, connected fourth cumulant κ4/κ2² = 3; the Wick/connected split after J. Lockwood's notes; see Section 7 of this plan), and ξ ∝ ⟨L⟩ on long histories, with the balance and consistency tests of the deep engine. Then the same layering in 3+1, where Phases 1, 3 to 5 restart.
+- **Kill.** No local move set connects thin histories: then cube complexes cannot be layered as CDT's simplices are, and the 3+1 track needs simplicial layers (a subdivision of the cubes) to carry the register.
 
 ### Phase 3. Derive the action instead of tuning it
 
@@ -81,6 +92,8 @@ Only after Phase 1 (or 3 and 4) gives a candidate region.
 ### Phase 6. Matter on the histories
 
 - **Construction.** The director register on every slice: one trit per slice cube, the face energy of S6 per slice, carried along the prisms; a bubble move resets the directors on the cubes it creates (their states summed, so the register's counting enters the weight). Coupling β, scanned across the phase diagram.
+- **Isotropy of the matter (after J. Lockwood's notes; see Section 7 of this plan).** A quartic coupling summed over a set of directions is rotation invariant only if the directions form a spherical 4-design (Lockwood's notes use this for the Leech lattice, whose shells are 11-designs, Venkov). The six face directions of a cube are a 3-design but not a 4-design, so the face law of S5, S6 leaves a quartic anisotropy at large scales unless the directors' fluctuations average it out. Test: the fourth-moment tensor of coarse-grained director correlations against its isotropic part, on flat Z^3 and on the histories.
+- **Status of the isotropy test (README S24):** done on flat Z³. The law's quartic anisotropy is D = d/c2 ≈ −0.54 to −0.70, against −0.06 to −0.11 for a plain three-state Potts reference and −1/12 for the lattice Laplacian, unchanged as the correlation length grows from 2 to 6. As the design argument predicted, the face law leaves a quartic anisotropy about seven times the lattice's; it is suppressed at long wavelengths only like any quartic gradient term, so the matter becomes isotropic on scales several superchairs across. Still open: the same measurement on the histories, and whether the anisotropy is relevant at the antiferromagnet's critical point.
 - **Pass.** The directors' ordering shifts the phase boundaries and the blob's shape in a measurable way: the matter back-reacts on the geometry. Compare with the Ising model on 2D dynamical triangulations, which moves the string susceptibility from −1/2 to −1/3 (2+1 plan, Phase 2).
 - **Kill.** No effect at any β: the register is a spectator on these histories.
 
@@ -98,7 +111,8 @@ Only after Phase 1 (or 3 and 4) gives a candidate region.
 | Phase | Depends on | Size of the computation | First target |
 |---|---|---|---|
 | 1 | — | Monte Carlo, about 10 minutes per point at T = 10, N4 = 2000 on two cores; days for a diagram at two volumes | the transition at k2t = 0, 0.25, 1 |
-| 2 | — | a new small engine, hours | the slice-length distribution of 1+1 histories |
+| 2 | — | a new small engine, hours | the slice-length distribution of 1+1 histories (done: S21, fails, reason found) |
+| 2b | 2 | layer moves in 1+1, then 3+1: days of engine work | `<L^2>/<L>^2 = 3/2` on thin 1+1 histories |
 | 3 | — | analytic, with a check of the angles by computer | the action of one prism and one tilted 4-cube |
 | 4 | 3 | engine work: the 5-cube map, the measure, balance tests | one move ↔ nine |
 | 5 | 1 (or 3, 4) | Monte Carlo, days to weeks | width against `N4^(1/4)` |
@@ -106,7 +120,7 @@ Only after Phase 1 (or 3 and 4) gives a candidate region.
 | 7 | 5 | Monte Carlo | two defects |
 | 8 | 5 | — | — |
 
-Phases 1 and 2 first and in parallel: Phase 1 is the direct search, and Phase 2 is the only test so far of whether this machinery can find a known answer. Phase 3 is cheap and can run alongside; Phase 4 waits for it.
+Phases 1 and 2 first and in parallel: Phase 1 is the direct search, and Phase 2 is the only test so far of whether this machinery can find a known answer. Phase 3 is cheap and can run alongside; Phase 4 waits for it. **Revised after S21:** Phase 2 failed with a structural reason, so Phase 2b (thin layers) comes before everything else; Phase 1 and Phase 4 are redone on thin layers.
 
 ## 6. Code and tests
 
@@ -115,18 +129,37 @@ Phases 1 and 2 first and in parallel: Phase 1 is the direct search, and Phase 2 
 | `research/toymodel_v16/causal.c` | The history engine: updates po = 0 (S15 lists), 1 to 4 (partial orders, hops, relocations), 5 and 6 (cluster slides); couplings k2s, k2t, k4, δ (`CAUSAL_DELTA`); starting couplings for hysteresis (`CAUSAL_K2T0`, `CAUSAL_DELTA0`); replica server (`CAUSAL_SERVE`), Wang–Landau bias (`CAUSAL_WL`) | `check = 1` verifies the whole history at every measurement |
 | `research/toymodel_v16/t16_causal_c.py` | Build, checked runs, update-mix balance tests, comparison with Python, analysis of runs | `python3 t16_causal_c.py --tests-only` (about 20 minutes) |
 | `research/toymodel_v16/t16_causal_pt.py` | Parallel tempering over replicas | `python3 t16_causal_pt.py --test` |
+| `research/toymodel_v16/causal2.c`, `t16_causal2.py` | The 1+1 version of the construction (deep and thin steps), and its comparison with 2D CDT | `python3 t16_causal2.py --tests` |
+| `research/toymodel_v16/t16_phase1.py` | Phase 1 scan points and their analysis | — |
+| `research/toymodel_v16/t16_fisher.py`, `potts2d.c` | Fisher matrix and connected cumulants of the conjugates `causal` prints ("X" lines); the 2D Potts benchmark | `python3 t16_fisher.py --bench` |
+| `research/toymodel_v16/director3d.c`, `t16_isotropy.py` | The register's directors on Z³ (and a Potts reference); quartic anisotropy D = d/c2 | checked against the exact lattice Gaussian (D = −1/12) |
 | `research/toymodel_v16/t16_layer_moves.py` | Exhaustive search for 4D bubble moves that fit in a layer | `python3 t16_layer_moves.py 2` |
 | `research/toymodel_v16/cubical.c`, `t16_cubical.py` | The 3D spatial ensemble (S10, S11) | as in README S10, S11 |
 | `research/toymodel_v16/t16_census.py`, `t16_closed3.py` | The register on closed cube complexes (S4 to S9) | as in README S8, S9 |
 
 Results of each section are in `research/toymodel_v16/results_causal_c*.json`; the paper's step 11 (`quantgrav_moving_curvature.tex`) summarises S11 to S20.
 
-## 7. Reading
+## 7. Ideas from other work, and credit
+
+**James Lockwood**, notes *The Leech Lattice, Fisher Information, and Quartic Couplings Across Bosonic String, Superstring, and M-Theory* (shared with the project, December 2026). Used here:
+* the Fisher information of an ensemble in its couplings, and the split of a fourth moment into a disconnected Wick part built from the Fisher matrix and a connected fourth cumulant (his Section 0.2, there for the tilted Leech exponential family). In this plan: the Fisher-matrix diagnostic of Phase 1 (built and validated in README S23; it shows the δ transition to be first order), and the cumulant pass test of Phase 2b. First applied in README S22: the deep 1+1 histories miss the 2D CDT skewness (√2) and connected quartic (3) by more than they miss the second moment, and move toward a Gaussian as they grow;
+* spherical designs as the criterion for an isotropic quartic coupling (his Sections 0.1 and 3.2). In this plan: the isotropy test of Phase 6 (README S24: the face law's quartic anisotropy is about seven times the lattice's).
+
+Not used: the Leech, Niemeier, Conway and Monster structures, the modular integrals, the thermofield-double quantum Fisher information, the Narain moduli spaces and the heterotic and M-theory thresholds. Nothing in the causal histories carries a rank-24 lattice or a modular structure, so those parts have no counterpart here.
+
+**G. B. De Luca, E. Silverstein, G. Torroba**, *A Frontier de Sitter model in M theory*, arXiv:2612.30255: cited in Section 2 as a continuum construction of the de Sitter target; no method taken from it.
+
+## 8. Reading
 
 - J. Ambjørn, J. Jurkiewicz, R. Loll, *Reconstructing the universe*, Phys. Rev. D 72, 064014 (2005), arXiv:hep-th/0505154; *The spectral dimension of the universe is scale dependent*, Phys. Rev. Lett. 95, 171301 (2005), arXiv:hep-th/0505113.
 - J. Ambjørn, A. Görlich, J. Jurkiewicz, R. Loll, *Nonperturbative quantum gravity*, Phys. Rep. 519, 127 (2012), arXiv:1203.3591: the formalism, the phase diagram and the asymmetry parameter.
 - J. Ambjørn, S. Jordan, J. Jurkiewicz, R. Loll, *A second-order phase transition in CDT*, arXiv:1108.3932 (2011); and *Second- and first-order phase transitions in CDT*, arXiv:1205.1229 (2012).
 - J. Ambjørn, R. Loll, *Non-perturbative Lorentzian quantum gravity, causality and topology change*, Nucl. Phys. B 536, 407 (1998), arXiv:hep-th/9805108: 2D causal triangulations, solved exactly.
+- S. Zohren, *Analytic results in 2D causal dynamical triangulations: a review*, arXiv:hep-th/0609177: the Hamiltonian, its ground state and the Hausdorff dimension 2.
 - L. Funar, *Cubulations, immersions, mappability and a problem of Habegger*, Ann. Sci. ENS 32, 681 (1999); K. Adiprasito, G. Liu, arXiv:2001.01108: bubble moves and their ergodicity.
 - T. Regge, *General relativity without coordinates*, Nuovo Cimento 19, 558 (1961).
 - I. Tsiokos, arXiv:2609.19214; F. Flicker, arXiv:2609.23783: Chair44 and its matching rules.
+- J. Lockwood, *The Leech Lattice, Fisher Information, and Quartic Couplings Across Bosonic String, Superstring, and M-Theory*, notes (2026): see Section 7 of this plan.
+- G. B. De Luca, E. Silverstein, G. Torroba, *A Frontier de Sitter model in M theory*, arXiv:2612.30255 (2026).
+- B. B. Venkov, on the Leech lattice shells as spherical designs (cited in Lockwood's notes).
+- M. S. S. Challa, D. P. Landau, K. Binder, *Finite-size effects at temperature-driven first-order transitions*, Phys. Rev. B 34, 1841 (1986): the energy-cumulant test of the order of a transition.
