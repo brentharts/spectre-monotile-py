@@ -254,6 +254,9 @@ static long N4(void) { long n = NMOVES; for (int t = 0; t < T; t++) n += K[t].n;
 static double DELTA = 0;   /* S20: extra coupling per prism 4-cube (slice cube), CAUSAL_DELTA; the counterpart of CDT's asymmetry between simplex types */
 static double slice_action(const Slice *s) { return -K2T * (sl_V(s) + 2.0 * s->n) - 3.0 * K2S * s->n + (K4 + DELTA) * s->n; }
 static double move_cost(int m) { return K4 - K2S * SNEW[m]; }
+/* S23: the conjugates of the couplings, one line per measurement: "X A NS SM N4" with A = sum_t (V_t + 2 N_t) (conjugate of -k2t),
+ * NS = sum_t N_t (of delta; -3 k2s multiplies it too), SM = sum over moves of s_m (the action has -k2s SM), N4 (of k4) */
+static void print_conjugates(void);
 static long NMAX = 0;   /* S18: optional hard ceiling on N4 (CAUSAL_NMAX), for replicas with a weak volume constraint */
 static double volterm(long n) { return (NMAX && n > NMAX) ? 1e30 : EPS * (double)(n - N4BAR) * (double)(n - N4BAR); }
 static int disjoint(const Move *a, const Move *b);
@@ -715,6 +718,11 @@ static double mean_dist(int nsrc) {
     free(d); free(q); return tot;
 }
 
+static void print_conjugates(void) {
+    double A = 0; long NS = 0, SM = 0;
+    for (int t = 0; t < T; t++) { A += sl_V(&K[t]) + 2.0 * K[t].n; NS += K[t].n; for (int k = 0; k < ST[t].n; k++) SM += SNEW[ST[t].mv[k].m]; }
+    printf("X %.0f %ld %ld %ld\n", A, NS, SM, N4());
+}
 int main(int argc, char **argv) {
     if (argc < 13) { fprintf(stderr, "usage: causal T N4bar k2s k2t k4|- eps therm meas every nsrc smax seed [check [po]]\n"); return 1; }
     T = atoi(argv[1]); N4BAR = atoi(argv[2]); K2S = atof(argv[3]); K2T = atof(argv[4]);
@@ -818,6 +826,7 @@ int main(int argc, char **argv) {
             if (smax > 0) spectral(smax, nsrc > 0 ? nsrc : 1);
             printf("P"); for (int t = 0; t < T; t++) printf(" %d", K[t].n); printf("\n");
             { int E = 0; for (int t = 0; t < T; t++) E += ST[t].n == 0; printf("M %ld %ld %.4f %d\n", N4(), NMOVES, md, E); }
+            print_conjugates();
             fflush(stdout);
         }
     }

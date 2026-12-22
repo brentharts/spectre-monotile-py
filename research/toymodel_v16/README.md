@@ -557,3 +557,91 @@ Not built into the engine: the reverse needs a 4D coordinate map of the moves' v
 **Status.** The coupling direction asked for exists, makes single shifts cost order one, and with it the histories reach equilibrium: hysteresis gone where the dynamics mix, a real first-order transition located. The pass test of Phase 11 is still not met: no point along δ (at k2s = 1, k2t = 0.5, T = 10) shows an extended blob. Open: the (k2t, δ) plane near the condensate-to-flat transition, where a phase between the two could sit, and larger T and N4 there.
 
 Run: `CAUSAL_DELTA=d [CAUSAL_DELTA0=d0] ./causal T N4bar k2s k2t - eps therm meas every nsrc smax seed 0 5`; `python3 t16_layer_moves.py [kmax]`.
+
+## S21: PLAN_3PLUS1 Phases 1 and 2 begun: the 1+1 test of the construction fails, and why (`causal2.c`, `t16_causal2.py`, `t16_phase1.py`)
+
+**Phase 1 (the coupling space with δ), started and paused.** `t16_phase1.py` runs scan points and records the observables S15 to S20 showed are needed: largest-slice share and whether the largest slice moves, equal neighbours, neighbour correlation, centred profile, sorted volumes, move fraction, mean |dS| of shifts, spectral dimension. Two points done at T = 10, N4 = 2000, k2s = 1, k2t = 0: δ = −5, a condensate (largest share 0.72) that does not move; δ = −6, a condensate (0.92) that moves in half the measurements; spectral dimension 1.3 to 1.8 in both. The scan was stopped after the result below, which concerns the construction every one of these runs uses.
+
+**Phase 2: the construction one dimension down.** `causal2.c` builds 1+1 histories exactly as `causal.c` builds 3+1 ones: slices are cycles of edges; the moves are the 1D bubble moves (a path of m edges replaced by a path of 4 − m edges with the same ends, m = 1, 2, 3: one square of the history each); prism layers between slices; steps as partial orders of moves (each history counted once); the same strict rules (two squares of a step share at most one edge, no move with its inverse in a step, slices of at least 3 edges); the same updates (straddle insertion and deletion, shifts of extremal moves) with k4 per square and δ per prism. A proposed move picks a uniform edge, direction and m, so every path of m edges has probability 1/(3N). Checked runs (`t16_causal2.py --tests`) verify at every measurement that each slice is one cycle, each step turns its slice into the next, the flags and the strict rules.
+
+The benchmark is exactly solved 2D CDT (Ambjørn, Loll 1998; review by Zohren, hep-th/0609177): the ground state of its Hamiltonian is ψ0 ∝ exp(−√(2Λ) L) on the measure L dL, so a slice length is distributed as L exp(−2√(2Λ) L), with ⟨L²⟩/⟨L⟩² = 3/2, and the gap 2√(2Λ) makes the correlation length of L(t) along time grow in proportion to ⟨L⟩ (Hausdorff dimension 2). Tested on histories long in time (T = 200, much longer than the correlation length).
+
+**The result (Numeric, `results_causal2.json`).**
+* At δ = 0 no 2D geometry forms: the slices stay at the minimum (⟨L⟩ = 3.7 at N2 = 2000 and at 8000), and 96 to 99 percent of the area is in move squares.
+* With a cheaper prism the slices grow, but the scaling is wrong:
+
+| δ | ⟨L⟩ | ⟨L²⟩/⟨L⟩² (2D CDT: 1.5) | ξ in slices | ξ / ⟨L⟩ |
+|---|---|---|---|---|
+| −1 | 10.5, 19.7, 38.8 | 1.30, 1.27, 1.32 | 2.3, 3.0, 3.3 | 0.22, 0.15, 0.085 |
+| −2 | 10.1, 19.9, 40.3 | 1.37, 1.21, 1.22 | 11.2, 7.0, 9.6 | 1.11, 0.35, 0.24 |
+
+The correlation length in units of slices grows far more slowly than the slices (at δ = −2 it is also noisy, but ξ/⟨L⟩ falls by a factor of 4 as ⟨L⟩ quadruples). **Phase 2's kill criterion is met: the construction is not CDT in disguise.**
+
+**Why: steps are not one time unit thick.** Nothing limits how deep a step is: a step may chain moves, each consuming cells the previous one created, so the stretch between two recorded slices can hold any amount of history, and its depth grows with the size of the slices. In CDT every simplex spans exactly one unit of time between neighbouring slices. In 1+1 this shows as slices pinned at the minimum with the area hidden in steps (δ = 0), or as a time extent, counted in slices, that lags the spatial size (δ < 0). In 3+1 it is the towers and spikes of S16 to S20: whole slices built and torn down inside single steps.
+
+**Thin steps (`thin = 1`).** The counterpart of CDT's layering: every move of a step must be independent of every other (neither consumes a cell the other creates, none consumes a common cell). Independent moves give the same result in either order, so a step is a set, every move acts directly on the slice before it, and every cell spans one time unit. Checked runs pass. But with the present updates thin histories are frozen: at δ = 0, −1, −2 insertions are accepted about 50 times in 3.6 x 10^5, and the volume stays at 190 to 280 squares against a target of 2000 while the tuner drives k4 to −38. A new pair can act only on cells that pass untouched through both neighbouring steps; once cells have been created by moves, nothing can act on them again without chaining moves inside a step, which thin steps forbid. The freeze is kinematic.
+
+**Status and consequence.** Every 3+1 history in S12 to S20 is deep, so their phase structure is that of a construction that fails its 1+1 test. The next build is thin layers with moves of their own: updates that rewrite the cells of one layer, or of two neighbouring layers, while keeping every cell one time unit thick (as CDT's local moves do), first in 1+1, where they must reproduce ⟨L²⟩/⟨L⟩² = 3/2 and ξ ∝ ⟨L⟩, then in 3+1.
+
+Run: `python3 t16_causal2.py --tests`; `python3 t16_causal2.py --cdt [--thin]`; `python3 t16_phase1.py run DIR T N4 k2s POINTS`, `python3 t16_phase1.py analyse DIR`.
+
+## S22: the full slice-length distribution, after J. Lockwood's notes (`t16_causal2.py`)
+
+**Credit.** This section uses an idea from **James Lockwood**'s notes *The Leech Lattice, Fisher Information, and Quartic Couplings Across Bosonic String, Superstring, and M-Theory* (shared with the project, December 2026): splitting a fourth moment into a disconnected Wick part built from the Fisher information and a connected fourth cumulant (his Section 0.2, where it is proved for the tilted Leech exponential family, with the connected part proportional to E4 Δ² / Θ²). Here the same split is applied to a much plainer object, the distribution of slice lengths. `PLAN_3PLUS1_GRAVITY.md` (Section 7) records two further uses planned from the notes: a Fisher-matrix diagnostic of the coupling space and its transitions (Phase 1), and spherical designs as the test of isotropy for the matter (Phase 6). The Leech, Conway, Monster, modular-integral, Narain and M-theory content of the notes is not used here.
+
+**The test.** The exact 2D CDT ground state makes the slice length L a Gamma distribution of shape 2, L exp(−cL), so every cumulant is fixed, not only the second moment of S21: ⟨L²⟩/⟨L⟩² = 3/2, skewness √2 ≈ 1.41, and connected fourth cumulant κ4/κ2² = 3 (the fourth moment minus its Wick part 3κ2², over κ2²). The Fisher matrix of the couplings (k4, δ) per slice, the covariance of their conjugates N2 and Σ_t L_t, is recorded too (`results_causal2.json`).
+
+**Result (Numeric).** On the deep 1+1 histories of S21 (T = 200):
+
+| δ | ⟨L⟩ | ⟨L²⟩/⟨L⟩² (1.5) | skewness (1.41) | κ4/κ2² (3) |
+|---|---|---|---|---|
+| −1 | 10.5, 19.7, 38.8 | 1.30, 1.27, 1.32 | 1.03, 0.61, 0.70 | 1.42, 0.17, −0.08 |
+| −2 | 10.1, 19.9, 40.3 | 1.37, 1.21, 1.22 | 1.01, 0.67, −0.09 | 0.55, 0.48, −0.79 |
+
+The higher cumulants fail more sharply than the second moment: as the slices grow their distribution moves toward a Gaussian (skewness and connected quartic toward 0), away from the 2D CDT values. This confirms S21's verdict on deep steps, and the full set of cumulants becomes the pass test for thin layers (Phase 2b).
+
+Run: `python3 t16_causal2.py --cdt`.
+
+## S23: the Fisher-matrix diagnostic, after J. Lockwood's notes (`t16_fisher.py`, `potts2d.c`; `causal.c` prints the conjugates)
+
+**Credit.** The diagnostic follows **James Lockwood**'s notes (see S22): the Fisher information of an ensemble in its couplings, and the split of a fourth moment into a Wick part built from it and a connected fourth cumulant. As a test of the order of a transition, the normalized connected cumulant of an energy-like quantity is the criterion of Challa, Landau and Binder (Phys. Rev. B 34, 1841, 1986) in centred form.
+
+**What is measured.** `causal.c` now prints, at every measurement, the conjugates of its couplings: `X A NS SM N4` with A = Σ_t (V_t + 2 N_t) (conjugate of −k2t), NS = Σ_t N_t (of δ; also part of k2s's), SM = Σ_moves s_m (with NS, of k2s) and N4 (of k4). `t16_fisher.py` turns them into the Fisher matrix per unit volume (their covariance) and, for each, g4 = κ4/κ2². Expected: g4 → 0 as the volume grows away from transitions and at continuous ones, where the Fisher information grows slowly; g4 tends to a negative limit (−2 for two equal peaks) where two phases coexist, where the Fisher information grows like the volume.
+
+**Benchmark (Numeric, `results_fisher_bench.json`).** The 2D q-state Potts model at its exactly known transition β_c = ln(1 + √q), continuous for q = 2 and first order for q = 10, scanned over five β around β_c:
+
+| | Fisher (Var E / N), max | g4, min | Challa-Landau-Binder, min |
+|---|---|---|---|
+| q = 2, L = 8, 16, 32 | 1.63, 2.07, 2.46 | −0.56, −0.41, −0.26 | −0.011, −0.004, −0.001 |
+| q = 10, L = 8, 12, 16 | 12.1, 21.1, 35.1 | −1.40, −1.23, −1.43 | −0.14, −0.15, −0.12 |
+
+The diagnostic separates the two kinds at these small sizes: slow growth and g4 → 0 for the continuous transition, growth like the volume and a stable negative g4 for the first-order one. (The β grid is coarse, so the q = 10 extremes are bounds.)
+
+**The δ transition of the histories (Numeric, `results_fisher_causal.json`).** T = 10, k2s = 1, k2t = 0.5, all updates (po = 5), 3000 + 20000 sweeps, a measurement every 2 sweeps. At these smaller volumes the transition of S20 (−6.6 to −6.75 at N4 = 2000) moves to δ ≈ −6.05 (N4 = 500) and −6.2 to −6.3 (N4 = 1000).
+* Approaching it from the flat side, the Fisher information grows steadily (the k2s component from 2.3 at δ = −7 to 6.0 at −6.2, N4 = 500), so it locates the transition without an order parameter chosen in advance.
+* At N4 = 500, δ = −6.05 the history tunnels between the phases (167 crossings): the slice fraction NS/N4 has two peaks (near 0.77 and near 0.91), I_NS,NS = 1.42 against 0.23 to 0.27 on either side, and **g4 = −1.43**, the value of the first-order q = 10 Potts benchmark.
+* At N4 = 1000 no run tunnels: δ = −6.20, −6.22, −6.26, −6.28 stay condensed (NS/N4 = 0.77) and −6.24, −6.30 stay flat (0.94), with single-peaked histograms. The phases coexist across the window and the barrier between them has grown with the volume.
+* The jump of NS/N4 between the phases is 0.17 at N4 = 500 and 1000 and about 0.21 at 2000 (S20): it does not shrink with volume.
+
+**Result.** The condensate-to-flat transition along δ is **first order**: two-peaked distribution, g4 equal to the first-order benchmark, a jump that does not shrink, tunnelling that dies out with volume. A first-order line does not give a continuum limit, so this transition cannot carry a de Sitter phase (PLAN_3PLUS1 Section 2, item 2). The diagnostic is ready for Phase 1 on thin layers (Phase 2b) and for any later scan: one run per coupling, conjugates recorded, Fisher matrix and g4 read off.
+
+Run: `python3 t16_fisher.py --bench`; `CAUSAL_DELTA=d ./causal T N4 k2s k2t - eps therm meas every 0 0 seed 0 5 > F` then `python3 t16_fisher.py --causal F ...`.
+
+## S24: the register's matter is anisotropic at quartic order, after J. Lockwood's notes on spherical designs (`director3d.c`, `t16_isotropy.py`)
+
+**Credit.** The question comes from **James Lockwood**'s notes (Sections 0.1 and 3.2, see S22): a quartic coupling summed over a set of directions is rotation invariant only if the directions form a spherical 4-design (there for the Leech lattice, whose shells are 11-designs by Venkov's theorem). The six face directions of a cube form a 3-design but not a 4-design.
+
+**The test.** Directors t ∈ {0, 1, 2} (the axes x, y, z) on an L³ periodic cubic lattice, one per superchair, with the law of S5: a bond along axis a costs 1 when its two directors are equal and not a. Reference: the plain three-state Potts model with the same mean cost (2/3 for any equal pair). Equal neighbours cost energy, so both are antiferromagnets: they order into a broken-sublattice state, the reference near β ≈ 1.2 and the law near β ≈ 1.45, with critical fluctuations at the staggered momentum Q = (π, π, π). Both are invariant under the cubic group acting on space and directors together, so their correlation functions are isotropic at order k² (the 3-design), and the first allowed anisotropy is the quartic cubic invariant Σ k_i⁴. Measured: G(Q + k) = Σ_s ⟨|φ_s(Q + k)|²⟩/N, averaged over permutations of the components of k, and fitted as 1/G = c0 + c2 k² + c4 k⁴ + d Σ k_i⁴; reported D = d/c2. Yardstick: a Gaussian field with nearest-neighbour coupling has D = −1/12 exactly (the lattice Laplacian); the fit recovers −0.081 for it (truncation bias of a few percent, the same for both models). L = 24, 2000 + 6000 heat-bath sweeps, a measurement every 10, jackknife errors.
+
+**Result (Numeric, `results_isotropy.json`).**
+
+| model | β | ξ | D = d/c2 | G(n_a)/G(n_b) − 1 for equal \|n\| (300/221, 410/322, 411/330, 500/430) |
+|---|---|---|---|---|
+| reference Potts | 1.00, 1.05, 1.10, 1.15 | 1.67, 2.05, 2.59, 3.86 | −0.107, −0.108, −0.062, −0.089 (± 0.02) | 0.005 to 0.072 |
+| register's law | 1.20, 1.30, 1.35, 1.40 | 2.14, 3.01, 4.75, 6.18 | −0.54, −0.62, −0.61, −0.70 (± 0.02 to 0.03) | 0.12 to 0.53 |
+
+The reference shows only the lattice's own anisotropy (D at −1/12 within errors). The law's quartic anisotropy is about seven times larger and does not decrease as the correlation length triples. As predicted from the design argument, the face law leaves a quartic anisotropy beyond the lattice's.
+
+**What it means.** A Σ k_i⁴ term is suppressed at long wavelengths whatever its coefficient (relative to the k² term it falls like D/ℓ² at scale ℓ: from 0.12 to 0.018 between ξ = 2.1 and 6.2), so the matter does become isotropic on large scales, but later than on a plain lattice, as if the lattice spacing were √7 ≈ 2.7 times larger. For Phase 6: the register's matter is isotropic in the continuum limit only at the quartic order that cubic symmetry permits, with a large coefficient, and its coupling to geometry has to be read at scales several times the superchair size. Whether this anisotropy is relevant at the critical point of the antiferromagnet (as opposed to suppressed like any irrelevant operator) is not settled by these sizes.
+
+Run: `./director3d mode L beta therm meas every seed 1` (mode 0 law, 1 reference; last argument 1 for the staggered momentum), `python3 t16_isotropy.py FILES`.
