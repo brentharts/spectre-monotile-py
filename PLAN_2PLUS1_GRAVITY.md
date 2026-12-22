@@ -71,6 +71,8 @@ Every phase has a deliverable, a test that passes or fails, and a criterion that
 
 ## 3. The 3+1 track (the end goal)
 
+**Continued in `PLAN_3PLUS1_GRAVITY.md`** (December 2026), which takes the 3+1 track from the state of README S20 onward; the phases below are kept as the record of how it got there.
+
 2+1 is the proving ground; 3+1 is the goal. Three facts make a 3+1 track concrete now rather than a hope:
 
 * **A 3D einstein exists.** Chair44 (Tsiokos, arXiv:2609.19214, September 2026) is a strongly aperiodic monotile in R^3: its tilings have no symmetry of infinite order, unlike the Schmitt–Conway–Danzer biprism. Flicker (arXiv:2609.23783) gives equivalent matching rules with three colours of arrow that force chairs into superchairs of twice the linear size. `chair44_core.py` already has its exact geometry and 8-child substitution.
