@@ -1,0 +1,129 @@
+{
+ "searches": [
+  {
+   "windows": 133,
+   "slices": 6,
+   "size": 30,
+   "kmax": 3,
+   "maxcubes": 8,
+   "seed": 2,
+   "solutions": {
+    "same": 133,
+    "relayer: A [1] B [2] -> A' [1] B' [2]": 24,
+    "relayer: A [2] B [3] -> A' [2] B' [3]": 9
+   },
+   "by_window_shape": {
+    "A [2] B [2]": {
+     "same": 7
+    },
+    "A [1] B [1, 2]": {
+     "same": 22
+    },
+    "A [1] B [1]": {
+     "same": 13
+    },
+    "A [1] B [2]": {
+     "same": 24,
+     "relayer: A [1] B [2] -> A' [1] B' [2]": 24
+    },
+    "A [2] B [1, 2]": {
+     "same": 14
+    },
+    "A [2] B [1, 1]": {
+     "same": 5
+    },
+    "A [2] B [3]": {
+     "same": 9,
+     "relayer: A [2] B [3] -> A' [2] B' [3]": 9
+    },
+    "A [2] B [1]": {
+     "same": 9
+    },
+    "A [1] B [2, 2]": {
+     "same": 6
+    },
+    "A [2] B [1, 3]": {
+     "same": 7
+    },
+    "A [2] B [2, 2]": {
+     "same": 3
+    },
+    "A [1] B [1, 1]": {
+     "same": 9
+    },
+    "A [3] B [1]": {
+     "same": 2
+    },
+    "A [3] B [1, 3]": {
+     "same": 1
+    },
+    "A [2] B [3, 3]": {
+     "same": 2
+    }
+   },
+   "new_examples": []
+  },
+  {
+   "windows": 76,
+   "slices": 6,
+   "size": 30,
+   "kmax": 3,
+   "maxcubes": 10,
+   "seed": 3,
+   "solutions": {
+    "same": 76
+   },
+   "by_window_shape": {
+    "A [1] B [1, 1]": {
+     "same": 15
+    },
+    "A [2] B [1, 1]": {
+     "same": 7
+    },
+    "A [2] B [1, 3]": {
+     "same": 4
+    },
+    "A [2] B [2, 3]": {
+     "same": 2
+    },
+    "A [1] B [1, 2]": {
+     "same": 11
+    },
+    "A [2] B [1, 2]": {
+     "same": 18
+    },
+    "A [1] B [2, 2]": {
+     "same": 7
+    },
+    "A [6] B [2, 2]": {
+     "same": 1
+    },
+    "A [6] B [1, 1]": {
+     "same": 2
+    },
+    "A [3] B [2, 3]": {
+     "same": 1
+    },
+    "A [3] B [1, 2]": {
+     "same": 1
+    },
+    "A [6] B [1, 2]": {
+     "same": 2
+    },
+    "A [3] B [1, 1]": {
+     "same": 1
+    },
+    "A [2] B [2, 2]": {
+     "same": 4
+    }
+   },
+   "new_examples": []
+  }
+ ],
+ "total_windows": 209,
+ "solutions": {
+  "same": 209,
+  "relayer: A [1] B [2] -> A' [1] B' [2]": 24,
+  "relayer: A [2] B [3] -> A' [2] B' [3]": 9
+ }
+}

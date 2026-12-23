@@ -105,17 +105,21 @@ static void sl_add(Slice *s, int id, const int *lab) {
     }
     for (int e = 0; e < 12; e++) { long k = hm_slot(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0); s->ed.t[k].v++; }
 }
+static void check_all(void);
+static long hm_must(const HMap *m, uint64_t a, uint64_t b, const char *what, int id) {
+    long k = hm_find(m, a, b); if (k < 0) { fprintf(stderr, "causal: sl_remove of cube %d: %s entry missing\n", id, what); abort(); } return k;
+}
 static void sl_remove(Slice *s, int id) {
-    long j = hm_find(&s->cub, (uint64_t)id, 0); int li = (int)s->cub.t[j].v; hm_del_at(&s->cub, j);
+    long j = hm_must(&s->cub, (uint64_t)id, 0, "cube", id); int li = (int)s->cub.t[j].v; hm_del_at(&s->cub, j);
     int lab[8]; memcpy(lab, s->lab[li], sizeof(lab));
-    for (int i = 0; i < 8; i++) { long k = hm_find(&s->vd, (uint64_t)(uint32_t)lab[i], 0); if (--s->vd.t[k].v == 0) hm_del_at(&s->vd, k); }
+    for (int i = 0; i < 8; i++) { long k = hm_must(&s->vd, (uint64_t)(uint32_t)lab[i], 0, "vertex", id); if (--s->vd.t[k].v == 0) hm_del_at(&s->vd, k); }
     for (int f = 0; f < 6; f++) {
         int q[4] = {lab[CF[f][0]], lab[CF[f][1]], lab[CF[f][2]], lab[CF[f][3]]}; uint64_t a, b; sqkey(q, &a, &b);
-        long k = hm_find(&s->sq, a, b); int64_t v = s->sq.t[k].v; int c0 = (int)(v >> 32) - 1, c1 = (int)(v & 0xffffffff) - 1;
+        long k = hm_must(&s->sq, a, b, "square", id); int64_t v = s->sq.t[k].v; int c0 = (int)(v >> 32) - 1, c1 = (int)(v & 0xffffffff) - 1;
         if (c0 == id) { c0 = c1; c1 = -1; } else c1 = -1;
         if (c0 < 0) hm_del_at(&s->sq, k); else s->sq.t[k].v = ((int64_t)(c0 + 1) << 32) | (int64_t)(c1 + 1);
     }
-    for (int e = 0; e < 12; e++) { long k = hm_find(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0); if (--s->ed.t[k].v == 0) hm_del_at(&s->ed, k); }
+    for (int e = 0; e < 12; e++) { long k = hm_must(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0, "edge", id); if (--s->ed.t[k].v == 0) hm_del_at(&s->ed, k); }
     int last = --s->n;
     if (li != last) { memcpy(s->lab[li], s->lab[last], 8 * sizeof(int)); s->ids[li] = s->ids[last]; long k = hm_find(&s->cub, (uint64_t)s->ids[li], 0); s->cub.t[k].v = li; }
 }
@@ -133,7 +137,18 @@ static void move_vs(Move *mv) {
     int k = 0; for (int i = 0; i < n; i++) if (!k || v[i] != mv->vs[k - 1]) mv->vs[k++] = v[i];
     mv->nv = k;
 }
+/* S26 thin layers (CAUSAL_THIN = 1): every move of a step acts on the slice before it.  Two moves are independent when neither consumes
+ * a cube the other creates and they consume no common cube; independent moves commute (each keeps the boundary squares of its own region,
+ * new labels are fresh), so a thin step is a set.  In thin mode "disjoint" (commuting) means independent, and a step admits a move only
+ * if it is independent of every move already there. */
+static int THIN = 0;
+static int independent(const Move *a, const Move *b) {
+    for (int i = 0; i < a->nr; i++) { for (int j = 0; j < b->nc; j++) if (a->rid[i] == b->cid[j]) return 0; for (int j = 0; j < b->nr; j++) if (a->rid[i] == b->rid[j]) return 0; }
+    for (int i = 0; i < b->nr; i++) for (int j = 0; j < a->nc; j++) if (b->rid[i] == a->cid[j]) return 0;
+    return 1;
+}
 static int disjoint(const Move *a, const Move *b) {
+    if (THIN) return independent(a, b);
     int i = 0, j = 0; while (i < a->nv && j < b->nv) { if (a->vs[i] == b->vs[j]) return 0; if (a->vs[i] < b->vs[j]) i++; else j++; } return 1;
 }
 static int NEXT_CUBE = 8, NEXT_VERTEX = 16;
@@ -220,6 +235,28 @@ static void apply(Slice *s, const Move *mv, int inverse) {
     if (!inverse) { for (int i = 0; i < mv->nr; i++) sl_remove(s, mv->rid[i]); for (int i = 0; i < mv->nc; i++) sl_add(s, mv->cid[i], mv->clab[i]); }
     else { for (int i = 0; i < mv->nc; i++) sl_remove(s, mv->cid[i]); for (int i = 0; i < mv->nr; i++) sl_add(s, mv->rid[i], mv->rlab[i]); }
 }
+/* S26: a move may be applied only if the cubes it removes are present, the cubes it creates are new,
+   and no square ends up on more than two cubes.  The square map holds two cubes per square, so applying
+   a move that breaks this (possible once thin steps let moves be tried on more slices) corrupted it. */
+static int can_apply(const Slice *s, const Move *mv, int inverse) {
+    int nr = inverse ? mv->nc : mv->nr, nc = inverse ? mv->nr : mv->nc;
+    const int *rid = inverse ? mv->cid : mv->rid, *cid = inverse ? mv->rid : mv->cid;
+    const int (*clab)[8] = inverse ? mv->rlab : mv->clab;
+    for (int i = 0; i < nr; i++) if (hm_find(&s->cub, (uint64_t)rid[i], 0) < 0) return 0;
+    for (int i = 0; i < nc; i++) if (hm_find(&s->cub, (uint64_t)cid[i], 0) >= 0) return 0;
+    for (int i = 0; i < nc; i++) for (int f = 0; f < 6; f++) {
+        int q[4] = {clab[i][CF[f][0]], clab[i][CF[f][1]], clab[i][CF[f][2]], clab[i][CF[f][3]]}, c[2], occ = 0; sq_pair(s, q, &c[0], &c[1]);
+        for (int k = 0; k < 2; k++) if (c[k] >= 0) { int gone = 0; for (int r = 0; r < nr; r++) gone |= rid[r] == c[k]; occ += !gone; }
+        uint64_t a0, b0; sqkey(q, &a0, &b0);
+        for (int j = 0; j < nc; j++) for (int g = 0; g < 6; g++) {
+            int w[4] = {clab[j][CF[g][0]], clab[j][CF[g][1]], clab[j][CF[g][2]], clab[j][CF[g][3]]}; uint64_t a1, b1; sqkey(w, &a1, &b1);
+            occ += a1 == a0 && b1 == b0;
+        }
+        if (occ > 2) return 0;
+    }
+    return 1;
+}
+static int try_apply(Slice *s, const Move *mv, int inverse) { if (!can_apply(s, mv, inverse)) return 0; apply(s, mv, inverse); return 1; }
 static int is_inverse(const Move *a, const Move *b) {
     if (a->nr != b->nc || a->nc != b->nr) return 0;
     for (int i = 0; i < a->nr; i++) { int ok = 0; for (int j = 0; j < b->nc; j++) ok |= a->rid[i] == b->cid[j]; if (!ok) return 0; }
@@ -284,10 +321,10 @@ static int nmin_after_prepend(const Step *s, const Move *m) { int k = 0; for (in
 static int pick_max(const Step *s) { for (;;) { int i = rint_(s->n); if (s->mv[i].mx) return i; } }
 static int pick_min(const Step *s) { for (;;) { int i = rint_(s->n); if (s->mv[i].mn) return i; } }
 static void recompute_flags(Step *s) { s->nmax = s->nmin = 0; for (int i = 0; i < s->n; i++) { s->mv[i].mx = (char)calc_max(s, i); s->mv[i].mn = (char)calc_min(s, i); s->nmax += s->mv[i].mx; s->nmin += s->mv[i].mn; } }
-static int ok_append(const Step *s, const Move *m) { for (int i = 0; i < s->n; i++) if (!shares_ok(&s->mv[i], m)) return 0; return 1; }
-static int ok_prepend(const Step *s, const Move *m) { for (int i = 0; i < s->n; i++) if (!shares_ok(m, &s->mv[i])) return 0; return 1; }
+static int ok_append(const Step *s, const Move *m) { for (int i = 0; i < s->n; i++) if (THIN ? !independent(&s->mv[i], m) : !shares_ok(&s->mv[i], m)) return 0; return 1; }
+static int ok_prepend(const Step *s, const Move *m) { for (int i = 0; i < s->n; i++) if (THIN ? !independent(m, &s->mv[i]) : !shares_ok(m, &s->mv[i])) return 0; return 1; }
 
-static long TRY[9], ACC[9];
+static long TRY[10], ACC[10];
 static int straddle_insert(void) {
     int t = rint_(T), u = (t + 1) % T; Slice *s = &K[u]; Move mv, inv;
     TRY[0]++;
@@ -296,7 +333,7 @@ static int straddle_insert(void) {
     inverse_of(&mv, &inv);
     if (ST[u].n && is_inverse(&inv, &ST[u].mv[0])) return 0;
     int NK = s->n; double before = slice_action(s); long n4 = N4();
-    apply(s, &mv, 0);
+    if (!try_apply(s, &mv, 0)) return 0;
     if (!regular_at(s, mv.cid, mv.nc) || !ok_append(&ST[t], &mv) || !ok_prepend(&ST[u], &inv)) { apply(s, &mv, 1); return 0; }
     long n4b = n4 + (s->n - NK) + 2;
     double dS = slice_action(s) - before + move_cost(mv.m) + move_cost(8 - mv.m) + volterm(n4b) - volterm(n4);
@@ -311,7 +348,7 @@ static int straddle_delete(void) {
     Move a = ST[t].mv[ST[t].n - 1], b = ST[u].mv[0];
     if (!is_inverse(&a, &b)) return 0;
     Slice *s = &K[u]; double before = slice_action(s); long n4 = N4(); int NK1 = s->n;
-    apply(s, &a, 1);
+    if (!try_apply(s, &a, 1)) return 0;
     if (!regular_at(s, a.rid, a.nr)) { apply(s, &a, 0); return 0; }
     int NK = s->n; long n4b = n4 + (NK - NK1) - 2;
     double dS = slice_action(s) - before - move_cost(a.m) - move_cost(8 - a.m) + volterm(n4b) - volterm(n4);
@@ -326,7 +363,7 @@ static int shift(int forward) {
     else { if (!ST[t].n) return 0; mv = ST[t].mv[ST[t].n - 1]; if (ST[u].n && is_inverse(&mv, &ST[u].mv[0])) return 0; }
     if (t == u) return 0;
     double before = slice_action(s); long n4 = N4(); int N0 = s->n;
-    apply(s, &mv, !forward);
+    if (!try_apply(s, &mv, !forward)) return 0;
     int ok = forward ? (regular_at(s, mv.cid, mv.nc) && ok_append(&ST[t], &mv)) : (regular_at(s, mv.rid, mv.nr) && ok_prepend(&ST[u], &mv));
     /* in the source step the move leaves; the remaining moves' pairwise sharing is unchanged */
     if (!ok) { apply(s, &mv, forward); return 0; }
@@ -381,7 +418,7 @@ static int po_insert(void) {
     if (t == u || !propose_on(s, &mv)) return 0;
     inverse_of(&mv, &inv);
     int NK = s->n; double before = slice_action(s); long n4 = N4();
-    apply(s, &mv, 0);
+    if (!try_apply(s, &mv, 0)) return 0;
     if (!regular_at(s, mv.cid, mv.nc) || !ok_append(&ST[t], &mv) || !ok_prepend(&ST[u], &inv)) { apply(s, &mv, 1); return 0; }
     long n4b = n4 + (s->n - NK) + 2;
     double dS = slice_action(s) - before + move_cost(mv.m) + move_cost(8 - mv.m) + volterm(n4b) - volterm(n4);
@@ -399,7 +436,7 @@ static int po_delete(void) {
     if (j < 0) return 0;
     Move a = ST[t].mv[i]; int nmax = ST[t].nmax;
     Slice *s = &K[u]; double before = slice_action(s); long n4 = N4(); int NK1 = s->n;
-    apply(s, &a, 1);
+    if (!try_apply(s, &a, 1)) return 0;
     if (!regular_at(s, a.rid, a.nr)) { apply(s, &a, 0); return 0; }
     int NK = s->n; long n4b = n4 + (NK - NK1) - 2;
     double dS = slice_action(s) - before - move_cost(a.m) - move_cost(8 - a.m) + volterm(n4b) - volterm(n4);
@@ -420,7 +457,7 @@ static int po_shift(int forward) {
     else { if (!ST[t].n) { FAILS[0]++; return 0; } idx = pick_max(&ST[t]); mv = ST[t].mv[idx]; if (has_inverse(&ST[u], &mv)) { FAILS[2]++; return 0; }
            lsel = log((double)ST[t].nmax) - log((double)nmin_after_prepend(&ST[u], &mv)); }
     double before = slice_action(s); long n4 = N4(); int N0 = s->n;
-    apply(s, &mv, !forward);
+    if (!try_apply(s, &mv, !forward)) { FAILS[3]++; return 0; }
     int reg = forward ? regular_at(s, mv.cid, mv.nc) : regular_at(s, mv.rid, mv.nr);
     int ok = reg && (forward ? ok_append(&ST[t], &mv) : ok_prepend(&ST[u], &mv));
     if (!ok) { FAILS[reg ? 4 : 3]++; apply(s, &mv, forward); return 0; }
@@ -464,14 +501,15 @@ static int po_hop(void) {
     int v = runif() < 0.5 ? (u + 1) % T : (u + T - 1) % T, s0 = (v + T - 1) % T;
     Slice *su = &K[u], *sv = &K[v];
     double before = slice_action(su) + slice_action(sv); long n4 = N4(); int nmaxt = ST[t].nmax, Nu0 = su->n, Nv0 = sv->n;
-    apply(su, &a, 1);
+    if (!try_apply(su, &a, 1)) return 0;
     if (!regular_at(su, a.rid, a.nr)) { apply(su, &a, 0); return 0; }
     int Nu1 = su->n;
     step_erase(&ST[t], i); step_erase(&ST[u], j);
     int ok = propose_on(sv, &mv), m2 = 0;
     if (ok) {
-        inverse_of(&mv, &inv); apply(sv, &mv, 0);
-        if (!regular_at(sv, mv.cid, mv.nc) || !ok_append(&ST[s0], &mv) || !ok_prepend(&ST[v], &inv)) { apply(sv, &mv, 1); ok = 0; }
+        inverse_of(&mv, &inv);
+        if (!try_apply(sv, &mv, 0)) ok = 0;
+        else if (!regular_at(sv, mv.cid, mv.nc) || !ok_append(&ST[s0], &mv) || !ok_prepend(&ST[v], &inv)) { apply(sv, &mv, 1); ok = 0; }
         else m2 = nmax_after_append(&ST[s0], &mv);
     }
     if (ok) {
@@ -552,11 +590,11 @@ static int slide(int dir) {
     double before = slice_action(ks) + slice_action(kd); long n4 = N4(); int Ns0 = ks->n, Nd0 = kd->n;
     /* slices: ks undoes the cluster (the b's in order), kd gains it (the a's in order) */
     int nb = 0, na = 0, reg = 1;
-    for (; nb < n; nb++) { apply(ks, &B[nb], 0); if (!regular_at(ks, B[nb].cid, B[nb].nc)) { reg = 0; nb++; break; } }
+    for (; nb < n; nb++) { if (!try_apply(ks, &B[nb], 0)) { reg = 0; break; } if (!regular_at(ks, B[nb].cid, B[nb].nc)) { reg = 0; nb++; break; } }
     if (reg) for (; na < n; na++) {
         int have = 1; for (int i = 0; i < A[na].nr; i++) if (!sl_lab(kd, A[na].rid[i])) have = 0;
         if (!have) { reg = 0; break; }
-        apply(kd, &A[na], 0); if (!regular_at(kd, A[na].cid, A[na].nc)) { reg = 0; na++; break; }
+        if (!try_apply(kd, &A[na], 0)) { reg = 0; break; } if (!regular_at(kd, A[na].cid, A[na].nc)) { reg = 0; na++; break; }
     }
     if (!reg) { SLFAIL[3]++; while (na > 0) apply(kd, &A[--na], 1); while (nb > 0) apply(ks, &B[--nb], 1); return 0; }
     /* steps: erase (highest index first), then check sharing and insert */
@@ -605,8 +643,90 @@ static int reloc(void) {
     K[k] = cp; memset(&ST[k], 0, sizeof(Step));
     ACC[6]++; return 1;
 }
+
+/* S28: the re-layering of two dependent 4-cubes (thin mode).  Move a of step t creates cubes J that move b of step u consumes.
+   The same two 4-cubes fill the window between K_t and K_v in the other order of layers: b' first (consuming b's other cubes,
+   creating b's cubes and J), then a' (consuming a's cubes and J, creating the rest of a's).  Only the middle slice changes.
+   Found by the exhaustive window search of t16_window3.py; single shifts cannot do it, because each of the two moves blocks
+   the other's shift.  Requires that b is the only move of step u depending on a (true of the reverse by construction). */
+static long SWFAIL[6];   /* no unique dependent, empty side, not a bubble move, sharing, slice irregular, Metropolis */
+static int legal_on(const Slice *s, const Move *mv) {
+    for (int i = 0; i < mv->nr; i++) if (!sl_lab(s, mv->rid[i])) return 0;
+    const Tmpl *Tm = &TM[mv->nr];
+    for (int c = 0; c < Tm->nc; c++) for (int gi = 0; gi < 48; gi++) {
+        if (!match(s, mv->nr, mv->rid[0], Tm->C[c], SYMS[gi])) continue;
+        int ok = 1;
+        for (int f = 0; f < 8 && ok; f++) if (ASSIGN[f] >= 0) { int in = 0; for (int i = 0; i < mv->nr; i++) in |= mv->rid[i] == ASSIGN[f]; ok = in; }
+        if (!ok) continue;
+        if (Tm->ncomp != mv->nc) continue;
+        /* the created cubes are the template's complement: each complement facet's known labels lie in a distinct created cube */
+        int used[8] = {0};
+        for (int i = 0; i < Tm->ncomp && ok; i++) {
+            int f = Tm->COMP[i], hit = -1;
+            for (int c2 = 0; c2 < mv->nc && hit < 0; c2++) if (!used[c2]) {
+                int all = 1;
+                for (int l = 0; l < 8 && all; l++) { int w = PHI[FV[f][l]]; if (w < 0) continue; int in = 0; for (int x = 0; x < 8; x++) in |= mv->clab[c2][x] == w; all = in; }
+                if (all) hit = c2;
+            }
+            if (hit < 0) ok = 0; else used[hit] = 1;
+        }
+        if (!ok) continue;
+        /* vertices of the created cubes outside the consumed ones must be new to the slice */
+        for (int c2 = 0; c2 < mv->nc && ok; c2++) for (int x = 0; x < 8 && ok; x++) {
+            int w = mv->clab[c2][x], in = 0;
+            for (int i = 0; i < mv->nr && !in; i++) for (int l = 0; l < 8; l++) if (mv->rlab[i][l] == w) { in = 1; break; }
+            if (!in && vdeg(s, w) > 0) ok = 0;
+        }
+        if (ok) return 1;
+    }
+    return 0;
+}
+static void sort_removed(Move *mv) {
+    for (int i = 1; i < mv->nr; i++) for (int j = i; j > 0 && mv->rid[j - 1] > mv->rid[j]; j--) {
+        int x = mv->rid[j]; mv->rid[j] = mv->rid[j - 1]; mv->rid[j - 1] = x;
+        int tmp[8]; memcpy(tmp, mv->rlab[j], sizeof(tmp)); memcpy(mv->rlab[j], mv->rlab[j - 1], sizeof(tmp)); memcpy(mv->rlab[j - 1], tmp, sizeof(tmp));
+    }
+}
+static int relayer(void) {
+    int t = rint_(T), u = (t + 1) % T; TRY[9]++;
+    if (t == u || !ST[t].n || !ST[u].n) return 0;
+    int i = rint_(ST[t].n), j = -1, nd = 0; Move a = ST[t].mv[i];
+    for (int k = 0; k < ST[u].n; k++) { const Move *x = &ST[u].mv[k]; int dep = 0; for (int p = 0; p < x->nr && !dep; p++) for (int q = 0; q < a.nc; q++) if (x->rid[p] == a.cid[q]) { dep = 1; break; } if (dep) { nd++; j = k; } }
+    if (nd != 1) { SWFAIL[0]++; return 0; }
+    Move b = ST[u].mv[j], bp, ap; memset(&bp, 0, sizeof(bp)); memset(&ap, 0, sizeof(ap));
+    int inJ[8] = {0};
+    for (int q = 0; q < a.nc; q++) for (int p = 0; p < b.nr; p++) if (b.rid[p] == a.cid[q]) inJ[q] = 1;
+    for (int p = 0; p < b.nr; p++) { int shared = 0; for (int q = 0; q < a.nc; q++) shared |= b.rid[p] == a.cid[q]; if (!shared) { bp.rid[bp.nr] = b.rid[p]; memcpy(bp.rlab[bp.nr++], b.rlab[p], 8 * sizeof(int)); } }
+    for (int p = 0; p < b.nc; p++) { bp.cid[bp.nc] = b.cid[p]; memcpy(bp.clab[bp.nc++], b.clab[p], 8 * sizeof(int)); }
+    for (int p = 0; p < a.nr; p++) { ap.rid[ap.nr] = a.rid[p]; memcpy(ap.rlab[ap.nr++], a.rlab[p], 8 * sizeof(int)); }
+    for (int q = 0; q < a.nc; q++) {
+        if (inJ[q]) { if (bp.nc == 8 || ap.nr == 8) { SWFAIL[1]++; return 0; }
+                      bp.cid[bp.nc] = a.cid[q]; memcpy(bp.clab[bp.nc++], a.clab[q], 8 * sizeof(int)); ap.rid[ap.nr] = a.cid[q]; memcpy(ap.rlab[ap.nr++], a.clab[q], 8 * sizeof(int)); }
+        else { ap.cid[ap.nc] = a.cid[q]; memcpy(ap.clab[ap.nc++], a.clab[q], 8 * sizeof(int)); }
+    }
+    if (!bp.nr || !ap.nc || bp.nr + bp.nc != 8 || ap.nr + ap.nc != 8) { SWFAIL[1]++; return 0; }
+    bp.m = bp.nr; ap.m = ap.nr; sort_removed(&bp); sort_removed(&ap); move_vs(&bp); move_vs(&ap);
+    Slice *kt = &K[t], *ku = &K[u];
+    /* the same conditions on both sides of the update, so that it is its own reverse */
+    if (!legal_on(kt, &a) || !legal_on(ku, &b) || !legal_on(kt, &bp)) { SWFAIL[2]++; return 0; }
+    for (int k = 0; k < ST[t].n; k++) if (k != i && !independent(&ST[t].mv[k], &bp)) { SWFAIL[3]++; return 0; }
+    for (int k = 0; k < ST[u].n; k++) if (k != j && !independent(&ap, &ST[u].mv[k])) { SWFAIL[3]++; return 0; }
+    double before = slice_action(ku); long n4 = N4(); int Nu0 = ku->n;
+    if (!try_apply(ku, &a, 1)) { SWFAIL[4]++; return 0; }
+    if (!try_apply(ku, &bp, 0)) { apply(ku, &a, 0); SWFAIL[4]++; return 0; }
+    if (!regular_at(ku, bp.cid, bp.nc) || !regular_at(ku, a.rid, a.nr) || !legal_on(ku, &ap)) { apply(ku, &bp, 1); apply(ku, &a, 0); SWFAIL[4]++; return 0; }
+    long n4b = n4 + (ku->n - Nu0);
+    double dS = slice_action(ku) - before - move_cost(a.m) - move_cost(b.m) + move_cost(ap.m) + move_cost(bp.m) + volterm(n4b) - volterm(n4);
+    long s2n = S2 + sq_(ku->n) - sq_(Nu0); dS += wl_d(s2n);
+    if (dS <= 0 || runif() < exp(-dS)) {
+        step_erase(&ST[t], i); step_insert(&ST[t], ST[t].n, &bp); step_erase(&ST[u], j); step_insert(&ST[u], 0, &ap);
+        S2 = s2n; ACC[9]++; return 1;
+    }
+    apply(ku, &bp, 1); apply(ku, &a, 0); SWFAIL[5]++; return 0;
+}
 static void update(void) {
     double r = runif();
+    if (PO == 7) { if (r < 0.2) po_insert(); else if (r < 0.4) po_delete(); else if (r < 0.5) po_shift(1); else if (r < 0.6) po_shift(0); else if (r < 0.68) po_hop(); else if (r < 0.70) reloc(); else if (r < 0.79) slide(1); else if (r < 0.88) slide(-1); else relayer(); return; }
     if (PO == 1) { if (r < 0.3) po_insert(); else if (r < 0.6) po_delete(); else if (r < 0.8) po_shift(1); else po_shift(0); return; }
     if (PO == 3) { if (r < 0.25) po_insert(); else if (r < 0.5) po_delete(); else if (r < 0.63) po_shift(1); else if (r < 0.76) po_shift(0); else if (r < 0.97) po_hop(); else reloc(); return; }
     if (PO == 5) { if (r < 0.2) po_insert(); else if (r < 0.4) po_delete(); else if (r < 0.5) po_shift(1); else if (r < 0.6) po_shift(0); else if (r < 0.7) po_hop(); else if (r < 0.72) reloc(); else if (r < 0.86) slide(1); else slide(-1); return; }
@@ -647,6 +767,7 @@ static void check_all(void) {
             for (int i = 0; i < k; i++) if (!shares_ok(&ST[t].mv[i], mv)) die("two 4-cubes of a step share two 3-cubes");
             if (k > 0 && is_inverse(&ST[t].mv[k - 1], mv)) die("degenerate pair");
             if (PO) for (int i = 0; i < k; i++) if (is_inverse(&ST[t].mv[i], mv) || is_inverse(mv, &ST[t].mv[i])) die("inverse pair in a step");
+            if (THIN) for (int i = 0; i < k; i++) if (!independent(&ST[t].mv[i], mv)) die("thin step holds dependent moves");
         }
         { int a = 0, b = 0; for (int k = 0; k < ST[t].n; k++) { if (ST[t].mv[k].mx != calc_max(&ST[t], k) || ST[t].mv[k].mn != calc_min(&ST[t], k)) die("extremal flags"); a += ST[t].mv[k].mx; b += ST[t].mv[k].mn; } if (a != ST[t].nmax || b != ST[t].nmin) die("extremal counts"); }
         const Slice *nx = &K[(t + 1) % T];
@@ -747,6 +868,7 @@ int main(int argc, char **argv) {
      * the number of minimal slices.  Output "W bin x H B share minimal"; the equilibrium P(x) is proportional to H(x) exp(B(x)). */
     if (getenv("CAUSAL_NMAX")) NMAX = atol(getenv("CAUSAL_NMAX"));
     if (getenv("CAUSAL_DELTA")) DELTA = atof(getenv("CAUSAL_DELTA"));
+    if (getenv("CAUSAL_THIN")) THIN = atoi(getenv("CAUSAL_THIN"));
     if (getenv("CAUSAL_WL")) {
         double lnf, lnfmin; long chk; if (sscanf(getenv("CAUSAL_WL"), "%lf %lf %ld", &lnf, &lnfmin, &chk) != 3) die("CAUSAL_WL");
         for (long it = 0; it < (long)therm * sweep; it++) {
@@ -814,6 +936,7 @@ int main(int argc, char **argv) {
     double delta_final = DELTA; const char *d0 = getenv("CAUSAL_DELTA0"); if (d0) DELTA = atof(d0);
     for (long it = 0; it < (long)(therm + meas) * sweep; it++) {
         if (k0 && it == (long)therm * sweep / 2) K2T = k2t_final;
+        { static long ce = -1; if (ce < 0) ce = getenv("CAUSAL_CHECK_SWEEPS") ? atol(getenv("CAUSAL_CHECK_SWEEPS")) : 0; if (ce && it % (ce * sweep) == 0) check_all(); }   /* debugging: full check every ce sweeps */
         if (d0 && it == (long)therm * sweep / 2) DELTA = delta_final;
         update();
         if (it < (long)therm * sweep) {
@@ -831,8 +954,9 @@ int main(int argc, char **argv) {
         }
     }
     if (docheck) check_all();
-    const char *nm[9] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel", "sl+", "sl-"};
-    for (int k = 0; k < 9; k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
+    const char *nm[10] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel", "sl+", "sl-", "rly"};
+    for (int k = 0; k < (PO == 7 ? 10 : 9); k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
+    if (PO == 7) printf("Y %ld %ld %ld %ld %ld %ld\n", SWFAIL[0], SWFAIL[1], SWFAIL[2], SWFAIL[3], SWFAIL[4], SWFAIL[5]);
     if (PO) printf("F %ld %ld %ld %ld %ld %ld\n", FAILS[0], FAILS[1], FAILS[2], FAILS[3], FAILS[4], FAILS[5]);
     if (PO) printf("H %ld %.3f\n", SHN, SHN ? SHDS / SHN : 0.0);
     if (PO >= 5) printf("G %ld %ld %ld %ld %ld %ld\n", SLFAIL[0], SLFAIL[1], SLFAIL[2], SLFAIL[3], SLFAIL[4], SLFAIL[5]);

@@ -645,3 +645,135 @@ The reference shows only the lattice's own anisotropy (D at −1/12 within error
 **What it means.** A Σ k_i⁴ term is suppressed at long wavelengths whatever its coefficient (relative to the k² term it falls like D/ℓ² at scale ℓ: from 0.12 to 0.018 between ξ = 2.1 and 6.2), so the matter does become isotropic on large scales, but later than on a plain lattice, as if the lattice spacing were √7 ≈ 2.7 times larger. For Phase 6: the register's matter is isotropic in the continuum limit only at the quartic order that cubic symmetry permits, with a large coefficient, and its coupling to geometry has to be read at scales several times the superchair size. Whether this anisotropy is relevant at the critical point of the antiferromagnet (as opposed to suppressed like any irrelevant operator) is not settled by these sizes.
 
 Run: `./director3d mode L beta therm meas every seed 1` (mode 0 law, 1 reference; last argument 1 for the staggered momentum), `python3 t16_isotropy.py FILES`.
+
+## S25: thin layers with moves of their own reproduce 2D CDT (PLAN_3PLUS1 Phase 2b in 1+1; `thin2.c`, `t16_thin2.py`, `t16_transfer.py`)
+
+**The model.** A thin layer (S21) is a set of independent bubble moves on the slice below it, so every cell spans one time unit. In 1+1 a layer is then a cyclic word of blocks, each taking a run of the slice below to a run of the slice above: P (1 → 1, the edge persists: a prism), B1 (1 → 3), B2 (2 → 2), B3 (3 → 1). Area: one prism square per slice edge plus one square per B block; action (k4 + δ) Σ L_t + k4 #B.
+
+**The update** re-tiles two neighbouring layers in a window. Choose a layer t, an edge of slice t and a length a ≤ amax uniformly. The run of a edges must start and end at block boundaries of layer t, its image in slice t+1 at block boundaries of layer t+1, and slice t+1 must keep an edge outside. Then slices t and t+2 are held and everything between is free: all pairs of block words (layer t on the a inputs, layer t+1 from the middle run of any length b to the fixed output run) are enumerated and one is drawn by heat bath. The selection does not depend on the region's interior, so detailed balance is exact. There are no partner rules and no chains of moves, so nothing freezes. Checked runs (every slice a cycle of at least 3 edges, every layer's blocks tiling its slice in order with outputs tiling the next, counts) pass, and windows up to 3 and up to 4 edges give the same equilibrium (|z| ≤ 1.7). Windows of one edge alone do not connect the space (the volume stalls), so amax ≥ 2. Every block changes the slice length by an even amount, so the parity of each slice is conserved.
+
+**The exact transfer matrix.** For unmarked slices a periodic history weighs Tr Π M(L_t, L_{t+1}), with M(L, L') the weighted number of block tilings of a marked L-cycle with total output L' (marks on all slices multiply by Π L_t and cancel). The layer count between marked cycles, A(L, L') = M(L, L') L' / x^{L'}, is symmetric (reversing a layer in time, B1 ↔ B3, is a bijection; checked to 10^−16), so S = A x^{(L+L')/2} / √(L L') is a symmetric matrix similar to M, and a slice length is distributed as ψ0(L)², with the correlation length 1/ln(λ0/|λ1|), all within the odd sector. With δ = 0 (CDT's setting) the critical point is k4_c between 0.6225 and 0.6227.
+
+**Monte Carlo against exact (Numeric, `results_thin2_mc.json`).** At k4 = 0.63, T = 200, fixed k4 (no volume term): Monte Carlo ⟨L⟩ 9.7, ⟨L²⟩/⟨L⟩² 1.279, skewness 1.29, κ4/κ2² 2.52, ξ 5.9; exact 9.79, 1.285, 1.26, 2.36, 6.7. Near k4_c the Monte Carlo is slow (autocorrelation times of 40 to 130 measurements, the total volume drifting) and a fixed-volume term distorts the slice distribution, which is why the continuum question is answered by the transfer matrix.
+
+**The continuum limit (Exact up to truncation, `results_transfer.json`).**
+
+| k4 | ⟨L⟩ | ⟨L²⟩/⟨L⟩² (2D CDT: 1.5) | skewness (√2 = 1.414) | κ4/κ2² (3) | ξ/⟨L⟩ |
+|---|---|---|---|---|---|
+| 0.640 | 7.3 | 1.237 | 1.213 | 2.18 | 0.57 |
+| 0.630 | 9.8 | 1.285 | 1.256 | 2.36 | 0.68 |
+| 0.625 | 15.0 | 1.342 | 1.305 | 2.56 | 0.82 |
+| 0.623 | 31.2 | 1.411 | 1.359 | 2.77 | 0.98 |
+| 0.6227 | 53.4 | 1.443 | 1.381 | 2.86 | 1.05 |
+| 0.62262 | 82.4 | 1.461 | 1.392 | 2.91 | 1.09 |
+
+(Truncation tails below 10^−12; results unchanged between truncations.) Over the three largest sizes the deficits from the 2D CDT values decay like ⟨L⟩^−0.86, ⟨L⟩^−0.97 and ⟨L⟩^−0.96, close to the 1/⟨L⟩ of a lattice correction, and ξ/⟨L⟩ levels off near 1.1 (time and space scale together: Hausdorff dimension 2). **Thin cubical histories have the continuum limit of 2D causal dynamical triangulations.** The whole distribution of a slice length approaches L exp(−cL), checked through its fourth cumulant, the test after J. Lockwood's notes (S22).
+
+**Status.** Phase 2b passes in 1+1: cube complexes can be layered as CDT's simplices are, with moves of their own (two-layer re-tiling of windows) that are exactly balanced and do not freeze. The deep construction of S12 to S20 fails the same test (S21, S22). Next: thin layers in 3+1, where a layer is a set of independent 3D bubble moves on the slice below, and the update must re-tile windows of two neighbouring layers by enumeration; in 3D enumerating the re-tilings of a window is the hard part.
+
+Run: `python3 t16_thin2.py --tests`; `python3 t16_transfer.py --k4 0.623 --lmax 481`; `./thin2 T N2bar k4|- delta eps amax therm meas every seed [check]`.
+
+## S26: thin layers in 3+1, first runs (PLAN_3PLUS1 Phase 2b in 3+1; `causal.c` with `CAUSAL_THIN=1`, `t16_thin3.py`)
+
+**What was built, and what was not.** In thin mode every step of the 3+1 history holds only pairwise *independent* moves: no move consumes a cube that another move of the step creates, and no two consume a common cube. Then every 4-cube of a step acts on the slice below it and spans exactly one time unit, the 3+1 form of S25's layers. The step-membership tests (`ok_append`, `ok_prepend`, the slide's disjointness) use independence in place of the deep rule of S12 (a later move may consume one cube an earlier one created), and the full check dies if any step holds a dependent pair. The updates are the existing ones (insertions and deletions, shifts, hops, cluster slides; po = 5). **The two-layer window re-tiling by exhaustive enumeration, which S25 used in 1+1, is not built in 3+1.** It was not needed to start: with the old updates thin 3+1 histories do not freeze (thin 1+1 did freeze, S25), so these runs come first. Whether the old updates are ergodic on thin histories is not shown; the window catalogue (which needs prism cells c × I with timelike facets, since two move cells of one thin layer can only be opposite facets of a 5-cube) is the fallback if the runs below turn out to be stuck.
+
+**Checks (Numeric).** Checked runs at T = 10, N4 = 2000, δ = 0 and −3 (every step consistent, every slice a closed 3-manifold, every thin step independent) pass; the volume reaches its target, and insertions are accepted 3–4 % of the time and slides 20–30 %. Two update mixes (5 and 6) give the same equilibrium at T = 6, N = 600, k2s = 1, k2t = 0.5, δ = 0: |z| ≤ 0.3 for N4, the move count and the largest share. The engine test suites (`t16_causal.py --tests-only`, `t16_causal_c.py --tests-only`) pass.
+
+**A bug fixed on the way.** Two scan points and the T = 20 run crashed (heap overflow in `sl_remove`). The square map stores at most two cubes per square; a speculative move (a shift, hop or slide tried before its regularity test) could put a third cube on a square, the map lost one, and the undo then read a missing entry. Thin steps let moves be tried on more slices, which exposed it. Every speculative apply now first checks `can_apply` (removed cubes present, created cubes new, no square on more than two cubes) and rejects the move otherwise, which is what the regularity test would have done. Trajectories that never met the case are unchanged: two scan points rerun with the fixed engine and the same seed are byte-identical to the old output. Under AddressSanitizer the crashing run now runs ten times past the old crash point cleanly.
+
+**The scan (Numeric, `results_thin3.json`; k2s = 1, k4 tuned to the volume, 150 measurements each).** Largest slice share (1/T for a flat profile), correlation of neighbouring slice volumes, fraction of 4-cubes that are moves, slice fraction N_slices/N4 with its normalised fourth cumulant g4 (the Fisher-matrix diagnostic of S23, after J. Lockwood's notes), and the spectral dimension fitted over diffusion times 5–15, 15–40, 40–120:
+
+| T, N4 | k2t | δ | share | neighbour corr | moves | slice fraction | g4 | d_s |
+|---|---|---|---|---|---|---|---|---|
+| 10, 2000 | 0 | 0 | 0.179 | +0.39 | 0.188 | 0.812 | −0.72 | 1.38, 2.05, 2.87 |
+| 10, 2000 | 0.5 | 0 | 0.154 | +0.41 | 0.185 | 0.815 | −0.09 | 1.36, 2.03, 3.01 |
+| 10, 2000 | 1 | 0 | 0.138 | +0.05 | 0.175 | 0.825 | −0.08 | 1.37, 2.01, 3.12 |
+| 10, 2000 | 2 | 0 | 0.124 | +0.24 | 0.101 | 0.899 | −0.35 | 1.83, 2.06, 2.85 |
+| 10, 2000 | 0 | −3 | 0.182 | +0.38 | 0.182 | 0.818 | −0.33 | 1.37, 2.06, 2.96 |
+| 10, 2000 | 0.5 | −3 | 0.144 | +0.29 | 0.164 | 0.836 | −0.32 | 1.48, 2.03, 2.98 |
+| 10, 2000 | 1 | −3 | 0.127 | +0.26 | 0.115 | 0.885 | −0.22 | 1.77, 2.04, 2.87 |
+| 10, 2000 | 2 | −3 | 0.104 | +0.32 | 0.003 | 0.997 | −0.07 | 2.72, 2.35, 2.14 |
+| 10, 2000 | 0.5 | −5 | 0.125 | +0.27 | 0.102 | 0.898 | +0.11 | 1.85, 2.05, 2.84 |
+| 10, 2000 | 0.5 | −6 | 0.116 | +0.31 | 0.054 | 0.946 | +0.35 | 2.15, 2.14, 2.63 |
+| 10, 2000 | 0.5 | −7 | 0.109 | +0.37 | 0.018 | 0.982 | +0.36 | 2.58, 2.27, 2.32 |
+| 10, 2000 | 0.5 | −8 | 0.103 | +0.28 | 0.004 | 0.996 | −0.17 | 2.68, 2.32, 2.17 |
+| 20, 8000 | 0.5 | 0 | 0.107 | +0.80 | 0.187 | 0.813 | −0.54 | 1.40, 2.07, 2.81 |
+
+(With 150 measurements the statistical error of g4 is about ±0.4, so every g4 here is compatible with 0 within two errors.)
+
+**What the runs say (Inferred).**
+1. *No condensate and no frozen phase at small δ and k2t.* The largest slice holds 10–18 % of the volume, neighbouring slices are positively correlated (+0.24 to +0.41, except +0.05 at k2t = 1, δ = 0), and the position of the largest slice moves between measurements (14 % to 93 % of intervals), so the profile is extended and correlated. (Corrected in S27: at k2t ≤ 0.5, δ = 0 the profile keeps the shape it was grown with for the whole run, so there the correlation is a memory of the start, not an equilibrium property.) The deep construction's two failure modes, the single-slice condensate and the frozen product (S14–S20), are both absent here.
+2. *The δ transition is a smooth crossover at this size.* Lowering δ at k2t = 0.5 moves the slice fraction smoothly from 0.82 to 0.996, the moves dying out (product phase); the fluctuations stay single-peaked (g4 near 0, its spread small). In the deep construction the same coupling gave a first-order jump of 0.17–0.21 in the slice fraction with g4 = −1.43 and tunnelling at N4 = 500 (S23). One size cannot rule out a weak transition; a size sequence at δ ≈ −5 to −7 is the test.
+3. *The spectral dimension rises with diffusion time,* from about 1.4 to 2.0 to 2.8–3.1, in the moving phase; in the product phase (moves ≲ 2 %) it falls instead (2.7 → 2.1). A rise with scale is what CDT's phase C shows (about 2 at short scales, 4 at long ones), but at these sizes the short-time value is dominated by the lattice and the long-time value by the finite volume, so this is a qualitative sign only.
+4. *At T = 20, N4 = 8000 the profile becomes strongly correlated* (neighbour correlation +0.80 against +0.41 at T = 10, N4 = 2000) and extended over most of the 20 slices (centred profile from about 100 at the edges to 400–700 in the middle), with the largest slice moving 31 % of the time. One run, no size sequence yet. (Corrected in S27: this profile is frozen, and a run from a flat start at the same couplings stays flat.)
+
+**Status.** Phase 2b in 3+1: thin histories are built, checked, balanced and mobile, and at small δ and k2t they are neither condensed nor frozen, the first 3+1 runs of this project with an extended correlated profile and a scale-dependent spectral dimension. Not yet shown: ergodicity of the old updates on thin histories, the profile's finite-size scaling (blob width ∝ N4^{1/4}, d_s at long scale → 4), and the two-start hysteresis at a size where the δ crossover could sharpen. The window re-tiling catalogue in 3D is not built.
+
+Run: `CAUSAL_THIN=1 ./causal T N4bar k2s k2t k4|- eps therm meas every nsrc smax seed [check [po]]`; `python3 t16_thin3.py run DIR`; `python3 t16_thin3.py analyse DIR`. The debugging aid `CAUSAL_CHECK_SWEEPS=n` runs the full check every n sweeps.
+
+## S27: is the thin 3+1 profile an equilibrium? Two starts, memory, and sizes (`t16_thin3.py profile`, `results_thin3_profile.json`)
+
+**The test.** S26 found extended, correlated slice profiles. Before measuring how their width scales, three checks: (a) *memory*: the correlation of the slice volumes (same slice labels) between measurements a lag apart, which must decay if the profile is sampled; (b) *two starts*: the usual start (volume grown at the final couplings) against a flat start (first half of thermalization at δ = −8, the product phase, where every slice is the same; `CAUSAL_DELTA0=-8`); (c) sizes. The profile is summarised by f1 = |first Fourier mode of N_t| / total (0 for a flat profile, larger when the volume is concentrated) and by the r.m.s. width about the circular centre of mass (T/√12 = 5.77 for a flat profile at T = 20). Runs: k2s = 1, 3000 sweeps of thermalization, 150 measurements 20 sweeps apart (450 for the long pair).
+
+| T, N4 | k2t, δ | start | f1 (first / second half) | width | smallest, largest slice | memory at lag 50, 100 |
+|---|---|---|---|---|---|---|
+| 20, 2000 | 0.5, 0 | grown | 0.54 / 0.57 | 3.42 | 8, 268 | 0.91, 0.87 |
+| 20, 4000 | 0.5, 0 | grown | 0.43 / 0.46 | 3.97 | 19, 401 | 0.96, 0.95 |
+| 20, 8000 | 0.5, 0 | grown | 0.40 / 0.41 | 4.14 | 54, 699 | 0.98, 0.98 |
+| 20, 8000 | 0.5, 0 | flat | 0.10 / 0.08 | 5.55 | 131, 483 | 0.86, 0.83 |
+| 40, 8000 | 0.5, 0 | grown | 0.05 / 0.06 | 11.32 (flat 11.55) | 28, 401 | 0.95, 0.93 |
+| 20, 8000 | 0.5, −3 | grown | 0.24 / 0.18 | 5.06 | 186, 621 | 0.81, 0.69 |
+| 20, 8000 | 0.5, −3 | flat | 0.16 / 0.19 | 5.15 | 189, 530 | 0.78, 0.67 |
+| 20, 8000 | 1, 0 | grown | 0.40 / 0.38 | 4.33 | 73, 950 | 0.91, 0.82 |
+| 20, 8000 | 1, 0 | flat | 0.22 / 0.29 | 4.67 | 79, 683 | 0.85, 0.70 |
+| 20, 8000 | 1, 0 | grown, long | 0.38 / 0.48 | 4.29 | 50, 1143 | 0.90, 0.74 |
+| 20, 8000 | 1, 0 | flat, long | 0.21 / 0.16 | 4.98 | 115, 583 | 0.69, 0.57 |
+
+**Findings.**
+1. *At k2t = 0.5, δ = 0 the profile is frozen (Numeric, Negative).* Memory stays at 0.83–0.98 over the whole run; the grown start keeps a concentrated profile (f1 0.40) and the flat start a flat one (f1 0.09) at the same couplings. The "blob" at T = 20, N4 = 8000 in S26 is the shape the history was grown with, and at T = 40 the same couplings give several lumps, not one. The size sequence at this point therefore measures the start, and no width scaling can be read from it. This is the non-equilibration of the slice profile of S18, now in thin histories.
+2. *At k2t = 0.5, δ = −3 the two starts agree (Numeric).* f1 moves from both sides toward a common value (0.24 → 0.18 from the grown start, 0.16 → 0.19 from the flat one), widths 5.06 and 5.15, the same smallest slice (186, 189), and the same neighbouring-slice correlation, +0.77 in both. The common profile is a single broad bump, about twice the background at its top, over a background of some 230 cubes per slice; no slice is near the minimal size, so there is no stalk. Memory still 0.6–0.8 at the end of the run, so this is agreement within a slowly moving profile, not yet a sampled equilibrium. (Corrected in S28: runs five times longer at N4 = 2000 and 4000 show the bump of the grown start relaxing away over some 10^4 sweeps; the equilibrium at this point is a flat profile, and the agreement at f1 ≈ 0.18 here was a transient.)
+3. *At k2t = 1, δ = 0 there are two states (Numeric).* In the short pair the starts approached each other; in the long pair (another seed, 9000 measured sweeps) they separated again: the grown start concentrates (f1 0.38 → 0.50, largest slice above 1100 of 6556) while the flat start flattens (0.21 → 0.15). The shape itself does move here (memory decays to 0 across the long runs), so the two runs differ in how concentrated the volume is, not in a frozen shape: coexistence of a concentrated and a spread state, as at the first-order transition of the deep construction (S17, S23).
+4. *The spectral dimension does not depend on the start.* At k2t = 0.5, δ = 0, N4 = 8000: 1.40, 2.07, 2.81 (grown) and 1.35, 2.05, 2.79 (flat); at δ = −3: 1.52, 2.02, 2.96 and 1.48, 2.04, 3.11. The rise with scale is a local property of thin histories and stands.
+5. *Memory grows with size.* The points whose profile decorrelated within 10–50 measurements at T = 10, N4 = 2000 (S26: k2t = 0.5, δ = −3 and k2t = 1, δ = 0) keep 0.67–0.82 of it over 100 measurements at T = 20, N4 = 8000 (3000-sweep runs).
+
+**Status.** S26's claim of an extended correlated profile holds at one point so far, k2t = 0.5, δ = −3, where two starts agree on a broad bump with strongly correlated slices; it is withdrawn at k2t = 0.5, δ = 0 (frozen). No de Sitter blob is shown: the bump has no stalk, and its width cannot yet be compared across sizes because the profile moves too slowly. The old updates are the limit again; the two-layer window re-tiling, which is what made thin 1+1 mix (S25), is now needed in 3+1, or failing that a move that carries volume between neighbouring slices in thin steps. Until then the δ ≈ −3 line (between the frozen/bistable side at δ = 0 and the product phase at δ ≤ −7) is where to measure, with two starts at every point.
+
+Run: `python3 t16_thin3.py profile DIR [DIR ...] --out results_thin3_profile.json`; flat start: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 20 8000 1 "0.5:-3"`.
+
+## S28: every re-tiling of a two-layer window in 3D, by search; the re-layering move; and the equilibrium profile at δ = −3 (`t16_window3.py`, `causal.c` po = 7, `t16_thin3.py`)
+
+**The question.** S27 ended with the old updates too slow for the thin profile and the two-layer window re-tiling of S25 not built in 3D. The 3D window is now searched exhaustively, the one new move it contains is built, and long two-start runs give the equilibrium the short runs of S26 and S27 could not.
+
+**The search (`t16_window3.py`; Exact within the windows searched, `results_window3.json`).** Hold two slices K0 and K2 fixed. A re-tiling is another middle slice K1' = A'(K0) with K2 = B'(K1'), A' and B' sets of pairwise independent bubble moves, every slice regular. For a window (a move a on a random regular slice of 30 cubes, then one or two moves B each consuming a cube that a created, not a's inverse; at most 8 or 10 cubes consumed in all), the script enumerates every independent set A' of up to three moves on the cubes the window consumes, every independent set B' of up to three moves on what is left and on what A' created, and keeps the pairs whose final slice equals K2 up to renaming the vertices created in between. Test: for independent pairs it finds the pair, the two single shifts and the swap, and nothing else. Result over 209 dependent windows (15 shapes of (m_a; m_b...)):
+
+| solutions | count |
+|---|---|
+| the window itself | 209 (every window) |
+| **re-layering**: the same two 4-cubes in the other order | 33: all 24 windows with a 1 → 7 and b 2 → 6, all 9 with a 2 → 6 and b 3 → 5 |
+| a different set of 4-cubes filling the window | **0** |
+
+So within these windows a thin two-layer window has no re-tiling by different 4-cubes: unlike 1+1, where a layer is a word of blocks and re-tilings abound, in 3D the 4-cubes between two fixed slices are rigid, and the only freedom besides the known updates (shifts of single moves, insertion and deletion of a move with its inverse) is the order of layers. Limits: one move in A, at most two in B, sets of at most three moves in the alternatives; larger windows are not searched.
+
+**The re-layering.** Move a of step t creates cubes J that move b of step u consumes (b not a's inverse). The two 4-cubes share J, and either can be the earlier one: b' first, consuming b's other cubes and creating b's cubes and J; then a', consuming a's cubes and J and creating the rest of a's. Only the middle slice changes. It exists when b's cubes outside J and a's cubes with J are again bottoms of bubble moves, and when b is the only move of its step that depends on a (with a second dependent, a' would create in step u a cube that the other consumes in the same step: the windows with two B moves have no re-layering). Single shifts cannot do it: each of the two moves blocks the other's shift.
+
+**In the engine (`causal.c`, po = 7; `relayer`).** Pick a move of step t; it must have exactly one dependent in step u; build b' and a'; require a, b, b', a' each to be a legal bubble move on its slice (template match with the created cubes identified, new vertices absent from the slice), independence in both steps, regular slices; accept with min(1, e^{−ΔS}). The conditions are the same on both sides and the selection is symmetric, so the update is its own reverse. Checked runs pass (every step consistent and independent at every measurement), mixes 5 and 7 agree (T = 6, N = 600, 8 seeds each: N4 561.9 ± 4.3 vs 558.0 ± 4.3, moves 105.5 ± 0.2 vs 105.8 ± 0.2, largest share 0.295 ± 0.009 vs 0.313 ± 0.020, |z| ≤ 0.9), and the outputs of the other modes are byte-identical to the previous engine.
+
+**It hardly ever applies (Numeric, Negative).** In equilibrated thin histories (T = 10, N4 = 2000, k2s = 1, k2t = 0.5) a randomly chosen move has: its own inverse in the next step 62–69 % of the time (a bump of one slice), no dependent 26–37 %, two or more dependents 1–5 %, and exactly one dependent that is not its inverse 0.1–0.2 %; almost all of the last are accepted when tried. So the missing two-layer move exists but is rare, and it does not change the dynamics. **The window re-tiling is not what limits the mixing of the profile.** A slice's volume changes by shifts of unpaired moves, each costing |ΔS| ≈ 6 at δ = 0 (0.1 % accepted) and 2.6 at δ = −3 (4 %); that cost, not a missing move, sets the pace.
+
+**The equilibrium at k2t = 0.5, δ = −3 (Numeric, `results_thin3_long.json`).** Two starts, 30 000 measured sweeps (1500 measurements), last 40 % used:
+
+| T, N4 | start | f1 | width (flat) | smallest, largest slice | neighbour corr | d_s |
+|---|---|---|---|---|---|---|
+| 20, 2000 | grown | 0.088 | 5.48 (5.77) | 49, 129 | +0.12 | 1.43, 1.97, 2.87 |
+| 20, 2000 | flat | 0.144 | 5.24 | 42, 138 | +0.37 | 1.44, 1.98, 2.86 |
+| 20, 4000 | grown | 0.078 | 5.49 | 113, 228 | +0.21 | 1.43, 2.00, 3.03 |
+| 20, 4000 | flat | 0.056 | 5.57 | 116, 226 | +0.08 | 1.45, 2.01, 3.06 |
+| 40, 2000 | grown | 0.071 | 11.09 (11.55) | 18, 76 | −0.01 | 1.40, 1.90, 2.43 |
+
+1. *The grown start's concentrated profile relaxes away:* f1 from 0.40 to about 0.1 over 15 000 sweeps at N4 = 2000, from 0.21 to below 0.1 over 10 000 sweeps at N4 = 4000. The two starts then agree: **the equilibrium profile is flat**, with fluctuations of the lowest mode that are slow (the two N4 = 2000 runs still differ, 0.09 and 0.14) and smaller at the larger volume (about 0.12 → 0.07).
+2. *No blob.* At T = 40 the volume does not gather into a blob with a stalk: f1 0.07, width 11.1 of the flat 11.55, the smallest slice at 18 cubes (the minimal slice has 8). Neighbouring slices are weakly correlated (−0.01 to +0.37). This is the picture of CDT's phase A (slices fluctuating nearly independently), not of the de Sitter phase.
+3. *The spectral dimension* rises with diffusion time as before, 1.4 → 2.0 → 2.9–3.1 at T = 20, the same from both starts and slightly higher at the larger volume (2.87 → 3.05); at T = 40, N4 = 2000 (thin slices of 40 cubes) the long-time value is 2.4.
+
+**Status.** Phase 2b in 3+1 is answered as far as two-layer windows go: no re-tilings by other cells (in windows of one move against one or two), one re-layering move, built and balanced, which is rare. The thin 3+1 ensemble at the couplings where it equilibrates (δ = −3, k2t = 0.5) has a flat profile with weakly correlated slices and a spectral dimension rising to about 3: no de Sitter phase there. At δ = 0 the profile does not equilibrate (S27), so whether a blob phase exists between δ = 0 and −3 is open, and it is a question of sampling (a volume-conserving exchange between distant slices, or tempering in δ from the side that mixes), not of missing local moves.
+
+Run: `python3 t16_window3.py --tests`; `python3 t16_window3.py --search --size 30 --maxcubes 8`; `python3 t16_thin3.py tests`; `CAUSAL_THIN=1 ./causal ... 0 7` (po = 7 adds the re-layering; line `A rly` gives tries and acceptances, line `Y` the rejections); `python3 t16_thin3.py profile DIR --last 0.4`.

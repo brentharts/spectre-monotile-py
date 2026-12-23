@@ -1,0 +1,25 @@
+{
+ "note": "S25: thin 1+1 Monte Carlo (thin2.c) at fixed k4 (grand canonical, eps = 0), T = 200, against the exact transfer matrix (results_transfer.json)",
+ "runs": [
+  {
+   "mean_L": 9.66474,
+   "ratio_L2": 1.2794302894964706,
+   "skewness": 1.2862078247767472,
+   "connected_quartic": 2.5198727014172464,
+   "xi": 5.8812361932960915,
+   "xi_over_L": 0.6085250294675378,
+   "k4": 0.63,
+   "samples": 1500
+  },
+  {
+   "mean_L": 21.06522,
+   "ratio_L2": 1.4520785301035892,
+   "skewness": 1.3657262811123099,
+   "connected_quartic": 1.7985087679026284,
+   "xi": 12.644790732685403,
+   "xi_over_L": 0.600268629175741,
+   "k4": 0.624,
+   "samples": 1500
+  }
+ ]
+}
