@@ -25,7 +25,7 @@ def profile(path, last=1.0):
     width: r.m.s. circular distance from the centre (a flat profile gives T / sqrt(12));
     f1: |first Fourier mode| / total, 0 for a flat profile;
     corr: the volume-volume correlator C(D) = T <sum_t N_t N_{t+D}> / <(sum_t N_t)^2>, 1 for a flat profile."""
-    P = [list(map(int, l.split()[1:])) for l in open(path).read().splitlines() if l.startswith("P ")]
+    P = path if isinstance(path, list) else [list(map(int, l.split()[1:])) for l in open(path).read().splitlines() if l.startswith("P ")]
     P = P[len(P) - int(len(P) * last):]            # last: use only the final fraction of the measurements
     T = len(P[0]); cen = [0.0] * T; W = []; F1 = []; C = [0.0] * T; tot2 = 0.0
     for p in P:
@@ -42,8 +42,25 @@ def profile(path, last=1.0):
         den = math.sqrt(sum((x - mp) ** 2 for x in p) * sum((y - mq) ** 2 for y in q)); return num / den if den else 0.0
     # memory of the profile: correlation of the slice volumes (same slice labels, no re-centring) between measurements a lag apart
     memory = {str(lag): round(st.mean(ov(P[i], P[i + lag]) for i in range(len(P) - lag)), 3) for lag in (1, 10, 50, 100, len(P) - 1) if lag < len(P)}
+    # the blob without its stalk: b_t = N_t - 8 (8 cubes is the smallest slice)
+    BW = []; RUN = []; FRAC = []; STALK = []
+    for p in P:
+        b = [n - 8 for n in p]; tot = sum(b); STALK.append(sum(1 for x in b if x == 0))
+        if tot == 0: continue
+        z = sum(n * cmath.exp(2j * math.pi * t / T) for t, n in enumerate(b)); c = (cmath.phase(z) % (2 * math.pi)) * T / (2 * math.pi)
+        BW.append(math.sqrt(sum(n * ((((t - c + T / 2) % T) - T / 2) ** 2) for t, n in enumerate(b)) / tot))
+        best = (0, 0)                                  # longest circular run of slices above the minimum, and its volume
+        if all(x > 0 for x in b): best = (T, tot)
+        else:
+            z0 = next(i for i, x in enumerate(b) if x == 0); run = vol = 0
+            for k in range(1, T + 1):
+                x = b[(z0 + k) % T]
+                if x > 0: run += 1; vol += x
+                else: best = max(best, (run, vol)); run = vol = 0
+        RUN.append(best[0]); FRAC.append(best[1] / tot)
+    blob = dict(blob_width=st.mean(BW), blob_width_halves=[st.mean(BW[:len(BW) // 2]), st.mean(BW[len(BW) // 2:])], main_run=st.mean(RUN), main_fraction=st.mean(FRAC), stalk_slices=st.mean(STALK))
     h = len(P) // 2
-    return dict(T=T, memory=memory, N3=st.mean(sum(p) for p in P), width=st.mean(W), width_halves=[st.mean(W[:h]), st.mean(W[h:])], flat_width=T / math.sqrt(12),
+    return dict(T=T, memory=memory, **blob, N3=st.mean(sum(p) for p in P), width=st.mean(W), width_halves=[st.mean(W[:h]), st.mean(W[h:])], flat_width=T / math.sqrt(12),
                 f1=st.mean(F1), f1_halves=[st.mean(F1[:h]), st.mean(F1[h:])], centred=[round(x, 1) for x in cen], corr=[round(T * c / tot2, 4) for c in C],
                 min_slice=st.mean(min(p) for p in P), max_slice=st.mean(max(p) for p in P), measurements=len(P),
                 neighbour_correlation=st.mean(ov(p, p[1:] + p[:1]) for p in P))
@@ -81,12 +98,72 @@ def run_tests(binary="./causal"):
     print("all tests passed")
 
 
+def blob_shape(path, last=0.4, blocks=4):
+    """The blob of one run, stalk subtracted (b_t = N_t - 8), centred configuration by configuration on the phase of its first
+    Fourier mode.  Returns the mean centred profile, the r.m.s. width, and least-squares fits b(i) = A cos^p((i - i0) / B) on
+    |i - i0| < pi B / 2 (0 outside): p = 3 (a four-sphere: the de Sitter profile of CDT), p = 2, p = 1, p free, and a Gaussian.
+    Errors: spread over `blocks` consecutive blocks of the measurements used."""
+    P = [list(map(int, l.split()[1:])) for l in open(path).read().splitlines() if l.startswith("P ")]
+    P = P[len(P) - int(len(P) * last):]; T = len(P[0])
+    def centred(Ps):
+        cen = [0.0] * T; W = []
+        for p in Ps:
+            b = [n - 8 for n in p]; tot = sum(b)
+            z = sum(n * cmath.exp(2j * math.pi * t / T) for t, n in enumerate(b)); c = (cmath.phase(z) % (2 * math.pi)) * T / (2 * math.pi)
+            W.append(math.sqrt(sum(n * ((((t - c + T / 2) % T) - T / 2) ** 2) for t, n in enumerate(b)) / tot)); sh = int(round(c))
+            for t in range(T): cen[t] += b[(t + sh - T // 2) % T] / len(Ps)
+        return cen, st.mean(W)
+    def fit(cen, power=None, gauss=False):
+        xs = [t - T // 2 for t in range(T)]; best = None
+        for pw in ([power] if power else [1 + 0.1 * k for k in range(0, 61)]):
+            for kB in range(10, 400):
+                B = 0.1 * kB
+                for i0 in (-0.5, -0.25, 0.0, 0.25, 0.5):
+                    if gauss: f = [math.exp(-0.5 * ((x - i0) / B) ** 2) for x in xs]
+                    else: f = [math.cos((x - i0) / B) ** pw if abs((x - i0) / B) < math.pi / 2 else 0.0 for x in xs]
+                    ff = sum(v * v for v in f)
+                    if ff == 0: continue
+                    A = sum(v * c for v, c in zip(f, cen)) / ff; r = sum((c - A * v) ** 2 for v, c in zip(f, cen))
+                    if best is None or r < best[0]: best = (r, pw, B, A, i0)
+            if gauss: break
+        r, pw, B, A, i0 = best
+        return dict(power=None if gauss else pw, B=B, A=A, residual=math.sqrt(r / sum(c * c for c in cen)))
+    def occ(Ps):       # slices effectively occupied, (sum b)^2 / sum b^2 (1.81 B for a cos^3 profile), and the largest slice's share of the volume
+        return st.mean(sum(n - 8 for n in p) ** 2 / sum((n - 8) ** 2 for n in p) for p in Ps), st.mean(max(p) / sum(p) for p in Ps)
+    def lumps(Ps):     # runs of consecutive slices above the minimum
+        L = []
+        for p in Ps:
+            b = [n > 8 for n in p]
+            L.append(sum(1 for t in range(T) if b[t] and not b[t - 1]) if not all(b) else 1)
+        return st.mean(L)
+    cen, w = centred(P); nb = len(P) // blocks; parts = [centred(P[i * nb:(i + 1) * nb]) for i in range(blocks)]
+    out = dict(T=T, measurements=len(P), volume_above_stalk=sum(cen), centred=[round(c, 1) for c in cen], width=w, width_blocks=[round(x[1], 3) for x in parts],
+               width_err=st.stdev(x[1] for x in parts) / blocks ** 0.5, peak=max(cen))
+    ob = [occ(P[i * nb:(i + 1) * nb]) for i in range(blocks)]
+    out.update(occupied=occ(P)[0], occupied_blocks=[round(x[0], 2) for x in ob], occupied_err=st.stdev(x[0] for x in ob) / blocks ** 0.5,
+               largest_share=occ(P)[1], largest_share_blocks=[round(x[1], 3) for x in ob], lumps=lumps(P), stalk=st.mean(sum(1 for n in p if n == 8) for p in P))
+    for name, kw in (("cos3", dict(power=3)), ("cos2", dict(power=2)), ("cos1", dict(power=1)), ("free", dict()), ("gauss", dict(gauss=True))):
+        out[name] = fit(cen, **kw)
+    out["free_power_blocks"] = [fit(x[0])["power"] for x in parts]; out["cos3_B_blocks"] = [fit(x[0], power=3)["B"] for x in parts]
+    return out
+
+
+def critical_k4(path, N4bar, skip=0.2, blocks=10):
+    """k4c = d ln Z_N / dN of the state a run sits in, from its tuned k4 and mean volume: with the volume term eps (N4 - N4bar)^2,
+    stationarity gives k4c = k4 + 2 eps (<N4> - N4bar) (eps = 4 / N4bar in the runs of t16_phase1.py).  Two long-lived states at the
+    same couplings can be compared by it: the one with the larger k4c gains weight when the volume grows."""
+    L = open(path).read().splitlines(); k4 = [float(l.split()[1]) for l in L if l.startswith("K ")][-1]
+    M = [float(l.split()[1]) for l in L if l.startswith("M ")]; M = M[int(len(M) * skip):]; eps = 4.0 / N4bar
+    B = [st.mean(M[i * len(M) // blocks:(i + 1) * len(M) // blocks]) for i in range(blocks)]
+    return k4 + 2 * eps * (st.mean(B) - N4bar), 2 * eps * st.stdev(B) / blocks ** 0.5
+
+
 def T_half(r): return r["T"] // 2 + 1
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "analyse", "profile", "tests"]); ap.add_argument("dirs", nargs="*")
+    ap.add_argument("cmd", choices=["run", "analyse", "profile", "tests", "scaling"]); ap.add_argument("dirs", nargs="*")
     ap.add_argument("--points", default="0:0,0.5:0,1:0,2:0,0:-3,0.5:-3,1:-3,2:-3,0.5:-5,0.5:-6,0.5:-7,0.5:-8")
     ap.add_argument("--T", type=int, default=10); ap.add_argument("--N4", type=int, default=2000)
     ap.add_argument("--out", default="results_thin3.json"); ap.add_argument("--last", type=float, default=1.0)
@@ -96,6 +173,17 @@ def main():
         env = dict(os.environ, CAUSAL_THIN="1")
         subprocess.run([sys.executable, "t16_phase1.py", "run", a.dirs[0], str(a.T), str(a.N4), "1", a.points], env=env, check=True)
         return
+    if a.cmd == "scaling":
+        res = {}
+        for d in a.dirs:
+            for f in sorted(os.listdir(d)):
+                if not f.endswith(".txt"): continue
+                r = blob_shape(os.path.join(d, f), a.last); N4 = int(__import__("re").search(r"_N(\d+)_", f).group(1)); r["N4"] = N4; res[f] = r
+                print("%-34s occupied %.2f +- %.2f %s  largest share %.3f %s  lumps %.1f  stalk %.1f" % (f[:-4], r["occupied"], r["occupied_err"], r["occupied_blocks"], r["largest_share"], r["largest_share_blocks"], r["lumps"], r["stalk"]))
+                print("%-34s Nb %6.0f width %.2f +- %.2f %s  width/N4^(1/4) %.3f  peak %.0f  cos3: B %.1f res %.3f | cos2: B %.1f res %.3f | cos1 res %.3f | gauss res %.3f | free: p %.1f B %.1f res %.3f (p by block %s)" % (
+                    f[:-4], r["volume_above_stalk"], r["width"], r["width_err"], r["width_blocks"], r["width"] / N4 ** 0.25, r["peak"], r["cos3"]["B"], r["cos3"]["residual"], r["cos2"]["B"], r["cos2"]["residual"],
+                    r["cos1"]["residual"], r["gauss"]["residual"], r["free"]["power"], r["free"]["B"], r["free"]["residual"], r["free_power_blocks"]))
+        json.dump(res, open(a.out, "w"), indent=1); return
     if a.cmd == "profile":
         res = {}
         for d in a.dirs:
@@ -104,6 +192,9 @@ def main():
                 r = profile(os.path.join(d, f), a.last); r.update(fraction_cumulants(os.path.join(d, f))); r["d_s"] = p1.indicators(os.path.join(d, f))["d_s"]; res[f] = r
                 print("%-36s N3 %6.0f width %.2f (%.2f/%.2f; flat %.2f) f1 %.3f (%.3f/%.3f) min %.0f max %.0f nbr %+.2f" % (
                     f[:-4], r["N3"], r["width"], *r["width_halves"], r["flat_width"], r["f1"], *r["f1_halves"], r["min_slice"], r["max_slice"], r["neighbour_correlation"]))
+                m_ = __import__("re").search(r"_N(\d+)_", f)
+                if m_: r["k4c"], r["k4c_err"] = critical_k4(os.path.join(d, f), int(m_.group(1))); print("   k4c %.4f +- %.4f" % (r["k4c"], r["k4c_err"]))
+                print("   blob: width %.2f (%.2f/%.2f), main run %.1f slices holding %.2f of the volume above the stalk, %.1f slices at the minimum" % (r["blob_width"], *r["blob_width_halves"], r["main_run"], r["main_fraction"], r["stalk_slices"]))
                 print("   memory (lag in measurements)", r["memory"]); print("   centred", [round(x) for x in r["centred"]]); print("   corr", [round(x, 2) for x in r["corr"][:T_half(r)]])
         json.dump(res, open(a.out, "w"), indent=1); return
     res = {}

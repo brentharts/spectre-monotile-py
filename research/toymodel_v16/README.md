@@ -777,3 +777,100 @@ So within these windows a thin two-layer window has no re-tiling by different 4-
 **Status.** Phase 2b in 3+1 is answered as far as two-layer windows go: no re-tilings by other cells (in windows of one move against one or two), one re-layering move, built and balanced, which is rare. The thin 3+1 ensemble at the couplings where it equilibrates (δ = −3, k2t = 0.5) has a flat profile with weakly correlated slices and a spectral dimension rising to about 3: no de Sitter phase there. At δ = 0 the profile does not equilibrate (S27), so whether a blob phase exists between δ = 0 and −3 is open, and it is a question of sampling (a volume-conserving exchange between distant slices, or tempering in δ from the side that mixes), not of missing local moves.
 
 Run: `python3 t16_window3.py --tests`; `python3 t16_window3.py --search --size 30 --maxcubes 8`; `python3 t16_thin3.py tests`; `CAUSAL_THIN=1 ./causal ... 0 7` (po = 7 adds the re-layering; line `A rly` gives tries and acceptances, line `Y` the rejections); `python3 t16_thin3.py profile DIR --last 0.4`.
+
+## S29: between δ = 0 and −3: a blob with a stalk at δ = −2, and tempering in δ (`t16_thin3_pt.py`, `results_thin3_d2.json`, `results_thin3_pt.json`)
+
+**The question (from S28).** Thin 3+1 histories at k2s = 1, k2t = 0.5 are frozen at δ = 0 and flat at δ = −3. What lies between, and can it be sampled?
+
+**Two starts at δ = −2 (Numeric; T = 20, N4 = 2000, 30 000 measured sweeps, last half used).**
+
+| start | f1 | width (flat 5.77) | smallest, largest slice | neighbour corr | memory at lag 100, whole run | d_s |
+|---|---|---|---|---|---|---|
+| grown | 0.41 (0.41 / 0.40) | 4.18 | 15, 200 | +0.76 | 0.83, 0.60 | 1.40, 1.99, 2.71 |
+| flat | 0.15 (0.15 / 0.15) | 5.27 | 41, 157 | +0.33 | 0.32, −0.17 | 1.39, 2.00, 2.77 |
+
+The grown start does not relax here as it did at δ = −3: over the run its concentration grows (f1 0.24 → 0.40) and stays. Its profile is **a blob of about ten slices (100 to 200 cubes each) and a stalk of about ten slices of 8 to 50 cubes**, some at the minimal size 8, with neighbouring slices strongly correlated (+0.76); centred on its centre of mass: 27, 28, 34, 41, 59, 85, 106, 110, 117, 132, 148, 164, 171, 140, 94, 56, 37, 37, 30, 28. It is not frozen: the blob travels round the time circle during the run (from slices 5–13 to 15–20 and across the seam) while keeping its shape. This is the first blob-and-stalk profile of the project, and it has the form of the de Sitter phase of CDT. The flat start, at the same couplings, stays spread for the whole run (f1 0.15, no small slices). So at N4 = 2000 there are **two long-lived states** at δ = −2; single runs cannot say which one is the equilibrium.
+
+**Tempering in δ (`t16_thin3_pt.py`; Numeric).** Replicas at a ladder of δ exchange couplings; the conjugate of δ is NS = Σ_t N_t, so a swap between neighbouring rungs is accepted with probability min(1, exp(−[(δ' − δ)(NS_i − NS_j) + (k4' − k4)(N4_i − N4_j)])). The replica server of `causal.c` now takes δ and reports NS. Test: 4 thin replicas, every replica consistent after the run. Run: T = 20, N4 = 2000, 15 rungs from δ = −1.5 to −5 in steps of 0.25, 300 blocks of warm-up and 3000 measured blocks of 5 sweeps. Swap acceptance 0.09 to 0.49 per pair; 6 round trips between the ends.
+
+| δ | f1 (first / second half) | width | smallest, largest slice | neighbour corr |
+|---|---|---|---|---|
+| −1.5 | 0.228 / 0.130 | 5.10 | 34, 150 | +0.36 |
+| −2.0 | 0.174 / 0.087 | 5.30 | 42, 140 | +0.22 |
+| −2.5 | 0.147 / 0.087 | 5.35 | 44, 136 | +0.16 |
+| −3.0 | 0.106 / 0.071 | 5.46 | 47, 130 | +0.11 |
+| −4.0 | 0.090 / 0.069 | 5.49 | 50, 128 | +0.20 |
+| −5.0 | 0.091 / 0.083 | 5.46 | 54, 129 | +0.40 |
+
+In the tempered ensemble every rung down to δ = −1.75 settles into the spread state in the second half (f1 0.07 to 0.09; 0.13 at −1.5), and no rung shows the blob (smallest slice 34 to 54 on average). The replicas began concentrated at the upper rungs (first-half f1 up to 0.23), lost that on the way to δ = −5, and did not regain it on return.
+
+**Reading (Inferred, with its limits).**
+1. The blob-and-stalk state exists as a long-lived state of thin histories at δ = −2: a history with a de Sitter-like profile, mobile, with slices correlated at +0.76.
+2. Tempering favours the spread state as the equilibrium at N4 = 2000 for δ ≤ −1.75. This is not a proof: with six round trips and a first half still drifting, a state that is stable but slow to nucleate would be missed, since replicas arrive from the mixing end already spread. What it shows firmly is that the spread state is at least metastable everywhere on the ladder and that the blob does not form spontaneously there within some 10^4 sweeps. (Corrected in S30: the warning applies. Single runs from a flat start do form the blob at δ = −0.5, −1 and −1.5; the tempered replicas simply did not stay long enough at those rungs.)
+3. Two long-lived states with different f1 at the same couplings is the signature of a first-order boundary nearby (as at k2t = 1, δ = 0 in S27, and as CDT's A–C transition, which is first order). The natural guess is that the blob phase is the stable one closer to δ = 0, where single runs freeze, and that δ = −2 at N4 = 2000 lies inside the coexistence region on the spread side.
+
+**Status.** Phase 2b in 3+1: a blob-with-stalk state found (long-lived, not shown stable); tempering in δ built and working (acceptances 0.1 to 0.5 at 15 rungs for N4 = 2000). Open, in order: (i) extend the ladder to δ = 0 and run several times longer, measuring the histogram of f1 at each rung (two peaks and their weights locate the boundary and say which state is stable where); (ii) the same at N4 = 4000, since a blob needs room (T ≫ N4^{1/4}) and volume; (iii) in the blob state, the width against N4^{1/4} and the shape against cos³.
+
+Run: `python3 t16_thin3_pt.py --test`; `python3 t16_thin3_pt.py --T 20 --N4 2000 --ladder=-1.5,-1.75,...,-5 --warm 300 --blocks 3000 --sweeps 5 --every 4 --out results_thin3_pt.json`; two starts: `CAUSAL_THIN=1 [CAUSAL_DELTA0=-8] python3 t16_phase1.py run DIR 20 2000 1 "0.5:-2" --meas 30000`, then `python3 t16_thin3.py profile DIR --last 0.5`.
+
+## S30: the blob forms by itself from a flat start: a blob phase for −1.5 ≤ δ ≤ −0.5 (`results_thin3_blob.json`, `results_thin3_n1000.json`, `results_thin3_pt2.json`, `results_thin3_k4c_d0.json`)
+
+**The question (from S29).** At δ = −2 a blob with a stalk and a spread state both live long, and tempering from δ = −1.5 to −5 settled into the spread state. Which is the equilibrium, and where?
+
+**1. The full ladder δ = 0 … −5 does not answer it (Numeric, Negative).** 21 rungs, T = 20, N4 = 2000, 5000 blocks of 5 sweeps: swap acceptance 0.07 to 0.49, but one round trip only. The rungs δ = 0 and −0.25 hold concentrated histories throughout (f1 0.33 and 0.32, a slice of at most 20 cubes present in 98 % and 72 % of measurements); the rungs from −0.5 down drift to the spread state (f1 0.34 → 0.15 at −0.5 by quarters of the run). Following the replicas: three lost a concentrated profile on the way down, none gained one on the way up. A replica stays only a short time at each rung, so a state that needs some 10^4 sweeps to form never forms; tempering in δ with these run lengths samples the spread branch wherever it is metastable, and says nothing about its stability.
+
+**2. Flat starts form the blob (Numeric).** Single runs from the flat start (first half of thermalization at δ = −8), k2s = 1, k2t = 0.5, last 40 % of 30 000 measured sweeps (60 000 at N4 = 1000; 20 000 at N4 = 4000). "Stalk" is the mean number of slices at the minimal size, 8 cubes; "main run" the longest run of slices above the minimum and the share of the volume above the stalk it holds.
+
+| T, N4 | δ | f1 (halves) | stalk | main run | neighbour corr | k4c | d_s |
+|---|---|---|---|---|---|---|---|
+| 20, 2000 | −0.5 | 0.37 (0.37 / 0.37) | 1.8 | 18.2, 1.00 | +0.63 | 6.022 ± 0.005 | 1.37, 2.02, 2.60 |
+| 20, 2000 | −1 | 0.39 (0.36 / 0.42) | 0.0 | 20, 1.00 | +0.66 | 6.408 ± 0.006 | 1.36, 2.01, 2.67 |
+| 20, 2000 | −1.5 | 0.41 (0.40 / 0.42) | 2.9 | 17.0, 1.00 | +0.67 | 6.821 ± 0.003 | 1.36, 2.01, 2.65 |
+| 20, 2000 | −2 | 0.14 (0.11 / 0.16) | 0.0 | 20, 1.00 | +0.30 | 7.252 ± 0.004 | 1.39, 2.00, 2.77 |
+| 20, 2000 | −2, grown start | 0.41 (0.42 / 0.40) | 0.8 | 19.2, 1.00 | +0.77 | 7.243 ± 0.004 | 1.40, 1.99, 2.71 |
+| 40, 1000 | −1.5 | 0.30 (0.26 / 0.33) | 26.0 | 8.7, 0.72 | +0.62 | 6.825 ± 0.008 | 1.18, 1.53, 1.65 |
+| 40, 2000 | −1.5 | 0.48 (0.51 / 0.44) | 16.2 | 20.8, 0.92 | +0.70 | 6.821 ± 0.003 | 1.32, 1.86, 2.21 |
+| 40, 4000 | −1.5 | 0.62 (0.60 / 0.64) | 15.8 | 22.1, 0.98 | +0.81 | 6.822 ± 0.003 | 1.36, 1.96, 2.57 |
+
+- At δ = −1.5, N4 = 2000, T = 20 the flat start stays flat for about 10 000 sweeps (f1 0.09 to 0.2) and then concentrates (f1 0.34 to 0.43 for the rest of the run), opening a stalk of minimal slices. At δ = −1 the same happens later (f1 0.11 → 0.45 across the run); at δ = −0.5 the history is concentrated from the first measurement. At N4 = 1000 (T = 20, two starts each, `results_thin3_n1000.json`) both starts are concentrated at δ = −0.5, −1 and −1.5 (f1 0.25 to 0.58, 3 to 10 slices at the minimum), and at δ = −2 they stay apart (0.51 and 0.21) as at N4 = 2000.
+- At δ = −2 the flat start stays spread and the grown start stays a blob: the boundary between the blob phase and the spread phase lies near δ = −2, with hysteresis, as at a first-order transition (S29).
+- **With room in time the stalk is plain.** At T = 40 and δ = −1.5 a flat start ends as one blob and a stalk of about 16 slices at exactly 8 cubes, the kinematic minimum, as in CDT. At N4 = 4000: a blob of 22 slices holding 98 % of the volume above the stalk, slices of 100 to 340 cubes, neighbour correlation +0.81, f1 still rising at the end (0.50 → 0.67). At N4 = 1000 the volume is in a main blob of about 9 slices and smaller lumps.
+- **k4c is one number at δ = −1.5:** 6.821 to 6.825 at N4 = 1000, 2000, 4000 and T = 20, 40, within errors of 0.003 to 0.008, as it must be for one phase.
+
+**3. A thermodynamic handle: k4c of a state (`t16_thin3.critical_k4`).** With the volume term eps (N4 − N̄)², a run sitting in one state has k4c = k4 + 2 eps (⟨N4⟩ − N̄), the derivative of that state's ln Z with respect to volume. Of two long-lived states at the same couplings, the one with the larger k4c gains weight as the volume grows. At δ = −2: spread above blob by 0.009 ± 0.006 (N4 = 2000) and 0.018 ± 0.011 (N4 = 1000), not significant. At δ = 0, k2t = 0.5, N4 = 8000 (the frozen pair of S27): the concentrated state above the flat one by 0.040 ± 0.004, ten standard errors, so the flat history at δ = 0 is the unfavoured one. At k2t = 1, δ = 0 (the long pair of S27): spread above concentrated by 0.015 ± 0.004.
+
+**What is and is not shown (Inferred).**
+1. **A blob phase exists.** For −1.5 ≤ δ ≤ −0.5 (k2s = 1, k2t = 0.5; N4 = 1000 to 4000) thin 3+1 histories started flat go by themselves to a blob of strongly correlated slices (+0.6 to +0.8) and, when the time circle is longer than the blob, a stalk at the minimal slice. This is the qualitative form of CDT's de Sitter phase, reached from a start that does not contain it. S29's reading that tempering favoured the spread state there is withdrawn.
+2. **Its boundary to the spread phase is near δ = −2 and looks first order** (two long-lived states, no tunnelling in 60 000 sweeps even at N4 = 1000).
+3. **Not shown: that the blob is a four-dimensional de Sitter space.** The test is the scaling: time extent ∝ N4^{1/4}, slice volumes ∝ N4^{3/4}, profile cos³. The main run at T = 40 is 21 slices at N4 = 2000 and 22 at N4 = 4000, where N4^{1/4} would give a factor 1.19; but the blobs are still contracting at the end of these runs (f1 rising), so no exponent can be read. The spectral dimension inside the blob histories is 2.6 to 2.7 at the long scale (T = 20) against 2.8 to 3.1 in the spread phase, so it is not near 4 either.
+4. The profile at δ = 0 is still frozen in single runs; k4c says the concentrated state is favoured there.
+
+**Status.** Phase 2b in 3+1 has its first positive result: a blob-with-stalk phase that forms spontaneously. Next, in this phase (δ = −1 or −1.5): long runs at T = 40 to 80 and N4 = 2000, 4000, 8000 until the blob is stationary (two starts: flat, and a blob too narrow), then the extent against N4^{1/4}, the profile against cos³, the fluctuations of slice volumes about the mean profile, and d_s at larger volume.
+
+Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 40 4000 1 "0.5:-1.5" --meas 20000`; `python3 t16_thin3.py profile DIR --last 0.4` (prints f1, the blob measures and k4c).
+
+## S31: does the blob scale like a four-dimensional de Sitter space? Extent against volume at δ = −1.5 (`t16_thin3.py scaling`, `results_thin3_scaling.json`)
+
+**The test.** In CDT's de Sitter phase the blob's extent in time grows as N4^{1/4}, its slices as N4^{3/4}, and the mean profile is cos³. Here: T = 40, k2s = 1, k2t = 0.5, δ = −1.5, N4 = 1000 to 8000, flat and grown starts, last half of each run. Measures, all on b_t = N_t − 8 (the stalk subtracted): *occupied* = (Σ b)² / Σ b², the number of slices the volume effectively sits in (1.81 B for a profile A cos³(t/B)); the r.m.s. *width* about the centre; the largest slice's share of the volume; the number of *lumps* (runs of slices above the minimum); the number of slices in the *stalk*. Errors are the spread of four consecutive blocks.
+
+| N4 | start | measured sweeps | occupied (by block) | width | largest share | lumps | stalk | d_s at 40–120 |
+|---|---|---|---|---|---|---|---|---|
+| 1000 | flat | 80 000 | 9.1 ± 1.0 (11.6, 9.7, 7.5, 7.5) | 7.7 ± 0.4 | 0.127 | 2.9 | 28.0 | 1.65 |
+| 1000 | grown | 80 000 | 8.3 ± 0.3 (8.1, 8.1, 9.1, 7.9) | 6.8 ± 0.3 | 0.168 | 3.6 | 25.7 | 1.61 |
+| 2000 | flat | 60 000 | 16.0 ± 0.6 (16.6, 17.1, 15.9, 14.2) | 6.9 ± 0.1 | 0.100 | 2.4 | 15.1 | 2.19 |
+| 2000 | grown | 60 000 | 16.5 ± 0.3 (17.2, 16.8, 16.2, 15.7) | 8.1 ± 0.8 | 0.097 | 2.2 | 15.6 | 2.20 |
+| 4000 | flat | 20 000 | 16.4 ± 0.4 (17.1, 17.0, 16.2, 15.2) | 5.6 ± 0.1 | 0.102 | 2.1 | 15.6 | 2.57 |
+| 4000 | grown | 30 000 | 19.3 ± 0.5 (20.7, 19.2, 18.7, 18.4) | 7.7 ± 0.3 | 0.099 | 1.4 | 9.1 | 2.57 |
+| 8000 | flat | 40 000 | 13.5 ± 0.2 (13.7, 12.9, 13.7, 13.7) | 5.6 ± 0.1 | 0.136 | 1.3 | 14.9 | 2.69 |
+
+**Findings.**
+1. **Stationary, and the same from both starts, at N4 = 1000 and 2000 only.** At N4 = 2000 the two starts agree (occupied 16.0 and 16.5; f1 wandering between 0.2 and 0.5 in both). At N4 = 4000 they have not met (16.4 falling, 19.3 falling); at N4 = 8000 there is one start, steady over its last 20 000 sweeps.
+2. **The extent does not grow as N4^{1/4} (Numeric, Negative).** From N4 = 2000 to 8000 a de Sitter blob would widen by 1.41, from 16 occupied slices to 23. It goes to 13.5: the blob at N4 = 8000 is not wider than at 2000, it is taller (largest slice 890 cubes of 6540 against 160 of 1630; largest share 0.10 → 0.14). From 1000 to 2000 the occupied slices double (8.7 → 16.2), but at 1000 the volume is in three lumps, not one blob. So over the range where there is one blob, the time extent stays at 13 to 19 slices while the slices grow in proportion to the volume or faster. That is the scaling of a blob of fixed duration, which becomes a condensate in the large-volume limit, not of a four-sphere.
+3. **The shape is not cos³ either, as far as it can be seen.** At N4 = 8000 the history is a dense core of about ten slices (300 to 1000 cubes each) with a thin tail of about twelve (50 to 230) on one side, then the stalk. Fits of A cos^p(t/B) to the centred mean profile leave residuals of 0.3 to 0.45 for p = 1, 2, 3, free p, and a Gaussian alike: the profiles keep long-lived lumps, the runs hold too few independent shapes, and no form is preferred.
+4. **Small volumes fragment.** At N4 = 1000 the volume sits in about three lumps of five to ten slices separated by minimal slices; at 2000, two; at 4000 and 8000, one to two. Single blobs need N4 ≳ 4000 at this coupling.
+5. **The spectral dimension at the long scale rises with volume:** 1.6, 2.2, 2.6, 2.7 for N4 = 1000 to 8000 (the same from both starts where both exist). Still below 3 at 8000, and still rising.
+6. k4c is 6.803 to 6.822 in all seven runs (errors 0.002 to 0.007); the runs that are still relaxing sit 0.01 to 0.015 below the stationary ones.
+
+**Status.** The blob phase of S30 is confirmed at four sizes and from two starts where runs are long enough, but its scaling is not that of CDT's de Sitter phase at this point of the coupling space: fixed extent, growing slices. What this leaves open, in order of cost: (i) other points of the blob phase (δ = −0.5 and −1, and k2t ≠ 0.5), since CDT's phase C also has a subregion (the bifurcation phase) where the blob narrows; (ii) two starts at N4 = 4000 and 8000 run to agreement, which needs several times 10^5 sweeps at these sizes; (iii) T = 80 at N4 = 8000, to be sure the tail and the periodic time are not shaping the core.
+
+Run: `CAUSAL_THIN=1 [CAUSAL_DELTA0=-8] python3 t16_phase1.py run DIR 40 8000 1 "0.5:-1.5" --meas 40000`; `python3 t16_thin3.py scaling DIR --last 0.5`.

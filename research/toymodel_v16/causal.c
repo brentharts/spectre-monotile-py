@@ -857,7 +857,7 @@ int main(int argc, char **argv) {
     SPEC = calloc(smax + 1, sizeof(double));
     long sweep = N4BAR, tune_n = 0; double tune_sum = 0;
     /* S18 parallel tempering: with CAUSAL_SERVE set, the process is one replica and reads commands on stdin:
-     *   S n k2t k4 [eps]   run n sweeps (of N4bar updates) at these couplings (and volume-constraint strength), then print "R A N4 moves" with A = sum_t (V_t + 2 N_t), the coupling-dependent
+     *   S n k2t k4 [eps [delta]]   run n sweeps (of N4bar updates) at these couplings (and volume-constraint strength), then print "R A N4 moves" with A = sum_t (V_t + 2 N_t), the coupling-dependent
      *                part of the action being -k2t A + k4 N4 (k2s, eps and N4bar are common to all replicas)
      *   P            print the slice volumes ("P ...") and "M N4 moves meandist empty_steps"
      *   C            full consistency check, then "C ok"
@@ -913,11 +913,12 @@ int main(int argc, char **argv) {
         char line[256];
         while (fgets(line, sizeof line, stdin)) {
             if (line[0] == 'S') {
-                long n; double a2, a4, ae = -1; if (sscanf(line + 1, "%ld %lf %lf %lf", &n, &a2, &a4, &ae) < 3) die("bad S command");
-                K2T = a2; K4 = a4; if (ae >= 0) EPS = ae;
+                long n; double a2, a4, ae = -1, ad = 1e300; if (sscanf(line + 1, "%ld %lf %lf %lf %lf", &n, &a2, &a4, &ae, &ad) < 3) die("bad S command");
+                K2T = a2; K4 = a4; if (ae >= 0) EPS = ae; if (ad < 1e299) DELTA = ad;      /* S29: optional fifth argument, delta */
                 for (long it = 0; it < n * sweep; it++) update();
                 double A = 0; for (int t = 0; t < T; t++) A += sl_V(&K[t]) + 2.0 * K[t].n;
-                printf("R %.1f %ld %ld\n", A, N4(), NMOVES);
+                long NS = 0; for (int t = 0; t < T; t++) NS += K[t].n;
+                printf("R %.1f %ld %ld %ld\n", A, N4(), NMOVES, NS);          /* S29: NS = sum_t N_t, the conjugate of delta */
             } else if (line[0] == 'P') {
                 build_dual(); double md = nsrc > 0 ? mean_dist(nsrc) : 0;
                 printf("P"); for (int t = 0; t < T; t++) printf(" %d", K[t].n); printf("\n");

@@ -22,9 +22,9 @@ BIN = os.path.join(HERE, "causal")
 
 
 class Replica:
-    def __init__(self, T, N4, k2s, k2t, k4, eps, seed, nsrc=0):
+    def __init__(self, T, N4, k2s, k2t, k4, eps, seed, nsrc=0, po=3):
         env = dict(os.environ, CAUSAL_SERVE="1")
-        self.p = subprocess.Popen([BIN, str(T), str(N4), str(k2s), str(k2t), str(k4), str(eps), "0", "0", "1", str(nsrc), "0", str(seed), "0", "3"],
+        self.p = subprocess.Popen([BIN, str(T), str(N4), str(k2s), str(k2t), str(k4), str(eps), "0", "0", "1", str(nsrc), "0", str(seed), "0", str(po)],
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, env=env, bufsize=1)
 
     def send(self, line):
