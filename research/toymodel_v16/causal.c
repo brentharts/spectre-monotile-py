@@ -839,6 +839,51 @@ static double mean_dist(int nsrc) {
     free(d); free(q); return tot;
 }
 
+/* S36: the intrinsic geometry of single slices (CAUSAL_SLICEDIM=1).  For every slice, on its dual graph (cubes joined across
+   squares, 6-regular): the mean distance from a random cube to all cubes (binned by slice size, quarter-octaves: its growth
+   with size gives the Hausdorff dimension) and, for slices of 64 cubes or more, the return probability of a lazy random walk
+   (binned by octave: its decay gives the spectral dimension). */
+#define SD_BINS 64
+#define SD_SMAX 80
+static double SD_N[SD_BINS], SD_R[SD_BINS], SD_RMAX[SD_BINS]; static long SD_C[SD_BINS];
+static double SD_P[16][SD_SMAX + 1]; static long SD_PC[16];
+static void slice_dims(void) {
+    static int *adj = 0, *deg = 0, *dist = 0, *queue = 0; static double *pa = 0, *pb = 0; static int cap = 0;
+    for (int t = 0; t < T; t++) {
+        Slice *s = &K[t]; int n = s->n;
+        if (n > cap) { cap = 2 * n; adj = realloc(adj, cap * 6 * sizeof(int)); deg = realloc(deg, cap * sizeof(int)); dist = realloc(dist, cap * sizeof(int)); queue = realloc(queue, cap * sizeof(int)); pa = realloc(pa, cap * sizeof(double)); pb = realloc(pb, cap * sizeof(double)); }
+        memset(deg, 0, n * sizeof(int));
+        for (size_t j = 0; j < s->sq.cap; j++) if (s->sq.t[j].st == 1) {
+            int64_t v = s->sq.t[j].v; int a = (int)(v >> 32) - 1, b = (int)(v & 0xffffffff) - 1;
+            int la = (int)s->cub.t[hm_find(&s->cub, (uint64_t)a, 0)].v, lb = (int)s->cub.t[hm_find(&s->cub, (uint64_t)b, 0)].v;
+            adj[la * 6 + deg[la]++] = lb; adj[lb * 6 + deg[lb]++] = la;
+        }
+        for (int i = 0; i < n; i++) if (deg[i] != 6) die("slice dual graph not 6-regular");
+        int bin = (int)floor(4 * log2((double)n)); if (bin >= SD_BINS) bin = SD_BINS - 1;
+        for (int rep = 0; rep < 2; rep++) {
+            for (int i = 0; i < n; i++) dist[i] = -1;
+            int src = (int)(runif() * n), h = 0, tl = 0; double sum = 0; queue[tl++] = src; dist[src] = 0;
+            while (h < tl) { int x = queue[h++]; sum += dist[x]; for (int k = 0; k < 6; k++) { int y = adj[x * 6 + k]; if (dist[y] < 0) { dist[y] = dist[x] + 1; queue[tl++] = y; } } }
+            if (tl != n) die("slice not connected");
+            SD_N[bin] += n; SD_R[bin] += sum / n; SD_RMAX[bin] += dist[queue[tl - 1]]; SD_C[bin]++;
+        }
+        if (n >= 64) {
+            int oct = (int)floor(log2((double)n)); if (oct > 15) oct = 15;
+            int src = (int)(runif() * n); memset(pa, 0, n * sizeof(double)); pa[src] = 1;
+            for (int sg = 1; sg <= SD_SMAX; sg++) {
+                for (int i = 0; i < n; i++) pb[i] = 0.5 * pa[i];
+                for (int i = 0; i < n; i++) { double pr = pa[i]; if (pr == 0) continue; pr /= 12.0; for (int k = 0; k < 6; k++) pb[adj[i * 6 + k]] += pr; }
+                double *x = pa; pa = pb; pb = x; SD_P[oct][sg] += pa[src];
+            }
+            SD_PC[oct]++;
+        }
+    }
+}
+static void print_slice_dims(void) {
+    for (int b = 0; b < SD_BINS; b++) if (SD_C[b]) printf("Z %d %ld %.3f %.5f %.4f\n", b, SD_C[b], SD_N[b] / SD_C[b], SD_R[b] / SD_C[b], SD_RMAX[b] / SD_C[b]);
+    for (int o = 0; o < 16; o++) if (SD_PC[o]) for (int sg = 1; sg <= SD_SMAX; sg++) printf("W %d %ld %d %.8g\n", o, SD_PC[o], sg, SD_P[o][sg] / SD_PC[o]);
+}
+
 static void print_conjugates(void) {
     double A = 0; long NS = 0, SM = 0;
     for (int t = 0; t < T; t++) { A += sl_V(&K[t]) + 2.0 * K[t].n; NS += K[t].n; for (int k = 0; k < ST[t].n; k++) SM += SNEW[ST[t].mv[k].m]; }
@@ -951,6 +996,7 @@ int main(int argc, char **argv) {
             printf("P"); for (int t = 0; t < T; t++) printf(" %d", K[t].n); printf("\n");
             { int E = 0; for (int t = 0; t < T; t++) E += ST[t].n == 0; printf("M %ld %ld %.4f %d\n", N4(), NMOVES, md, E); }
             print_conjugates();
+            { static int sd = -1; if (sd < 0) sd = getenv("CAUSAL_SLICEDIM") ? 1 : 0; if (sd) slice_dims(); }
             fflush(stdout);
         }
     }
@@ -962,5 +1008,6 @@ int main(int argc, char **argv) {
     if (PO) printf("H %ld %.3f\n", SHN, SHN ? SHDS / SHN : 0.0);
     if (PO >= 5) printf("G %ld %ld %ld %ld %ld %ld\n", SLFAIL[0], SLFAIL[1], SLFAIL[2], SLFAIL[3], SLFAIL[4], SLFAIL[5]);
     if (smax > 0) for (int s = 1; s <= smax; s++) printf("S %d %.8g\n", s, SPEC[s] / SPECN);
+    if (getenv("CAUSAL_SLICEDIM")) print_slice_dims();
     return 0;
 }

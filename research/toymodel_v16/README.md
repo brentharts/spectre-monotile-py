@@ -865,7 +865,7 @@ Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 40 4000 1 "0.
 
 **Findings.**
 1. **Stationary, and the same from both starts, at N4 = 1000 and 2000 only.** At N4 = 2000 the two starts agree (occupied 16.0 and 16.5; f1 wandering between 0.2 and 0.5 in both). At N4 = 4000 they have not met (16.4 falling, 19.3 falling); at N4 = 8000 there is one start, steady over its last 20 000 sweeps.
-2. **The extent does not grow as N4^{1/4} (Numeric, Negative).** From N4 = 2000 to 8000 a de Sitter blob would widen by 1.41, from 16 occupied slices to 23. It goes to 13.5: the blob at N4 = 8000 is not wider than at 2000, it is taller (largest slice 890 cubes of 6540 against 160 of 1630; largest share 0.10 → 0.14). From 1000 to 2000 the occupied slices double (8.7 → 16.2), but at 1000 the volume is in three lumps, not one blob. So over the range where there is one blob, the time extent stays at 13 to 19 slices while the slices grow in proportion to the volume or faster. That is the scaling of a blob of fixed duration, which becomes a condensate in the large-volume limit, not of a four-sphere.
+2. **The extent does not grow as N4^{1/4} (Numeric, Negative).** From N4 = 2000 to 8000 a de Sitter blob would widen by 1.41, from 16 occupied slices to 23. It goes to 13.5: the blob at N4 = 8000 is not wider than at 2000, it is taller (largest slice 890 cubes of 6540 against 160 of 1630; largest share 0.10 → 0.14). From 1000 to 2000 the occupied slices double (8.7 → 16.2), but at 1000 the volume is in three lumps, not one blob. So over the range where there is one blob, the time extent stays at 13 to 19 slices while the slices grow in proportion to the volume or faster. That is the scaling of a blob of fixed duration, which becomes a condensate in the large-volume limit, not of a four-sphere. (Corrected in S33: on 80 slices the same volume at the same couplings is a chain of 35 occupied slices, and its k4c is higher; the narrow core on 40 slices is the unfavoured state. The extent does grow, but as N4^{0.56}, still not N4^{1/4}.)
 3. **The shape is not cos³ either, as far as it can be seen.** At N4 = 8000 the history is a dense core of about ten slices (300 to 1000 cubes each) with a thin tail of about twelve (50 to 230) on one side, then the stalk. Fits of A cos^p(t/B) to the centred mean profile leave residuals of 0.3 to 0.45 for p = 1, 2, 3, free p, and a Gaussian alike: the profiles keep long-lived lumps, the runs hold too few independent shapes, and no form is preferred.
 4. **Small volumes fragment.** At N4 = 1000 the volume sits in about three lumps of five to ten slices separated by minimal slices; at 2000, two; at 4000 and 8000, one to two. Single blobs need N4 ≳ 4000 at this coupling.
 5. **The spectral dimension at the long scale rises with volume:** 1.6, 2.2, 2.6, 2.7 for N4 = 1000 to 8000 (the same from both starts where both exist). Still below 3 at 8000, and still rising.
@@ -874,3 +874,145 @@ Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 40 4000 1 "0.
 **Status.** The blob phase of S30 is confirmed at four sizes and from two starts where runs are long enough, but its scaling is not that of CDT's de Sitter phase at this point of the coupling space: fixed extent, growing slices. What this leaves open, in order of cost: (i) other points of the blob phase (δ = −0.5 and −1, and k2t ≠ 0.5), since CDT's phase C also has a subregion (the bifurcation phase) where the blob narrows; (ii) two starts at N4 = 4000 and 8000 run to agreement, which needs several times 10^5 sweeps at these sizes; (iii) T = 80 at N4 = 8000, to be sure the tail and the periodic time are not shaping the core.
 
 Run: `CAUSAL_THIN=1 [CAUSAL_DELTA0=-8] python3 t16_phase1.py run DIR 40 8000 1 "0.5:-1.5" --meas 40000`; `python3 t16_thin3.py scaling DIR --last 0.5`.
+
+## S32: the extent across the blob phase: δ = −0.5 and −1 (`results_thin3_scaling2.json`)
+
+**The question (from S31).** At δ = −1.5 the blob's extent does not grow with the volume. Does another part of the blob phase scale as N4^{1/4}?
+
+**Runs.** k2s = 1, k2t = 0.5, flat starts, δ = −0.5 and −1, N4 = 2000 (60 000 measured sweeps) and 8000 (40 000), T = 40 and 80; last half used; measures as in S31.
+
+| δ | N4 | T | occupied (by block) | largest share | lumps | stalk | neighbour corr | d_s at 40–120 |
+|---|---|---|---|---|---|---|---|---|
+| −0.5 | 2000 | 40 | 15.2 ± 0.5 (15.6, 15.8, 15.6, 13.8) | 0.101 | 4.0 | 19.7 | +0.69 | 2.19 |
+| −0.5 | 2000 | 80 | 15.5 ± 0.2 (15.4, 15.5, 16.0, 15.0) | 0.082 | 8.4 | 59.6 | +0.56 | 1.61 |
+| −0.5 | 8000 | 40 | 24.9 ± 0.3 (25.3, 25.3, 25.0, 24.1) | 0.065 | 1.0 | 6.0 | +0.79 | 2.83 |
+| −0.5 | 8000 | 80 | 36.5 ± 0.6 (37.3, 37.6, 36.1, 35.0) | 0.054 | 4.4 | 22.6 | +0.73 | 2.57 |
+| −1 | 2000 | 40 | 13.0 ± 0.5 (12.9, 11.8, 14.0, 13.4) | 0.114 | 2.2 | 21.6 | +0.72 | 2.18 |
+| −1 | 8000 | 40 | 26.1 ± 0.4 (26.1, 25.5, 27.2, 25.5) | 0.069 | 1.0 | 2.5 | +0.74 | 2.83 |
+| −1 | 8000 | 80 | 37.4 ± 0.8 (39.5, 37.5, 37.3, 35.5) | 0.050 | 3.6 | 23.8 | +0.78 | 2.59 |
+| −1.5 (S31) | 2000 | 40 | 16.0, 16.5 (two starts) | 0.10 | 2.3 | 15 | +0.70 | 2.19 |
+| −1.5 (S31) | 8000 | 40 | 13.5 ± 0.2 | 0.136 | 1.3 | 14.9 | +0.83 | 2.69 |
+
+**Findings.**
+1. **At δ = −0.5 and −1 the extent grows much faster than N4^{1/4} (Numeric, Negative).** At N4 = 8000 on 40 slices the blob fills the circle (34 to 38 slices above the minimum, a stalk of 2 to 6): the time circle, not the volume, sets its length. On 80 slices the same volume occupies 36.5 and 37.4 slices against 15.3 and 13.0 at N4 = 2000: factors 2.4 and 2.9 for four times the volume, exponents 0.63 and 0.76, where a four-sphere has 0.25 (factor 1.41). The slices grow little: the typical slice of the occupied part holds about 90 to 100 cubes at N4 = 2000 and 160 to 170 at N4 = 8000.
+2. **With room in time the volume breaks into lumps.** On 80 slices at N4 = 8000 there is not one blob but about four lumps separated by minimal slices (3.6 and 4.4 on average); at N4 = 2000 on 80 slices, about eight. On 40 slices at N4 = 8000 the single blob is the circle forcing the lumps together. A chain of lumps whose number grows with the volume is the opposite of one four-sphere.
+3. **Two regimes inside the blob phase.** For δ = −0.5 and −1: a chain of lumps, extent growing as N4^{0.6 to 0.8}. For δ = −1.5: one dense core whose extent does not grow (13.5 slices at N4 = 8000 against 16 at 2000, exponent about −0.1) and whose slices grow with the volume. The fourth-root law lies between the two as a number, but neither regime has it, and a value met only at one tuned coupling between −1 and −1.5 would be a crossing, not a phase. (Corrected in S33: there are not two regimes. At δ = −1.25 and −1.5 on 80 slices the volume is a chain of lumps as well.)
+4. The spectral dimension at the long scale is the same in both regimes at equal size: 2.2 at N4 = 2000 and 2.6 to 2.8 at N4 = 8000 (T = 40), lower on 80 slices (thinner slices). Neighbouring slices stay strongly correlated (+0.6 to +0.8).
+5. Limits: flat starts only; the N4 = 8000 runs at T = 80 are still contracting slowly (occupied 39.5 → 35.5 at δ = −1 across the last 20 000 sweeps), so the exponents 0.63 and 0.76 are upper estimates, though far from 0.25; k2t = 0.5 only.
+
+**Status.** Phase 2b in 3+1: thin histories have a blob phase with strongly correlated slices and a stalk, but in none of the three couplings measured does the blob scale as a four-dimensional de Sitter space. It is a chain of lumps at weak |δ| and a core of fixed duration at δ = −1.5. Open: the interval −1.5 < δ < −1, where the behaviour changes (is there a transition between the two regimes, and what is the extent's exponent there at N4 = 2000, 8000 and a third size); and the other coupling, k2t, which in CDT's phase diagram is the direction (the asymmetry Δ) along which the de Sitter phase opens up.
+
+Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 80 8000 1 "0.5:-1" --meas 40000`; `python3 t16_thin3.py scaling DIR --last 0.5 --out results_thin3_scaling2.json`.
+
+## S33: the interval −1.5 ≤ δ ≤ −1 and the k2t direction (`results_thin3_scaling3.json`)
+
+**Runs.** Flat starts, k2s = 1; N4 = 8000 on 80 slices (40 000 measured sweeps) at (k2t, δ) = (0.5, −1.25), (0.5, −1.5), (1, −0.5), with N4 = 2000 partners on 40 and 80 slices; and a survey at N4 = 2000, T = 40 (30 000 sweeps) at k2t = 0 and 1. Last half used; measures as in S31.
+
+| k2t, δ | N4 | T | occupied (by block) | lumps | stalk | largest share | neighbour corr | k4c | d_s at 40–120 |
+|---|---|---|---|---|---|---|---|---|---|
+| 0.5, −1.25 | 2000 | 40 | 16.0 ± 0.5 | 2.5 | 16.9 | 0.101 | +0.68 | | |
+| 0.5, −1.25 | 2000 | 80 | 13.7 ± 0.4 | 5.7 | 60.5 | 0.085 | +0.66 | 6.581 ± 0.008 | 1.64 |
+| 0.5, −1.25 | 8000 | 80 | 42.7 ± 0.3 (43.4, 42.5, 42.5, 42.2) | 2.6 | 20.1 | 0.044 | +0.73 | 6.614 ± 0.002 | 2.61 |
+| 0.5, −1.5 | 8000 | 80 | 34.9 ± 0.6 (35.4, 33.7, 34.2, 36.3) | 2.3 | 32.4 | 0.057 | +0.82 | 6.823 ± 0.001 | 2.57 |
+| 0.5, −1.5 (S31) | 8000 | 40 | 13.5 ± 0.2 | 1.3 | 14.9 | 0.136 | +0.83 | 6.810 ± 0.003 | 2.69 |
+| 1, −0.5 | 2000 | 40 | 17.1 ± 0.5 | 1.5 | 15.1 | 0.099 | +0.74 | | |
+| 1, −0.5 | 2000 | 80 | 19.3 ± 0.8 | 4.5 | 50.6 | 0.071 | +0.70 | 7.382 ± 0.004 | 1.64 |
+| 1, −0.5 | 8000 | 80 | 51.8 ± 0.7 (50.1, 53.3, 52.2, 51.5) | 1.2 | 5.0 | 0.040 | +0.78 | 7.396 ± 0.003 | 2.72 |
+
+Survey at N4 = 2000, T = 40: k2t = 0, δ = −1: occupied 21.4, one lump; k2t = 0, δ = −1.5: 19.9; k2t = 1, δ = −1: 22.4 (still forming); k2t = 1, δ = −1.5: no blob (f1 0.04, no slice below 18 cubes on average, neighbour correlation −0.12: the spread phase).
+
+**Findings.**
+1. **S31's narrow core was the unfavoured state; the correction.** At k2t = 0.5, δ = −1.5, N4 = 8000, the run on 80 slices gives a chain of 34.9 occupied slices (2.3 lumps, slices of about 170 cubes), not the dense core of 13.5 slices found on 40 slices in S31. Both runs have a stalk, so the time circle is not what separates them; they are two long-lived states. Their k4c differ: 6.823 ± 0.001 (chain) against 6.810 ± 0.003 (core), 0.014 ± 0.003 in favour of the chain. So the "fixed duration" of S31, and the "two regimes" of S32, are withdrawn: at δ = −1.5 the favoured state is the chain, as at the other couplings. With the N4 = 2000 value of 16 the extent's exponent at δ = −1.5 is 0.56.
+2. **No coupling between δ = −0.5 and −1.5 gives the fourth-root law.** At δ = −1.25 the extent goes from 13.7 to 16.0 (N4 = 2000, T = 80 and 40) to 42.7 (N4 = 8000): exponent 0.71 to 0.82. Collected at k2t = 0.5 with N4 = 2000 → 8000: δ = −0.5: 0.63; −1: 0.76; −1.25: 0.71 to 0.82; −1.5: 0.56. A four-sphere has 0.25.
+3. **k2t = 1 is the same, and longer.** At (1, −0.5), N4 = 8000 fills even 80 slices: one connected run of about 75 slices with a stalk of 5, occupied 51.8, against 17.1 to 19.3 at N4 = 2000: exponent at least 0.71 to 0.80 (the circle limits it). The boundary to the spread phase moves with k2t: between δ = −1 and −1.5 at k2t = 1, near δ = −2 at k2t = 0.5, beyond −1.5 at k2t = 0.
+4. **k2t = 0 is frozen at its edges.** At (0, −1) the blob's two ends sit on the same slices for the whole run (occupied 21.3, 21.4, 21.4, 21.4 by block; the stalk is slices 14 to 27 at every measurement shown) while the interior fluctuates. Its numbers are not equilibrium values and it is left out of the scaling.
+5. **One picture for the blob phase:** the volume sits in slices of a typical size that grows slowly with the volume (about 90 to 100 cubes at N4 = 2000, 130 to 170 at 8000), strung along the time direction in one or several lumps, strongly correlated from slice to slice (+0.7 to +0.8), with a stalk of minimal slices filling the rest. The extent grows as N4^{0.6 to 0.8}: closer to a tube (exponent 1) than to a four-sphere (1/4). The spectral dimension at the long scale is 2.6 to 2.7 at N4 = 8000 at every coupling.
+6. Limits: flat starts only at N4 = 8000 (the two-state finding at δ = −1.5 shows a second start matters); N4 = 8000 runs of 40 000 sweeps; two sizes per exponent.
+
+**Status.** Phase 2b in 3+1: the blob phase of thin histories is mapped at k2s = 1 for k2t = 0.5 and 1 and does not contain a de Sitter phase: its histories are elongated chains, extent ∝ N4^{0.6 to 0.8}. Untested: k2s ≠ 1; k2t > 1; and whether the chain's slices themselves are three-dimensional (their spectral and Hausdorff dimensions), which would say whether the object is a thin tube of 3-spheres or something more ramified.
+
+Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 80 8000 1 "0.5:-1.25" --meas 40000`; `python3 t16_thin3.py scaling DIR --last 0.5 --out results_thin3_scaling3.json`.
+
+## S34: why the blob elongates: the effective transfer matrix from two slices (`t16_tm2.py`, `results_tm2.json`)
+
+**The idea (after Ambjørn, Gizbert-Studnicki, Görlich, Jurkiewicz, JHEP 09 (2012) 017, arXiv:1205.3791; all phases: arXiv:1403.5940).** In CDT the profile of the de Sitter blob follows from an effective transfer matrix between neighbouring slices that depends only on their volumes,
+
+  −ln ⟨n|M|m⟩ = (n − m)² / (Γ (n + m)) + μ ((n + m)/2)^{1/3} − λ (n + m)/2,
+
+a kinetic term and a potential. The N^{1/3} potential is what holds the blob together: with it the extent is ∝ N4^{1/4} and the profile cos³. With T = 2 the two steps join the same two slices, so P(n, m) ∝ ⟨n|M|m⟩² (M is symmetric here too: reversing a thin layer is a bijection, S25), and both terms can be measured in a small system. Here: k2s = 1, k2t = 0.5, δ = −1.5, k4 = 6.90, two slices, ten volumes N̄4 = 60 to 1800 (slices of 24 to 740 cubes).
+
+**1. The kinetic term has the CDT form (Numeric).** Var(n − m) at the ten volumes is 3.6 to 4.1 times s = n + m throughout: as a power law Var ∝ s^{0.98}; as a line, Var = (Γ/4)(s − s0) with **Γ = 15.3**, s0 = −2 (15.35 with the complete data). The distribution of n − m is close to Gaussian (excess kurtosis −0.31 to +0.08). So the slice-to-slice coupling is (n − m)²/(Γ(n + m)), the form found in CDT.
+
+**2. The potential is nearly absent (Numeric).** With the volume term eps (N4 − N̄4)² a run settles where d ln Z₂/dN4 = k4c(N4) = k4 + 2 eps (⟨N4⟩ − N̄4). A term μ N^{1/3} in the potential gives k4c = λ + c N4^{−2/3}; a power of the volume in Z (a term in ln N4) gives c / N4.
+
+| N̄4 | 60 | 100 | 150 | 220 | 300 | 450 | 600 | 900 | 1200 | 1800 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| k4c | 6.851 | 6.903 | 6.889 | 6.893 | 6.887 | 6.903 | 6.896 | 6.897 | 6.911 | 6.902 |
+| ± | 0.002 | 0.002 | 0.004 | 0.008 | 0.010 | 0.005 | 0.005 | 0.005 | 0.004 | 0.003 |
+
+From N̄4 = 150 to 1800 k4c moves by 0.024 at most. Fits over that range: c = −0.55 ± 0.16 with N4^{−2/3} (χ²/dof 1.34), c = −2.5 ± 0.7 with 1/N4 (1.36), and p = 0.5 or a free power fit as well (1.35, 1.34). So a volume dependence beyond the linear term is there at three and a half standard errors, with the sign of CDT's term (as −ln Z₂ ∋ +1.6 ± 0.5 N4^{1/3}), but the data cannot tell N^{1/3} from ln N, and either way it is small against the linear term (0.024 in 6.9). (How it compares in size with CDT's measured μ is not worked out here: the units of volume differ.)
+
+**3. Why this gives chains (Inferred).** Without the potential the effective action per step is (ṅ)²/(Γ n) − λ n. In x = √n this is a harmonic oscillator, (4/Γ) ẋ² − λ x², whose solutions at fixed total volume V are n = A² cos²(ωt) with any ω; their action is (4/Γ) V ω², smallest for ω → 0. Nothing but the minimal slice and the length of the time circle stops the blob from stretching, so the volume spreads along time in slices of whatever size the cut-off allows: an extent growing almost in proportion to the volume, which is what S32 and S33 measured (exponents 0.56 to 0.82, slices of 90 to 170 cubes, the circle filled at k2t = 1). It is the N^{1/3} term that would make a short fat blob cost less than a long thin one. The same reasoning says where a de Sitter phase would have to come from: a part of the coupling space where the two-slice potential has a clear N^{1/3} term.
+(A cross-check that fails: inside the long chains Var(N_{t+1} − N_t) / s is 8 to 22 and grows with s, more than Γ/2 = 7.7; the chains' lumps add systematic slopes to the neighbour differences, so the chains do not test Γ.)
+
+**Status.** The elongation of the blob (S31 to S33) has a cause that can be measured in a system of two slices: the kinetic term is right, the potential that should hold the blob together is at most weakly present at these couplings. This turns the search for a de Sitter phase into a search in a small system: scan k2s, k2t, δ with two slices for a large N^{1/3} term in k4c(N4), then go to chains only there. Cost: about 20 minutes of CPU per coupling at the present precision (±0.003 to 0.01 in k4c), which is too coarse to separate N^{1/3} from ln N; ten times the statistics is needed for that.
+
+Run: `python3 t16_tm2.py run DIR [--T 2 --k2t 0.5 --delta -1.5 --k4 6.90]`; `python3 t16_tm2.py analyse DIR --out results_tm2.json`.
+
+## S35: two-slice scan of the couplings for the potential term (`t16_tm2.py scan`, `results_tm2_scan.json`)
+
+**The scan.** For each coupling: a pilot run finds k4c, then two slices at N̄4 = 100, 200, 400, 800, 1600 give k4c(N4), the spread of k4c over the five volumes, the coefficient c of a fit k4c = λ + c N4^{−2/3} (CDT's potential has c < 0), and the kinetic coefficient Γ. Errors on c are formal (they come from block errors of the mean volume and are dominated by the smallest volume); read c to about ±0.2.
+
+| k2s | k2t | δ | k4c at 100 … 1600 | spread | c | Γ | moves | phase of long chains |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 0.5 | −1.5 | 3.540, 3.483, 3.501, 3.511, 3.512 | 0.056 | −0.8 | 0 | 0.000 | product (no moves) |
+| 0.5 | 0.5 | −1.5 | 5.006, 5.034, 5.025, 5.042, 5.038 | 0.036 | −0.6 | 4.0 | 0.058 | not run |
+| 1 | 0.5 | −1.5 | (ten volumes, S34) | 0.024 | −0.55 | 15.3 | 0.18 | blob (chain) |
+| 1.5 | 0.5 | −1.5 | 9.120, 9.102, 9.076, 9.067, 9.090 | 0.053 | +1.4 | 15.9 | 0.186 | not run |
+| 2 | 0.5 | −1.5 | 9.77, 8.97, 9.17, 8.25, 7.79 | 1.97 | — | 0 | 0.200 | frozen: not equilibrium |
+| 3 | 0.5 | −1.5 | 13.04, 11.84, 11.24, 9.54, 10.34 | 3.50 | — | 0 | 0.200 | frozen: not equilibrium |
+| 1 | 0 | −1.5 | 5.612, 5.592, 5.611, 5.587, 5.583 | 0.029 | +0.9 | 17.0 | 0.188 | blob (frozen edges) |
+| 1 | 1 | −1.5 | 8.267, 8.290, 8.292, 8.294, 8.296 | 0.029 | −0.7 | 11.4 | 0.145 | spread |
+| 1 | 2 | −1.5 | 11.433, 11.403, 11.417, 11.419, 11.420 | 0.030 | −0.5 | 0.2 | 0.003 | product |
+| 1 | 0.5 | 0 | 5.741, 5.725, 5.670, 5.686, 5.707 | 0.070 | +1.6 | 16.7 | 0.188 | blob (frozen) |
+| 1 | 0.5 | −0.5 | 6.116, 6.101, 6.116, 6.096, 6.118 | 0.022 | +0.1 | 15.6 | 0.183 | blob (chain) |
+| 1 | 0.5 | −3 | 8.134, 8.162, 8.174, 8.185, 8.174 | 0.051 | −1.0 | 10.8 | 0.146 | spread |
+
+**Findings.**
+1. **No coupling has a strong potential term (Numeric, Negative).** Wherever the two-slice system equilibrates, k4c changes by 0.02 to 0.07 over a factor 16 in volume, and |c| ≤ 1.6. The kinetic term is present wherever there are moves: Var(n − m) ∝ (n + m)^{0.96 to 1.00}, Γ from 4 to 17.
+2. **The sign of the weak term follows the phase, the wrong way round for a de Sitter blob.** c is positive or zero in the blob phase (δ = 0: +1.6; δ = −0.5: +0.1; k2t = 0: +0.9) and negative, CDT's sign, towards and inside the spread phase (δ = −1.5: −0.55; δ = −3: −1.0; k2t = 1: −0.7). So the slices pull together where c > 0 (larger slices are favoured: the volume gathers in few thick slices, the blob and the stalk) and spread where c < 0, without the N^{1/3} term ever being strong enough to give a blob of finite width. In CDT's terms the blob phase here is on the collapsing side of the potential and the spread phase on the side where the potential would have to be much larger to hold a blob.
+3. **The spread phase is not a wide blob.** If the spread phase were a de Sitter blob wider than the time circle, more room would show it. At δ = −3, N4 = 2000 on 80 slices (mean slice 20 cubes) the history relaxes to a flat profile (f1 0.25 → 0.03, width 22.6 of the flat 23.1). At N4 = 4000 on 80 slices the grown start is still relaxing after 30 000 sweeps (f1 0.30 → 0.25), so that size is not settled.
+4. **k2s ≥ 2 freezes** in the two-slice system (the mean volume sits at exact multiples of the measurement grid, Var(n − m) = 0, moves fraction exactly 0.200): no update is accepted, and those rows are not equilibrium values. k2s = 0 at δ = −1.5 and k2t = 2 have no moves (product phase).
+
+**Status.** The two-slice measurement explains the chains (S34) and, scanned over k2s, k2t and δ, finds no region of this action with the potential a de Sitter phase needs. Within the action S = Σ_t[−k2t(V_t + 2N_t) − 3 k2s N_t + (k4 + δ) N_t] + Σ_moves(k4 − k2s s_m), thin histories give: a product phase, a spread phase (flat profile, weakly correlated slices), and a blob phase of elongated chains; the kinetic term of CDT's minisuperspace action, and at most a weak potential of either sign. What could add the missing term is outside this action: a coupling to the slices' large-scale shape (in CDT the N^{1/3} term is the spatial curvature of a round three-sphere, so it needs slices that are three-dimensional at large scales, which slices of 100 to 200 cubes were presumed not to be; measured in S36: the slices are fractal in the same way as CDT's own slices, so this is not the obstacle), or larger slices altogether (the blob phase at N4 ≫ 10^4). The dimension of the chains' slices is the next thing to measure, since it decides whether the N^{1/3} term can arise at all.
+
+Run: `python3 t16_tm2.py scan DIR --points 0.5:0.5:-1.5,1.5:0.5:-1.5,... --out results_tm2_scan.json` (points are k2s:k2t:δ; about 17 minutes of CPU each).
+
+## S36: are the slices three-dimensional? Hausdorff and spectral dimension of single slices (`causal.c` with `CAUSAL_SLICEDIM=1`, `t16_slicedim.py`, `results_slicedim.json`)
+
+**The question (from S35).** The N^{1/3} potential of CDT is the curvature of a round three-sphere. Are the slices of the thin histories anything like three-dimensional?
+
+**Measures.** On the dual graph of each slice (cubes joined across squares, 6-regular): the mean distance r from a random cube to all others, binned by slice size, whose growth r ∝ N^{1/d_H} gives the Hausdorff dimension; and the return probability of a lazy random walk, whose decay gives the spectral dimension d_s = −2 d ln P / d ln σ. Unit check: the minimal slice (8 cubes) has r = 1 exactly. Reference, with the same code path in Python: the boundary of an L⁴ block of 4-cubes, a cubulated three-sphere of 8 L³ cubes as round as cubes allow. Its finite-size values are what "three-dimensional" looks like at these sizes: local d_H 2.65, 2.82, 2.90, 2.91 between N = 64, 216, 512, 1000, 1728; d_s 2.75 to 3.09 (σ = 5 to 15) for N = 216 to 1728.
+
+**Runs.** Chains on 20 slices, N4 = 4000, k2s = 1, k2t = 0.5, 20 000 measured sweeps: δ = −1 and −1.5 (blob phase), δ = −3 (spread phase). Slices from 8 to about 600 cubes.
+
+| slice size N | 50 | 98 | 196 | 281 | 397 | 548 |
+|---|---|---|---|---|---|---|
+| r, δ = −1 | 2.82 | 3.92 | 5.34 | 6.16 | 6.90 | 7.75 |
+| r, round sphere | 2.63 | 3.52 | 4.58 | 5.22 | 5.90 | 6.61 |
+
+| | d_H, N 60–250 | d_H, N 200–800 | d_s at σ 5–15 | 10–30 | 20–60 (N ≥ 256) |
+|---|---|---|---|---|---|
+| δ = −1 (blob) | 2.25 | 2.99 | 1.33 | 1.53 | 1.82 |
+| δ = −1.5 (blob) | 2.30 | 2.66 | 1.33 | 1.54 | 1.82 |
+| δ = −3 (spread) | 2.56 | — | 1.35 | 1.44 | 1.68 |
+| round sphere | 2.65 | 2.83 | 2.75 to 3.09 | 2.43 to 2.97 | — |
+
+**Findings.**
+1. **The slices are fractal: Hausdorff dimension near 3, spectral dimension near 1.3 to 1.8.** Distances in a slice are 10 to 20 % longer than in a round sphere of the same size and grow with a d_H of 2.2 to 2.3 for slices of 60 to 250 cubes and 2.7 to 3.0 for 200 to 800, where the round sphere itself shows 2.83. The random walk is far from three-dimensional: d_s = 1.33 at short walks at every slice size (4/3 is the value for branched polymers), rising to 1.5 and 1.8 at longer walks. The same in the blob phase and in the spread phase.
+2. **This is what CDT's own slices look like.** In the de Sitter phase of CDT the slices of constant time have d_h ≈ 3 and d_s = 1.56 ± 0.1, and share features with branched polymers (Ambjørn, Jurkiewicz, Loll, *Reconstructing the Universe*, Phys. Rev. D 72, 064014, hep-th/0505154, Section 6). So the fractal slices are not what separates these histories from a de Sitter phase; S35's suggestion that the slices would have to be smooth three-spheres is withdrawn.
+3. **What is left as the difference is the potential alone.** Kinetic term: present, of CDT's form (S34). Slices: of CDT's kind (this section). Stalk at the kinematic minimum, strong slice-to-slice correlation, a phase structure with a spread phase and a blob phase: present (S30). The N^{1/3} term in the two-slice effective action: weak or of the wrong sign at every coupling scanned (S35), and with it the fourth-root scaling.
+
+**Status.** The slices pass. The open problem of Phase 2b is now one number: the coefficient of the N^{1/3} term in the effective transfer matrix, which this action does not make large. Two ways on: (i) measure that coefficient properly where it has CDT's sign (δ ≈ −1.5 to −3, k2t ≈ 0.5 to 1; ten times the statistics separates N^{1/3} from ln N) and test whether the spread phase near the blob boundary is a blob of width ≫ T at accessible sizes; (ii) add to the action a term that acts on it directly.
+
+Run: `CAUSAL_SLICEDIM=1 CAUSAL_THIN=1 python3 t16_phase1.py run DIR 20 4000 1 "0.5:-1" --meas 20000`; `python3 t16_slicedim.py analyse DIR/*.txt --out results_slicedim.json`; `python3 t16_slicedim.py reference`.
