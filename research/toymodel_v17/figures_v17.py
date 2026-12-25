@@ -1,4 +1,4 @@
-"""figures_v17.py - the four figures of toymodel_v17/README.md, drawn from beyond_chair44.py.
+"""figures_v17.py - the figures of toymodel_v17/README.md, drawn from beyond_chair44.py.
 
 CLI: python3 figures_v17.py      (writes figures/*.png; about 30 s)
 """
@@ -211,8 +211,112 @@ def fig_spectre(levels=3):
     ax.set_title("Spectre vertices as corners of two cube staircases (part of the level-3 patch)")
     return save(fig, "spectre_staircases.png")
 
+# ---------------------------------------------------------------- 5: the straight vertex
+
+def fig_flat(levels=2):
+    # Shows: one Spectre tile with its straight vertex; the six lattice points around that vertex alternate
+    #        convex and concave, and the outline passes straight from one kind to the other.
+    import lift4d
+    tiles, H = B.spectre_heights(levels)
+    xy = lambda v: (lambda z: np.array([z.real, z.imag]))(complex(lift4d.project(np.array(v))))
+    t = next(t for t in tiles if sum(H[v][0] != 0 for v in t) == 4 and sum(H[v][0] for v in t) == -2)
+    st = [B.cube_step(t[j], t[(j + 1) % 14]) for j in range(14)]
+    j = next(j for j in range(14) if st[j - 1] == st[j])
+    P, a, b = t[j], t[j - 1], t[(j + 1) % 14]
+    d = tuple(y - x for x, y in zip(P, b))
+    k0 = next(k for k in range(12) if lift4d.step(k) == d)
+    ring = [tuple(x + y for x, y in zip(P, lift4d.step(k0 + 2 * i))) for i in range(6)]
+    hP = H[b][0]                                             # +1 or -1: the ring alternates from here
+    fig, ax = plt.subplots(figsize=(6.6, 4.6), layout="constrained")
+    ax.add_patch(Polygon([xy(v) for v in t], fc="#EFEFEF", ec=DARK, lw=1.2, joinstyle="round"))
+    for q in ring:                                          # the six staircase edges at the saddle
+        ax.plot(*zip(xy(P), xy(q)), color=ORANGE, lw=1.4, zorder=2)
+    ax.add_patch(Polygon([xy(q) for q in ring], fc="none", ec=ORANGE, lw=1.0, ls=(0, (4, 3)), zorder=2))
+    mk = {1: ("^", "white"), -1: ("v", BLUE)}
+    for i, q in enumerate(ring):
+        h = hP if i % 2 == 0 else -hP
+        ax.scatter(*xy(q), marker=mk[h][0], s=110, fc=mk[h][1], ec=DARK, lw=1.0, zorder=4)
+    sty = {(0, 0): ("o", DARK, 26), (1, 0): ("^", "white", 46), (-1, 0): ("v", BLUE, 46),
+           (0, 1): ("^", "#BBBBBB", 46), (0, -1): ("v", "#BBBBBB", 46)}
+    for v in t:
+        if v in (a, b):
+            continue
+        m, fc, s = sty[H[v]]
+        ax.scatter(*xy(v), marker=m, s=s, fc=fc, ec=DARK, lw=0.8, zorder=3)
+    ax.scatter(*xy(P), marker="o", s=90, fc=ORANGE, ec=DARK, lw=1.0, zorder=5)
+    ax.annotate("straight vertex:\na saddle of both staircases", xy(P), xy(P) + np.array([1.5, 0.9]), fontsize=10,
+                arrowprops=dict(arrowstyle="-", color=DARK, lw=0.7), va="center")
+    ax.set_aspect("equal")
+    ax.margins(0.12)
+    ax.axis("off")
+    ax.legend(handles=[
+        Line2D([], [], marker="^", ls="", mfc="white", mec=DARK, ms=9, label="convex corner (single cube), red lattice"),
+        Line2D([], [], marker="v", ls="", mfc=BLUE, mec=DARK, ms=9, label="concave corner (chair), red lattice"),
+        Line2D([], [], marker="^", ls="", mfc="#BBBBBB", mec=DARK, ms=7, label="corner of the green lattice (up: convex)"),
+        Line2D([], [], marker="o", ls="", mfc=DARK, mec=DARK, ms=5, label="saddle"),
+        Line2D([], [], color=ORANGE, lw=1.4, label="the six staircase edges at the straight vertex")],
+        loc="center left", bbox_to_anchor=(1.0, 0.5))
+    ax.set_title("The straight vertex of a Spectre and the six lattice points around it")
+    return save(fig, "flat_vertex.png")
+
+# ---------------------------------------------------------------- 6: move types in the v16 engine
+
+def fig_moves():
+    # Shows: share of bubble moves by type at three values of k2s (log scale), and one slice profile for each.
+    # Methods:
+    # 1. t17_moves.py runs the v16 engine (thin layers, 40 slices, 1000 four-cubes, delta = -1.5, mu0 = 4, po = 5)
+    #    with the number of moves of each type printed for every step at every measurement.
+    # 2. k2s = 1: two seeds, 60 measurements each; k2s = 0.5 and 0: one seed, 30 measurements each (exploratory).
+    # 3. Types m and 8 - m are added (a closed time circle has as many of one as of the other).
+    # 4. A type with no move at all is drawn as an open marker on the line marked 0.
+    # 5. Right: the last measured profile of one run for each k2s, turned so that its largest slice is in the middle.
+    import json
+    R = json.load(open(os.path.join(HERE, "results_moves.json")))["k2s"]
+    ks = sorted(R, key=float, reverse=True)
+    sty = {0: ("o", DARK), 1: ("s", BLUE), 2: ("D", ORANGE)}
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.6, 3.7), layout="constrained", width_ratios=(1, 1.25))
+    floor = 1e-5
+    cats = ["1 and 7", "2 and 6", "3 and 5", "4"]
+    for i, k in enumerate(ks):
+        al = R[k]["all"]
+        tot = sum(al)
+        sh = [(al[0] + al[6]) / tot, (al[1] + al[5]) / tot, (al[2] + al[4]) / tot, al[3] / tot]
+        x = np.arange(4) + (i - 1) * 0.16
+        m, c = sty[i]
+        for xx, v in zip(x, sh):
+            a.scatter(xx, v if v > 0 else floor, marker=m, s=46, fc=c if v > 0 else "white", ec=c, lw=1.2, zorder=3)
+    a.set_yscale("log")
+    a.set_ylim(floor / 2.2, 2)
+    a.set_yticks([floor, 1e-4, 1e-3, 1e-2, 1e-1, 1])
+    a.set_yticklabels(["0", "0.01%", "0.1%", "1%", "10%", "100%"])
+    a.axhline(floor, color=GREY, lw=0.8, zorder=1)
+    a.set_xticks(range(4))
+    a.set_xticklabels(cats)
+    a.set_xlim(-0.5, 3.5)
+    a.set_xlabel("move type (cubes before : after = m : 8 − m)")
+    a.set_ylabel("share of all moves")
+    a.grid(axis="y", color="#E6E6E6", lw=0.6, zorder=0)
+    a.set_title("moves by type")
+    for i, k in enumerate(ks):
+        p = np.array(R[k]["last_profile"])
+        p = np.roll(p, len(p) // 2 - int(np.argmax(p)))
+        m, c = sty[i]
+        b.step(np.arange(len(p)), p, where="mid", color=c, lw=1.4, ls=["-", "--", ":"][i])
+        b.plot(np.arange(len(p))[::3], p[::3], marker=m, ms=4, ls="", mfc=c, mec=c)
+        b.plot([], [], marker=m, ms=5, color=c, ls=["-", "--", ":"][i],
+               label=f"k2s = {float(k):g} ({sum(R[k]['all'])} moves)")
+    b.axhline(8, color=GREY, lw=0.8)
+    b.set_xlabel("slice (time), largest slice turned to the middle")
+    b.set_ylabel("cubes in the slice")
+    b.set_ylim(0, None)
+    b.set_yticks([8, 50, 100, 150, 200])
+    b.set_yticklabels(["8 (smallest)", "50", "100", "150", "200"])
+    b.set_title("one slice profile for each k2s")
+    fig.legend(loc="outside lower center", ncols=3)
+    return save(fig, "moves.png")
+
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig_rule, fig_layers, fig_corner, fig_spectre):
+    for f in (fig_rule, fig_layers, fig_corner, fig_spectre, fig_flat, fig_moves):
         print(f())

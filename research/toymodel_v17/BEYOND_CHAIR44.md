@@ -116,7 +116,14 @@ How much of this is new: probably little of the first three bullets. The Hat fam
 
 - **Hypothesis H7 (one scheme, two internal spaces).** Limit-periodic sets like the 2D chair tiling are cut-and-project sets with a 2-adic internal space (Baake, Moody, Schlottmann 1998). By the equal-valuation fact of Section 1 the Chair44 centres should be one with internal space Z_2^3. The Spectre has internal space R^2. A scheme with internal space R^2 x Z_2^k would contain both as shadows. I do not know a tiling of that kind and have no test for it yet; it is the most speculative item here.
 
-## 6. Suggested order
+## 5b. Status after the first tests (2026-12-25, README S6 to S8)
+
+- **H5: false as stated, replaced.** The bit changes no height. What holds (Exact): each tile has one straight vertex; it is a saddle of both staircases; the outline runs through it from a concave corner to a convex one; the six lattice points around it alternate, and they are the six points of the flow at k = √3 a/2. New form H5′ in README S6.
+- **H4: dead.** In the v16 engine at the working point 99.6% of moves are of type 1 or 7, and 14 of 22 908 are 4:4 (Numeric). The histories nest cubes in cubes; they do not flip staircases. This holds at k2s = 0 as well, so the move term of the action is not the cause. New question H4′ in README S7: why the other moves are absent.
+- **H3: narrowed by symmetry.** The trit part of A_4 cannot tell time from space. The axis part, frozen by the foliation, turns v16's own law into a cost for a cube that keeps its director from one slice to the next (H3′, README S8).
+- H1, H2, H6, H7: untouched.
+
+## 6. Suggested order (as first written; the current list is in README, Next)
 
 1. Keep `beyond_chair44.py` among the repo's tests (15 s). It fixes items 1 to 7 of the table.
 2. H5: heights at the six points the bit moves. Minutes, and it decides whether Section 5 says anything about the flow.

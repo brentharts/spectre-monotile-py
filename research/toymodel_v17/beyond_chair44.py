@@ -9,6 +9,8 @@ Three small things, all integer arithmetic:
             d = 3): how many ways do bare d-chairs tile it?
   spectre   lift every Spectre edge to a unit edge of one of two cube lattices (red, green) and
             ask whether the outline of a tile closes there, and which heights occur.
+  flat      the straight vertex of each tile (where the Spectre-Hat flow puts its bit): which
+            corners of the staircase it lies between, and the six lattice points around it.
 
 CLI: python3 beyond_chair44.py            (runs the tests and prints the tables; about 15 s)
 Needs chair44_core.py and lift4d.py from the repo root (found by path).
@@ -155,6 +157,57 @@ def spectre_report(levels):
     return dict(tiles=len(tiles), vertices=len(H), winding=dict(winding), clashes=clash,
                 heights=dict(collections.Counter(H.values())), edge_ends=dict(ends), signatures=sig)
 
+def spectre_heights(levels):
+    """-> (tiles, H): lifted tiles and {vertex: (H_red, H_green)}, heights in the two cube lattices."""
+    import lift4d
+    tiles, lifted, _ = lift4d.lift_patch(levels)
+    H = {tiles[0][0]: (0, 0)}
+    adj = collections.defaultdict(list)
+    for t in tiles:
+        for j in range(len(t)):
+            a, b = t[j], t[(j + 1) % len(t)]
+            col, s = cube_step(a, b)
+            dh = (sum(s), 0) if col == 'red' else (0, sum(s))
+            adj[a].append((b, dh))
+            adj[b].append((a, (-dh[0], -dh[1])))
+    todo = collections.deque([tiles[0][0]])
+    while todo:
+        u = todo.popleft()
+        for v, dh in adj[u]:
+            if v not in H:
+                H[v] = (H[u][0] + dh[0], H[u][1] + dh[1])
+                todo.append(v)
+    return tiles, H
+
+
+def flat_vertex_report(levels):
+    """The straight vertex of each tile (the '14th vertex', P8 of SPECTRE_HAT_FLOW.md): its heights, those of
+    its two neighbours, and the six lattice points around it in the lattice of its two edges.
+    -> (flat vertices per tile, Counter of (colour, H before, H at, H after), Counter of (colour, ring)),
+    ring = ((height in that colour, is a vertex of the tiling), ...) going round from the outgoing edge."""
+    import lift4d
+    tiles, H = spectre_heights(levels)
+    v0 = tiles[0][0]
+    cr, cg = {}, {}
+    for v, h in H.items():                               # height of any lattice point from its class mod 3
+        cr[((v[0] - v0[0]) - (v[1] - v0[1])) % 3] = h[0]
+        cg[((v[2] - v0[2]) - (v[3] - v0[3])) % 3] = h[1]
+    hr = lambda p: cr[((p[0] - v0[0]) - (p[1] - v0[1])) % 3]
+    hg = lambda p: cg[((p[2] - v0[2]) - (p[3] - v0[3])) % 3]
+    per_tile, line, ring = collections.Counter(), collections.Counter(), collections.Counter()
+    for t in tiles:
+        st = [cube_step(t[j], t[(j + 1) % 14]) for j in range(14)]
+        fl = [j for j in range(14) if st[j - 1] == st[j]]
+        per_tile[len(fl)] += 1
+        for j in fl:
+            col, P, a, b = st[j][0], t[j], t[j - 1], t[(j + 1) % 14]
+            line[(col, H[a], H[P], H[b])] += 1
+            d = tuple(y - x for x, y in zip(P, b))
+            k0 = next(k for k in range(12) if lift4d.step(k) == d)
+            pts = [tuple(x + y for x, y in zip(P, lift4d.step(k0 + 2 * i))) for i in range(6)]
+            ring[(col, tuple(((hr(q) if col == 'red' else hg(q)), q in H) for q in pts))] += 1
+    return per_tile, line, ring
+
 # ---------------------------------------------------------------- tests
 
 def run_tests(verbose=True):
@@ -179,6 +232,13 @@ def run_tests(verbose=True):
     assert r['winding'] == {(0, 0): r['tiles']} and r['clashes'] == 0
     assert set(r['heights']) == {(0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)}
     assert all(k[1] == 0 or k[2] == 0 for k in r['edge_ends'])
+    per_tile, line, ring = flat_vertex_report(4)
+    assert set(per_tile) == {1}                                  # one straight vertex per tile
+    for (col, ha, hp, hb), n in line.items():                    # a saddle of both, between a concave and a convex corner
+        i = 0 if col == 'red' else 1
+        assert hp == (0, 0) and {ha[i], hb[i]} == {-1, 1} and ha[1 - i] == hb[1 - i] == 0
+    for (col, r), n in ring.items():                             # the six points alternate; only two are vertices
+        assert [h for h, _ in r] in ([1, -1] * 3, [-1, 1] * 3) and [v for _, v in r] == [True, False, False] * 2
     if verbose:
         print("all tests passed")
     return True
@@ -196,6 +256,12 @@ def main():
         print("   tile signatures (heights of the 14 vertices -> tiles):")
         for s, k in r['signatures'].most_common():
             print("     ", k, dict(s))
+    per_tile, line, ring = flat_vertex_report(5)
+    print("straight vertices per tile:", dict(per_tile))
+    for k, n in line.most_common():
+        print("   (colour, H before, H at, H after)", k, n)
+    for k, n in ring.most_common():
+        print("   ring", k, n)
 
 
 if __name__ == "__main__":
