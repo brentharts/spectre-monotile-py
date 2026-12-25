@@ -1,0 +1,533 @@
+[
+ {
+  "file": "flat_s11.txt",
+  "T": 40,
+  "measurements": 300,
+  "stalk_steps": {
+   "1.7": 5578,
+   "empty": 122
+  },
+  "stalk_steps_total": 5700,
+  "steps_at_a_lump_edge": {
+   "7.7.7": 80,
+   "1.1.1": 67,
+   "1.1": 39,
+   "7.7": 35,
+   "1": 24,
+   "7": 22
+  },
+  "short_steps": {
+   "1.7": 5597,
+   "empty": 122,
+   "7.7.7": 80,
+   "1.1.1": 67,
+   "1.2.6": 44,
+   "1.1": 41,
+   "1.7.7": 40,
+   "7.7": 35,
+   "2.6": 27,
+   "1": 24,
+   "7": 22,
+   "1.1.7": 17
+  },
+  "main_lump_ranges": {
+   "21-39": 42,
+   "0-20": 23,
+   "11-31": 21,
+   "20-39": 18,
+   "18-37": 15,
+   "21-0": 15,
+   "22-39": 12,
+   "4-24": 9
+  },
+  "distinct_main_ranges": 53,
+  "main_centre_travel": {
+   "first": 8.74,
+   "last": 29.28,
+   "min": 8.72,
+   "max": 29.37,
+   "rms_step": 0.664
+  },
+  "lump_events": {
+   "same slices": 128,
+   "grew or shrank at an end": 135,
+   "shifted (lost a slice at one end, gained one at the other)": 39,
+   "split": 18,
+   "merged": 18,
+   "born": 1,
+   "died": 1
+  },
+  "blocks": [
+   {
+    "measurements": [
+     0,
+     60
+    ],
+    "occupied": 9.54,
+    "lumps": 1.03,
+    "satellite_volume": 1.3,
+    "stalk_slices": 19.3,
+    "main_lump_slices": 20.6,
+    "peak": 582.0,
+    "main_volume": 2956.0,
+    "main_occupied": 9.53,
+    "empty_steps": 0.28
+   },
+   {
+    "measurements": [
+     60,
+     120
+    ],
+    "occupied": 9.85,
+    "lumps": 1.1,
+    "satellite_volume": 3.9,
+    "stalk_slices": 19.5,
+    "main_lump_slices": 20.25,
+    "peak": 552.0,
+    "main_volume": 2947.0,
+    "main_occupied": 9.82,
+    "empty_steps": 0.47
+   },
+   {
+    "measurements": [
+     120,
+     180
+    ],
+    "occupied": 10.27,
+    "lumps": 1.1,
+    "satellite_volume": 4.5,
+    "stalk_slices": 20.1,
+    "main_lump_slices": 19.67,
+    "peak": 480.0,
+    "main_volume": 2944.0,
+    "main_occupied": 10.24,
+    "empty_steps": 0.3
+   },
+   {
+    "measurements": [
+     180,
+     240
+    ],
+    "occupied": 10.61,
+    "lumps": 1.08,
+    "satellite_volume": 4.4,
+    "stalk_slices": 20.6,
+    "main_lump_slices": 19.23,
+    "peak": 471.0,
+    "main_volume": 2950.0,
+    "main_occupied": 10.58,
+    "empty_steps": 0.47
+   },
+   {
+    "measurements": [
+     240,
+     300
+    ],
+    "occupied": 10.37,
+    "lumps": 1.05,
+    "satellite_volume": 3.5,
+    "stalk_slices": 20.9,
+    "main_lump_slices": 18.97,
+    "peak": 491.0,
+    "main_volume": 2942.0,
+    "main_occupied": 10.34,
+    "empty_steps": 0.52
+   }
+  ]
+ },
+ {
+  "file": "quench_s12.txt",
+  "T": 40,
+  "measurements": 300,
+  "stalk_steps": {
+   "1.7": 6803,
+   "empty": 1
+  },
+  "stalk_steps_total": 6804,
+  "steps_at_a_lump_edge": {
+   "1.1.1": 78,
+   "1.1": 66,
+   "1": 43,
+   "7.7.7": 20,
+   "7": 2
+  },
+  "short_steps": {
+   "1.7": 6803,
+   "1.1.1": 78,
+   "1.1": 67,
+   "1": 43,
+   "7.7.7": 20,
+   "1.1.7": 7,
+   "7": 2,
+   "empty": 1
+  },
+  "main_lump_ranges": {
+   "16-30": 127,
+   "9-26": 58,
+   "15-30": 55,
+   "18-26": 15,
+   "8-26": 14,
+   "10-26": 12,
+   "11-26": 10,
+   "13-28": 7
+  },
+  "distinct_main_ranges": 10,
+  "main_centre_travel": {
+   "first": 18.66,
+   "last": 25.14,
+   "min": 18.19,
+   "max": 25.14,
+   "rms_step": 0.961
+  },
+  "lump_events": {
+   "same slices": 281,
+   "grew or shrank at an end": 24,
+   "split": 8,
+   "merged": 8,
+   "born": 3,
+   "shifted (lost a slice at one end, gained one at the other)": 2,
+   "died": 3
+  },
+  "blocks": [
+   {
+    "measurements": [
+     0,
+     60
+    ],
+    "occupied": 10.28,
+    "lumps": 1.25,
+    "satellite_volume": 294.1,
+    "stalk_slices": 21.8,
+    "main_lump_slices": 16.02,
+    "peak": 512.0,
+    "main_volume": 2648.0,
+    "main_occupied": 8.96,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     60,
+     120
+    ],
+    "occupied": 9.95,
+    "lumps": 1.03,
+    "satellite_volume": 0.9,
+    "stalk_slices": 22.8,
+    "main_lump_slices": 17.13,
+    "peak": 533.0,
+    "main_volume": 2948.0,
+    "main_occupied": 9.95,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     120,
+     180
+    ],
+    "occupied": 10.36,
+    "lumps": 1.03,
+    "satellite_volume": 0.7,
+    "stalk_slices": 24.1,
+    "main_lump_slices": 15.9,
+    "peak": 504.0,
+    "main_volume": 2949.0,
+    "main_occupied": 10.35,
+    "empty_steps": 0.02
+   },
+   {
+    "measurements": [
+     180,
+     240
+    ],
+    "occupied": 9.76,
+    "lumps": 1,
+    "satellite_volume": 0,
+    "stalk_slices": 25,
+    "main_lump_slices": 15,
+    "peak": 532.0,
+    "main_volume": 2955.0,
+    "main_occupied": 9.76,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     240,
+     300
+    ],
+    "occupied": 8.74,
+    "lumps": 1,
+    "satellite_volume": 0,
+    "stalk_slices": 25,
+    "main_lump_slices": 15,
+    "peak": 604.0,
+    "main_volume": 2941.0,
+    "main_occupied": 8.74,
+    "empty_steps": 0
+   }
+  ]
+ },
+ {
+  "file": "ramp_s21.txt",
+  "T": 40,
+  "measurements": 250,
+  "stalk_steps": {
+   "1.7": 5660,
+   "empty": 4
+  },
+  "stalk_steps_total": 5664,
+  "steps_at_a_lump_edge": {
+   "1.1.1": 19,
+   "7.7.7": 18,
+   "7.7": 11,
+   "1.1": 9,
+   "7": 8
+  },
+  "short_steps": {
+   "1.7": 5662,
+   "1.1.1": 19,
+   "7.7.7": 18,
+   "7.7": 11,
+   "1.1": 9,
+   "7": 8,
+   "empty": 4,
+   "1.1.7": 3,
+   "1.7.7": 1
+  },
+  "main_lump_ranges": {
+   "7-20": 143,
+   "7-14": 60,
+   "7-15": 34,
+   "6-13": 6,
+   "7-19": 4,
+   "5-12": 3
+  },
+  "distinct_main_ranges": 6,
+  "main_centre_travel": {
+   "first": 9.9,
+   "last": 11.76,
+   "min": 8.86,
+   "max": 12.68,
+   "rms_step": 0.333
+  },
+  "lump_events": {
+   "same slices": 568,
+   "merged": 27,
+   "grew or shrank at an end": 72,
+   "split": 25,
+   "died": 7,
+   "shifted (lost a slice at one end, gained one at the other)": 4,
+   "born": 6
+  },
+  "blocks": [
+   {
+    "measurements": [
+     0,
+     50
+    ],
+    "occupied": 6.39,
+    "lumps": 4.1,
+    "satellite_volume": 441.0,
+    "stalk_slices": 26.1,
+    "main_lump_slices": 8,
+    "peak": 782.0,
+    "main_volume": 2512.0,
+    "main_occupied": 4.85,
+    "empty_steps": 0.02
+   },
+   {
+    "measurements": [
+     50,
+     100
+    ],
+    "occupied": 6.3,
+    "lumps": 2.68,
+    "satellite_volume": 213.1,
+    "stalk_slices": 25.7,
+    "main_lump_slices": 11.02,
+    "peak": 777.0,
+    "main_volume": 2761,
+    "main_occupied": 5.53,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     100,
+     150
+    ],
+    "occupied": 6.13,
+    "lumps": 2.42,
+    "satellite_volume": 133.1,
+    "stalk_slices": 25.2,
+    "main_lump_slices": 12.1,
+    "peak": 773.0,
+    "main_volume": 2852.0,
+    "main_occupied": 5.65,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     150,
+     200
+    ],
+    "occupied": 5.82,
+    "lumps": 2.36,
+    "satellite_volume": 73.9,
+    "stalk_slices": 24.9,
+    "main_lump_slices": 13.2,
+    "peak": 825.0,
+    "main_volume": 2909.0,
+    "main_occupied": 5.55,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     200,
+     250
+    ],
+    "occupied": 5.73,
+    "lumps": 2.08,
+    "satellite_volume": 38.3,
+    "stalk_slices": 25.0,
+    "main_lump_slices": 13.92,
+    "peak": 872.0,
+    "main_volume": 2953.0,
+    "main_occupied": 5.59,
+    "empty_steps": 0.06
+   }
+  ]
+ },
+ {
+  "file": "ramp_s22.txt",
+  "T": 40,
+  "measurements": 250,
+  "stalk_steps": {
+   "1.7": 6175,
+   "empty": 4
+  },
+  "stalk_steps_total": 6179,
+  "steps_at_a_lump_edge": {
+   "1.1.1": 48,
+   "1.1": 30,
+   "7.7.7": 19,
+   "7": 5,
+   "7.7": 2,
+   "1": 1
+  },
+  "short_steps": {
+   "1.7": 6175,
+   "1.1.1": 48,
+   "1.1": 30,
+   "7.7.7": 19,
+   "7": 5,
+   "empty": 4,
+   "7.7": 2,
+   "1.7.7": 1,
+   "1": 1,
+   "1.1.7": 1
+  },
+  "main_lump_ranges": {
+   "21-29": 164,
+   "23-31": 68,
+   "21-27": 6,
+   "19-27": 5,
+   "21-30": 3,
+   "22-31": 2,
+   "20-29": 1,
+   "25-33": 1
+  },
+  "distinct_main_ranges": 8,
+  "main_centre_travel": {
+   "first": 23.84,
+   "last": 27.14,
+   "min": 22.63,
+   "max": 28.83,
+   "rms_step": 0.262
+  },
+  "lump_events": {
+   "same slices": 720,
+   "grew or shrank at an end": 22,
+   "split": 3,
+   "merged": 3,
+   "born": 7,
+   "died": 7,
+   "shifted (lost a slice at one end, gained one at the other)": 5
+  },
+  "blocks": [
+   {
+    "measurements": [
+     0,
+     50
+    ],
+    "occupied": 4.72,
+    "lumps": 3.12,
+    "satellite_volume": 400.6,
+    "stalk_slices": 27.1,
+    "main_lump_slices": 8.78,
+    "peak": 1058.0,
+    "main_volume": 2504.0,
+    "main_occupied": 3.67,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     50,
+     100
+    ],
+    "occupied": 4.59,
+    "lumps": 3.08,
+    "satellite_volume": 294.2,
+    "stalk_slices": 26.8,
+    "main_lump_slices": 9,
+    "peak": 1158.0,
+    "main_volume": 2603.0,
+    "main_occupied": 3.78,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     100,
+     150
+    ],
+    "occupied": 4.4,
+    "lumps": 3,
+    "satellite_volume": 203.6,
+    "stalk_slices": 27.0,
+    "main_lump_slices": 9.02,
+    "peak": 1187.0,
+    "main_volume": 2705.0,
+    "main_occupied": 3.83,
+    "empty_steps": 0
+   },
+   {
+    "measurements": [
+     150,
+     200
+    ],
+    "occupied": 4.54,
+    "lumps": 3,
+    "satellite_volume": 69.4,
+    "stalk_slices": 28.9,
+    "main_lump_slices": 9.06,
+    "peak": 1028.0,
+    "main_volume": 2839.0,
+    "main_occupied": 4.33,
+    "empty_steps": 0.08
+   },
+   {
+    "measurements": [
+     200,
+     250
+    ],
+    "occupied": 4.4,
+    "lumps": 3,
+    "satellite_volume": 64.2,
+    "stalk_slices": 29.0,
+    "main_lump_slices": 9.02,
+    "peak": 978.0,
+    "main_volume": 2856.0,
+    "main_occupied": 4.21,
+    "empty_steps": 0
+   }
+  ]
+ }
+]

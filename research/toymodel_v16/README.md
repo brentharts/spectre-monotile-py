@@ -1058,7 +1058,7 @@ Runs: μ0 = 4, k2s = 1, k2t = 0.5, δ = −1.5, T = 40, last 40 %:
 | 8000 | flat | 19.0 ± 0.2 (19.2, 19.3, 19.0, 18.5) | 553 | 1.0 | 13 | 0.61 | 2.80 | 35 on 80 slices; 13.5 (unfavoured core) on 40 |
 
 - **The term does what the minisuperspace picture says, at N4 = 2000 (Numeric).** From both starts the chain of 16 occupied slices becomes one compact blob of 5 to 6 occupied slices (8 to 9 slices above the minimum, peak 290 to 450 cubes) with a stalk of 30. The note's formula with μ = 4 gives 4.0 occupied slices for Γ = 15.3 and 6.1 for Γ = 5; the measured 5 to 6 sits where the smaller stiffness of part 1 puts it. So the engine does produce a compact blob when the action has the term: the positive control passes at this size.
-- **The scaling cannot be read yet (Numeric, open).** N4 = 4000: the flat start is still three lumps coarsening (12.5 occupied) and the grown start one blob of 8.5 and falling; N4 = 8000 (flat start): one broad blob of 19, falling slowly. From the grown starts, 6.0 → 8.5 is an exponent of 0.50, above 0.25, but the larger blob is still contracting (8.8 → 8.2 across the last 12 000 sweeps) and the two starts at 4000 disagree. Separate lumps merge only by passing volume through the stalk, which the updates do slowly.
+- **The scaling cannot be read yet (Numeric, open).** N4 = 4000: the flat start is still three lumps coarsening (12.5 occupied) and the grown start one blob of 8.5 and falling; N4 = 8000 (flat start): one broad blob of 19, falling slowly. (Corrected in S40: at 10^5 sweeps these become 5.2 and 5.9; the 0.50 was a transient.) From the grown starts, 6.0 → 8.5 is an exponent of 0.50, above 0.25, but the larger blob is still contracting (8.8 → 8.2 across the last 12 000 sweeps) and the two starts at 4000 disagree. Separate lumps merge only by passing volume through the stalk, which the updates do slowly.
 - **The shape is not cos³ in these runs:** the grown N4 = 4000 blob is a ramp rising over ten slices to its peak and dropping in three; fits leave residuals of 0.13 to 0.4 with no power preferred.
 - The spectral dimension at the long scale is lower with the term at equal volume (2.06 against 2.19 at N4 = 2000; 2.8 at 8000).
 
@@ -1115,3 +1115,63 @@ Acceptance of insertions in a short run at N̄4 = 400 (640 000 tries each): g = 
 **Status.** Of the note's three terms: 4A (N^{1/3} by hand) gives a compact blob at N4 = 2000 and is unequilibrated above (S37); 4C (the width's free energy) is limited by hysteresis (S38); 4B (hinges) fails its own kill condition (this section). The engine with the hinge term is kept (`CAUSAL_G`, default 0): at g ≈ 0.3 it gives locally more regular slices at no cost in mobility, which is a different use from the one proposed.
 
 Run: `CAUSAL_G=0.3 python3 t16_tm2.py ladder DIR --seed 5`; `python3 t16_tm2.py hinge DIR [DIR ...] --out FILE` (several directories: seeds of one coupling).
+
+## S40: the term put in by hand at 10^5 sweeps: does the positive control scale? (`results_thin3_mu2.json`)
+
+**The question (from S37, S39).** With μ0 Σ_t N_t^{1/3} in the action the blob is compact at N4 = 2000. Run long enough, does its extent grow as N4^{1/4}? This is the one test left in the note's plan that can show the fourth-root law in this engine.
+
+**Runs.** μ0 = 4, k2s = 1, k2t = 0.5, δ = −1.5, 100 000 measured sweeps (150 000 at N4 = 1000 on 20 slices; 60 000 for the second seed at 4000), last 30 % used.
+
+| N4 | T | start | occupied (by block) | lumps | stalk | largest slice's share | d_s at 40–120 |
+|---|---|---|---|---|---|---|---|
+| 500 | 40 | grown / flat | 2.95 / 1.97, frozen | 3 / 2 | 37 / 38 | 0.12 | 1.2 |
+| 1000 | 20 | grown | 3.50 ± 0.07 (3.39, 3.48, 3.46, 3.69) | 1.0 | 15.0 | 0.32 | 2.11 |
+| 1000 | 40 | grown | 4.14 ± 0.16 (4.63, 4.03, 4.01, 3.90) | 2.1 | 33.7 | 0.24 | 1.64 |
+| 1000 | 40 | flat | 3.82 ± 0.14 (4.22, 3.72, 3.63, 3.70) | 2.0 | 33.7 | 0.26 | 1.63 |
+| 2000 | 40 | grown | 5.16 ± 0.09 (5.36, 5.17, 5.14, 4.95) | 1.0 | 32.0 | 0.24 | 2.06 |
+| 2000 | 40 | flat | 4.56 ± 0.09 (4.37, 4.75, 4.65, 4.48) | 1.8 | 30.2 | 0.28 | 2.03 |
+| 4000 | 40 | grown, seed 7 | 5.92 ± 0.03 (5.97, 5.90, 5.84, 5.96) | 1.0 | 25.7 | 0.25 | 2.41 |
+| 4000 | 40 | grown, seed 11 (60 000 sweeps) | 9.18 ± 0.09 (9.15, 8.96, 9.42, 9.18) | 1.0 | 21.2 | 0.19 | 2.44 |
+
+**Findings.**
+1. **The blobs keep contracting for 10^5 sweeps, and S37's exponent was a transient.** N4 = 2000 (grown): 6.0 occupied slices at 60 000 sweeps (S37), 5.2 at 100 000 and still falling; the flat start has come down to 4.6 with one small satellite left. N4 = 4000 (grown, seed 7): 8.5 at 30 000 sweeps (S37), 5.9 at 100 000, steady over the last 30 000. The exponent 0.50 read from 6.0 and 8.5 in S37 is withdrawn.
+2. **N4 = 1000 to 2000, the two sizes where two starts agree: exponent about 0.4 to 0.5 (Numeric).** One clean lump at N4 = 1000 (T = 20): 3.50 ± 0.07. N4 = 2000: 4.6 to 5.2. Ratio 1.30 to 1.47, exponent 0.38 to 0.56 in N4. But these blobs are three to five slices across; at that size the lattice, not a continuum profile, sets the shape.
+3. **N4 = 4000 is not equilibrated: two seeds, 5.9 and 9.2 (Numeric, open).** Seed 7 ends as one peak (slices 164, 312, 506, 812, 550, 164); seed 11, after 60 000 sweeps, is a blob with two humps (peaks of 218 and 534 cubes five slices apart) that has not changed over its last 18 000 sweeps. With 5.9 the step from 2000 to 4000 has a ratio of 1.14 to 1.29 (exponent 0.19 to 0.37, the fourth-root law inside the range); with 9.2 it has 1.8 to 2.0. The data do not decide.
+4. **N4 = 500 on 40 slices is all stalk** (320 of its 410 slice cubes): two or three single slices of 40 cubes, frozen. Not a test.
+5. **The shape is more peaked than cos³** in every equilibrated run: a slow ramp on one side, a sharp peak, a steep fall; free-power fits run to their upper limit (p = 7) and a Gaussian fits better than cos³ (residual 0.10 to 0.18 against 0.12 to 0.20).
+
+**What this means for the positive control (Inferred).** It passes in kind and is undecided in scaling. The N^{1/3} term turns chains into single compact blobs at every size from 1000 to 4000, by an amount of the predicted order. But at μ0 = 4 the blobs are 3.5 to 6 slices across at the volumes that can be equilibrated, too narrow for an asymptotic law, and at N4 = 4000 two seeds still disagree after 6 to 10 × 10^4 sweeps. A weaker term would give wider blobs but has even less leverage on the width (S38) and relaxes more slowly. Within the reach of this engine on two cores (N4 ≤ 4000, 10^5 sweeps), the fourth-root law can be neither shown nor excluded, even with the term put in by hand.
+
+**Status of the note's programme.** Composition test: the kernel does not compose (S37). 4A: compact blobs, scaling undecided (S37, this section). 4C: limited by hysteresis (S38). 4B: fails its kill condition (S39). What limits all of them is the same thing, named in S38: the coherent volume of consecutive slices changes only through long sequences of costly local updates, so profiles need more than 10^5 sweeps to settle at N4 = 4000.
+
+Run: `CAUSAL_MU=4 CAUSAL_THIN=1 [CAUSAL_DELTA0=-8] python3 t16_phase1.py run DIR 40 4000 1 "0.5:-1.5" --meas 100000 [--seed 11]`; `python3 t16_thin3.py scaling DIR --last 0.3 --out results_thin3_mu2.json`.
+
+## S41: what the stalk is made of, and a start from below (`SAMPLING_IDEAS.md` Sections 1 and C; `causal.c` with `CAUSAL_STEPS`, `CAUSAL_MU0`, `CAUSAL_RAMP`; `t16_stalk.py`, `results_stalk.json`)
+
+**The questions.** `SAMPLING_IDEAS.md` (B. Hartshorn's note of 25 December 2026) reports from one run at N4 = 1000 that every stalk step is a 1-move plus a 7-move, that none is empty, that relocation therefore stops when the stalk forms, and that lumps do not move. It asks for a check on long histories at N4 = 4000, and proposes a start narrower than equilibrium (a quench in μ0) to bound the blob's width from below.
+
+**New in the engine** (all off by default; output without them is byte-identical on a spot run). `CAUSAL_STEPS=1` prints per measurement the number of moves in each step (line `N`) and the types of the moves in every step of three moves or fewer (line `O`). `CAUSAL_MU0=x` runs the first half of the thermalization at μ0 = x. `CAUSAL_RAMP=n0` moves the target volume linearly from n0 to N̄4 over the first half of the thermalization.
+
+**Runs.** N4 = 4000, T = 40, k2s = 1, k2t = 0.5, δ = −1.5, μ0 = 4, update mix 5, 20 000 sweeps of thermalization, one seed each. Flat start, 60 000 measured sweeps. "Quench" as the note has it: flat start, μ0 = 16 for 10 000 sweeps, then 4; 60 000 sweeps. Two grown starts: volume ramped from 500 to 4000 over 10 000 sweeps at μ0 = 16, then μ0 = 4; 50 000 sweeps. Configurations every 200 sweeps.
+
+| start | stalk steps `[1,7]` / empty / other | relocation accepted | occupied, whole history (by block) | main lump alone (by block) | lumps at the end | k4c |
+|---|---|---|---|---|---|---|
+| flat, seed 11 | 5578 / 122 / 0 | 20 % | 9.5, 9.9, 10.3, 10.6, 10.4 | the same | 1 | 6.779 ± 0.003 |
+| flat, μ0 16 → 4, seed 12 | 6803 / 1 / 0 | 7 % | 10.3, 10.0, 10.4, 9.8, 8.7 | 9.0, 10.0, 10.4, 9.8, 8.7 | 1 | 6.787 ± 0.003 |
+| grown, seed 21 | 5660 / 4 / 0 | 3 % | 6.4, 6.3, 6.1, 5.8, 5.7 | 4.85, 5.53, 5.65, 5.55, 5.59 | 2 | 6.757 ± 0.004 |
+| grown, seed 22 | 6175 / 4 / 0 | 1 % | 4.7, 4.6, 4.4, 4.5, 4.4 | 3.67, 3.78, 3.83, 4.33, 4.21 | 3 | 6.760 ± 0.005 |
+
+**Findings.**
+1. **The stalk is made of `[1,7]` steps: confirmed (Numeric, four seeds).** Of 24 347 steps between two minimal slices, 24 216 are a 1-move plus a 7-move, 131 are empty, and none is anything else. The note's arithmetic for the cause stands (move_cost(1) + move_cost(7) = 2 k4 − 18 k2s ≈ −4.5 here).
+2. **Empty steps are rare, long-lived defects, and where one exists relocation works (Numeric, one seed).** 122 of the 131 empty steps are in one run (seed 11), which has 0.3 to 0.5 of them per configuration throughout; the other three runs have 1, 4 and 4. In seed 11 relocation is accepted in 20 % of tries over the whole run (1.30 of 6.40 million); in the others in 1 to 7 %, which is the burst before the stalk forms. So "dead once a stalk exists" holds in three runs of four. The note found no empty step at N4 = 1000 and an expected share of e^{−4.6}/8 ≈ 0.1 %; seed 11 has 2 %, so their number there is a leftover of the start, not an equilibrium value. Turning an empty stalk step into a `[1,7]` step needs the 8 vertices renamed in all later slices, the same operation the note's corrected shuffle needs.
+3. **Lumps do not slide unless an empty step carries them (Numeric).** Without empty steps a lump keeps its slices: 281 of 315 lump-to-lump matches between consecutive configurations are on identical slices in seed 12, 568 of 671 in seed 21, 720 of 750 in seed 22; the rest are growth or loss of a slice at an end, splits and merges. A lump that loses a slice at one end and gains one at the other is seen 2, 4 and 5 times. Satellites are born and die in place (3, 6 and 7 births). In seed 11 the single lump is seen on 53 different slice ranges and its centre travels 20.5 slices (r.m.s. step 0.66 per 200 sweeps, so 11 expected from a random walk over 300 steps). With one lump this is a relabelling of the time circle and changes nothing physical; with several lumps the same update would change the lengths of stalk between them.
+4. **μ0 = 16 for 10 000 sweeps from a flat start does not give a narrow start.** That run begins its measurements at 10.3 occupied slices, as wide as the plain flat start. The blob that forms in 10 000 sweeps is the wide two-humped one whatever μ0 is.
+5. **Grown starts are narrow, and they widen only a little (Numeric, two seeds).** Ramping the volume up gives a main lump of 3.7 and 4.9 occupied slices with 400 to 440 cubes in satellites. Over 50 000 sweeps the satellites drain into the main lump (38 and 64 cubes left) and it widens to 5.6 (seed 21, steady over the last 40 000 sweeps) and 4.2 to 4.3 (seed 22, still rising slowly).
+6. **The width at N4 = 4000 is stuck from both sides (Numeric, six runs with S40).** From below: 4.2 and 5.6. From above: 5.9 (S40, seed 7, after 10^5 sweeps), and 8.7 to 10.6 in three runs of 6 × 10^4 sweeps (the two here and S40's seed 11 at 9.2) with no trend. Nothing between 5.9 and 8.7 is visited by a stationary run. One run has crossed from wide to narrow (S40 seed 7: 8.5 at 30 000 sweeps, 5.9 at 100 000) and none from narrow to wide.
+7. **k4c is higher in the wide states (Numeric, one seed each; not a free-energy difference).** 6.779 and 6.787 (± 0.003) against 6.757 and 6.760 (± 0.004 to 0.005, rising to 6.762 and 6.770 ± 0.007 over the last 40 % as the satellites drain). k4c is the derivative of ln Z with respect to the volume, so the wide state gains weight relative to the narrow one as the volume grows; it does not say which has the larger weight at 4000. The narrow runs still carry satellites, which may lower their value.
+
+**Reading (Inferred).** The note's case C has its bad outcome: "if the condensed start does not widen, the width is stuck from both sides". Narrow starts settle at 4 to 6 occupied slices and wide ones at 9 to 10, and 5 × 10^4 sweeps do not connect them. The narrow state is consistent with the single peak that S40's seed 7 reached from above (5.9 against 5.6), so 5.5 to 6 is a stationary width at N4 = 4000; whether the two-humped state near 10 is a second, metastable one or the favoured one is not decided, and finding 7 forbids assuming the first. For the fourth-root law, 5.6 to 5.9 at 4000 against 4.6 to 5.2 at 2000 (S40) is a ratio of 1.08 to 1.28, exponent 0.11 to 0.36.
+
+**What this changes in the plan for a non-local update.** (i) The stalk shuffle has to move a `[1,7]` step with its slice and rename 8 vertices downstream, as the note says; the version with empty steps acts only on leftover defects. (ii) The slow variable at N4 = 4000 is not the position of lumps (one lump, in five of six runs) but the split of one lump's volume between one peak and two humps; relabelling moves do not touch it. That points to the note's ideas A (one excursion, k4c against volume), D (the kernel in a core variable) and B (pinned profiles) before any shuffle.
+
+Run: `CAUSAL_STEPS=1 CAUSAL_MU=4 CAUSAL_THIN=1 CAUSAL_DELTA=-1.5 [CAUSAL_MU0=16] [CAUSAL_RAMP=500] ./causal 40 4000 1.0 0.5 - 0.001 20000 60000 200 0 0 SEED 0 5 > FILE`; `python3 t16_stalk.py analyse FILE [FILE ...] --blocks 5 --json results_stalk.json`; `python3 t16_stalk.py --tests`.

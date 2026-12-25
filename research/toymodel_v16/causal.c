@@ -960,6 +960,11 @@ static void print_conjugates(void) {
     double A = 0; long NS = 0, SM = 0;
     for (int t = 0; t < T; t++) { A += sl_V(&K[t]) + 2.0 * K[t].n; NS += K[t].n; for (int k = 0; k < ST[t].n; k++) SM += SNEW[ST[t].mv[k].m]; }
     printf("X %.0f %ld %ld %ld\n", A, NS, SM, N4());
+    if (getenv("CAUSAL_STEPS")) {      /* S41: moves per step ("N ..."), and the types of the moves in steps of three moves or fewer ("O t:m.m.m ...") */
+        printf("N"); for (int t = 0; t < T; t++) printf(" %d", ST[t].n); printf("\nO");
+        for (int t = 0; t < T; t++) if (ST[t].n <= 3) { printf(" %d:", t); for (int k = 0; k < ST[t].n; k++) printf(k ? ".%d" : "%d", ST[t].mv[k].m); if (!ST[t].n) printf("-"); }
+        printf("\n");
+    }
     if (GH != 0 || getenv("CAUSAL_HINGE")) { long h = 0; for (int t = 0; t < T; t++) h += K[t].h2; printf("J %ld %ld\n", h, NS); }   /* hinge sum and slice volume */
 }
 int main(int argc, char **argv) {
@@ -1060,10 +1065,15 @@ int main(int argc, char **argv) {
     double k2t_final = K2T; const char *k0 = getenv("CAUSAL_K2T0"); if (k0) K2T = atof(k0);
     /* S20: CAUSAL_DELTA0 = x runs the first half of thermalization at delta = x */
     double delta_final = DELTA; const char *d0 = getenv("CAUSAL_DELTA0"); if (d0) DELTA = atof(d0);
+    int mu0set = getenv("CAUSAL_MU0") != 0; double mu_final = MU; if (mu0set) MU = atof(getenv("CAUSAL_MU0"));
+    /* S41: CAUSAL_RAMP = n0 moves the target volume linearly from n0 to N4bar over the first half of the thermalization (a start grown from a small history) */
+    int ramp0 = getenv("CAUSAL_RAMP") ? atoi(getenv("CAUSAL_RAMP")) : 0, n4_final = N4BAR; if (ramp0) N4BAR = ramp0;
     for (long it = 0; it < (long)(therm + meas) * sweep; it++) {
         if (k0 && it == (long)therm * sweep / 2) K2T = k2t_final;
         { static long ce = -1; if (ce < 0) ce = getenv("CAUSAL_CHECK_SWEEPS") ? atol(getenv("CAUSAL_CHECK_SWEEPS")) : 0; if (ce && it % (ce * sweep) == 0) check_all(); }   /* debugging: full check every ce sweeps */
         if (d0 && it == (long)therm * sweep / 2) DELTA = delta_final;
+        if (ramp0 && it % sweep == 0) { double fr = 2.0 * it / ((double)therm * sweep); N4BAR = fr >= 1 ? n4_final : ramp0 + (int)((n4_final - ramp0) * fr); }
+        if (mu0set && it == (long)therm * sweep / 2) MU = mu_final;   /* S41 (SAMPLING_IDEAS C): CAUSAL_MU0, the value of mu for the first half of the thermalization */
         if (WLON == 2 && XBB != XBA && it >= (long)therm * sweep && it % sweep == 0) { double fr = (double)(it - (long)therm * sweep) / ((double)meas * sweep); XB0 = XBA + (XBB - XBA) * (fr < 0.5 ? 2 * fr : 2 - 2 * fr); }
         update();
         if (it < (long)therm * sweep) {
