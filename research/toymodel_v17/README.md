@@ -14,7 +14,7 @@ This folder starts where `../toymodel_v16` asked for new ideas. It does not chan
 - **Exact:** for d = 2, 3, 4 the patch tiles the scaled chair and the notch vectors sum to 2^n (1, …, 1). The 4D chair is 15 tesseracts with 16 children.
 - **Exact:** every chair centre has one 2-adic valuation in all its coordinates (d = 3 and 4).
 
-The figure shows d = 2, where the rule is Golomb's tromino dissection. The orange part is the copy of the previous level that sits in the middle.
+The figure shows d = 2, where the rule is Golomb's tromino dissection. The rule in every dimension is classical (Golomb; Goodman-Strauss); D. Kamenetsky's arXiv:2610.00916 states it as C_N = [0,2]^N minus (1,2]^N with 2^N children, and S12 takes up that paper. The orange part is the copy of the previous level that sits in the middle.
 
 ## S2: a layer of the 4D hierarchy is chairs and cubes (`layers`)
 
@@ -164,11 +164,46 @@ So there are two kinds of slice: stacked ones, where the engine lives and the re
 
 - **Hypothesis (H8):** the blob phase measured in v16 is the stacked sector, and at the same couplings a history started from round slices has a different effective transfer matrix, with a larger N^{1/3} term (a slice whose distances are those of a round sphere is the geometry that term comes from). *Test:* repeat v16 S34's two-slice measurement (`t16_tm2.py`) with `CAUSAL_START` set to a staircase or block slice, at the couplings of S35. *Kill:* the same kinetic and potential coefficients within errors, or the two sectors merge when the runs are ten times longer.
 
+## S12: Kamenetsky's 4D chair problem: an independent check, and what symmetry allows (`t17_frames.py`)
+
+D. Kamenetsky, *Towards Strongly Aperiodic Monotiles in Higher Dimensions* (arXiv:2610.00916, 30 September 2026; code at github.com/dimkadimon/Monotile-RN) puts H1 of `BEYOND_CHAIR44.md` on a firm footing. The marked tile is the chair C_N with a frame in the hyperoctahedral group. A *frame assignment* gives each child of the supertile a coordinate permutation π_v. The matching rule is the set of contacts of the hierarchy, closed under coarsening. A finite certificate then implies a unique hierarchy. For N = 3 the certificate passes and reproduces Chair44's counts; among the 3⁷ = 2187 homochiral assignments exactly three close, one orbit under the cyclic permutations of the axes. For N = 4 the canonical assignment, three symmetric families (7712 assignments) and a suspension of the 3D solution all fail, and whether any of the 12¹⁵ assignments closes is his Problem 9.1. If one does, the symmetry group of the tilings has order at most 192.
+
+`t17_frames.py` implements his definitions again from the paper (his code was read, not used).
+
+- **Exact (independent check):** for his N = 3 assignment the hierarchical language has 30 poses, the closure goes 30 → 44 and stops, and the admissible supertile poses are exactly the 44 doubled. For the N = 4 canonical assignment: 46 poses, then 158, then 3354, then offset poses appear. All as in the paper.
+
+**Where it meets this folder.**
+
+- S1's rule is his Section 5 (classical). S3's "12 orientations of a decoration on a bare 4D chair" is his "12 proper rotations per outer child". H1 is his Problem 9.1 and Conjecture 9.2.
+- **Exact:** his N = 3 assignment is fixed by one axis permutation only, the swap of axes 0 and 2. Its orbit under all six has three members, and all three close (30 → 44). Passing from one to the next turns every outer child by a three-cycle about its own axis: the child at 000 not at all, the three children with |v| = 1 one way, the three with |v| = 2 the other way.
+- **Hypothesis (H9):** these three are the three states of v16's trit (v16 S5: "the same 8 chairs … differ only in how each chair is turned about its own three-fold axis", one orbit of the 120 degree rotation). *Caveat:* v16's superchair is the 4x4x4 block minus its 8 corner cells, his supertile is the doubled chair; both hold 8 chairs and 56 cells but they are different clusters. *Test:* express v16's three fillings (`t16_trits.py`) as frames of his kind and compare. *Why it matters:* his certificate says a tiling uses one assignment throughout, while v16 found the trits free from superchair to superchair on complexes with holes. If H9 holds, the register is exactly the freedom his rule removes, and the holes are what gives it back.
+
+**What symmetry allows in four dimensions (new here).**
+
+- **Exact:** no homochiral N = 4 assignment is invariant under a three-cycle of the axes. The child at v = 0001 is fixed by the three-cycle of the other axes and needs an odd permutation that commutes with it; a three-cycle in S_4 commutes only with its own powers, which are even. So the symmetry group Γ of any homochiral assignment is a 2-group: a subgroup of D_4.
+- In the language of S3: of A_4 = V_4 ⋊ Z_3 the Z_3, which is the trit's own rotation in 3D, can never be a symmetry in 4D. The three closed 3D solutions are permuted by it; a 4D solution, if there is one, has no such partner structure. This fits the paper's finding that the suspension of the 3D solution fails, and it speaks against H3 in its first form (a 4D register that is "a trit and an axis").
+- The 2-subgroups of S_4 up to conjugacy, and the size of the family each leaves:
+
+  | Γ | assignments | status |
+  |---|---|---|
+  | D_4 | 32 | fails (paper) |
+  | Z_2 x Z_2 not normal, ⟨(03), (12)⟩ | 768 | fails (paper) |
+  | Z_4 | 6912 | fails (paper) |
+  | **Z_2 x Z_2 normal (Klein group)** | 9216 | **fails (here)** |
+  | Z_2, a transposition (the symmetry type of the 3D solution) | 1 327 104 | open |
+  | Z_2, a double transposition | 47 775 744 | open |
+  | trivial | 12¹⁵ | open |
+
+- **Numeric (exhaustive over the family):** all 9216 assignments invariant under the normal Klein group fail at the first step of the closure: each has new admissible supertile poses. The smallest number of admissible supertile poses is 158 (12 assignments), then 234 (72) and 286 (540); the other 8592 exceed the cap of 300 that the paper uses for N = 3. The family was run up to relabelling of the axes (1552 classes). 158 is the paper's minimum for its families too.
+- So every symmetric family whose group has more than two elements is now closed off. What remains has at most one non-trivial symmetry. For the transposition family, at about one second per assignment in this pure Python, the scan is two weeks of one core; it splits trivially over cores, and the reduction by relabelling used here applies again.
+
 ## Next
 
-1. Longer runs of the three starts, several seeds, with the spectral dimension on (`smax` > 0): do the sectors merge? This is CPU time more than code: `python3 t17_start.py run` with a larger `meas`.
-2. H8: the two-slice transfer matrix from a round start.
-3. H3′ in the two-slice transfer matrix (S8).
+1. Longer runs of the three starts of S11, several seeds, with the spectral dimension on: do the sectors merge? Mostly CPU time: `python3 t17_start.py run` with a larger `meas`.
+2. H8: the two-slice transfer matrix from a round start (S11).
+3. H9: v16's three fillings as frames of the paper's kind (S12); minutes to an hour.
+4. The transposition-invariant family in 4D (S12), if a machine is free for it. A compiled version of `sigma` would bring it within reach of a day.
+5. H3′ in the two-slice transfer matrix (S8).
 
 Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
 
@@ -176,6 +211,8 @@ Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
 
     python3 beyond_chair44.py      # exact checks of S1 to S6, about 20 s (S6's last check needs ../toymodel_v2 and ../../models)
     python3 t17_staircase.py       # S10, exact, about 15 s; writes results_staircase.json
+    python3 t17_frames.py          # S12: checks and small families, about 40 s; writes results_frames.json
+    python3 t17_frames.py family V4 0 1552   # S12: the Klein-group family, about 25 minutes of one core; then 'collect'
     python3 t17_moves.py run       # S7, k2s = 1: two engine runs, about 7 minutes (needs gcc and ../toymodel_v16)
     python3 t17_moves.py scan      # S7, k2s = 0.5 and 0: about 3 minutes
     python3 t17_moves.py table     # prints the tables, writes results_moves.json
@@ -183,4 +220,8 @@ Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
     python3 t17_start.py run       # S11: three engine runs, about 11 minutes on two cores; writes results_start.json
     python3 figures_v17.py         # writes figures/*.png, about 40 s (needs matplotlib)
 
-The engine runs write to `work/`, which is not part of the repo; the `results_*.json` files hold the tables and what the figures draw.
+The engine runs and the family scan write to `work/`, which is not part of the repo; the `results_*.json` files hold the tables and what the figures draw.
+
+## Sources added in S12
+
+- D. Kamenetsky, *Towards Strongly Aperiodic Monotiles in Higher Dimensions*, arXiv:2610.00916 (2026); code github.com/dimkadimon/Monotile-RN (MIT).

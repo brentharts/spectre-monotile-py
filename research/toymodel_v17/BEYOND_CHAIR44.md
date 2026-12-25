@@ -124,7 +124,8 @@ How much of this is new: probably little of the first three bullets. The Hat fam
 - **H5′: true and empty** (README S6). Partners of a flat pair run through the shared saddle in opposite senses, as they must; the lattice does not pick the bump.
 - **H4′: answered** (README S9). Types 2 to 4 are refused about nine times in ten by the regularity rule of v16 S13, after a type-1 move; the action accepts nearly everything that reaches it. Staircase three-spheres are regular and allow every move (README S10, Exact). New form H4″: start the engine there.
 - **H4″: half dead, and a new finding** (README S11). Started from staircase slices the engine still makes no flips. But its slices stay on the round-sphere line for 10 000 sweeps, while the slices of the engine's own start are 14 to 17% longer at the same size. The engine has sectors that do not mix on this time scale. New hypothesis H8: v16's blob was measured in the stacked sector.
-- H1, H2, H6, H7: untouched.
+- **H1 is Kamenetsky's Problem 9.1** (arXiv:2610.00916; README S12). His frame-assignment formalism is the right statement of it; his N = 3 and canonical N = 4 numbers are reproduced here independently. New here: no homochiral 4D assignment has a three-fold symmetry, so the trit's rotation cannot survive in 4D and H3's "trit and axis" reading loses its support; the last symmetric family with more than one non-trivial symmetry (the normal Klein group, 9216 assignments) fails like the others.
+- H2, H6, H7: untouched.
 
 ## 6. Suggested order (as first written; the current list is in README, Next)
 
@@ -145,6 +146,7 @@ Not proposed: reading anything into 240 or into 12 = |A_4| = |Z_12|; looking for
 
 ## Sources
 
+- D. Kamenetsky, *Towards Strongly Aperiodic Monotiles in Higher Dimensions*, arXiv:2610.00916 (the N-dimensional chair, frame assignments, the open 4D problem). Read after Sections 1 to 6 were written; Section 1's rule is his Section 5.
 - I. Tsiokos, Chair44: arXiv:2609.19214, arXiv:2609.23783, and `chair44_core.py` for the child poses.
 - S. W. Golomb, the tromino dissection of the deficient board (the rule of Section 1 for d = 2).
 - C. Goodman-Strauss, *Matching rules and substitution tilings*, Ann. Math. 147 (1998).
