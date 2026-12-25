@@ -941,7 +941,7 @@ Run: `CAUSAL_THIN=1 CAUSAL_DELTA0=-8 python3 t16_phase1.py run DIR 80 8000 1 "0.
 
 a kinetic term and a potential. The N^{1/3} potential is what holds the blob together: with it the extent is ∝ N4^{1/4} and the profile cos³. With T = 2 the two steps join the same two slices, so P(n, m) ∝ ⟨n|M|m⟩² (M is symmetric here too: reversing a thin layer is a bijection, S25), and both terms can be measured in a small system. Here: k2s = 1, k2t = 0.5, δ = −1.5, k4 = 6.90, two slices, ten volumes N̄4 = 60 to 1800 (slices of 24 to 740 cubes).
 
-**1. The kinetic term has the CDT form (Numeric).** Var(n − m) at the ten volumes is 3.6 to 4.1 times s = n + m throughout: as a power law Var ∝ s^{0.98}; as a line, Var = (Γ/4)(s − s0) with **Γ = 15.3**, s0 = −2 (15.35 with the complete data). The distribution of n − m is close to Gaussian (excess kurtosis −0.31 to +0.08). So the slice-to-slice coupling is (n − m)²/(Γ(n + m)), the form found in CDT.
+**1. The kinetic term has the CDT form (Numeric).** Var(n − m) at the ten volumes is 3.6 to 4.1 times s = n + m throughout: as a power law Var ∝ s^{0.98}; as a line, Var = (Γ/4)(s − s0) with **Γ = 15.3**, s0 = −2 (15.35 with the complete data). The distribution of n − m is close to Gaussian (excess kurtosis −0.31 to +0.08). So the slice-to-slice coupling is (n − m)²/(Γ(n + m)), the form found in CDT. (Corrected in S37: chains of 3, 6 and 20 slices do not have the fluctuation spectrum of this coupling. Most of Var(n − m) is noise of each slice on its own, and the stiffness of the long modes is several times smaller than Γ = 15.3 suggests.)
 
 **2. The potential is nearly absent (Numeric).** With the volume term eps (N4 − N̄4)² a run settles where d ln Z₂/dN4 = k4c(N4) = k4 + 2 eps (⟨N4⟩ − N̄4). A term μ N^{1/3} in the potential gives k4c = λ + c N4^{−2/3}; a power of the volume in Z (a term in ln N4) gives c / N4.
 
@@ -950,7 +950,7 @@ a kinetic term and a potential. The N^{1/3} potential is what holds the blob tog
 | k4c | 6.851 | 6.903 | 6.889 | 6.893 | 6.887 | 6.903 | 6.896 | 6.897 | 6.911 | 6.902 |
 | ± | 0.002 | 0.002 | 0.004 | 0.008 | 0.010 | 0.005 | 0.005 | 0.005 | 0.004 | 0.003 |
 
-From N̄4 = 150 to 1800 k4c moves by 0.024 at most. Fits over that range: c = −0.55 ± 0.16 with N4^{−2/3} (χ²/dof 1.34), c = −2.5 ± 0.7 with 1/N4 (1.36), and p = 0.5 or a free power fit as well (1.35, 1.34). So a volume dependence beyond the linear term is there at three and a half standard errors, with the sign of CDT's term (as −ln Z₂ ∋ +1.6 ± 0.5 N4^{1/3}), but the data cannot tell N^{1/3} from ln N, and either way it is small against the linear term (0.024 in 6.9). (How it compares in size with CDT's measured μ is not worked out here: the units of volume differ.)
+From N̄4 = 150 to 1800 k4c moves by 0.024 at most. Fits over that range: c = −0.55 ± 0.16 with N4^{−2/3} (χ²/dof 1.34), c = −2.5 ± 0.7 with 1/N4 (1.36), and p = 0.5 or a free power fit as well (1.35, 1.34). (Corrected in S39: two further ladders with different seeds give c = −0.01 ± 0.15, with the spread between seeds as the error; the three and a half standard errors below are not reproduced, and the term is compatible with zero.) So a volume dependence beyond the linear term is there at three and a half standard errors, with the sign of CDT's term (as −ln Z₂ ∋ +1.6 ± 0.5 N4^{1/3}), but the data cannot tell N^{1/3} from ln N, and either way it is small against the linear term (0.024 in 6.9). (How it compares in size with CDT's measured μ is not worked out here: the units of volume differ.)
 
 **3. Why this gives chains (Inferred).** Without the potential the effective action per step is (ṅ)²/(Γ n) − λ n. In x = √n this is a harmonic oscillator, (4/Γ) ẋ² − λ x², whose solutions at fixed total volume V are n = A² cos²(ωt) with any ω; their action is (4/Γ) V ω², smallest for ω → 0. Nothing but the minimal slice and the length of the time circle stops the blob from stretching, so the volume spreads along time in slices of whatever size the cut-off allows: an extent growing almost in proportion to the volume, which is what S32 and S33 measured (exponents 0.56 to 0.82, slices of 90 to 170 cubes, the circle filled at k2t = 1). It is the N^{1/3} term that would make a short fat blob cost less than a long thin one. The same reasoning says where a de Sitter phase would have to come from: a part of the coupling space where the two-slice potential has a clear N^{1/3} term.
 (A cross-check that fails: inside the long chains Var(N_{t+1} − N_t) / s is 8 to 22 and grows with s, more than Γ/2 = 7.7; the chains' lumps add systematic slopes to the neighbour differences, so the chains do not test Γ.)
@@ -961,7 +961,7 @@ Run: `python3 t16_tm2.py run DIR [--T 2 --k2t 0.5 --delta -1.5 --k4 6.90]`; `pyt
 
 ## S35: two-slice scan of the couplings for the potential term (`t16_tm2.py scan`, `results_tm2_scan.json`)
 
-**The scan.** For each coupling: a pilot run finds k4c, then two slices at N̄4 = 100, 200, 400, 800, 1600 give k4c(N4), the spread of k4c over the five volumes, the coefficient c of a fit k4c = λ + c N4^{−2/3} (CDT's potential has c < 0), and the kinetic coefficient Γ. Errors on c are formal (they come from block errors of the mean volume and are dominated by the smallest volume); read c to about ±0.2.
+**The scan.** For each coupling: a pilot run finds k4c, then two slices at N̄4 = 100, 200, 400, 800, 1600 give k4c(N4), the spread of k4c over the five volumes, the coefficient c of a fit k4c = λ + c N4^{−2/3} (CDT's potential has c < 0), and the kinetic coefficient Γ. Errors on c are formal (they come from block errors of the mean volume and are dominated by the smallest volume); read c to about ±0.2. (Corrected in S39: k4c scatters between seeds and between volumes by 0.01 to 0.05 at these run lengths, so single-seed values of c are good to about ±1 at best, and the signs in the table below are not established.)
 
 | k2s | k2t | δ | k4c at 100 … 1600 | spread | c | Γ | moves | phase of long chains |
 |---|---|---|---|---|---|---|---|---|
@@ -1016,3 +1016,102 @@ Run: `python3 t16_tm2.py scan DIR --points 0.5:0.5:-1.5,1.5:0.5:-1.5,... --out r
 **Status.** The slices pass. The open problem of Phase 2b is now one number: the coefficient of the N^{1/3} term in the effective transfer matrix, which this action does not make large. Two ways on: (i) measure that coefficient properly where it has CDT's sign (δ ≈ −1.5 to −3, k2t ≈ 0.5 to 1; ten times the statistics separates N^{1/3} from ln N) and test whether the spread phase near the blob boundary is a blob of width ≫ T at accessible sizes; (ii) add to the action a term that acts on it directly.
 
 Run: `CAUSAL_SLICEDIM=1 CAUSAL_THIN=1 python3 t16_phase1.py run DIR 20 4000 1 "0.5:-1" --meas 20000`; `python3 t16_slicedim.py analyse DIR/*.txt --out results_slicedim.json`; `python3 t16_slicedim.py reference`.
+
+## S37: the composition test, and the N^{1/3} term put in by hand (`BOOK_INSIGHTS.md` Sections 2 and 4A; `t16_tm2.py compose`, `causal.c` with `CAUSAL_MU`; `results_tm2_compose.json`, `results_thin3_mu.json`)
+
+`BOOK_INSIGHTS.md` (B. Hartshorn, 24 December 2026) works the minisuperspace action through with the Γ of S34 and proposes an order of tests. This section runs the first two.
+
+**0. The note's formula, checked.** For L = ṅ²/(2Γn) + μ n^{1/3} − λ n, inserting n = A cos³(ωt) into the Euler–Lagrange equation (sympy) leaves λ − 9ω²/(2Γ) + (1/cos²)(3ω²/(2Γ) − μ/(3A^{2/3})), which vanishes for λ = 9ω²/(2Γ) and A^{2/3} = 2Γμ/(9ω²); with N3 = 4A/(3ω) this is the note's ω = (2Γμ/9)^{3/8}(3N3/4)^{−1/4}, and its table follows (μ = 1, N4 = 8000: support 16.6, peak 929). The reading of S34's c as μ ≈ 1.1 is arithmetic on the same formula and also holds.
+
+**1. The composition test: it does not compose (Numeric, Negative).** If the weight of a ring of T slices were a product of two-slice kernels with the kinetic term (n − m)²/(Γ(n + m)), small fluctuations about equal slices would obey Var(n_i − n_{i+d}) = Γ n̄ d(T − d)/T, with one Γ for every T and d; mode by mode, ⟨|n_k|²⟩/n̄ = Γ/(2λ_k) with λ_k = 2 − 2cos(2πk/T), largest for the longest mode. Runs at the S34 couplings (k2s = 1, k2t = 0.5, δ = −1.5, k4 = 6.85), n̄ ≈ 200 cubes per slice:
+
+| T | samples | Γ_eff = Var(n_i − n_{i+d}) T / (n̄ d (T − d)) | ⟨|n_k|²⟩/n̄, k = 1 … T/2 |
+|---|---|---|---|
+| 2 | 80 000 | d = 1: 13.5 ± 0.2 | 3.39 |
+| 3 | 29 000 | d = 1: 19.3 ± 0.1 | 6.43 |
+| 6 | 25 000 | d = 1: 10.6 ± 0.3; d = 2: 4.8 ± 0.2; d = 3: 5.4 ± 0.2 | 4.06, 3.87, 7.25 |
+
+and, from the long runs of S28 in the spread phase (δ = −3; last half):
+
+| T, N4 | ⟨|n_k|²⟩/n̄, k = 1 … T/2 |
+|---|---|
+| 20, 2000 (flat start) | 37.9, 7.5, 5.9, 5.1, 4.0, 3.8, 4.1, 4.8, 5.5, 6.1 |
+| 20, 4000 (flat start) | 11.6, 5.2, 4.6, 3.6, 3.7, 3.8, 4.0, 4.5, 5.3, 5.6 |
+| 20, 4000 (grown start) | 22.9, 3.8, 3.5, 3.0, 3.2, 3.6, 4.2, 4.4, 5.0, 5.7 |
+
+- Γ_eff is not one number: 13.5, 19.3, 10.6 at T = 2, 3, 6, and at T = 6 slices two apart differ *less* than neighbours (Γ_eff 4.8 against 10.6).
+- The spectrum is not Γ/(2λ_k). At T = 20 it would fall by a factor 40 from k = 1 to k = 10; it is flat at 3 to 4 from k = 3 to 7 and *rises* to 5.5 to 7 at the staggered mode (k = T/2). Only k = 1 and 2 stand above the floor.
+- So the fluctuations of a chain are, to a first approximation, n_t = smooth part + noise of each slice on its own, the noise having variance of about 3.5 to 4 times n̄ (and an extra soft staggered mode). What S34 measured at T = 2 is that noise: 2 × 3.4 n̄ is Var(n − m) = (Γ/4)(2n̄) with Γ = 13.5. The stiffness of the long modes, read from the excess of k = 1, 2 over the floor, is Γ_long ≈ 1 to 5 (it differs between runs: the k = 1 mode is slow), several times smaller than 15.3.
+- A physical reading: about two thirds of the moves come as a move in one step and its inverse in the next (S28), a bump of one slice that its neighbours do not share. That is noise of single slices, and an alternating pattern.
+- Consequence for the note's table: a smaller Γ widens the blob (support ∝ Γ^{−3/8}): with Γ = 3 and μ = 1, about 30 slices at N4 = 8000 instead of 16.6. The two-slice reading of the potential (k4c against volume) is a statement about ln Z₂ and stands as measured, but the per-slice noise adds a term in ln N to it, which is one more reason the N^{1/3} form cannot be read off at this precision.
+
+**2. The term put in by hand (4A).** `CAUSAL_MU=μ0` adds μ0 Σ_t N_t^{1/3} to the action (`slice_action`; every update takes its dS from it; output with μ0 = 0 is byte-identical; checked runs pass at μ0 = 1). Check on two slices: at N̄4 = 400 the term must lower k4c by (2μ0/3)(0.41)(0.41 N4)^{−2/3} = 0.038 at μ0 = 4; measured −0.027 ± 0.012. (A variant with (N_t − 8)^{1/3}, free at the minimal slice, `CAUSAL_MU_N0=8`, was tried first and froze the blob's edges: a stalk slice growing from 8 to 14 cubes then costs 7.3. It is not used below.)
+
+Runs: μ0 = 4, k2s = 1, k2t = 0.5, δ = −1.5, T = 40, last 40 %:
+
+| N4 | start | occupied (by block) | largest slice | lumps | stalk | f1 | d_s at 40–120 | without the term (S31 to S33) |
+|---|---|---|---|---|---|---|---|---|
+| 2000 | flat | 5.1 ± 0.4 (6.1, 5.2, 4.7, 4.5) | 448 | 2.1 | 29 | 0.74 | 2.06 | 16.0, in 2 to 3 lumps |
+| 2000 | grown | 6.0 ± 0.1 (6.2, 5.9, 5.9, 5.9) | 315 | 1.0 | 31 | 0.78 | 2.08 | 16.5 |
+| 4000 | flat | 12.5 ± 0.3 (13.2, 12.4, 12.3, 12.0) | 380 | 3.0 | 20 | 0.44 | 2.53 | 16 to 19 |
+| 4000 | grown | 8.5 ± 0.1 (8.8, 8.5, 8.3, 8.2) | 598 | 1.3 | 22 | 0.80 | 2.44 | |
+| 8000 | flat | 19.0 ± 0.2 (19.2, 19.3, 19.0, 18.5) | 553 | 1.0 | 13 | 0.61 | 2.80 | 35 on 80 slices; 13.5 (unfavoured core) on 40 |
+
+- **The term does what the minisuperspace picture says, at N4 = 2000 (Numeric).** From both starts the chain of 16 occupied slices becomes one compact blob of 5 to 6 occupied slices (8 to 9 slices above the minimum, peak 290 to 450 cubes) with a stalk of 30. The note's formula with μ = 4 gives 4.0 occupied slices for Γ = 15.3 and 6.1 for Γ = 5; the measured 5 to 6 sits where the smaller stiffness of part 1 puts it. So the engine does produce a compact blob when the action has the term: the positive control passes at this size.
+- **The scaling cannot be read yet (Numeric, open).** N4 = 4000: the flat start is still three lumps coarsening (12.5 occupied) and the grown start one blob of 8.5 and falling; N4 = 8000 (flat start): one broad blob of 19, falling slowly. From the grown starts, 6.0 → 8.5 is an exponent of 0.50, above 0.25, but the larger blob is still contracting (8.8 → 8.2 across the last 12 000 sweeps) and the two starts at 4000 disagree. Separate lumps merge only by passing volume through the stalk, which the updates do slowly.
+- **The shape is not cos³ in these runs:** the grown N4 = 4000 blob is a ramp rising over ten slices to its peak and dropping in three; fits leave residuals of 0.13 to 0.4 with no power preferred.
+- The spectral dimension at the long scale is lower with the term at equal volume (2.06 against 2.19 at N4 = 2000; 2.8 at 8000).
+
+**Status.** (i) The two-slice kernel does not compose into the chain: S34's Γ is mostly single-slice noise, and the chain's long-mode stiffness is several times smaller. (ii) The positive control passes where it equilibrates: with μ0 N^{1/3} in the action, N4 = 2000 gives a compact blob of the predicted size from two starts. (iii) Whether that blob scales as N4^{1/4} is open and is an equilibration problem: lumps and wide blobs relax over more than 4 × 10^4 sweeps at N4 ≥ 4000. By the note's rule ("if 4A fails, stop") the search does not stop: 4A has not failed. Next in the note's order is 4C (the free energy of the width by a bias, which is also a way round the slow contraction), with a move that passes volume between lumps across the stalk as its engine counterpart; then 4B. (S38: the move across the stalk was a wrong diagnosis; slice volumes are not conserved locally, and what is slow is changing several consecutive slices together.)
+
+Run: `python3 t16_tm2.py compose FILE [FILE ...] --out results_tm2_compose.json`; `CAUSAL_MU=4 CAUSAL_THIN=1 [CAUSAL_DELTA0=-8] python3 t16_phase1.py run DIR 40 2000 1 "0.5:-1.5" --meas 60000`; `python3 t16_thin3.py scaling DIR --last 0.4 --out results_thin3_mu.json`.
+
+## S38: the free energy of the width (4C), and towers (`causal.c`: `CAUSAL_WL_RANGE`, `CAUSAL_WL_FIXED`, `CAUSAL_XBIAS`, po = 8; `t16_thin3.py width`, `sweep`; `results_thin3_sweep.json`)
+
+**The aim (BOOK_INSIGHTS 4C).** Measure the free energy F of the width of the profile at fixed N4, with and without the hand-put term of S37, and so get round the slow contraction of the blobs. The width variable is the one the engine already tracks: x = √(Σ_t N_t²) / N̄4 (small x: volume spread over many slices; the occupied slices are about (0.82/x)²; it needs no centre on the circle).
+
+**1. Wang–Landau on x does not converge (Numeric, Negative).** T = 40, N4 = 1000, δ = −1.5, μ0 = 0 and 4. With the flatness rule of S18 the histogram never becomes flat (min/mean falls from 0.22 to 0.12 over 40 000 sweeps while the walk widens). With the walk confined to bins (`CAUSAL_WL_RANGE`) and stages of fixed length (`CAUSAL_WL_FIXED`, 20 000 sweeps each, ln f from 0.2 to 0.025) each stage visits a different part of the range, and in the final fixed-bias stage the walker sits in a narrow band (x = 0.18 to 0.23 without the term, 0.30 to 0.42 with it) on a bias it has not learned. No F can be read from it.
+
+**2. A moving harmonic bias gives F only up to a large hysteresis (Numeric).** `CAUSAL_XBIAS="k xa xb"` adds k (x − x0)²/2 and moves x0 from xa to xb and back; the mean force of the unbiased free energy at the visited x is k (x0 − x). T = 40, N4 = 1000, k = 15 000, x0 from 0.16 to 0.42 and back, 100 000 sweeps each way:
+
+| x | 0.184 | 0.21 | 0.236 | 0.262 | 0.288 | 0.314 |
+|---|---|---|---|---|---|---|
+| occupied slices | 10.6 | 7.2 | 5.4 | 4.3 | 3.7 | 3.4 |
+| μ0 = 0: force up / down | 255 / −221 | 720 / −249 | 718 / −64 | 747 / 327 | 1000 / 748 | 1444 / 1370 |
+| μ0 = 4: force up / down | −226 / −400 | 102 / −458 | 184 / −98 | 359 / 95 | 652 / 512 | 1521 / 1408 (x = 0.30) |
+
+- The way up and the way down disagree by 300 to 900 in the force over most of the range (integrated: about 65 in F across the sweep without the term, 30 with it), with different numbers of lumps on the two ways (2 to 3 up, 4 down, without the term). The free energy is therefore known only to within tens of units, at N4 = 1000, after 2 × 10^5 sweeps.
+- What survives the hysteresis: the mean of the two forces vanishes at **x ≈ 0.18 (about 10.6 occupied slices) without the term and x ≈ 0.23 (about 5.4) with μ0 = 4**; and beyond x ≈ 0.28 (fewer than 4 occupied slices) both ways agree on a steep rise, the same with and without the term: the cost of squeezing the volume into 3 slices is kinetic.
+- **How much the term can do (Inferred, from the μ0 = 0 run alone).** To first order the term shifts F(x) by μ0 ⟨Σ_t N_t^{1/3}⟩_x. That mean changes only from 101.5 at x = 0.17 to 95.1 at x = 0.31, because most slices are stalk slices contributing 2 each whatever the blob does: the whole range of widths is worth about 6 μ0, against a kinetic rise of several tens. The measured shift of the force by the term, −410 at x = 0.21, agrees with μ0 times the slope of that mean (about −80 per unit x, so −320). This is why μ0 = 4 narrows the blob only from about 10 to about 5 slices at this size, and it puts a number on what is missing at the S33 couplings: the term's leverage on the width is small at N4 = 1000 and grows as N4^{1/3}.
+
+**3. Towers (po = 8): built, checked, rare, no speed-up.** The diagnosis of S37 was wrong: slice volumes are not conserved locally (an inserted pair changes one slice by itself), so nothing needs to be carried across the stalk. What is slow is changing several consecutive slices together, which the updates do by building a tower (a move in step t, its inverse L steps later) one shift at a time. `tower_insert` and `tower_delete` do it in one update for L = 2 to 10: the move must be independent of every move of the steps it passes and applicable with a regular result on every slice; deletion is refused unless insertion could have proposed the same move. Checked runs pass. Balance against mix 5 (T = 6, N = 600, k4 fixed): |z| ≤ 1.7 with 16 seeds each and 10 000 sweeps; an earlier test with 8 seeds and 6000 sweeps gave 2.3 (N4) and 3.0 (moves), and the two together are about 2.5 standard errors in both, so **the update is not validated and is not used for any number in this README**. It is accepted once in a thousand tries (39 insertions in 38 431 at T = 10, N4 = 2000), and a flat start at N4 = 2000 with μ0 = 4 contracts no faster with it (f1 0.53, width 7.1 after 22 000 sweeps, against 0.54 and 7.9). The reason is general: the action of the added cubes is paid in the acceptance at once, while the entropy that compensates it (k4c is an entropy per cube) is gained only afterwards, by further moves on the new cubes. Any local update that adds volume coherently to L slices pays e^{−cL} first.
+
+**Status.** 4C is not achieved: with these dynamics the free energy of the width cannot be measured to better than tens of units even at N4 = 1000. Its by-products are a second estimate of the equilibrium width with and without the term, and the leverage of the N^{1/3} term on the width (about 6 μ0 at N4 = 1000). The slow variable is identified more sharply than before: the coherent volume of consecutive slices, which no local update changes cheaply. Left in the note's order: 4B (the hinge term), which can be tested in the two-slice system where equilibration is not the problem.
+
+Run: `CAUSAL_XBIAS="15000 0.16 0.42" CAUSAL_MU=4 CAUSAL_THIN=1 CAUSAL_DELTA=-1.5 ./causal 40 1000 1.0 0.5 - 0.004 10000 200000 100 0 0 7 0 5 > FILE`; `python3 t16_thin3.py sweep FILE --k 15000 --out results_thin3_sweep.json`; `CAUSAL_WL="0.2 0.02 20000" CAUSAL_WL_FIXED=1 CAUSAL_WL_RANGE="15 42" ./causal ...` then `python3 t16_thin3.py width FILE`; towers: update mix 8 (line `T`: tries and acceptances of insertion and deletion, then the four kinds of rejection).
+
+## S39: the hinge term (BOOK_INSIGHTS 4B) in the two-slice system (`causal.c` with `CAUSAL_G`; `t16_tm2.py ladder`, `hinge`; `results_tm2_hinge.json`)
+
+**The term.** S → S + g Σ_t Σ_{edges e of slice t} (deg e − 4)². The engine already kept the number of cubes on every edge of a slice; the sum h2 = Σ_e (deg e − 4)² is now carried by each slice and updated when a cube is added or removed, so every update gets its dS from `slice_action`. Checks: output with g = 0 is byte-identical; the full check recomputes h2 from the edge table at every measurement of the checked runs (g = 0, 0.1, 0.3); the minimal slice has h2 = 32 = 16 · 8^{1/3}, the note's value for the round reference.
+
+**Runs.** Two slices, k2s = 1, k2t = 0.5, δ = −1.5, N̄4 = 100 to 1600 (slices of 41 to 690 cubes), k4 from a pilot.
+
+| g | h2 / n at n ≈ 41, 84, 165, 330, 660 | fit h2 = a n + b n^{1/3} | k4c at the five volumes | moves |
+|---|---|---|---|---|
+| 0 (two seeds) | 3.53, 4.41, 5.33, 5.91, 6.17 | a 6.37, b −34.1 (χ²/dof 82: not this form; h2/n saturates slowly) | 6.898, 6.892, 6.897, 6.898, 6.903 (± 0.003 to 0.012 between seeds) | 0.179 |
+| 0.3 | 2.68, 2.72, 2.76, 2.76, 2.81 | a 2.81 ± 0.01, b −1.6 ± 0.1 (χ²/dof 1.7) | 6.070, 6.073, 5.989, 5.939, 5.986 | 0.163 to 0.124 |
+| 1.0 | 2.14, 2.74, 3.09, 3.07, 3.35 | not equilibrated (see 3) | 3.93, 3.28, 2.78, 2.85, 2.35 | 0.17 |
+| round sphere | 1.35, 0.83, 0.53, 0.34, 0.21 | a 0, b 16 | | |
+
+Acceptance of insertions in a short run at N̄4 = 400 (640 000 tries each): g = 0: 16 908; 0.3: 24 725; 1.0: 3076; 3.0: 930; there h2 / n is 5.2, 2.65, 2.2, 1.85.
+
+**Findings.**
+1. **Without the term the slices are full of hinges, and more so the larger they are.** At g = 0 a slice of 660 cubes has h2 = 4060, against 139 for the round sphere of that size: 6.2 per cube and still rising with the size (3.5 at 41 cubes). To first order in g the term therefore adds to the potential a piece that grows *faster* than the volume, the opposite of N^{1/3}.
+2. **At g = 0.3 the hinges are halved and become a fixed number per cube: the term only shifts λ (Numeric, Negative).** h2 = 2.81 n − 1.6 n^{1/3} over a factor 16 in size: the hinge density no longer depends on the size, the sub-leading piece is 1 % of the round sphere's 16 n^{1/3} and has the wrong sign. The slices have become more regular locally (and the updates are accepted *more* often than at g = 0), but nothing in h2 scales as n^{1/3}: no hinge lines of a length set by the diameter appear, the hinges stay spread through the volume at 2.8 per cube. k4c at g = 0.3 falls with the volume (c = +3 from one seed, uncertain by about ±1), not the direction asked for.
+3. **Larger g freezes before it smooths.** At g = 1 and 3 insertions are accepted 5 and 18 times less often than at g = 0, the hinge density is still 2.2 and 1.85 per cube at 175 cubes (the round sphere: 0.5), and the g = 1 ladder shows h2 / n rising with the size and k4c drifting by 1.6 across the volumes: these runs keep the hinges they were grown with and are not equilibrium values.
+4. **The kill condition of the note is met.** c does not go below −1 at any g where the system equilibrates, and the slices freeze near g ≈ 1. The assumption that fails is that large g selects smooth slices: it lowers the hinge density by a factor 2 to 3 and then stops the dynamics, with the hinges at a fixed density, not on lines.
+5. **A by-product on the errors of S34 and S35.** The two seeds at g = 0 give c = −0.01 ± 0.15 with the spread between seeds as the error, where S34's ten-volume ladder gave −0.55 ± 0.16. Single runs of this length scatter in k4c by 0.01 to 0.05 beyond their block errors. So the weak potential of S34 is compatible with zero, and the signs of c in S35's scan are not established. S34's conclusion (the term is weak) and S35's (no coupling makes it strong) are unchanged; "it has CDT's sign towards the spread phase" is withdrawn.
+
+**Status.** Of the note's three terms: 4A (N^{1/3} by hand) gives a compact blob at N4 = 2000 and is unequilibrated above (S37); 4C (the width's free energy) is limited by hysteresis (S38); 4B (hinges) fails its own kill condition (this section). The engine with the hinge term is kept (`CAUSAL_G`, default 0): at g ≈ 0.3 it gives locally more regular slices at no cost in mobility, which is a different use from the one proposed.
+
+Run: `CAUSAL_G=0.3 python3 t16_tm2.py ladder DIR --seed 5`; `python3 t16_tm2.py hinge DIR [DIR ...] --out FILE` (several directories: seeds of one coupling).

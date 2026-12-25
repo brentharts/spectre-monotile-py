@@ -148,6 +148,64 @@ def blob_shape(path, last=0.4, blocks=4):
     return out
 
 
+def width_free_energy(path, hmin=20):
+    """BOOK_INSIGHTS 4C: the free energy of the width at fixed N4 from a biased run (CAUSAL_WL, W lines).
+    x = sqrt(sum_t N_t^2) / N4bar (small: volume spread over many slices; large: few slices); the unbiased distribution is
+    P(x) ~ H(x) exp(B(x)), so F(x) = -ln H - B up to a constant.  Returned per bin: x, F (minimum 0), the mean number of occupied
+    slices (stalk subtracted), lumps and stalk slices seen in that bin."""
+    rows = []
+    for l in open(path):
+        a = l.split()
+        if a and a[0] == "W" and len(a) >= 9 and int(a[3]) >= hmin:
+            rows.append(dict(bin=int(a[1]), x=float(a[2]), H=int(a[3]), B=float(a[4]), share=float(a[5]), stalk=float(a[6]), occupied=float(a[7]), lumps=float(a[8])))
+    if not rows: return None
+    for r in rows: r["F"] = -math.log(r["H"]) - r["B"]
+    f0 = min(r["F"] for r in rows)
+    for r in rows: r["F"] -= f0
+    best = min(rows, key=lambda r: r["F"])
+    # the mean under the unbiased distribution
+    w = [math.exp(-r["F"]) for r in rows]; Z = sum(w)
+    return dict(rows=rows, x_min=best["x"], occupied_at_min=best["occupied"], mean_occupied=sum(wi * r["occupied"] for wi, r in zip(w, rows)) / Z,
+                mean_x=sum(wi * r["x"] for wi, r in zip(w, rows)) / Z, range=[rows[0]["x"], rows[-1]["x"]])
+
+
+def width_sweep(path, nbins=26):
+    """BOOK_INSIGHTS 4C by a moving harmonic bias (CAUSAL_XBIAS="k xa xb"): the centre x0 goes up from xa to xb and back.
+    With the bias k (x - x0)^2 / 2 the mean force of the unbiased free energy at the visited x is F'(x) = k (x0 - x); it is
+    binned in x and integrated, separately for the way up and the way down (their difference is the hysteresis).
+    Also per bin, from the slice volumes: occupied slices (stalk subtracted), lumps, and S13 = sum_t N_t^(1/3), whose mean
+    gives the first-order shift of F under a term mu0 * S13 added to the action."""
+    k = None; B = []; P = []
+    for l in open(path):
+        if l.startswith("B "): a = l.split(); B.append((float(a[1]), float(a[2])))
+        elif l.startswith("P "): P.append(list(map(int, l.split()[1:])))
+    n = min(len(B), len(P)); B = B[:n]; P = P[:n]
+    if n < 20: return None
+    # k from the environment is not in the file: recover it from the caller
+    return B, P
+
+
+def width_sweep_analyse(path, k, nbins=24):
+    r = width_sweep(path)
+    if r is None: return None
+    B, P = r; n = len(B); half = n // 2; xs = [b[1] for b in B]; lo, hi = min(xs), max(xs); w = (hi - lo) / nbins
+    def obs(p):
+        b = [v - 8 for v in p]; sb = sum(b); sb2 = sum(v * v for v in b); T = len(p)
+        return (sb * sb / sb2 if sb2 else 0.0, sum(1 for t in range(T) if p[t] > 8 and p[t - 1] == 8) or (1 if all(v > 8 for v in p) else 0), sum(v ** (1 / 3) for v in p))
+    out = {}
+    for name, idx in (("up", range(0, half)), ("down", range(half, n))):
+        acc = [[0, 0.0, 0.0, 0.0, 0.0] for _ in range(nbins)]
+        for i in idx:
+            j = min(nbins - 1, int((xs[i] - lo) / w)); o = obs(P[i]); a = acc[j]; a[0] += 1; a[1] += k * (B[i][0] - xs[i]); a[2] += o[0]; a[3] += o[1]; a[4] += o[2]
+        rows = [dict(x=lo + (j + 0.5) * w, n=a[0], force=a[1] / a[0], occupied=a[2] / a[0], lumps=a[3] / a[0], S13=a[4] / a[0]) for j, a in enumerate(acc) if a[0] >= 5]
+        F = 0.0
+        for q, r0 in zip(rows, [None] + rows[:-1]):
+            if r0 is not None: F += 0.5 * (q["force"] + r0["force"]) * (q["x"] - r0["x"])
+            q["F"] = F
+        out[name] = rows
+    return out
+
+
 def critical_k4(path, N4bar, skip=0.2, blocks=10):
     """k4c = d ln Z_N / dN of the state a run sits in, from its tuned k4 and mean volume: with the volume term eps (N4 - N4bar)^2,
     stationarity gives k4c = k4 + 2 eps (<N4> - N4bar) (eps = 4 / N4bar in the runs of t16_phase1.py).  Two long-lived states at the
@@ -163,16 +221,44 @@ def T_half(r): return r["T"] // 2 + 1
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["run", "analyse", "profile", "tests", "scaling"]); ap.add_argument("dirs", nargs="*")
+    ap.add_argument("cmd", choices=["run", "analyse", "profile", "tests", "scaling", "width", "sweep"]); ap.add_argument("dirs", nargs="*")
     ap.add_argument("--points", default="0:0,0.5:0,1:0,2:0,0:-3,0.5:-3,1:-3,2:-3,0.5:-5,0.5:-6,0.5:-7,0.5:-8")
     ap.add_argument("--T", type=int, default=10); ap.add_argument("--N4", type=int, default=2000)
-    ap.add_argument("--out", default="results_thin3.json"); ap.add_argument("--last", type=float, default=1.0)
+    ap.add_argument("--out", default="results_thin3.json"); ap.add_argument("--last", type=float, default=1.0); ap.add_argument("--k", type=float, default=15000.0)
     a = ap.parse_args()
     if a.cmd == "tests": return run_tests()
     if a.cmd == "run":
         env = dict(os.environ, CAUSAL_THIN="1")
         subprocess.run([sys.executable, "t16_phase1.py", "run", a.dirs[0], str(a.T), str(a.N4), "1", a.points], env=env, check=True)
         return
+    if a.cmd == "sweep":
+        res = {}
+        for f in a.dirs:
+            r = width_sweep_analyse(f, a.k)
+            if r is None: print(f, "too few B lines"); continue
+            res[os.path.basename(f)] = r
+            for name in ("up", "down"):
+                rows = r[name]
+                print("%s, %s:" % (os.path.basename(f), name))
+                print("   x        " + " ".join("%6.3f" % q["x"] for q in rows[::2]))
+                print("   occupied " + " ".join("%6.1f" % q["occupied"] for q in rows[::2]))
+                print("   lumps    " + " ".join("%6.1f" % q["lumps"] for q in rows[::2]))
+                print("   force    " + " ".join("%6.0f" % q["force"] for q in rows[::2]))
+                print("   F        " + " ".join("%6.1f" % q["F"] for q in rows[::2]))
+                print("   S13      " + " ".join("%6.1f" % q["S13"] for q in rows[::2]))
+        json.dump(res, open(a.out, "w"), indent=1); return
+    if a.cmd == "width":
+        res = {}
+        for f in a.dirs:
+            r = width_free_energy(f)
+            if r is None: print(f, "no W lines"); continue
+            res[os.path.basename(f)] = r
+            print("%s: minimum at x %.3f (occupied %.1f); mean occupied %.1f; bins x %.2f..%.2f" % (os.path.basename(f), r["x_min"], r["occupied_at_min"], r["mean_occupied"], *r["range"]))
+            print("   x        " + " ".join("%6.2f" % q["x"] for q in r["rows"][::2]))
+            print("   occupied " + " ".join("%6.1f" % q["occupied"] for q in r["rows"][::2]))
+            print("   lumps    " + " ".join("%6.1f" % q["lumps"] for q in r["rows"][::2]))
+            print("   F        " + " ".join("%6.1f" % q["F"] for q in r["rows"][::2]))
+        json.dump(res, open(a.out, "w"), indent=1); return
     if a.cmd == "scaling":
         res = {}
         for d in a.dirs:

@@ -81,9 +81,10 @@ typedef struct {
     HMap ed;           /* edge -> number of cubes */
     HMap vd;           /* vertex -> number of cubes */
     int (*lab)[8]; int *ids; int n, cap;
+    long h2;           /* S39: sum over edges of (degree - 4)^2, the hinge term of BOOK_INSIGHTS 4B, kept up to date by sl_add and sl_remove */
 } Slice;
 
-static void sl_init(Slice *s) { hm_init(&s->cub, 64); hm_init(&s->sq, 256); hm_init(&s->ed, 256); hm_init(&s->vd, 64); s->cap = 64; s->n = 0; s->lab = malloc(s->cap * sizeof(*s->lab)); s->ids = malloc(s->cap * sizeof(int)); }
+static void sl_init(Slice *s) { hm_init(&s->cub, 64); hm_init(&s->sq, 256); hm_init(&s->ed, 256); hm_init(&s->vd, 64); s->cap = 64; s->n = 0; s->h2 = 0; s->lab = malloc(s->cap * sizeof(*s->lab)); s->ids = malloc(s->cap * sizeof(int)); }
 static inline int sl_N(const Slice *s) { return s->n; }
 static inline int sl_V(const Slice *s) { return (int)s->vd.full; }
 static int *sl_lab(const Slice *s, int id) { long j = hm_find(&s->cub, (uint64_t)id, 0); return j < 0 ? 0 : s->lab[s->cub.t[j].v]; }
@@ -103,7 +104,7 @@ static void sl_add(Slice *s, int id, const int *lab) {
         if ((v >> 32) == 0) v |= (int64_t)(id + 1) << 32; else v |= (int64_t)(id + 1);
         s->sq.t[k].v = v;
     }
-    for (int e = 0; e < 12; e++) { long k = hm_slot(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0); s->ed.t[k].v++; }
+    for (int e = 0; e < 12; e++) { long k = hm_slot(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0); long c = s->ed.t[k].v; s->h2 += (c + 1 - 4) * (c + 1 - 4) - (c > 0 ? (c - 4) * (c - 4) : 0); s->ed.t[k].v = c + 1; }
 }
 static void check_all(void);
 static long hm_must(const HMap *m, uint64_t a, uint64_t b, const char *what, int id) {
@@ -119,7 +120,7 @@ static void sl_remove(Slice *s, int id) {
         if (c0 == id) { c0 = c1; c1 = -1; } else c1 = -1;
         if (c0 < 0) hm_del_at(&s->sq, k); else s->sq.t[k].v = ((int64_t)(c0 + 1) << 32) | (int64_t)(c1 + 1);
     }
-    for (int e = 0; e < 12; e++) { long k = hm_must(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0, "edge", id); if (--s->ed.t[k].v == 0) hm_del_at(&s->ed, k); }
+    for (int e = 0; e < 12; e++) { long k = hm_must(&s->ed, edkey(lab[CE[e][0]], lab[CE[e][1]]), 0, "edge", id); long c = s->ed.t[k].v; s->h2 += (c > 1 ? (c - 1 - 4) * (c - 1 - 4) : 0) - (c - 4) * (c - 4); if (--s->ed.t[k].v == 0) hm_del_at(&s->ed, k); }
     int last = --s->n;
     if (li != last) { memcpy(s->lab[li], s->lab[last], 8 * sizeof(int)); s->ids[li] = s->ids[last]; long k = hm_find(&s->cub, (uint64_t)s->ids[li], 0); s->cub.t[k].v = li; }
 }
@@ -289,7 +290,9 @@ static const int SNEW[8] = {0, 18, 13, 9, 6, 3, 1, 0}, AUT[8] = {0, 48, 16, 12, 
 
 static long N4(void) { long n = NMOVES; for (int t = 0; t < T; t++) n += K[t].n; return n; }
 static double DELTA = 0;   /* S20: extra coupling per prism 4-cube (slice cube), CAUSAL_DELTA; the counterpart of CDT's asymmetry between simplex types */
-static double slice_action(const Slice *s) { return -K2T * (sl_V(s) + 2.0 * s->n) - 3.0 * K2S * s->n + (K4 + DELTA) * s->n; }
+static double GH = 0;      /* S39 (BOOK_INSIGHTS 4B): + GH * sum over the edges of the slice of (degree - 4)^2, CAUSAL_G */
+static double MU = 0, MU_N0 = 0;   /* S37 (BOOK_INSIGHTS 4A): the minisuperspace potential put in by hand, + MU * (N_t - n0)^(1/3) per slice (CAUSAL_MU; n0 = CAUSAL_MU_N0, default 0; n0 = 8 makes the minimal slice free); a positive control, not a local term */
+static double slice_action(const Slice *s) { return -K2T * (sl_V(s) + 2.0 * s->n) - 3.0 * K2S * s->n + (K4 + DELTA) * s->n + (MU != 0 ? MU * cbrt((double)s->n - MU_N0) : 0.0) + (GH != 0 ? GH * (double)s->h2 : 0.0); }
 static double move_cost(int m) { return K4 - K2S * SNEW[m]; }
 /* S23: the conjugates of the couplings, one line per measurement: "X A NS SM N4" with A = sum_t (V_t + 2 N_t) (conjugate of -k2t),
  * NS = sum_t N_t (of delta; -3 k2s multiplies it too), SM = sum over moves of s_m (the action has -k2s SM), N4 (of k4) */
@@ -410,7 +413,9 @@ static int has_inverse(const Step *s, const Move *m) { for (int j = 0; j < s->n;
  * change; S2 = sum_t N_t^2 is kept up to date by the updates that change slice volumes. */
 static int WLON = 0, WLNB = 100; static double *WLB; static long S2;
 static int wl_bin(long s2) { int b = (int)(sqrt((double)s2) / N4BAR * WLNB); return b < 0 ? 0 : b >= WLNB ? WLNB - 1 : b; }
-static double wl_d(long s2new) { return WLON ? WLB[wl_bin(s2new)] - WLB[wl_bin(S2)] : 0.0; }
+static int WLLO = 0, WLHI = 1 << 30;   /* S38: CAUSAL_WL_RANGE = "lo hi": the walk is kept inside these bins (a move leaving them is refused), so that the histogram can become flat */
+static double XBK = 0, XB0 = 0, XBA = 0, XBB = 0;   /* S38: CAUSAL_XBIAS = "k xa [xb]": a harmonic bias k (x - x0)^2 / 2 on x = sqrt(sum_t N_t^2) / N4bar (BOOK_INSIGHTS 4C).  With xb, the centre x0 moves from xa to xb over the first half of the measured sweeps and back over the second (thermalization at xa); each measurement prints "B x0 x" */
+static double wl_d(long s2new) { if (!WLON) return 0.0; if (WLON == 2) { double xn = sqrt((double)s2new) / N4BAR - XB0, xo = sqrt((double)S2) / N4BAR - XB0; return 0.5 * XBK * (xn * xn - xo * xo); } int b = wl_bin(s2new); if (b < WLLO || b > WLHI) return 1e30; return WLB[b] - WLB[wl_bin(S2)]; }
 static long sq_(long x) { return x * x; }
 static int po_insert(void) {
     int t = rint_(T), u = (t + 1) % T; Slice *s = &K[u]; Move mv, inv;
@@ -486,7 +491,7 @@ static int PO = 0;
 static void sl_copy(Slice *d, const Slice *s) {
     const HMap *src[4] = {&s->cub, &s->sq, &s->ed, &s->vd}; HMap *dst[4] = {&d->cub, &d->sq, &d->ed, &d->vd};
     for (int k = 0; k < 4; k++) { *dst[k] = *src[k]; dst[k]->t = malloc(src[k]->cap * sizeof(HE)); memcpy(dst[k]->t, src[k]->t, src[k]->cap * sizeof(HE)); }
-    d->n = s->n; d->cap = s->cap; d->lab = malloc(s->cap * sizeof(*s->lab)); d->ids = malloc(s->cap * sizeof(int));
+    d->n = s->n; d->cap = s->cap; d->h2 = s->h2; d->lab = malloc(s->cap * sizeof(*s->lab)); d->ids = malloc(s->cap * sizeof(int));
     memcpy(d->lab, s->lab, s->n * sizeof(*s->lab)); memcpy(d->ids, s->ids, s->n * sizeof(int));
 }
 static void sl_free(Slice *s) { hm_free(&s->cub); hm_free(&s->sq); hm_free(&s->ed); hm_free(&s->vd); free(s->lab); free(s->ids); }
@@ -724,8 +729,74 @@ static int relayer(void) {
     }
     apply(ku, &bp, 1); apply(ku, &a, 0); SWFAIL[5]++; return 0;
 }
+/* S38: towers (thin mode).  A move a in step t and its inverse L steps later, with a applied to the L slices in between: the
+   coherent way to change the volume of several consecutive slices at once.  Pairs in adjacent steps (L = 1) are po_insert and
+   po_delete; single shifts can lengthen a tower only one step at a time, each at the cost of a shift.  Insertion: propose a on
+   the first slice (as po_insert does), require it to be independent of every move of the steps it passes and applicable, with
+   regular result, on every slice.  Deletion: pick a move of step t, require its inverse in step t + L and the same conditions.
+   L is drawn uniformly from 2 .. TWMAX in both directions. */
+static int legal_on(const Slice *s, const Move *mv);
+#define TWMAX 10
+static long TWT[2], TWA[2], TWF[4];   /* tries and acceptances (insert, delete); failures: geometry, a step in between, inverse not found, Metropolis */
+static int tower_len(void) { int lm = T - 1 < TWMAX ? T - 1 : TWMAX; return lm < 2 ? 0 : 2 + rint_(lm - 1); }
+static int tower_insert(void) {
+    int t = rint_(T), L = tower_len(); TWT[0]++;
+    if (!L) return 0;
+    int us[TWMAX], N0[TWMAX]; for (int j = 0; j < L; j++) us[j] = (t + 1 + j) % T;
+    Move mv, inv; if (!propose_on(&K[us[0]], &mv)) { TWF[0]++; return 0; }
+    inverse_of(&mv, &inv);
+    if (!ok_append(&ST[t], &mv) || !ok_prepend(&ST[us[L - 1]], &inv)) { TWF[1]++; return 0; }
+    for (int j = 0; j < L - 1; j++) for (int k = 0; k < ST[us[j]].n; k++) if (!independent(&mv, &ST[us[j]].mv[k])) { TWF[1]++; return 0; }
+    double before = 0; long n4 = N4(), s2n = S2; int done = 0, ok = 1;
+    for (int j = 0; j < L; j++) before += slice_action(&K[us[j]]);
+    for (int j = 0; j < L && ok; j++) {
+        N0[j] = K[us[j]].n;
+        if (!try_apply(&K[us[j]], &mv, 0)) { ok = 0; break; }
+        done = j + 1;
+        if (!regular_at(&K[us[j]], mv.cid, mv.nc)) ok = 0;
+    }
+    if (!ok) { for (int j = 0; j < done; j++) apply(&K[us[j]], &mv, 1); TWF[0]++; return 0; }
+    double after = 0; long dn = 0;
+    for (int j = 0; j < L; j++) { after += slice_action(&K[us[j]]); dn += K[us[j]].n - N0[j]; s2n += sq_(K[us[j]].n) - sq_(N0[j]); }
+    long n4b = n4 + dn + 2;
+    double dS = after - before + move_cost(mv.m) + move_cost(8 - mv.m) + volterm(n4b) - volterm(n4) + wl_d(s2n);
+    double logA = log(7.0 * 48.0 * N0[0] / AUT[mv.m]) - log((double)nmax_after_append(&ST[t], &mv)) - dS;
+    if (logA >= 0 || runif() < exp(logA)) { step_insert(&ST[t], ST[t].n, &mv); step_insert(&ST[us[L - 1]], 0, &inv); NMOVES += 2; S2 = s2n; TWA[0]++; return 1; }
+    for (int j = 0; j < L; j++) apply(&K[us[j]], &mv, 1);
+    TWF[3]++; return 0;
+}
+static int tower_delete(void) {
+    int t = rint_(T), L = tower_len(); TWT[1]++;
+    if (!L || !ST[t].n) return 0;
+    int us[TWMAX], N1[TWMAX]; for (int j = 0; j < L; j++) us[j] = (t + 1 + j) % T;
+    if (!ST[us[L - 1]].n) { TWF[2]++; return 0; }
+    int i = pick_max(&ST[t]), jj = -1; Step *last = &ST[us[L - 1]];
+    for (int k = 0; k < last->n && jj < 0; k++) if (last->mv[k].mn && is_inverse(&ST[t].mv[i], &last->mv[k])) jj = k;
+    if (jj < 0) { TWF[2]++; return 0; }
+    Move a = ST[t].mv[i]; int nmax = ST[t].nmax;
+    for (int j = 0; j < L - 1; j++) for (int k = 0; k < ST[us[j]].n; k++) if (!independent(&a, &ST[us[j]].mv[k])) { TWF[1]++; return 0; }
+    double before = 0; long n4 = N4(), s2n = S2; int done = 0, ok = 1;
+    for (int j = 0; j < L; j++) before += slice_action(&K[us[j]]);
+    for (int j = 0; j < L && ok; j++) {
+        N1[j] = K[us[j]].n;
+        if (!try_apply(&K[us[j]], &a, 1)) { ok = 0; break; }
+        done = j + 1;
+        if (!regular_at(&K[us[j]], a.rid, a.nr)) ok = 0;
+    }
+    if (!ok) { for (int j = 0; j < done; j++) apply(&K[us[j]], &a, 0); TWF[0]++; return 0; }
+    if (!legal_on(&K[us[0]], &a)) { for (int j = 0; j < L; j++) apply(&K[us[j]], &a, 0); TWF[0]++; return 0; }   /* only towers that tower_insert could propose */
+    double after = 0; long dn = 0;
+    for (int j = 0; j < L; j++) { after += slice_action(&K[us[j]]); dn += K[us[j]].n - N1[j]; s2n += sq_(K[us[j]].n) - sq_(N1[j]); }
+    long n4b = n4 + dn - 2;
+    double dS = after - before - move_cost(a.m) - move_cost(8 - a.m) + volterm(n4b) - volterm(n4) + wl_d(s2n);
+    double logA = -log(7.0 * 48.0 * K[us[0]].n / AUT[a.m]) + log((double)nmax) - dS;
+    if (logA >= 0 || runif() < exp(logA)) { step_erase(&ST[t], i); step_erase(last, jj); NMOVES -= 2; S2 = s2n; TWA[1]++; return 1; }
+    for (int j = 0; j < L; j++) apply(&K[us[j]], &a, 0);
+    TWF[3]++; return 0;
+}
 static void update(void) {
     double r = runif();
+    if (PO == 8) { if (r < 0.14) po_insert(); else if (r < 0.28) po_delete(); else if (r < 0.34) tower_insert(); else if (r < 0.40) tower_delete(); else if (r < 0.5) po_shift(1); else if (r < 0.6) po_shift(0); else if (r < 0.7) po_hop(); else if (r < 0.72) reloc(); else if (r < 0.86) slide(1); else slide(-1); return; }
     if (PO == 7) { if (r < 0.2) po_insert(); else if (r < 0.4) po_delete(); else if (r < 0.5) po_shift(1); else if (r < 0.6) po_shift(0); else if (r < 0.68) po_hop(); else if (r < 0.70) reloc(); else if (r < 0.79) slide(1); else if (r < 0.88) slide(-1); else relayer(); return; }
     if (PO == 1) { if (r < 0.3) po_insert(); else if (r < 0.6) po_delete(); else if (r < 0.8) po_shift(1); else po_shift(0); return; }
     if (PO == 3) { if (r < 0.25) po_insert(); else if (r < 0.5) po_delete(); else if (r < 0.63) po_shift(1); else if (r < 0.76) po_shift(0); else if (r < 0.97) po_hop(); else reloc(); return; }
@@ -752,6 +823,7 @@ static void check_slice(const Slice *s) {
     }
     hm_free(&ne); hm_free(&ns);
     if (!regular_at(s, s->ids, s->n)) die("slice not regular");
+    { long h = 0; for (size_t j = 0; j < s->ed.cap; j++) if (s->ed.t[j].st == 1) { long c = s->ed.t[j].v; h += (c - 4) * (c - 4); } if (h != s->h2) die("hinge sum bookkeeping"); }
 }
 static void check_all(void) {
     long nm = 0;
@@ -888,6 +960,7 @@ static void print_conjugates(void) {
     double A = 0; long NS = 0, SM = 0;
     for (int t = 0; t < T; t++) { A += sl_V(&K[t]) + 2.0 * K[t].n; NS += K[t].n; for (int k = 0; k < ST[t].n; k++) SM += SNEW[ST[t].mv[k].m]; }
     printf("X %.0f %ld %ld %ld\n", A, NS, SM, N4());
+    if (GH != 0 || getenv("CAUSAL_HINGE")) { long h = 0; for (int t = 0; t < T; t++) h += K[t].h2; printf("J %ld %ld\n", h, NS); }   /* hinge sum and slice volume */
 }
 int main(int argc, char **argv) {
     if (argc < 13) { fprintf(stderr, "usage: causal T N4bar k2s k2t k4|- eps therm meas every nsrc smax seed [check [po]]\n"); return 1; }
@@ -913,7 +986,11 @@ int main(int argc, char **argv) {
      * the number of minimal slices.  Output "W bin x H B share minimal"; the equilibrium P(x) is proportional to H(x) exp(B(x)). */
     if (getenv("CAUSAL_NMAX")) NMAX = atol(getenv("CAUSAL_NMAX"));
     if (getenv("CAUSAL_DELTA")) DELTA = atof(getenv("CAUSAL_DELTA"));
+    if (getenv("CAUSAL_MU")) MU = atof(getenv("CAUSAL_MU"));
+    if (getenv("CAUSAL_G")) GH = atof(getenv("CAUSAL_G"));
+    if (getenv("CAUSAL_MU_N0")) MU_N0 = atof(getenv("CAUSAL_MU_N0"));
     if (getenv("CAUSAL_THIN")) THIN = atoi(getenv("CAUSAL_THIN"));
+    if (getenv("CAUSAL_XBIAS")) { { int nf = sscanf(getenv("CAUSAL_XBIAS"), "%lf %lf %lf", &XBK, &XBA, &XBB); if (nf < 2) die("CAUSAL_XBIAS"); if (nf == 2) XBB = XBA; XB0 = XBA; } S2 = 0; for (int t = 0; t < T; t++) S2 += sq_(K[t].n); WLON = 2; }
     if (getenv("CAUSAL_WL")) {
         double lnf, lnfmin; long chk; if (sscanf(getenv("CAUSAL_WL"), "%lf %lf %ld", &lnf, &lnfmin, &chk) != 3) die("CAUSAL_WL");
         for (long it = 0; it < (long)therm * sweep; it++) {
@@ -922,7 +999,9 @@ int main(int argc, char **argv) {
         }
         printf("K %.6f\n", K4);
         WLB = calloc(WLNB, sizeof(double)); long *H = calloc(WLNB, sizeof(long)); double *SH = calloc(WLNB, sizeof(double)), *MN = calloc(WLNB, sizeof(double));
+        double *OC = calloc(WLNB, sizeof(double)), *LU = calloc(WLNB, sizeof(double));
         S2 = 0; for (int t = 0; t < T; t++) S2 += sq_(K[t].n);
+        if (getenv("CAUSAL_WL_RANGE")) { if (sscanf(getenv("CAUSAL_WL_RANGE"), "%d %d", &WLLO, &WLHI) != 2) die("CAUSAL_WL_RANGE"); int b0 = wl_bin(S2); if (b0 < WLLO || b0 > WLHI) { fprintf(stderr, "causal: start bin %d outside the range\n", b0); return 1; } }
         WLON = 1; int stage = 0, nvis_old = 0;
         while (lnf >= lnfmin) {
             for (long it = 0; it < chk * sweep; it++) { update(); if (it % sweep == 0) { int b = wl_bin(S2); WLB[b] += lnf; H[b]++; } }   /* once per sweep */
@@ -931,7 +1010,7 @@ int main(int argc, char **argv) {
             mean /= nvis;
             if (getenv("CAUSAL_TRACE")) { int lo = WLNB, hi = -1; for (int b = 0; b < WLNB; b++) if (H[b]) { if (b < lo) lo = b; if (b > hi) hi = b; }
                 int bc = wl_bin(S2); fprintf(stderr, "Q lnf %.3g bins %d..%d now %d min/mean %.2f B %.1f..%.1f\n", lnf, lo, hi, bc, mn / mean, WLB[lo], WLB[hi]); }
-            if (mn >= 0.8 * mean && nvis == nvis_old) {
+            if (getenv("CAUSAL_WL_FIXED") || (mn >= 0.8 * mean && nvis == nvis_old)) {   /* S38: CAUSAL_WL_FIXED: every stage lasts check_sweeps, no flatness test; the last, fixed-bias stage corrects what is left */
                 long s2c = 0; for (int t = 0; t < T; t++) s2c += sq_(K[t].n); if (s2c != S2) die("S2 bookkeeping");
                 int lo = WLNB, hi = -1; for (int b = 0; b < WLNB; b++) if (H[b]) { if (b < lo) lo = b; if (b > hi) hi = b; }
                 fprintf(stderr, "WL stage %d lnf %.2g: bins %d..%d flat\n", stage++, lnf, lo, hi);
@@ -946,12 +1025,13 @@ int main(int argc, char **argv) {
                 int b = wl_bin(S2), mx = 0, nm = 0; long tot = 0;
                 for (int t = 0; t < T; t++) { if (K[t].n > mx) mx = K[t].n; nm += K[t].n == 8; tot += K[t].n; }
                 H[b]++; SH[b] += (double)mx / tot; MN[b] += nm;
+                { double sb = 0, sb2 = 0; int lumps = 0; for (int t = 0; t < T; t++) { double bb = K[t].n - 8; sb += bb; sb2 += bb * bb; if (K[t].n > 8 && K[(t + T - 1) % T].n == 8) lumps++; } OC[b] += sb2 > 0 ? sb * sb / sb2 : 0; LU[b] += lumps; }
             }
         }
         if (docheck) check_all();
-        for (int b = 0; b < WLNB; b++) if (H[b]) printf("W %d %.3f %ld %.6f %.4f %.3f\n", b, (b + 0.5) / WLNB, H[b], WLB[b], SH[b] / H[b], MN[b] / H[b]);
-        const char *nm[7] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel"};
-        for (int k = 0; k < 7; k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
+        for (int b = 0; b < WLNB; b++) if (H[b]) printf("W %d %.3f %ld %.6f %.4f %.3f %.3f %.3f\n", b, (b + 0.5) / WLNB, H[b], WLB[b], SH[b] / H[b], MN[b] / H[b], OC[b] / H[b], LU[b] / H[b]);
+        const char *nm[10] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel", "sl+", "sl-", "rly"};
+        for (int k = 0; k < (PO >= 5 ? 9 : 7); k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
         return 0;
     }
     if (getenv("CAUSAL_SERVE")) {
@@ -972,8 +1052,8 @@ int main(int argc, char **argv) {
             else if (line[0] == 'Q') break;
             fflush(stdout);
         }
-        const char *nm[7] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel"};
-        for (int k = 0; k < 7; k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
+        const char *nm[10] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel", "sl+", "sl-", "rly"};
+        for (int k = 0; k < (PO >= 5 ? 9 : 7); k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
         return 0;
     }
     /* S17 hysteresis: CAUSAL_K2T0 = x runs the first half of thermalization at k2t = x, then switches to k2t */
@@ -984,6 +1064,7 @@ int main(int argc, char **argv) {
         if (k0 && it == (long)therm * sweep / 2) K2T = k2t_final;
         { static long ce = -1; if (ce < 0) ce = getenv("CAUSAL_CHECK_SWEEPS") ? atol(getenv("CAUSAL_CHECK_SWEEPS")) : 0; if (ce && it % (ce * sweep) == 0) check_all(); }   /* debugging: full check every ce sweeps */
         if (d0 && it == (long)therm * sweep / 2) DELTA = delta_final;
+        if (WLON == 2 && XBB != XBA && it >= (long)therm * sweep && it % sweep == 0) { double fr = (double)(it - (long)therm * sweep) / ((double)meas * sweep); XB0 = XBA + (XBB - XBA) * (fr < 0.5 ? 2 * fr : 2 - 2 * fr); }
         update();
         if (it < (long)therm * sweep) {
             if (tune) { tune_sum += N4(); tune_n++; if (tune_n == 10 * sweep) { double dk = 0.5 * 2 * EPS * (tune_sum / tune_n - N4BAR); K4 += dk > 1 ? 1 : dk < -1 ? -1 : dk;   /* S16: at most 1 per window, against windup */ if (getenv("CAUSAL_TRACE")) fprintf(stderr, "Q %ld %.0f %.4f %ld\n", it / sweep, tune_sum / tune_n, K4, NMOVES); tune_sum = 0; tune_n = 0; } }
@@ -996,6 +1077,7 @@ int main(int argc, char **argv) {
             printf("P"); for (int t = 0; t < T; t++) printf(" %d", K[t].n); printf("\n");
             { int E = 0; for (int t = 0; t < T; t++) E += ST[t].n == 0; printf("M %ld %ld %.4f %d\n", N4(), NMOVES, md, E); }
             print_conjugates();
+            if (WLON == 2) printf("B %.5f %.5f\n", XB0, sqrt((double)S2) / N4BAR);
             { static int sd = -1; if (sd < 0) sd = getenv("CAUSAL_SLICEDIM") ? 1 : 0; if (sd) slice_dims(); }
             fflush(stdout);
         }
@@ -1003,6 +1085,7 @@ int main(int argc, char **argv) {
     if (docheck) check_all();
     const char *nm[10] = {"ins", "del", "fwd", "bwd", "com", "hop", "rel", "sl+", "sl-", "rly"};
     for (int k = 0; k < (PO == 7 ? 10 : 9); k++) printf("A %s %ld %ld\n", nm[k], TRY[k], ACC[k]);
+    if (PO == 8) printf("T %ld %ld %ld %ld %ld %ld %ld %ld\n", TWT[0], TWA[0], TWT[1], TWA[1], TWF[0], TWF[1], TWF[2], TWF[3]);
     if (PO == 7) printf("Y %ld %ld %ld %ld %ld %ld\n", SWFAIL[0], SWFAIL[1], SWFAIL[2], SWFAIL[3], SWFAIL[4], SWFAIL[5]);
     if (PO) printf("F %ld %ld %ld %ld %ld %ld\n", FAILS[0], FAILS[1], FAILS[2], FAILS[3], FAILS[4], FAILS[5]);
     if (PO) printf("H %ld %.3f\n", SHN, SHN ? SHDS / SHN : 0.0);
