@@ -1,0 +1,313 @@
+% beyond_chair44.tex - the chair in four dimensions, cube staircases, and the sectors of the 3+1 history engine.
+% Build:  latexmk -pdf -outdir=build beyond_chair44.tex   (needs quantgrav.bib and research/toymodel_v17/figures/*.png)
+% Source: research/toymodel_v17/README.md (S1 to S12) and BEYOND_CHAIR44.md; research/toymodel_v16/README.md (S13, S36, S41).
+% Section 2 is carried over, shortened, from quantgrav_moving_curvature.tex (Section "A track to 3+1"), where the details are.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+\graphicspath{{research/toymodel_v17/figures/}}
+
+\newcommand{\exact}{\textbf{\textsc{Exact}}}
+\newcommand{\numeric}{\textbf{\textsc{Numeric}}}
+\newcommand{\negres}{\textbf{\textsc{Negative}}}
+\newcommand{\defn}{\textbf{\textsc{Definition}}}
+\newcommand{\argu}{\textbf{\textsc{Argument}}}
+\newcommand{\hypo}{\textbf{\textsc{Hypothesis}}}
+\setlength{\emergencystretch}{3em}
+\theoremstyle{definition}
+\newtheorem{result}{Result}
+
+\title{Beyond Chair44:\\ the Chair in Four Dimensions, Cube Staircases,\\ and the Sectors of a $3{+}1$ History Engine}
+\author{Brent Hartshorn \orcidlink{0009-0004-2853-655X}, James Lockwood, and Tristan Romanov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Chair44 is a strongly aperiodic monotile of $\mathbb{R}^3$, a chair of seven cubes. In earlier work its tilings of closed cube complexes gave a register of one three-state director per block, and histories of such complexes, summed by Monte Carlo, gave a blob with a stalk but not the scaling of a four-sphere. Here we leave the three-dimensional tile in two directions and bring back three things. \emph{Upward:} the chair substitution is one rule in every dimension; a layer of the four-dimensional hierarchy is a tiling by chairs and cubes and never by chairs alone; the block of the register is tiled by bare chairs in exactly one way in three and in four dimensions, so the register is all decoration, and a decoration sits on a bare $d$-chair in $|A_d|=1,3,12$ ways. For the open problem of a marked four-dimensional chair that forces its hierarchy (Kamenetsky) we reproduce the published numbers independently, prove that no homochiral frame assignment has a three-fold symmetry, and exhaust the last family with more than one non-trivial symmetry ($9216$ assignments invariant under the normal Klein group): none closes. \emph{Sideways:} a chair is the concave corner of a cube staircase, and the Spectre is drawn on two such staircases; of $214\,662$ vertices of a patch exactly half are saddles of both, the rest a convex or concave corner of exactly one, and the one straight vertex of each tile is a saddle between a chair and a single cube. \emph{Back to the engine:} $99.6\%$ of the moves in its histories are of types $1$ and $7$, which nest cubes in cubes; the staircase flip (type $4$) is $14$ moves in $22\,908$. The cause is a rule, not the action: the regularity condition refuses types $2$ to $4$ about nine times in ten once a type-$1$ move has been made. Staircase three-spheres satisfy the same condition and allow every move. Started from them the engine still makes no flips, but for $10^4$ sweeps its slices keep the distances of a round sphere, while slices grown from the engine's own start are $14$ to $17\%$ longer at the same size. So the engine has sectors that do not mix on the time scale of all measurements made so far. Nothing here is a result about gravity; the hypotheses that connect these facts to the missing scaling are stated with the tests that would kill them.
+\end{abstract}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+The $3{+}1$ track of \cite{moving2026} has a substrate and an engine. The substrate is Chair44 \cite{tsiokos2026,flicker2026}: on any closed oriented cube complex, cut into cells with the corner cells at the vertices left open, its tilings are counted by one three-state director per cube, with an exact law on shared faces. The engine sums foliated histories of cubulated three-spheres joined by bubble moves. It finds a phase with a blob and a stalk, as causal dynamical triangulations do \cite{ajl2005}, but the blob is an elongated chain; its extent does not grow as the fourth root of the volume, the effective action of two slices has the kinetic term and lacks the potential term, and a term put in by hand gives compact blobs whose scaling could not be decided because the profiles take more than $10^5$ sweeps to settle. That is where new ideas were asked for.
+
+This paper does not change the engine. It asks two questions about the tile: what does Chair44 look like from four dimensions, and what does it share with the two-dimensional Spectre \cite{smith2023}? Everything in Sections~\ref{sec:ladder} to~\ref{sec:spectre} is about the bare seven-cube chair and its hierarchy; the decoration that makes Chair44 an einstein is not used, and the bare shape tiles space periodically. The answers are mostly exact and partly negative. One of them, that a chair is a concave corner of a cube staircase and that the engine's $4{:}4$ move is the flip of such a staircase, turned into a question the engine could answer, and the answer (Section~\ref{sec:engine}) is the part that bears on the track: the engine's histories are built almost entirely from one kind of move, a rule and not a weight is what keeps the others out, and slices that are started round stay round.
+
+The results, in order. The chair rule in every dimension and what its layers are (Result~\ref{res:ladder}). The register is decoration, and its size is the alternating group (Result~\ref{res:block}). The four-dimensional marking problem: an independent check, a symmetry obstruction and one more closed family (Result~\ref{res:frames}). Staircases, and the Spectre on two of them (Results~\ref{res:stair}, \ref{res:spectre}, \ref{res:straight}). The engine's moves (Result~\ref{res:moves}), the rule that selects them (Result~\ref{res:reject}), staircase spheres (Result~\ref{res:sphere}) and the memory of the start (Result~\ref{res:start}).
+
+Labels: \exact\ (an identity, a proof or an exhausted search), \numeric\ (a computed number on a finite sample), \negres\ (an expectation the computation refutes), \defn\ (a choice of ours), \argu\ (a deduction with the unproved step named) and \hypo. Code and data: \url{https://github.com/brentharts/spectre-monotile-py}, folder \texttt{research/toymodel\_v17}; the engine is \texttt{research/toymodel\_v16/causal.c}.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{What is carried over}\label{sec:carried}
+This section restates, without proof, what the later sections use from \cite{moving2026}.
+
+\paragraph{The tile and the register.} Chair44 is the chair of seven unit cubes, the block $\{0,1\}^3$ minus a corner, with a decoration whose matching rules force chairs into superchairs of twice the size \cite{tsiokos2026,flicker2026}. Let $K$ be a closed oriented cube complex and $K_4$ the complex obtained by cutting each cube into $4\times4\times4$ cells and opening the corner cells at every vertex of $K$. Each cube of $K$ is then a block of $56$ cells that eight chairs fill in three ways. The three fillings cut the cells into the same chairs and differ only in how each chair is turned about its own three-fold axis; they are one orbit of the rotation by $120^\circ$ about a diagonal of the block, and each is fixed by the quarter turns about one axis. So the state of a block is a director $t\in\{x,y,z\}$, and $K_4$ has at least $3^{c(K)}$ tilings for $c(K)$ cubes, with equality on every complex tested. One contact class lies outside the hierarchy, and it occurs exactly on the chair faces $f$ between blocks $A(f)$, $B(f)$ whose directors are equal and not normal to the face:
+\begin{equation}\label{eq:facelaw}
+N_{\mathrm{def}}(t)=\sum_{f}\,[\,t_{A(f)}=t_{B(f)}\ne a(f)\,],
+\end{equation}
+$a(f)$ the axis normal to $f$. The curvature of $K$, which sits on its edges, enters only through which blocks meet.
+
+\paragraph{The engine.} A history is a cyclic sequence of $T$ slices, each a cubulation of the three-sphere, joined by steps. A step is a set of bubble moves \cite{funar1999}: a move of type $m$ is one four-cube whose eight boundary cubes are split $m:8-m$ between the slice before and the slice after, so it removes $m$ cubes and creates $8-m$. In the thin ensemble used here the moves of one step are pairwise independent. The smallest slice is the boundary of one four-cube, $8$ cubes. Slices are required to be manifolds (every square on two cubes) and \emph{regular}: no two cubes share more than one square. The action is
+\begin{equation}\label{eq:action}
+S=\sum_t\bigl[-k_{2t}(V_t+2N_t)-3k_{2s}N_t+(k_4+\delta)N_t+\mu_0N_t^{1/3}\bigr]+\sum_{\text{moves}}\bigl(k_4-k_{2s}s_m\bigr)+\epsilon\,(N_4-\bar N_4)^2,
+\end{equation}
+with $N_t$ and $V_t$ the cubes and vertices of slice $t$, $s_m$ the squares interior to the $m$ cubes of a move, $N_4$ the number of moves, and $\mu_0$ the coefficient of the term put in by hand ($\mu_0=0$ is the model proper). The working point of all runs below is $k_{2s}=1$, $k_{2t}=0.5$, $\delta=-1.5$, $\mu_0=4$, with $k_4$ tuned to hold $N_4$ near $\bar N_4$.
+
+\paragraph{What the engine found.} At the working point a history is a blob on a few slices and a stalk of minimal slices. The stalk is not a row of identical slices: of $24\,347$ steps between two minimal slices in four histories of $4000$ four-cubes, $24\,216$ are a move of type $1$ together with a move of type $7$, which glue one four-cube onto the slice and leave the rest of its boundary. Single slices have spectral dimension $1.3$ to $1.8$ and distances $10$ to $20\%$ longer than a round three-sphere of the same size, which is also the character of the slices of causal dynamical triangulations \cite{ajl2005}. All starts compared so far were grown from the $8$-cube slice.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The chair in every dimension}\label{sec:ladder}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{rule_2d.png}
+\caption{The chair rule for $d=2$ (Golomb's tromino dissection), levels $1$ to $3$. The orange part is the copy of the previous level that sits in the middle.}\label{fig:rule}
+\end{figure}
+\noindent\defn. The $d$-chair is the block $\{0,1\}^d$ minus one corner cell: the L-tromino, the chair, and for $d=4$ a tile of $15$ tesseracts. The chair scaled by $2$ is $2^d-1$ blocks of side $2$. Put one chair in the middle, with one cell in each block and its notch towards the missing block. Each block now lacks one cell, so each is a chair with its notch to the middle. That is $2^d$ children (Fig.~\ref{fig:rule}). For $d=2$ this is Golomb's dissection \cite{golomb1954}; the rule in every dimension is classical \cite{goodmanstrauss1998}, and \cite{kamenetsky2026} states it as $C_N=[0,2]^N\setminus(1,2]^N$.
+
+\begin{result}[\exact]\label{res:ladder}
+\begin{enumerate}[label=(\roman*),nosep]
+\item For $d=3$ the rule gives the same sets of cells as the child poses of Chair44 at depths $1$, $2$ and $3$. For $d=2,3,4$ the level-$n$ patch tiles the scaled chair, and the notch vectors of its tiles sum to $2^n(1,\dots,1)$: the middle child contributes $(1,\dots,1)$, and the outer children minus the sum of all sign vectors but one, which is again $(1,\dots,1)$.
+\item Every chair centre has one $2$-adic valuation in all of its coordinates ($d=3$ to level $4$, $d=4$ to level $3$).
+\item A $d$-chair has two layers along an axis, a $(d-1)$-chair and a full block. So a layer of the four-dimensional hierarchy is a tiling of $3$-space by chairs and $2\times2\times2$ cubes, in the pattern in which the layers of Chair44 are L-trominoes and squares. \negres: no layer is free of cubes. At level $3$ the best layers hold $512$ chairs to $64$ cubes and the two outer layers hold cubes only. Chair44 is not a slice of its four-dimensional relative.
+\item Reading the last axis as time, tiles whose notch points forward outnumber the others by $2^n$ among $16^n$ ($2052$ to $2044$ at level $3$).
+\end{enumerate}
+\end{result}
+\noindent So nothing about the hierarchy of Chair44 is special to three dimensions. What is special, and open in four, is the decoration.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{layers.png}
+\caption{Share of chairs and cubes in each layer of the level-$3$ patch, for the three- and the four-dimensional hierarchy. Dotted: the best ratio, $4$ trominoes to $1$ square and $8$ chairs to $1$ cube.}\label{fig:layers}
+\end{figure}
+
+\begin{result}[\exact]\label{res:block}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Bare chairs tile the $4\times4\times4$ block minus its $8$ corner cells, the block of the register, in exactly $1$ way. The four-dimensional block minus its $16$ corner cells ($240$ cells, $16$ chairs) also in exactly $1$ way. For $d=2$ the count is $3$.
+\item The rotations that map a bare $d$-chair to itself are the even permutations of the axes, the group $A_d$ of order $1$, $3$, $12$ for $d=2,3,4$.
+\end{enumerate}
+\end{result}
+\noindent Point (i) says that all three states of the director live in the decoration, in agreement with Section~\ref{sec:carried}; only in two dimensions can the cells themselves move. Point (ii) gives the size of that freedom: an asymmetric decoration sits on a bare chair in $|A_d|$ ways, and the three-dimensional trit is $A_3=\mathbb{Z}_3$. In four dimensions $A_4=V_4\rtimes\mathbb{Z}_3$: a trit together with a choice of one of four axes, the trit surviving as the quotient $A_4/V_4$, the three ways to split four axes into two pairs. $A_4$ has twelve elements, as the Spectre has twelve orientations, but no element of order $6$; the count agrees and the group does not.
+
+\paragraph{A register on four-cubes (\argu).} Every axis lies in exactly one pair of a pairing, so no law on a face can ask whether the pairing is normal to that face, as Eq.~\eqref{eq:facelaw} asks of the director. A law in the pairing alone is an isotropic three-state Potts model and cannot tell time from space. The factor that can is the choice of one axis in four. In a foliated history it is frozen to the time axis, and what remains on each cube is the director, an axis of space. Extend Eq.~\eqref{eq:facelaw} literally to the timelike faces between a cube and its copy in the next slice: the director is always perpendicular to time, so the cost is paid whenever a cube keeps its director from one slice to the next. Summed over directors at inverse temperature $\beta$ this gives every continued cube a factor $(2+e^{-\beta})/3$ per step and nothing to cubes that a move creates or destroys: a coupling between consecutive slices that the register supplies by itself, with the sign of a cost for standing still (\hypo~H3$'$, Section~\ref{sec:hyp}).
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The marked chair in four dimensions}\label{sec:frames}
+Whether the four-dimensional chair can be decorated so that its matching rules force the $16$-child hierarchy has a precise form due to Kamenetsky \cite{kamenetsky2026}. The marked tile is the chair $C_N$ with a frame in the hyperoctahedral group. A \emph{frame assignment} gives each outer child $v\in\{0,1\}^N\setminus\{(1,\dots,1)\}$ of the supertile a permutation $\pi_v$ of the coordinates; it is \emph{homochiral} when every child is a rotation, which is the case when $\pi_v$ has the parity of $|v|$. The matching rule is the set of relative poses of touching tiles in the hierarchy, closed under coarsening, and a finite certificate (the closure stops, with no supertile at an odd offset) implies a unique hierarchy. For $N=3$ the certificate passes and reproduces the counts of Chair44; for $N=4$ the canonical assignment, three symmetric families and a suspension of the three-dimensional solution fail, and whether any of the $12^{15}$ homochiral assignments closes is open.
+
+\begin{result}\label{res:frames}
+With the definitions implemented again from the paper (its code was read, not used):
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact, an independent check.) For the certified $N=3$ assignment the hierarchy has $30$ relative poses, the closure goes $30\to44$ and stops, and the admissible supertile poses are exactly the $44$ doubled. For the canonical $N=4$ assignment the poses number $46$, then $158$, then $3354$, and offset supertiles appear. All as published.
+\item (\exact.) The certified $N=3$ assignment is fixed by one permutation of the axes, a transposition. Its orbit under all six has three members and all three close. Passing from one to the next turns every outer child by a three-cycle about its own axis: the children with $|v|=1$ one way, those with $|v|=2$ the other way.
+\item (\exact, a proof.) No homochiral $N=4$ assignment is invariant under a three-cycle $\sigma$ of the axes. Invariance means $\pi_{\sigma v}=\sigma\pi_v\sigma^{-1}$. The child $v$ with its single $1$ on the axis that $\sigma$ fixes has $\sigma v=v$, so $\pi_v$ commutes with $\sigma$; the centralizer of a three-cycle in $S_4$ is its own cyclic group, all of whose elements are even, while $|v|=1$ requires $\pi_v$ odd. Hence the symmetry group of any homochiral assignment has no element of order $3$: it is a $2$-group, a subgroup of $D_4$.
+\item (\exact, an exhausted family.) All $9216$ assignments invariant under the normal Klein group of $S_4$ fail at the first step of the closure: each has new admissible supertile poses. The smallest number of admissible supertile poses is $158$ ($12$ assignments), then $234$ ($72$) and $286$ ($540$); the other $8592$ exceed $300$. The family was run up to relabelling of the axes ($1552$ classes).
+\end{enumerate}
+\end{result}
+\begin{table}[t]
+\centering
+\begin{tabular}{llr}
+\toprule
+symmetry group $\Gamma$ & assignments & status\\
+\midrule
+$D_4$ & $32$ & fails \cite{kamenetsky2026}\\
+$\mathbb{Z}_2\times\mathbb{Z}_2$, not normal & $768$ & fails \cite{kamenetsky2026}\\
+$\mathbb{Z}_4$ & $6912$ & fails \cite{kamenetsky2026}\\
+$\mathbb{Z}_2\times\mathbb{Z}_2$, normal (Klein) & $9216$ & fails (here)\\
+$\mathbb{Z}_2$, a transposition & $1\,327\,104$ & open\\
+$\mathbb{Z}_2$, a double transposition & $47\,775\,744$ & open\\
+trivial & $12^{15}$ & open\\
+\bottomrule
+\end{tabular}
+\caption{Homochiral frame assignments of the four-dimensional chair by symmetry group, up to conjugacy. By Result~\ref{res:frames}(iii) the list of groups is complete.}\label{tab:frames}
+\end{table}
+\noindent Points (iii) and (iv) with Table~\ref{tab:frames} close off every symmetric family whose group has more than two elements. What remains has at most one non-trivial symmetry; the transposition family, which has the symmetry type of the three-dimensional solution, is about two weeks of one core in the present pure Python and splits trivially over cores.
+
+Point (iii) also says something about the register. The three closed solutions in three dimensions are permuted by the three-fold rotation, which is the trit's own. In four dimensions that rotation can never be a symmetry, so a solution, if there is one, has no such family of partners; this fits the published failure of the suspension, and it removes the support for reading a four-dimensional register as ``a trit and an axis''. Point (ii) suggests what the three-dimensional register is in this language (\hypo~H9, Section~\ref{sec:hyp}): the certificate says a tiling uses one assignment throughout, while on complexes with holes the directors are free from block to block.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Staircases}\label{sec:stair}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{chair_corner.png}
+\caption{Seen along the diagonal, a $2\times2\times2$ cube and a chair differ by one flip of three lozenges. On a flat staircase the surface vertices are convex corners, saddles and concave corners; the concave corner is a chair.}\label{fig:corner}
+\end{figure}
+\noindent\defn. A staircase in $\mathbb{Z}^d$ is the surface of the solid made of all cells whose lower corner has coordinate sum below a threshold: the flat surface seen along $(1,\dots,1)$.
+\begin{result}[\exact]\label{res:stair}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Around a surface vertex of the three-dimensional staircase $1$, $4$ or $7$ of the $8$ cubes are solid: a convex corner, a saddle, a concave corner. The concave corner is the chair, and the convex corner is the single cube that fills its notch. In four dimensions the numbers are $1$, $5$, $11$, $15$ of $16$, and the $15$ is the four-dimensional chair.
+\item Seen along $(1,1,1)$, a $2\times2\times2$ cube and a chair have the same outline and differ by the turn of the three central lozenges (standard; Fig.~\ref{fig:corner}).
+\item \negres: the seven cubes of the engine's stalk step are not a chair. In the boundary of a tesseract no vertex lies in more than four cubes; the seven cubes of a chair share one.
+\end{enumerate}
+\end{result}
+\noindent\argu. One dimension up, adding a tesseract to a staircase trades the four cubes at one of its vertices for the four at the opposite vertex. That is the engine's move of type $4$: four cubes of a tesseract's boundary at one vertex share six squares, which is the engine's count for that type (a set of four containing two opposite cubes would share five). So the $4{:}4$ move is the flip of a three-dimensional staircase, and the types $1{:}7$, $2{:}6$, $3{:}5$ are the ones that leave the staircases. Histories built from $4{:}4$ moves alone would be growth sequences of staircases in $\mathbb{Z}^4$, flat, with three-dimensional slices by construction. Section~\ref{sec:engine} asks whether the engine's flat part is of this kind.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The Spectre on two staircases}\label{sec:spectre}
+The vertices of the Spectre lie in $\mathbb{Z}[\zeta_{12}]\cong\mathbb{Z}^4$, and the natural metric there is that of a red hexagonal lattice plus a green one, turned $30^\circ$ against each other. A hexagonal lattice is a cube lattice seen along its diagonal. So lift every edge to a unit edge of the red or of the green cube lattice (directions $0^\circ$, $120^\circ$, $240^\circ$ to $+e_1,+e_2,+e_3$, their opposites to the negatives), and give each vertex two integer heights $(H_r,H_g)$, the coordinate sums in $\mathbb{Z}^3\times\mathbb{Z}^3$.
+\begin{result}[\exact, on the level-$5$ patch of $34\,649$ tiles]\label{res:spectre}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Every tile outline closes in $\mathbb{Z}^3\times\mathbb{Z}^3$, with no winding along either diagonal. The heights never leave $\{-1,0,1\}$, and every edge joins height $0$ to height $\pm1$ in its own colour. So the red edges are edges of the shadow of one flat staircase of cubes, and the green edges of another.
+\item Of $214\,662$ vertices, $107\,331$, exactly half, have $(H_r,H_g)=(0,0)$: saddles of both staircases. The others are a convex or a concave corner of exactly one ($29\,269$ each for red, $24\,397$ and $24\,396$ for green); no vertex is a corner of both. Every tile has seven saddles and seven corners.
+\item A tile's corners, counted as convex minus concave for (red, green), take the four values $(-2,+1)$, $(+2,-1)$, $(+1,+2)$, $(-1,-2)$, on $15\,372$, $15\,372$, $1953$ and $1952$ tiles. A turn of the tile by $30^\circ$ turns the pair by $90^\circ$, and the patch is neutral up to one tile.
+\end{enumerate}
+\end{result}
+\noindent With the dictionary of Result~\ref{res:stair}, the Spectre's vertices are saddles, chairs and single cubes of two staircases (Fig.~\ref{fig:spectre}). How much of this is new is not clear to us: the Hat family comes from the kite grid, whose vertices are of three kinds, and the three heights are probably those kinds seen twice. We did not check this against \cite{bgms}. What the language adds is a vocabulary shared with the chair.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{spectre_staircases.png}
+\caption{Part of a Spectre patch. Dots: saddles of both staircases. Filled triangles: corners of the red staircase; open: of the green. The four tints are the four values of Result~\ref{res:spectre}(iii).}\label{fig:spectre}
+\end{figure}
+
+The Spectre has $14$ vertices and one of them is straight, two edges in a row with the same direction. This is the vertex at which the flow from the Spectre to the Hat places the bit of the two-dimensional register \cite{gauging2026} (note \texttt{SPECTRE\_HAT\_FLOW.md} of the repository).
+\begin{result}[\exact]\label{res:straight}
+\begin{enumerate}[label=(\roman*),nosep]
+\item Every tile has exactly one straight vertex. It is a saddle of both staircases; its two edges have one colour, and its two neighbours on the outline are a concave and a convex corner of that colour (red for $30\,744$ tiles, green for the $3905$ turned by $30^\circ$). The outline runs straight from a chair, through a saddle, to a single cube.
+\item The six lattice points around the straight vertex alternate convex, concave (Fig.~\ref{fig:straight}). Two are its neighbours on the outline; the other four are not vertices of the tiling. Choosing every second point of the six picks the three convex or the three concave ones.
+\item \negres: a flip of the bit changes no height; the positions on the lattice do not move. In all $82$ pairs of tiles that share their straight vertex in the level-$3$ patch, one tile runs through the saddle from concave to convex and its partner the other way; but two tiles that share both straight edges walk them in opposite directions, so this had to hold. The lattice does not say which partner carries the bump.
+\end{enumerate}
+\end{result}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{flat_vertex.png}
+\caption{One Spectre tile, its straight vertex and the six lattice points around it.}\label{fig:straight}
+\end{figure}
+\noindent So the place where the two-dimensional register keeps its bit is, on the lattice, the one saddle where the outline passes between a chair and a cube. This describes where the bit sits and gives the flow no new rule.
+
+\paragraph{What cannot be true (\argu, \negres).} No local rule in either direction relates a chair tiling, or a planar layer of one, to a Spectre tiling. The chair's inflation factor is $2$; the Spectre's $\lambda$ has $\lambda^2=4+\sqrt{15}$, a unit, and $2$ is not a unit, so no power of one is a power of the other. The spectra agree: the chair's Bragg peaks sit at dyadic rationals, a module that is not finitely generated, the Spectre's on a lattice of rank $4$ \cite{bgms}. Any link between the two tiles is weaker than ``the same tiling in disguise''. The one found here is a shared local vocabulary.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The engine's moves, and its sectors}\label{sec:engine}
+The identification of the $4{:}4$ move with a staircase flip gives a hypothesis with a kill condition: the flat part of an engine history is a gas of such flips (H4). The engine was run unchanged at the working point (thin layers, $40$ slices, $1000$ four-cubes), with the types of the moves standing in every step printed at every measurement.
+\begin{result}[\numeric]\label{res:moves}
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$k_{2s}$ & moves & types $1,7$ & $2,6$ & $3,5$ & $4$ & occupied slices & $k_4$\\
+\midrule
+$1$ & $22\,908$ & $22\,808$ & $74$ & $12$ & $14$ & $7.6$ & $6.70$\\
+$0.5$ & $4184$ & $4152$ & $32$ & $0$ & $0$ & $12.0$ & $4.80$\\
+$0$ & $962$ & $906$ & $54$ & $0$ & $2$ & $18.2$ & $3.06$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}[label=(\roman*),nosep]
+\item At the working point $99.6\%$ of the moves are of type $1$ or $7$, in the blob as in the stalk; type $4$ is $14$ moves in $22\,908$ (two runs, $60$ configurations each). \negres: H4 is dead by its own condition. The blob is not locally a staircase.
+\item The move term of Eq.~\eqref{eq:action} is not the cause. It favours a pair of types $1$ and $7$ over a pair of type $4$ by $e^{6k_{2s}}$; at $k_{2s}=0$ it is absent and types $1$ and $7$ are still $94\%$ (one run, exploratory).
+\item As $k_{2s}$ falls the stalk empties and the blob spreads over more slices ($18$ against $8$; one short run each). A pair of types $1$ and $7$ costs $2k_4-18k_{2s}=-4.6$, $+0.6$, $+6.1$ at the three values: the stalk has a fugacity of its own.
+\end{enumerate}
+\end{result}
+\noindent A move of type $1$ puts a cube inside a cube, with six cubes around it. Slices built from the $8$-cube sphere by such moves alone are stacked, tree-like spheres; this was seen earlier for the purely spatial ensemble at large coupling, and it holds in the histories too. It is a local cause for the low dimensions of the slices.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{reject.png}
+\caption{Where proposals to insert a pair of moves of each type end, at $k_{2s}=1$ and $k_{2s}=0$.}\label{fig:reject}
+\end{figure}
+
+Why are the other types missing? Counters were put into the pair insertion of the engine: each proposal is counted at the first check it fails, or as accepted ($19\,000$ sweeps, about $534\,000$ proposals of each type).
+\begin{result}[\numeric]\label{res:reject}
+\begin{center}
+\resizebox{\textwidth}{!}{\begin{tabular}{crrrrr}
+\toprule
+type ($k_{2s}=1$) & no match & not regular & not independent & reach the accept step & accepted\\
+\midrule
+$1$ & $0$ & $0$ & $98.1\%$ & $10\,289$ & $10\,263$\\
+$2$ & $0$ & $95.0\%$ & $5.0\%$ & $373$ & $372$\\
+$3$ & $9.1\%$ & $90.9\%$ & $0.0\%$ & $59$ & $59$\\
+$4$ & $12.9\%$ & $87.1\%$ & $0.0\%$ & $31$ & $31$\\
+$5$, $6$ & $99.99\%$ & & & $0$ & $0$\\
+$7$ & $23.9\%$ & $72.6\%$ & $3.4\%$ & $20$ & $19$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{enumerate}[label=(\roman*),nosep]
+\item The action is not the filter: every type that reaches the accept step is accepted at least $95\%$ of the time.
+\item Types $2$, $3$ and $4$ find their cubes in the slice nine times in ten and are then refused because a new cube would share two squares with one neighbour, the regularity condition. At $k_{2s}=0$ the picture is the same for types $3$ and $4$ (Fig.~\ref{fig:reject}).
+\item Types $5$ and $6$ never find their cubes: they need five or six cubes of one tesseract's boundary, which only a move of type $3$ or $2$ leaves behind. Type $1$ always matches and is always regular, and is stopped by the rule that the moves of one step be independent.
+\end{enumerate}
+\end{result}
+\noindent So a move of type $1$ leaves cubes around which the moves of types $2$ to $4$ are not regular, and histories that start from the $8$-cube slice and grow by type $1$ stay stacked. This is a trap of the start and the rule together. It does not show that the weights prefer stacked slices.
+
+The opposite of a stacked slice is one that is a staircase everywhere. A closed example is the boundary of the pile of tesseracts whose centres satisfy $|c_1|+|c_2|+|c_3|+|c_4|\le R$, with sixteen staircase faces, one for each orthant.
+\begin{result}[\exact]\label{res:sphere}
+\begin{center}
+\resizebox{\textwidth}{!}{\begin{tabular}{rrrll}
+\toprule
+$R$ & tesseracts & boundary cubes & vertex degrees (degree: count) & moves of one tesseract, by type\\
+\midrule
+$2$ & $16$ & $64$ & $4{:}16$, $6{:}32$, $8{:}32$ & $1{:}64$, $4{:}16$\\
+$3$ & $80$ & $256$ & $4{:}64$, $6{:}96$, $8{:}80$, $12{:}48$ & $1{:}64$, $2{:}96$, $4{:}64$\\
+$4$ & $240$ & $640$ & $4{:}160$, $6{:}224$, $8{:}128$, $12{:}176$ & $1{:}64$, $2{:}192$, $3{:}64$, $4{:}160$\\
+$5$ & $560$ & $1280$ & $4{:}336$, $6{:}416$, $8{:}176$, $12{:}416$ & \\
+\bottomrule
+\end{tabular}}
+\end{center}
+Each boundary is a manifold and regular; the cube counts are $64$ times $1$, $4$, $10$, $20$. Every move that adding or removing one lattice tesseract performs on it, of every type present, leaves a regular manifold: at $R=4$, $160$ moves of type $4$, $192$ of type $2$ and $64$ of type $3$, none refused.
+\end{result}
+\noindent There are then two kinds of slice: stacked ones, where the engine lives and the regularity condition shuts out the flips, and staircase ones, where it shuts out nothing. The engine had never been started in the second. A loader was added to a copy of it that puts a given cubulation into every slice, with empty steps, exactly as its own start does with the $8$-cube sphere; the engine's full consistency check passes on a staircase start.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{starts.png}
+\caption{Left: mean distance between cubes of a slice against its size after $10^4$ sweeps, for three starts, with the round-sphere line. Right: the moves standing in the steps, by type.}\label{fig:starts}
+\end{figure}
+\begin{result}[\numeric]\label{res:start}
+Three runs at the working point, one seed for each start: $8$ slices, about $2000$ four-cubes, $2000$ sweeps of thermalization and $8000$ measured.
+\begin{center}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrrrrrc}
+\toprule
+start & $k_4$ & types $1,7$ & $2,6$ & $3,5$ & $4$ & mean distance at $\approx197$ / $232$ cubes\\
+\midrule
+$8$-cube sphere (the engine's own) & $6.82$ & $99.2\%$ & $0.7\%$ & $0$ & $0.04\%$ & $5.41$ / $5.64$\\
+staircase sphere, $256$ cubes ($R=3$) & $6.89$ & $97.4\%$ & $2.4\%$ & $0.1\%$ & $0.03\%$ & $4.66$ / $4.96$\\
+boundary of a $3^4$ block, $216$ cubes & $7.03$ & $91.9\%$ & $6.4\%$ & $1.7\%$ & $0.04\%$ & $4.74$ / $5.04$\\
+round sphere, for reference & & & & & & $4.58$ at $196$, $5.22$ at $281$\\
+\bottomrule
+\end{tabular}}
+\end{center}
+\begin{enumerate}[label=(\roman*),nosep]
+\item \negres: a staircase start does not give a gas of flips. After the thermalization the standing moves are of types $1$ and $7$ again ($97\%$); type $4$ is $4$ moves in $13\,984$, and the regularity condition refuses it as before ($243\,458$ refusals against $221$ accepted insertions).
+\item The slices remember their start. After $10^4$ sweeps the slices of the staircase and block runs have distances on the round-sphere line, and those of the engine's own start are $14$ to $17\%$ longer at the same size (Fig.~\ref{fig:starts}). Same couplings, same volume per slice, same updates. The three runs settle at different $k_4$.
+\end{enumerate}
+\end{result}
+\noindent On this time scale the engine has at least two sectors: stacked slices, which it builds from the $8$-cube start, and slices with a rounder core, which it keeps if it is given one. Which is the equilibrium at these couplings is not known. Moves of type $1$ nest cubes on a core without destroying it, so the core may only be slow to dissolve; or the stacked sector may be the one out of equilibrium, since it can be left only through moves the regularity condition refuses. Whether the original cubes of the core survive was not tracked, and the spectral dimension was not measured.
+
+This bears on every equilibration test made with the engine so far. They compare starts that are all grown from the $8$-cube sphere; those can agree with each other and still all sit in the stacked sector. The scaling of the blob with the volume and the missing $N^{1/3}$ term were measured there.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Hypotheses, with their tests}\label{sec:hyp}
+Dead: H4 (the flat sector is a staircase gas; Result~\ref{res:moves}) and its repair by a staircase start (Result~\ref{res:start}(i)); the Spectre's bit as a change of height (Result~\ref{res:straight}(iii)); a four-dimensional register that is a trit and an axis (Result~\ref{res:frames}(iii) and the argument of Section~\ref{sec:ladder}). Open, in the order in which we would test them:
+\begin{enumerate}[label=H\arabic*,nosep]
+\setcounter{enumi}{7}
+\item (\hypo.) The blob phase measured so far is the stacked sector, and at the same couplings a history started from round slices has a different effective transfer matrix, with a larger $N^{1/3}$ term; a slice with the distances of a round sphere is the geometry that term comes from. \emph{Test:} the two-slice measurement of \cite{moving2026} from a staircase or block start. \emph{Kill:} the same kinetic and potential coefficients within errors, or the sectors merge when the runs are ten times longer.
+\item (\hypo.) The three closed $N=3$ frame assignments are the three states of the director. \emph{Caveat:} the block of the register is the $4\times4\times4$ block minus its corners and the supertile is the doubled chair; both hold $8$ chairs and $56$ cells and they are different clusters. \emph{Test:} write the three fillings as frames and compare. If it holds, the register is exactly the freedom that the certificate of \cite{kamenetsky2026} removes, and the holes are what gives it back.
+\end{enumerate}
+\begin{enumerate}[label=H\arabic*$'$,nosep]
+\setcounter{enumi}{2}
+\item (\hypo.) The register's own cost for a cube that keeps its director from one slice to the next (Section~\ref{sec:ladder}) changes the effective action of two slices. \emph{Test:} add it to the two-slice system as a shift of the cost per continued cube. \emph{Kill:} it only renormalises $k_4$ and $\delta$.
+\end{enumerate}
+\noindent Untested and more speculative: the four-dimensional hierarchy, coarse-grained to the cube lattice of side $4$, as a flat reference history with every local count in closed form (H2); the Hat end of the family as one staircase switched off (H6); and a cut-and-project scheme with internal space $\mathbb{R}^2\times\mathbb{Z}_2^k$ that would contain the limit-periodic chair \cite{bms1998} and the Spectre as shadows (H7), for which we have no test. The remaining frame families of Table~\ref{tab:frames} are a computation, not a hypothesis.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+Three things came back from leaving the tile. First, the register has a clean description: the cells of a block are fixed in three and in four dimensions, the state is an orientation of the decoration, and its size is $|A_d|$. In four dimensions the three-fold part of that group cannot be a symmetry of any marking, so the route from the three-dimensional director to a four-dimensional register by suspension is closed, and what a foliated history can inherit is a cost on directors that persist in time. Second, the chair and the Spectre share a local vocabulary, corners of cube staircases, and provably no more than that. Third, and unplanned, the staircase language exposed how the engine builds space: by nesting, because a rule and not a weight keeps the other moves out, and with a memory of the start that lasts at least $10^4$ sweeps.
+
+The limits are definite. The engine results are short runs with one or two seeds; the sector result in particular rests on three runs of $8$ slices, and ``do not mix'' means ``did not in $10^4$ sweeps''. The regularity condition is a choice of the engine, made to keep slices simple; that it selects the moves so strongly was not known, and whether relaxing it gives rounder slices, or only different stacked ones, is the cheapest question this paper leaves. Results~\ref{res:spectre} and~\ref{res:straight} may restate known facts about the kite grid. Nothing here is a result about gravity: the missing fourth-root scaling of \cite{moving2026} is where it was, with one more candidate for its cause, that it was measured in a sector the start selects.
+
+\paragraph{Acknowledgements.} The marking problem of Section~\ref{sec:frames}, its definitions and its published numbers are D.~Kamenetsky's \cite{kamenetsky2026}.
+
+\bibliographystyle{plain}
+\bibliography{quantgrav}
+\end{document}

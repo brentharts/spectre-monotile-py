@@ -158,6 +158,7 @@ Phases 1 and 2 first and in parallel: Phase 1 is the direct search, and Phase 2 
 | `research/toymodel_v16/t16_tm2.py` | Effective transfer matrix from two-slice thin histories: kinetic term and k4c(N4) | `python3 t16_tm2.py analyse DIR` |
 | `research/toymodel_v16/t16_slicedim.py` | Hausdorff and spectral dimension of single slices (`CAUSAL_SLICEDIM=1`), with a round three-sphere reference | `python3 t16_slicedim.py reference` |
 | `research/toymodel_v16/t16_stalk.py` | Contents of the stalk's steps and motion of lumps (`CAUSAL_STEPS=1`) | `python3 t16_stalk.py --tests` |
+| `research/toymodel_v17/` and `beyond_chair44.tex` | The chair in four dimensions, cube staircases, the Spectre on two staircases, and the engine's move types and start sectors (B. Hartshorn's v17 notes; the paper collects S1 to S12) | `python3 research/toymodel_v17/beyond_chair44.py` |
 | `research/toymodel_v16/cubical.c`, `t16_cubical.py` | The 3D spatial ensemble (S10, S11) | as in README S10, S11 |
 | `research/toymodel_v16/t16_census.py`, `t16_closed3.py` | The register on closed cube complexes (S4 to S9) | as in README S8, S9 |
 
