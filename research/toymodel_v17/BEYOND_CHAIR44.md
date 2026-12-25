@@ -123,6 +123,7 @@ How much of this is new: probably little of the first three bullets. The Hat fam
 - **H3: narrowed by symmetry.** The trit part of A_4 cannot tell time from space. The axis part, frozen by the foliation, turns v16's own law into a cost for a cube that keeps its director from one slice to the next (H3′, README S8).
 - **H5′: true and empty** (README S6). Partners of a flat pair run through the shared saddle in opposite senses, as they must; the lattice does not pick the bump.
 - **H4′: answered** (README S9). Types 2 to 4 are refused about nine times in ten by the regularity rule of v16 S13, after a type-1 move; the action accepts nearly everything that reaches it. Staircase three-spheres are regular and allow every move (README S10, Exact). New form H4″: start the engine there.
+- **H4″: half dead, and a new finding** (README S11). Started from staircase slices the engine still makes no flips. But its slices stay on the round-sphere line for 10 000 sweeps, while the slices of the engine's own start are 14 to 17% longer at the same size. The engine has sectors that do not mix on this time scale. New hypothesis H8: v16's blob was measured in the stacked sector.
 - H1, H2, H6, H7: untouched.
 
 ## 6. Suggested order (as first written; the current list is in README, Next)

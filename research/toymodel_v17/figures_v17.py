@@ -355,8 +355,62 @@ def fig_reject():
                loc="outside lower center", ncols=2)
     return save(fig, "reject.png")
 
+# ---------------------------------------------------------------- 8: three starts
+
+def fig_start():
+    # Shows: mean distance between cubes of a slice against slice size, for three starts of the same engine,
+    #        with the round reference of v16 S36; and the share of standing moves by type for the three starts.
+    # Methods:
+    # 1. t17_start.py runs the v16 engine (thin layers, 8 slices, k2s = 1, k2t = 0.5, delta = -1.5, mu0 = 4, po = 5)
+    #    from three starts: every slice the staircase sphere (256 cubes), the boundary of a 3^4 block (216 cubes),
+    #    or the engine's own 8-cube sphere.  One seed each; 2000 sweeps of thermalisation, 8000 measured.
+    # 2. Left: the engine's own slice measure (CAUSAL_SLICEDIM): mean dual-graph distance r from a random cube,
+    #    averaged over the slices of each size bin over the measured sweeps; bins with fewer than 10 slices left out.
+    # 3. The dashed line is the 'round sphere' row of the table in ../toymodel_v16/README.md S36
+    #    (boundary of an L^4 block), copied from there.
+    # 4. Right: moves standing in the steps at the 40 measurements, types m and 8 - m added.
+    import json
+    R = json.load(open(os.path.join(HERE, "results_start.json")))["runs"]
+    names = [("min", "8-cube start (the engine's own)", "o", DARK, "-"),
+             ("stair3", "staircase start (256 cubes)", "s", BLUE, "-"),
+             ("block3", "block start (216 cubes)", "D", ORANGE, "-")]
+    fig, (a, b) = plt.subplots(1, 2, figsize=(8.8, 3.8), layout="constrained", width_ratios=(1.25, 1))
+    a.plot([98, 196, 281, 397], [3.52, 4.58, 5.22, 5.90], color="#6B6B6B", ls="--", lw=1.2, marker="x", ms=6,
+           label="round sphere (v16 S36)")
+    for key, lab, m, c, ls in names:
+        Z = [z for z in R[key]["Z"] if z["count"] >= 10]
+        a.plot([z["N"] for z in Z], [z["r"] for z in Z], marker=m, color=c, ls=ls, lw=1.3, ms=6, label=lab)
+    a.set_xlim(100, 300)
+    a.set_ylim(3.4, 6.6)
+    a.set_xlabel("cubes in the slice")
+    a.set_ylabel("mean distance between cubes")
+    a.grid(color="#E6E6E6", lw=0.6)
+    a.set_title("slices after 10 000 sweeps")
+    cats = ["1 and 7", "2 and 6", "3 and 5", "4"]
+    floor = 1e-5
+    for i, (key, lab, m, c, ls) in enumerate(names):
+        al = R[key]["moves"]
+        tot = sum(al)
+        sh = [(al[0] + al[6]) / tot, (al[1] + al[5]) / tot, (al[2] + al[4]) / tot, al[3] / tot]
+        for x, v in zip(np.arange(4) + (i - 1) * 0.17, sh):
+            b.scatter(x, v if v > 0 else floor, marker=m, s=44, fc=c if v > 0 else "white", ec=c, lw=1.2, zorder=3)
+    b.set_yscale("log")
+    b.set_ylim(floor / 2.2, 2)
+    b.set_yticks([floor, 1e-4, 1e-3, 1e-2, 1e-1, 1])
+    b.set_yticklabels(["0", "0.01%", "0.1%", "1%", "10%", "100%"])
+    b.axhline(floor, color=GREY, lw=0.8, zorder=1)
+    b.set_xticks(range(4))
+    b.set_xticklabels(cats)
+    b.set_xlim(-0.5, 3.5)
+    b.set_xlabel("move type")
+    b.set_ylabel("share of standing moves")
+    b.grid(axis="y", color="#E6E6E6", lw=0.6, zorder=0)
+    b.set_title("moves standing in the steps")
+    fig.legend(loc="outside lower center", ncols=2)
+    return save(fig, "starts.png")
+
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig_rule, fig_layers, fig_corner, fig_spectre, fig_flat, fig_moves, fig_reject):
+    for f in (fig_rule, fig_layers, fig_corner, fig_spectre, fig_flat, fig_moves, fig_reject, fig_start):
         print(f())

@@ -91,7 +91,7 @@ A move of type m is one 4-cube whose eight boundary cubes are split m : 8 − m 
 - **Argument:** a move of type 1 puts a cube inside a cube, with six cubes around it. Slices built from the 8-cube sphere by such moves alone are stacked, tree-like spheres. v16 S13 saw this for the spatial ensemble at large k0 ("essentially only 1 <-> 7 moves … stacked, tree-like 3-spheres"). It holds in the thin 3+1 histories too, and it is a local cause for the low slice dimensions of v16 S36.
 - **Numeric (exploratory, one run each):** as k2s falls the stalk empties (5 move pairs in 620 stalk steps at k2s = 0, against one pair in nearly every step at k2s = 1) and the lump spreads over more slices (18 against 8). This is the stalk fugacity of `../toymodel_v16/SAMPLING_IDEAS.md` Section 1: a [1,7] pair costs 2 k4 − 18 k2s = −4.6, +0.6, +6.1 at the three values. The runs are short (9000 measured sweeps) and nothing here says the wider lump is equilibrated or has the right shape.
 
-**What this changes.** The 3+1 track has been asking why the blob does not scale like a four-sphere. A history that never flips, and only nests cubes in cubes, has no way to make a slice that is three-dimensional. The question for the engine is then one step earlier than the potential term: **why are the moves of type 2 to 6 not there, and what brings them in?**
+**What this does and does not say.** v16 S36 measured these slices (spectral dimension 1.3 to 1.8, distances 10 to 20% longer than on a round sphere) and concluded that they are of the kind CDT's own slices are, so they are not by themselves the obstacle. This section does not overturn that. It names how the slices are built: by nesting only. The open question it adds is one step before the potential term: **why are the moves of type 2 to 6 not there, and does it matter?**
 
 - **Hypothesis (H4′):** a fugacity for the other move types, or a term that rewards vertices of degree 4 in a slice (where a 4:4 move can act), moves the slices from stacked towards three-dimensional. *First step, no new physics:* count proposals and rejections by type and by reason in `causal.c`. If the other types are rejected by the manifold checks, the lever is the move set; if by the action, the lever is a coupling. Done in S9: it is the regularity rule. *Kill:* slice dimensions (v16 S36) do not rise when the share of 4:4 moves does.
 
@@ -142,10 +142,33 @@ So there are two kinds of slice: stacked ones, where the engine lives and the re
 - **Hypothesis (H4″):** started from staircase slices (every slice the R = 4 boundary, 640 cubes, empty steps), the engine at the same couplings keeps a finite share of 4:4 moves, and its slices have higher Hausdorff and spectral dimension (v16 S36) than the stacked ones. *What it needs:* a start-configuration loader for `causal.c`; `t17_staircase.py` already produces the cubes with consistent vertex labels. *Kill:* the slices go stacked within the thermalisation (the share of types 1 and 7 returns to about 99%), or they stay staircase and the dimensions do not rise.
 - This is H2 and H4 of `BEYOND_CHAIR44.md` in the form the engine can test: the staircase is not what the engine does by itself, but it may be something the engine can hold.
 
+## S11: started from staircase or block slices, the engine keeps rounder slices for 10 000 sweeps, but no flips (H4″; `t17_start.py`)
+
+![Mean distance in a slice against its size for three starts, and the standing moves by type](figures/starts.png)
+
+`t17_start.py` adds a loader to a copy of the engine: `CAUSAL_START=file` puts the cubes of the file into every slice, with empty steps, exactly as the engine's own start does with the 8-cube sphere. The full consistency check of `causal.c` passes on a staircase start. Three runs at the working couplings (thin layers, k2s = 1, k2t = 0.5, δ = −1.5, μ0 = 4, po = 5), 8 slices, target volume 8 times the start slice, 2000 sweeps of thermalisation and 8000 measured, one seed each:
+
+| start | k4 | standing moves: 1 and 7 | 2 and 6 | 3 and 5 | 4 | mean distance r at about 197 / 232 cubes |
+|---|---|---|---|---|---|---|
+| 8-cube sphere (the engine's own) | 6.82 | 99.2% | 0.7% | 0 | 0.04% | 5.41 / 5.64 |
+| staircase sphere, 256 cubes (S10, R = 3) | 6.89 | 97.4% | 2.4% | 0.1% | 0.03% | 4.66 / 4.96 |
+| boundary of a 3⁴ block, 216 cubes | 7.03 | 91.9% | 6.4% | 1.7% | 0.04% | 4.74 / 5.04 |
+| round sphere of v16 S36, for reference | | | | | | 4.58 at 196, 5.22 at 281 |
+
+- **Numeric, H4″ first part: dead.** A staircase start does not give a gas of flips. After the thermalisation the moves standing in the steps are of type 1 and 7 again (97%); type 4 is 4 moves in 13 984. The regularity rule refuses type 4 here as it does in S9 (243 458 refusals against 221 accepted insertions).
+- **Numeric, and new: the slices remember their start.** After 10 000 sweeps the slices of the staircase and block runs have distances on the round-sphere line, and the slices of the engine's own start are 14 to 17% longer at the same size (left panel). Same couplings, same volume per slice, same updates. The three runs also settle at different k4.
+- **Reading.** On this time scale the engine has at least two sectors: stacked slices, which it builds from the 8-cube start, and slices with a rounder core, which it keeps if it is given one. Which of them is the equilibrium at these couplings is not known. Type-1 moves nest cubes on a core without destroying it, so the core may simply be slow to dissolve; or the stacked sector may be the one that is out of equilibrium, since it can only be left through moves the regularity rule refuses.
+- **Limits.** One seed for each start, 8 slices, 10 000 sweeps, about 2000 four-cubes. Whether the original cubes of the core survive was not tracked. Spectral dimension was not measured.
+
+**Why this matters for v16.** Its equilibration tests compare starts that are all grown from the 8-cube sphere (flat against spike, S27; the hysteresis of S38). Those can agree with each other and still all sit in the stacked sector. The scaling of the blob with volume (S31 to S33) and the missing N^{1/3} term (S35) were measured there.
+
+- **Hypothesis (H8):** the blob phase measured in v16 is the stacked sector, and at the same couplings a history started from round slices has a different effective transfer matrix, with a larger N^{1/3} term (a slice whose distances are those of a round sphere is the geometry that term comes from). *Test:* repeat v16 S34's two-slice measurement (`t16_tm2.py`) with `CAUSAL_START` set to a staircase or block slice, at the couplings of S35. *Kill:* the same kinetic and potential coefficients within errors, or the two sectors merge when the runs are ten times longer.
+
 ## Next
 
-1. A loader that starts `causal.c` from given slices, then H4″ (S10). This is the one item that could change what the 3+1 track sees.
-2. H3′ in the two-slice transfer matrix (S8); it reuses `t16_tm2.py`.
+1. Longer runs of the three starts, several seeds, with the spectral dimension on (`smax` > 0): do the sectors merge? This is CPU time more than code: `python3 t17_start.py run` with a larger `meas`.
+2. H8: the two-slice transfer matrix from a round start.
+3. H3′ in the two-slice transfer matrix (S8).
 
 Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
 
@@ -157,6 +180,7 @@ Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
     python3 t17_moves.py scan      # S7, k2s = 0.5 and 0: about 3 minutes
     python3 t17_moves.py table     # prints the tables, writes results_moves.json
     python3 t17_reject.py run      # S9: two engine runs, about 4 minutes; writes results_reject.json
+    python3 t17_start.py run       # S11: three engine runs, about 11 minutes on two cores; writes results_start.json
     python3 figures_v17.py         # writes figures/*.png, about 40 s (needs matplotlib)
 
 The engine runs write to `work/`, which is not part of the repo; the `results_*.json` files hold the tables and what the figures draw.
