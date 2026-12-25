@@ -2,6 +2,8 @@
 
 Notes and ideas: `BEYOND_CHAIR44.md`. Labels: **Exact**, **Argument**, **Negative**, **Definition**, **Hypothesis**. Needs `chair44_core.py` and `lift4d.py` from the repo root (found by path). Everything here is about the bare seven-cube chair and its hierarchy; the decoration that makes Chair44 an einstein is not used. Nothing here is a result about gravity.
 
+Paper: `beyond_chair44.tex` in the repo root (build: `latexmk -pdf -outdir=build beyond_chair44.tex`; it reads the figures of this folder).
+
 This folder starts where `../toymodel_v16` asked for new ideas. It does not change the engine. It asks two questions: what does Chair44 look like from four dimensions, and what does it share with the 2D Spectre.
 
 ## S1: the chair substitution exists in every dimension (`beyond_chair44.py`, `patch`)
