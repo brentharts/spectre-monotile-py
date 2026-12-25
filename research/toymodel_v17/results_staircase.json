@@ -1,0 +1,79 @@
+{
+ "2": {
+  "tesseracts": 16,
+  "cubes": 64,
+  "manifold": true,
+  "regular": true,
+  "vertex_degrees": {
+   "4": 16,
+   "6": 32,
+   "8": 32
+  },
+  "moves": {
+   "1": 64,
+   "4": 16
+  },
+  "moves_regular": {
+   "1": 64,
+   "4": 16
+  }
+ },
+ "3": {
+  "tesseracts": 80,
+  "cubes": 256,
+  "manifold": true,
+  "regular": true,
+  "vertex_degrees": {
+   "4": 64,
+   "6": 96,
+   "8": 80,
+   "12": 48
+  },
+  "moves": {
+   "1": 64,
+   "2": 96,
+   "4": 64
+  },
+  "moves_regular": {
+   "1": 64,
+   "2": 96,
+   "4": 64
+  }
+ },
+ "4": {
+  "tesseracts": 240,
+  "cubes": 640,
+  "manifold": true,
+  "regular": true,
+  "vertex_degrees": {
+   "4": 160,
+   "6": 224,
+   "8": 128,
+   "12": 176
+  },
+  "moves": {
+   "1": 64,
+   "2": 192,
+   "3": 64,
+   "4": 160
+  },
+  "moves_regular": {
+   "1": 64,
+   "2": 192,
+   "3": 64,
+   "4": 160
+  }
+ },
+ "5": {
+  "tesseracts": 560,
+  "cubes": 1280,
+  "manifold": true,
+  "regular": true,
+  "vertex_degrees": {
+   "4": 336,
+   "6": 416,
+   "8": 176,
+   "12": 416
+  }
+ }
+}

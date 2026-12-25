@@ -315,8 +315,48 @@ def fig_moves():
     fig.legend(loc="outside lower center", ncols=3)
     return save(fig, "moves.png")
 
+# ---------------------------------------------------------------- 7: where proposals of each type end
+
+def fig_reject():
+    # Shows: for each move type, the share of pair-insertion proposals that end at each check, at k2s = 1 and 0.
+    # Methods:
+    # 1. t17_reject.py runs the v16 engine with counters in po_insert (thin layers, 40 slices, 1000 four-cubes,
+    #    delta = -1.5, mu0 = 4, po = 5; 19 000 sweeps, one run for each k2s; about 530 000 proposals per type).
+    # 2. Each proposal is counted once, at the first check it fails, or as accepted.
+    # 3. The number accepted is printed at the end of each bar; it is too small to see as a bar segment.
+    import json
+    R = json.load(open(os.path.join(HERE, "results_reject.json")))["k2s"]
+    ks = sorted(R, key=float, reverse=True)
+    parts = [("no match: the cubes for this type are not there", 1, "#DDDDDD", ""),
+             ("not regular: a new cube would meet a neighbour twice", 3, BLUE, ""),
+             ("order: not independent of the other moves of the step", 4, "white", "///"),
+             ("rejected by the action (Metropolis)", None, ORANGE, "")]
+    fig, axes = plt.subplots(1, len(ks), figsize=(8.8, 3.6), layout="constrained", sharey=True)
+    for ax, k in zip(axes, ks):
+        for m in range(1, 8):
+            c = R[k]["types"][str(m)]["counts"]
+            n = c[0]
+            left = 0.0
+            for lab, i, col, hatch in parts:
+                v = (c[5] - c[6]) / n if i is None else c[i] / n
+                ax.barh(m, v, left=left, color=col, edgecolor=DARK, lw=0.5, hatch=hatch, height=0.7)
+                left += v
+            ax.text(1.02, m, f"{c[6]}", va="center", fontsize=9)
+        ax.text(1.02, 0.25, "accepted", va="center", fontsize=9, color="#6B6B6B")
+        ax.set_xlim(0, 1.2)
+        ax.set_xticks([0, 0.25, 0.5, 0.75, 1])
+        ax.set_xticklabels(["0", "25%", "50%", "75%", "100%"])
+        ax.set_ylim(7.6, -0.2)
+        ax.set_yticks(range(1, 8))
+        ax.set_xlabel("share of proposals of that type")
+        ax.set_title(f"k2s = {float(k):g}")
+    axes[0].set_ylabel("move type m")
+    fig.legend(handles=[Patch(fc=col, ec=DARK, hatch=h, label=lab) for lab, i, col, h in parts],
+               loc="outside lower center", ncols=2)
+    return save(fig, "reject.png")
+
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
-    for f in (fig_rule, fig_layers, fig_corner, fig_spectre, fig_flat, fig_moves):
+    for f in (fig_rule, fig_layers, fig_corner, fig_spectre, fig_flat, fig_moves, fig_reject):
         print(f())

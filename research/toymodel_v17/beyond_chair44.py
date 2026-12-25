@@ -208,6 +208,22 @@ def flat_vertex_report(levels):
             ring[(col, tuple(((hr(q) if col == 'red' else hg(q)), q in H) for q in pts))] += 1
     return per_tile, line, ring
 
+def flat_pair_senses(levels=3):
+    """Flat pairs of ../toymodel_v2/tm2_lattice.py (two tiles that share their straight vertex): for each pair,
+    the height each tile comes from as it enters the shared saddle.  -> Counter of (height A, height B)."""
+    root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+    for p in (os.path.join(root, 'research', 'toymodel_v2'), os.path.join(root, 'models')):
+        if p not in sys.path:
+            sys.path.insert(0, p)
+    import tm2_lattice as TM
+    tiles, H = spectre_heights(levels)
+    _, pairs = TM.flat_vertex_types(levels)
+
+    def enters_from(t):
+        col = cube_step(t[TM.FLAT], t[(TM.FLAT + 1) % 14])[0]
+        return H[t[TM.FLAT - 1]][0 if col == 'red' else 1]
+    return collections.Counter((enters_from(tiles[a]), enters_from(tiles[b])) for a, b in pairs)
+
 # ---------------------------------------------------------------- tests
 
 def run_tests(verbose=True):
@@ -239,6 +255,8 @@ def run_tests(verbose=True):
         assert hp == (0, 0) and {ha[i], hb[i]} == {-1, 1} and ha[1 - i] == hb[1 - i] == 0
     for (col, r), n in ring.items():                             # the six points alternate; only two are vertices
         assert [h for h, _ in r] in ([1, -1] * 3, [-1, 1] * 3) and [v for _, v in r] == [True, False, False] * 2
+    c = flat_pair_senses(3)                                      # H5': partners run through the saddle in opposite senses
+    assert sum(c.values()) == 82 and set(c) <= {(1, -1), (-1, 1)}
     if verbose:
         print("all tests passed")
     return True

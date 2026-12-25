@@ -72,7 +72,7 @@ The Spectre has 14 vertices and one of them is straight: two edges in a row with
 
 **Reading (Definition).** A bump or a dent at the straight vertex leans the outline towards three of the six points. v5 reached the cube and the chair at this vertex from the tile's curvature; this section reaches them from the lattice. The two agree on where they are and on which triple is the chair's.
 
-- **Hypothesis (H5′):** in a tiling the bump-dent pairing of `SPECTRE_HAT_FLOW.md` (two tiles that share their straight vertex open as a bump and a dent) is the statement that the shared saddle is filled from one side: one tile sees the cube, its partner the chair. *Test:* for the 88 of 406 seams of the level-2 patch that break when all tiles open alike, check that the two tiles at the seam run through the saddle in opposite senses (concave to convex against convex to concave). *Kill:* same sense at a broken seam.
+- **Hypothesis (H5′), tested: true and empty.** In a tiling the bump-dent pairing of `SPECTRE_HAT_FLOW.md` joins two tiles that share their straight vertex. **Exact** (`flat_pair_senses`): in all 82 flat pairs of the level-3 patch one tile runs through the shared saddle from concave to convex and its partner from convex to concave. But two tiles that share both straight edges walk them in opposite directions, so this had to hold. Each of the six kinds of straight vertex of `tm2_lattice.py` E5 also splits evenly between the two senses. The lattice does not say which partner is the bump. S6 stands as a description of where the bit sits; it gives the flow no new rule.
 
 ## S7: the engine's histories are made of 1:7 moves only; no staircase flips (H4; `t17_moves.py`)
 
@@ -93,7 +93,7 @@ A move of type m is one 4-cube whose eight boundary cubes are split m : 8 − m 
 
 **What this changes.** The 3+1 track has been asking why the blob does not scale like a four-sphere. A history that never flips, and only nests cubes in cubes, has no way to make a slice that is three-dimensional. The question for the engine is then one step earlier than the potential term: **why are the moves of type 2 to 6 not there, and what brings them in?**
 
-- **Hypothesis (H4′):** a fugacity for the other move types, or a term that rewards vertices of degree 4 in a slice (where a 4:4 move can act), moves the slices from stacked towards three-dimensional. *First step, no new physics:* count proposals and rejections by type and by reason in `causal.c`. If the other types are rejected by the manifold checks, the lever is the move set; if by the action, the lever is a coupling. *Kill:* slice dimensions (v16 S36) do not rise when the share of 4:4 moves does.
+- **Hypothesis (H4′):** a fugacity for the other move types, or a term that rewards vertices of degree 4 in a slice (where a 4:4 move can act), moves the slices from stacked towards three-dimensional. *First step, no new physics:* count proposals and rejections by type and by reason in `causal.c`. If the other types are rejected by the manifold checks, the lever is the move set; if by the action, the lever is a coupling. Done in S9: it is the regularity rule. *Kill:* slice dimensions (v16 S36) do not rise when the share of 4:4 moves does.
 
 ## S8: what a register on 4-cubes can and cannot do (H3, by symmetry)
 
@@ -103,20 +103,60 @@ No computation; this sharpens H3 before a day is spent on it.
 - **Argument:** the factor that can is the choice of one axis in four. In a foliated history it is frozen to the time axis, and what remains on each cube is v16's director, an axis of space. Extend v16's law literally ("a face costs when the two directors are equal and perpendicular to it") to the timelike faces between a cube and its copy in the next slice: the director is always perpendicular to time, so **the cost is paid whenever a cube keeps its director from one slice to the next.**
 - **Hypothesis (H3′):** in a thin history, where most cubes of a slice continue unchanged into the next, this is a term in the action proportional to the number of continued cubes with unchanged director. Summing over directors gives each continued cube a factor (2 + exp(−β)) / 3 per step relative to free directors, and nothing for cubes created or destroyed by a move. That is a coupling between consecutive slices that the register supplies by itself, and it has the sign of a cost for standing still. *Test:* add it to the two-slice transfer matrix of v16 S34 (`t16_tm2.py`) as a shift of the cost per continued cube and see what it does to the kinetic and potential terms there. *Kill:* it only renormalises k4 and δ.
 
+## S9: the other moves are stopped by the regularity rule, not by the action (H4′; `t17_reject.py`)
+
+![Where pair-insertion proposals of each type end, at k2s = 1 and k2s = 0](figures/reject.png)
+
+S7 asked why moves of type 2 to 6 are missing. `t17_reject.py` runs the engine with counters in the pair insertion (`po_insert`): each proposal is counted at the first check it fails, or as accepted. Same parameters as S7, 19 000 sweeps, one run for each k2s, about 534 000 proposals of each type.
+
+| type m (k2s = 1) | no match | not regular | order | reach the accept step | accepted |
+|---|---|---|---|---|---|
+| 1 | 0 | 0 | 98.1% | 10 289 | 10 263 |
+| 2 | 0 | 95.0% | 5.0% | 373 | 372 |
+| 3 | 9.1% | 90.9% | 0.0% | 59 | 59 |
+| 4 | 12.9% | 87.1% | 0.0% | 31 | 31 |
+| 5, 6 | 99.99% | | | 0 | 0 |
+| 7 | 23.9% | 72.6% | 3.4% | 20 | 19 |
+
+- **Numeric:** the action is not the filter. At k2s = 1 every type that reaches the accept step is accepted at least 95% of the time. Types 2, 3 and 4 find their cubes in the slice nine times in ten and are then refused because a new cube would share two squares with one neighbour: the regularity rule of v16 S13 (`regular_at`). At k2s = 0 the picture is the same for types 3 and 4 (right panel).
+- **Numeric:** types 5 and 6 never find their cubes. They need five or six cubes of one tesseract's boundary, which only a move of type 3 or 2 leaves behind.
+- **Numeric:** type 1 always matches and is always regular. At k2s = 1 it is stopped 98% of the time by the thin-layer rule that the moves of one step be independent.
+- **Reading.** A move of type 1 leaves cubes around which the moves of types 2 to 4 are not regular. So the histories, which start from the 8-cube slice and grow by type 1, stay stacked. This is a trap of the start and the rule together. It does not show that the weights prefer stacked slices.
+
+## S10: staircase three-spheres are regular and allow every move (`t17_staircase.py`)
+
+The opposite of a stacked slice is one that is a staircase everywhere (S4). A closed example: the boundary of the pile of tesseracts whose centres satisfy |c1| + |c2| + |c3| + |c4| ≤ R. It has sixteen staircase faces, one per orthant.
+
+| R | tesseracts | boundary cubes | vertex degrees (degree: count) | moves by type, from adding or removing one tesseract | of these regular |
+|---|---|---|---|---|---|
+| 2 | 16 | 64 | 4: 16, 6: 32, 8: 32 | 1: 64, 4: 16 | all |
+| 3 | 80 | 256 | 4: 64, 6: 96, 8: 80, 12: 48 | 1: 64, 2: 96, 4: 64 | all |
+| 4 | 240 | 640 | 4: 160, 6: 224, 8: 128, 12: 176 | 1: 64, 2: 192, 3: 64, 4: 160 | all |
+| 5 | 560 | 1280 | 4: 336, 6: 416, 8: 176, 12: 416 | | |
+
+- **Exact:** each boundary is a manifold (every square on two cubes) and regular (every cube has six different neighbours). The cube counts are 64 times 1, 4, 10, 20.
+- **Exact:** every move that one lattice tesseract performs on it, of every type present, leaves a regular manifold. At R = 4: 160 moves of type 4, 192 of type 2, 64 of type 3, none refused. Compare S9, where the same rule refuses about nine in ten.
+
+So there are two kinds of slice: stacked ones, where the engine lives and the regularity rule shuts out the flips, and staircase ones, where the rule shuts out nothing. The engine has never been started in the second.
+
+- **Hypothesis (H4″):** started from staircase slices (every slice the R = 4 boundary, 640 cubes, empty steps), the engine at the same couplings keeps a finite share of 4:4 moves, and its slices have higher Hausdorff and spectral dimension (v16 S36) than the stacked ones. *What it needs:* a start-configuration loader for `causal.c`; `t17_staircase.py` already produces the cubes with consistent vertex labels. *Kill:* the slices go stacked within the thermalisation (the share of types 1 and 7 returns to about 99%), or they stay staircase and the dimensions do not rise.
+- This is H2 and H4 of `BEYOND_CHAIR44.md` in the form the engine can test: the staircase is not what the engine does by itself, but it may be something the engine can hold.
+
 ## Next
 
-1. Count proposals and rejections by move type and by reason in `causal.c` (S7). This decides whether H4′ is about the move set or about a coupling.
-2. H5′ on the 88 broken seams (S6); minutes.
-3. H3′ in the two-slice transfer matrix (S8); it reuses `t16_tm2.py`.
+1. A loader that starts `causal.c` from given slices, then H4″ (S10). This is the one item that could change what the 3+1 track sees.
+2. H3′ in the two-slice transfer matrix (S8); it reuses `t16_tm2.py`.
 
 Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
 
 ## Reproduce
 
-    python3 beyond_chair44.py      # all exact checks, about 20 s
+    python3 beyond_chair44.py      # exact checks of S1 to S6, about 20 s (S6's last check needs ../toymodel_v2 and ../../models)
+    python3 t17_staircase.py       # S10, exact, about 15 s; writes results_staircase.json
     python3 t17_moves.py run       # S7, k2s = 1: two engine runs, about 7 minutes (needs gcc and ../toymodel_v16)
     python3 t17_moves.py scan      # S7, k2s = 0.5 and 0: about 3 minutes
     python3 t17_moves.py table     # prints the tables, writes results_moves.json
+    python3 t17_reject.py run      # S9: two engine runs, about 4 minutes; writes results_reject.json
     python3 figures_v17.py         # writes figures/*.png, about 40 s (needs matplotlib)
 
-The engine runs write to `work/`, which is not part of the repo; `results_moves.json` holds the tables and the profiles drawn.
+The engine runs write to `work/`, which is not part of the repo; the `results_*.json` files hold the tables and what the figures draw.

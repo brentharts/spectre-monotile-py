@@ -121,6 +121,8 @@ How much of this is new: probably little of the first three bullets. The Hat fam
 - **H5: false as stated, replaced.** The bit changes no height. What holds (Exact): each tile has one straight vertex; it is a saddle of both staircases; the outline runs through it from a concave corner to a convex one; the six lattice points around it alternate, and they are the six points of the flow at k = √3 a/2. New form H5′ in README S6.
 - **H4: dead.** In the v16 engine at the working point 99.6% of moves are of type 1 or 7, and 14 of 22 908 are 4:4 (Numeric). The histories nest cubes in cubes; they do not flip staircases. This holds at k2s = 0 as well, so the move term of the action is not the cause. New question H4′ in README S7: why the other moves are absent.
 - **H3: narrowed by symmetry.** The trit part of A_4 cannot tell time from space. The axis part, frozen by the foliation, turns v16's own law into a cost for a cube that keeps its director from one slice to the next (H3′, README S8).
+- **H5′: true and empty** (README S6). Partners of a flat pair run through the shared saddle in opposite senses, as they must; the lattice does not pick the bump.
+- **H4′: answered** (README S9). Types 2 to 4 are refused about nine times in ten by the regularity rule of v16 S13, after a type-1 move; the action accepts nearly everything that reaches it. Staircase three-spheres are regular and allow every move (README S10, Exact). New form H4″: start the engine there.
 - H1, H2, H6, H7: untouched.
 
 ## 6. Suggested order (as first written; the current list is in README, Next)
