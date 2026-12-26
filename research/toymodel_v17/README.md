@@ -2,6 +2,8 @@
 
 Notes and ideas: `BEYOND_CHAIR44.md`. Labels: **Exact**, **Argument**, **Negative**, **Definition**, **Hypothesis**. Needs `chair44_core.py` and `lift4d.py` from the repo root (found by path). Everything here is about the bare seven-cube chair and its hierarchy; the decoration that makes Chair44 an einstein is not used. Nothing here is a result about gravity.
 
+For D. Kamenetsky, on Problem 9.1 of arXiv:2610.00916: `KAMENETSKY.md` in the repo root (S12, S14, S16, S17 in one note).
+
 Paper: `beyond_chair44.tex` in the repo root (build: `latexmk -pdf -outdir=build beyond_chair44.tex`; it reads the figures of this folder).
 
 This folder starts where `../toymodel_v16` asked for new ideas. It does not change the engine. It asks two questions: what does Chair44 look like from four dimensions, and what does it share with the 2D Spectre.
@@ -307,7 +309,7 @@ S16 left conditions C2 and C3 of arXiv:2610.00916 unchecked and the paper's code
 
 **Which liveness (a trap we fell into).** `cert6.py` has two. By default an extension must also give every enclosed tile a compatible supertile ("propagation"); with `noprop` liveness is plain extendability under the rule. The repository's own command for the paper's Theorem A uses `noprop`. The default presupposes part of what is to be shown: a control in which the rule is the union of the closed sets of two different N = 3 solutions (so that patches of the second hierarchy are legal and have no supertile of the first) passes C3 with propagation, with 1855 of 2112 enclosures called dead, and fails it without: 847 failures of (U) and 112 of (Pr). Our first run of the 36 classes used propagation. Everything below is with plain extendability, which is now the default of `t17_c3` (`T17_C3_PROP=1` gives the other).
 
-**The result (Exact, by `t17_c3`, plain extendability).** All 36 classes, 7 889 250 enclosures in all (111 196 to 331 761 a class):
+**The result (Exact, by `t17_c3`, plain extendability).** All 36 classes, 7 889 250 enclosures in all (111 196 to 426 531 a class):
 
 | | enclosures |
 |---|---|
