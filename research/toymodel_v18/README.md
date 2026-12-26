@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v6`, `../toymodel_v7` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -12,6 +12,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_pair_energy.py` | S3 | E_Δ of a pair qubit on the Spectre's tile graph; the threshold against tunnelling | 7 | `results_pair_energy.json` |
 | `t18_reduction.py` | S4 | two reduction rules on planar pairs: signalling, Born weights, heating, the Bell value, cats | 8 | `results_reduction.json` |
 | `t18_arrow.py` | S5 | the arrow of the two rules, in the average and in the film of the state; the noise as a clock | 5 | `results_arrow.json` |
+| `t18_timelines.py` | S7 | v1's timelines: clocks, the place of the shock, v1 as the strong-reduction limit, an event as a pin | 5 | `results_timelines.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -225,6 +226,43 @@ Every dynamics the repo tried before was unitary and reversed exactly. The rules
 - **Numeric: its uniform part is not defined in the plane.** The variance of φ at one tile grows with the patch (0.171, 0.205, 0.258 at levels 2, 3, 4; 0.021 per unit of ln(tiles)), while the variance of a difference across a pair does not (0.151). A uniform fluctuation of N is a fluctuation of the common clock: removable by S1 and without a meaning by S2. Only differences act, and Rule D uses only differences.
 - **Numeric, a prediction for the probe of S1:** two positions of a mass m at distance r lose coherence at G m² R(r)/2 with R(r) = 0.021 + 0.099 ln r (level 4, r from 2 to 40). In the plane the rate grows with the logarithm of the separation. Not simulated on the probe.
 
+## S7: v1's timelines again (`t18_timelines.py`)
+
+(S6 of the plan, the 4D chair hierarchy, is gated and not started. This stage is the v1 form that S4 left out.)
+
+v1 is one timeline of six directions, a shock put in by hand, and a contract that settles past and future. Alphabet: the six hexagonal roots of v2. A timeline of n steps is a walk on the triangular lattice; node t sits at x_t, the sum of the first t steps.
+
+### v1's copy rule with Poisson clocks
+
+**Definition.** Node t copies node t − 1 at the rate 1/ρ_t (S1: the schedule under which a clock is removable).
+
+- **Exact: a shock is a pulse that fades.** Its right edge advances and its left edge is erased, both at 1/ρ. On a flat timeline the chance that it reaches node s + k is C(2k, k)/4^k: 1/2, 3/8, 5/16, about 1/√(πk). v1 as written erases a shock in one sweep. With the flux constraint its influence does not decay at all (v2 Stage 1). The rule with clocks sits between the two.
+- **Exact: density holds a record.** With v1's own well (weight 3.5) at the shocked node, the chance of reaching s + 10 rises from 0.176 to 0.437, and the node keeps its value for a mean time 4.5 against 1.
+
+### The field difference of two timelines
+
+**Definition,** as S2 and S3: E_Δ of two timelines is G times the sum over nodes of R(x_t − x′_t), with R the effective resistance of the triangular lattice. Each node is a unit mass at its place at its time.
+
+- **Exact numerics:** R = 0.3333, 0.4360, 0.4613 at distances 1, √3, 2, and it grows as 0.183 ln of the distance (1/(π√3) = 0.1838).
+- **Exact, by dynamic programming: the place of the shock is decided by when the branches part.** For two branches that start together and step independently, the first event falls at a node with median index 14, 2, 1 for G = 0.1, 1, 10. The chance of no event by node 30 is 0.18, 4e-7, 1e-23.
+
+### The timeline as a state
+
+**Definition.** States: the 24 closed four-step timelines with steps {a, −a, b, −b}. Hamiltonian: −Γ times the exchanges of two consecutive steps (each moves one node across a rhombus). Reduction: Rule D of S4, so the coherence of two timelines decays at E_Δ/2.
+
+- **Numeric: v1 is the strong-reduction limit.** The weights of the timelines follow a classical chain with rates 4Γ²/E_Δ(H, H′) between neighbouring timelines. The largest difference in any weight is 0.0105, 0.00076, 0.00008 for G = 30, 100, 300, at times when 94% of the weight has left the starting timeline. So: one timeline at a time, changed by rare events, with the rate of each rewrite fixed by the field it has to move.
+- **Exact: small rewrites are the fast ones.** Exchanging two steps 60° apart has rate 12.00 Γ²/G; 120° apart, 9.17 Γ²/G; opposite steps, 8.67 Γ²/G.
+- **Exact: the chain is symmetric, so it is reversible.** The lean of S5 vanishes in the limit in which v1 lives. v1's picture keeps one object and loses the arrow.
+
+### An event is a pin
+
+- **Exact (all 2040 closed six-step timelines):** an event that reads the place x₃ of node 3 carries 0.4347 bits about each of the six steps, those after node 3 as much as those before. On open timelines it carries 0.7296 bits about each of the first three steps and none about the last three. Reading one node cuts the entropy of a closed timeline from 10.99 to 6.94 bits.
+- **Reading.** v1's "retrocausal and procausal contract" is this symmetry of the closed ensemble. It needs no signal in either direction: the event conditions a whole history, which is what v2 Stage 1 found for a pin.
+
+**Reading of the stage (plan C1).** v1 was right about the object (one timeline) and about the event (a pin whose effect is not local in the timeline). What it had to be given: clocks in place of sweeps, a rate for the shock (the field difference of the branches), and rates for the rewrites (4Γ²/E_Δ). With those it is the classical limit of a state over timelines. What it cannot have in that limit is an arrow.
+
+**Not done.** v1's own greedy contract was not compared with the chain. The alphabet's cubic control was not run. The grid of timelines (`GridWaveSimulator.py`) was not touched: it is where a field that the timelines source would have to live.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -236,10 +274,10 @@ Every dynamics the repo tried before was unitary and reversed exactly. The rules
 | quantum or classical | a threshold E_Δ = 4Γ in the nonlinear equation, which signals; a crossover up to 8Γ in rules that do not (S3, S4) |
 | an arrow | one bit of input, of a new kind, visible in the film of the state and not in the density matrix (S5) |
 | the register (S0) | no E_Δ and no rule yet |
-| v1's timelines | carry R1 as written, cannot carry R2 as written; the rate-driven shock was not computed |
+| v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
 
 **Open, in order of cost.**
-1. The v1 form: Poisson clocks, and a shock whose rate is the field difference of two branches, with v2 Stage 1's exact solver.
+1. v1's grid: a field that the timelines source, in place of the density put in by hand.
 2. Rule D on the probe of S1: does a falling packet reduce at G m² R(r)/2, and does free fall still remove the mean field when the clock fluctuates?
 3. A real-valued field for the register, so that S0's superposition of tilings has a rate.
 4. S6 (gated): the 4D chair hierarchy as a record of events.
@@ -251,6 +289,7 @@ Every dynamics the repo tried before was unitary and reversed exactly. The rules
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_timelines.py                  # 10 s; writes results_timelines.json (needs ../toymodel_v2)
     python3 t18_arrow.py                      # 40 s; writes results_arrow.json
     python3 t18_reduction.py                  # 5 s; writes results_reduction.json (needs ../toymodel_v7 as well)
     python3 t18_two_fields.py                 # 50 s; writes results_two_fields.json (`--tests-only`: the same checks, no file)
