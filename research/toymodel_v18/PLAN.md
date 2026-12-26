@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory (plan, revision 0, draft)
 
-Status: S0, S1 and S2 done (see `README.md`); C2, C3 and C4 are answered there, C7 in its S0 part. S3 to S6 not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
+Status: S0 to S3 done (see `README.md`); C2 to C6 are answered there, C7 in its S0 part. S4 to S6 not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
 
 ## 0. Why v18: the question turned round
 

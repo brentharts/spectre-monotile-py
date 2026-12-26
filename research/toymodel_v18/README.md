@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v6` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -9,6 +9,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_ontology.py` | S0 | the state vector, the dephased matrix and the ensemble on the gauged K4 register | 5 | `results_ontology.json` |
 | `t18_equivalence.py` | S1 | v1's clock under three update schedules; a particle in a clock gradient | 6 | `results_equivalence.json` |
 | `t18_two_fields.py` | S2 | one probe in two clock fields: what every identification of the branches agrees on | 3 | `results_two_fields.json` |
+| `t18_pair_energy.py` | S3 | E_Δ of a pair qubit on the Spectre's tile graph; the threshold against tunnelling | 7 | `results_pair_energy.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -113,12 +114,47 @@ On the chain (**Numeric**):
 
 **Not done.** The v1 form (a probe timeline next to two density profiles): with Poisson clocks the two branches have no common noise, which is the same lack of an identification, but nothing was computed.
 
-## What S0 to S2 change in the plan
+## S3: E_Δ from the tile, and the pair that reduces (`t18_pair_energy.py`)
 
-- **S3** has its definition (above) and its comparison: the rate E_Δ of two tilings joined by a pair move, against Γ⟨Y⟩ of S0.
-- **S4:** jumps with rates (decision D5), because sweeps fail the removability test. The rate must be built from the modulus side (E_Δ), since the phase side is not defined without a choice.
+**Definitions.**
+- *Substrate:* the tiles of a Spectre patch, one unit conductance per seam. The field of a charge distribution is the gradient of its potential on this graph.
+- *Charges,* as v5 and v6: a pair in state τᶻ = ±1 carries ±q on its first tile and ∓q on its second, q = h(τ) = tan(60°(1 − τ)), the jump of the 14th vertex.
+- *E_Δ* of two configurations is G times the sum over seams of the squared difference of their fields (S2). For the two states of one pair (i, j) it is 4 G q² R_ij, with R_ij the effective resistance between the two tiles. G is the one free constant; J₀ = 1.
+- *Tunnelling:* Γ = c = exp(−h²/2) (v6).
+
+**The number from the tile.**
+- **Exact:** the difference of two tilings is neutral, so E_Δ is finite on the planar graph. There is no logarithm.
+- **Numeric:** the two tiles of every flat pair share exactly two seams (804 pairs, level 4). For the 318 pairs at least 15 from the rim, R is between 0.1489 and 0.1531, mean 0.1508. Near the rim it rises to 0.185. The level-3 patch gives 0.1516 for its deepest pairs.
+- **Exact, given the Definitions:** E_Δ = 4 G R h² falls strictly along the flow, from 1.809 G at the Spectre to 0 at the Hat, while Γ rises from 0.223 to 1. Plan C5 holds, but by the definition of the charge and not as a finding.
+
+**Penrose's condition of stationary states.** His E_G is meant for two states that are each stationary (S2, source).
+- **Exact:** the two stationary states of a pair are the tunnelling states (|+−⟩ ± |−+⟩)/√2. Both have zero mean charge on both tiles, so E_Δ between them is 0. The two tilings |+−⟩ and |−+⟩ have E_Δ > 0 but are not stationary.
+- **Definition.** A stationary state in the Schrödinger–Newton sense is an eigenstate of H[z] = −Γτˣ − (E_Δ/4) z τᶻ with z its own ⟨τᶻ⟩: the pair in the field of its own mean charge.
+- **Exact algebra, checked by iteration: localised stationary states exist if and only if E_Δ > 4Γ.** Then z = ±√(1 − (4Γ/E_Δ)²), and E_Δ between the two is E_Δ − 16Γ²/E_Δ. Below the threshold the only stationary state is the symmetric one, and there is nothing to reduce to.
+- **Exact, given the Definitions: the threshold is crossed once along the flow,** at τ* where G R h² exp(h²/2) = 1. A classical stretch exists at the Spectre end iff G > 1/(3 R e^1.5) = 0.4934.
+
+  | G | 0.5 | 1 | 3 | 30 |
+  |---|---|---|---|---|
+  | τ* | 0.001 | 0.066 | 0.205 | 0.598 |
+
+  One constant, G/J₀, decides (plan C6).
+
+**Two pairs, and the ladder.**
+- **Numeric:** flipping pairs A and B together costs 4 G q² (R_A + R_B ± 2 M_AB). On the planar graph the rms of M_AB falls as distance^−2.1 between 10 and 60, with both signs equally often. v6 put in the three-dimensional r⁻³ by hand; the tile graph's own form is close to r⁻².
+- **Exact, given v2 C8's assumption** (q grows as λ² per level, the same R, c_j = c^(λ^2j)): the ratio E_Δ/4Γ at τ = 0.9 is 64 times larger at level 1 and 5.4e3 times at level 2. Large tiles are on the classical side.
+- **Exact:** adjacent sites of the cubic lattice have R = 1/3.
+
+**Negative: the register has no E_Δ yet.** A pair move changes two bits by the same sign, which is not neutral on a closed surface, and the fluxes there are Z₂-valued. S0's comparison with Γ⟨Y⟩ cannot be made until the register has a real-valued field.
+
+**Reading.** "Frozen at the Spectre, plastic at the Hat" is here a threshold with one constant. On the Spectre side of τ* a pair has two localised stationary states and a rate to reduce to them; on the Hat side it has neither. What is derived is the structure (finite on the plane, nearly the same R for every interior pair, the condition E_Δ > 4Γ, the r⁻² term). What is put in is the reading of the bit as a charge q = h, the unit conductance per seam, and G.
+
+## What S0 to S3 change in the plan
+
+- **S4** has its rule to test: a pair reduces only above the threshold, to the two Schrödinger–Newton states, at rate (E_Δ − 16Γ²/E_Δ)/ħ, as jumps with rates (decision D5; sweeps fail S1). On a patch the rate between two configurations uses M_AB.
+- **S4 on the register needs a decision:** a real-valued field for the gauged model, or S4 on planar pairs only.
 - **v1 as written cannot carry R2** (no finite speed at ρ = 1). The version to carry forward is v1's rule with Poisson clocks.
 - **The clock must multiply the rest energy, and all matter must read one clock** (S1).
+- **The relative energy of two branches is not defined without a choice** (S2), so a rule must be built from E_Δ and not from a phase.
 
 ## Reproduce
 
@@ -126,4 +162,5 @@ On the chain (**Numeric**):
     python3 t18_ontology.py                   # 2.5 minutes; writes results_ontology.json
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
+    python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
     python3 t18_two_fields.py                 # 50 s; writes results_two_fields.json (`--tests-only`: the same checks, no file)
