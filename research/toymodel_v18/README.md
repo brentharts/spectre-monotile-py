@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v6` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v6`, `../toymodel_v7` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -10,6 +10,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_equivalence.py` | S1 | v1's clock under three update schedules; a particle in a clock gradient | 6 | `results_equivalence.json` |
 | `t18_two_fields.py` | S2 | one probe in two clock fields: what every identification of the branches agrees on | 3 | `results_two_fields.json` |
 | `t18_pair_energy.py` | S3 | E_Δ of a pair qubit on the Spectre's tile graph; the threshold against tunnelling | 7 | `results_pair_energy.json` |
+| `t18_reduction.py` | S4 | two reduction rules on planar pairs: signalling, Born weights, heating, the Bell value, cats | 8 | `results_reduction.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -148,10 +149,56 @@ On the chain (**Numeric**):
 
 **Reading.** "Frozen at the Spectre, plastic at the Hat" is here a threshold with one constant. On the Spectre side of τ* a pair has two localised stationary states and a rate to reduce to them; on the Hat side it has neither. What is derived is the structure (finite on the plane, nearly the same R for every interior pair, the condition E_Δ > 4Γ, the r⁻² term). What is put in is the reading of the bit as a charge q = h, the unit conductance per seam, and G.
 
-## What S0 to S3 change in the plan
+## S4: a reduction rule with one ontology, on planar pairs (`t18_reduction.py`)
 
-- **S4** has its rule to test: a pair reduces only above the threshold, to the two Schrödinger–Newton states, at rate (E_Δ − 16Γ²/E_Δ)/ħ, as jumps with rates (decision D5; sweeps fail S1). On a patch the rate between two configurations uses M_AB.
-- **S4 on the register needs a decision:** a real-valued field for the gauged model, or S4 on planar pairs only.
+The object is one state vector ψ of n pair qubits. Between events it follows v6's H = −Γ Σ τˣ − Σ K τᶻτᶻ. κ = E_Δ/4 = G q² R, ħ = 1. The register is left out (S3).
+
+**Two rules (Definitions).**
+- **Rule J**, the rule S3 proposed. Above the threshold E_Δ > 4Γ a pair has events at the rate E_Δ − 16Γ²/E_Δ. At an event it is found in |+−⟩ or |−+⟩ with the weights of ψ and is then set to the Schrödinger–Newton state s₊ or s₋. Below the threshold nothing happens.
+- **Rule D.** ψ diffuses in a noise potential on the tile graph whose covariance is G times the graph's Green function, coupled to the charges. Its average obeys dρ/dt = −i[H, ρ] − ½ Σ C_AB [Z_A, [Z_B, ρ]] with C_AA = κ and C_AB = G q² M_AB: the coherence between two configurations decays at E_Δ(s, s′)/2. This is Diósi's form with the tile graph's Green function in place of 1/r.
+
+**What a rule can and cannot be.**
+- **Exact: jumps to s₊ and s₋ cannot be repeatable.** The two states are not orthogonal (overlap 0.446 at Γ = 0.223, κ = 0.5), and a two-outcome rule that leaves both fixed and has a linear average needs them orthogonal. Rule J applied to s₊ gives s₋ with probability (1 − z₀)/2 = 0.052.
+- **Exact numerics: neither rule signals.** Two uncoupled pairs in an entangled state; B applies a pulse, changes its own Γ, or does nothing. A's reduced state changes by less than 1e-15 under both rules, also with correlated noise.
+- **Negative, Exact numerics: the Schrödinger–Newton equation signals.** If A's pair evolves by the nonlinear H[z] of S3, the two ensembles B can prepare at a distance (by reading its bump, or its tunnelling state) drift apart: ⟨τˣ_A⟩ differs by up to 0.89. S3's localised states can be where a rule sends a pair. They cannot be how it gets there.
+
+**Born weights.**
+- **Exact, simulated as a check:** under Rule D with Γ = 0 the weight of every configuration is a martingale, so the chance of ending in s is |⟨s|ψ⟩|². 4000 trajectories from weights (0.3, 0.7): 0.2925 end on the first, none undecided.
+- Under Rule J the weights are put in at each event.
+- **Numeric:** the average of 4000 trajectories of Rule D on two coupled pairs equals the master equation to 0.006 in every element, and every trajectory stays a unit vector.
+
+**The threshold becomes a crossover.**
+- **Exact:** for one pair under Rule D, z = ⟨τᶻ⟩ obeys z″ + 2κ z′ + 4Γ² z = 0. It oscillates for E_Δ < 8Γ and is overdamped above. Deep on the overdamped side a reduced pair flips at the rate 4Γ²/E_Δ.
+- S3's sharp threshold E_Δ = 4Γ belongs to the nonlinear equation. Rule J keeps it only because it is written into the rule. Along the flow the overdamped stretch ends at τ = 0.001, 0.112, 0.479 for G = 1, 3, 30, against S3's τ* = 0.066, 0.205, 0.598.
+
+**Heating.**
+- **Exact:** from its ground state a pair gains energy at E_Δ Γ/2 under Rule D, and at most Γ in all. Its stationary state is fully mixed (⟨H⟩ = 0 against −Γ). Under Rule J the stationary energy is −Γ²/κ. Heating is bounded because a pair has two states.
+
+**v7's Bell value** (two-pair ground state at the Spectre end, 2.454 with the read-out visibility), held for a time T before the read-out:
+
+| G | 0.01 | 0.1 | 0.493 (S3's minimum) | 1 |
+|---|---|---|---|---|
+| T at which the value reaches 2, Rule D | 29.6 | 2.96 | 0.621 | 0.307 |
+
+- **Numeric:** the Bell test survives for 0.30/G, which is 0.54/E_Δ. Under Rule J nothing happens below G = 0.493; at G = 1 the time is 0.154.
+
+**A patch.**
+- **Exact:** on three pairs of the level-2 patch with the graph's own M_AB, every coherence decays at E_Δ(s, s′)/2 (to 1e-15, Γ = 0).
+- **Numeric:** the cat state of the frozen end (v6 E6.9) for the central 6, 10 and 14 pairs of level 3 has E_Δ equal to 5.27, 9.13 and 12.45 times that of one interior pair. It dies about 0.9 n times faster than one pair. The cross terms lower the sum by 11 to 13%: the ground state of the dipoles is the arrangement whose fields partly cancel.
+
+**Reading.**
+- Rule D meets R1 as far as the state goes: one state vector, Born weights that follow from the rule, no signalling, bounded heating. But it adds a second thing that exists, the noise potential on the tile graph, and says nothing about what it is.
+- Rule J has only ψ and events, as v1 has. It pays for that with weights put in by hand and states that do not stay put.
+- The sharp quantum-to-classical threshold of S3 does not survive a rule that does not signal. What survives is a crossover at E_Δ of order 4Γ to 8Γ, and one constant.
+- v6's negative for patches (the frozen end is a many-body cat) turns into a statement about lifetimes: the cat is the first thing a reduction rule removes.
+
+**Not done.** The v1 form: a shock in `AxisNetwork.py` triggered by the field difference of two branches, with v2 Stage 1's solver. Rule J's events are v1's shocks with a rate and a place, but nothing was computed on the timelines.
+
+## What S0 to S4 change in the plan
+
+- **S5 (the arrow)** has two rules to test. Both lower the purity of the average and neither is its own reverse in form; whether that is an arrow of the rule or of the initial state is the question.
+- **The noise of Rule D needs an owner.** If it is the fluctuation of the clock field of S1, it should act on every particle through the same N; that is a test.
+- **The register still has no E_Δ** (S3), so S0's superposition of tilings has no rule yet.
 - **v1 as written cannot carry R2** (no finite speed at ρ = 1). The version to carry forward is v1's rule with Poisson clocks.
 - **The clock must multiply the rest energy, and all matter must read one clock** (S1).
 - **The relative energy of two branches is not defined without a choice** (S2), so a rule must be built from E_Δ and not from a phase.
@@ -163,4 +210,5 @@ On the chain (**Numeric**):
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_reduction.py                  # 5 s; writes results_reduction.json (needs ../toymodel_v7 as well)
     python3 t18_two_fields.py                 # 50 s; writes results_two_fields.json (`--tests-only`: the same checks, no file)
