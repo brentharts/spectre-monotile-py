@@ -21,6 +21,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_chair4d.py` | S6 | the 4D chair hierarchy read as a record of events | 4 | `results_chair4d.json` |
 | `t18_smear.py` | S13 | a smearing length: the pair, the cosine, and heating against reduction | 4 | `results_smear.json` |
 | `t18_planar.py` | S14 | Lockwood's planar particle: its band, its fall in a clock gradient, the two valleys | 4 | `results_planar.json` |
+| `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -448,6 +449,16 @@ The note's strip is H = κQ − gΣX, an Ising chain in a transverse field, mass
 
 **Reading (Negative for the hoped-for sharp particle).** Under Rule D the massless point is a crossover, as in S4, and the rule heats the vacuum the particle lives on. Lockwood's mode is a particle only if G M₀ is small against its gap. A smearing length helps (M₀ = 0.0118 at ℓ = 1). This is the heating problem of S11 and S13 seen from the matter side.
 
+## S16: the clock and the probe on Lockwood's corner sector (`t18_corner.py`)
+
+Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = tA + sB + bC with s/t = 0.5131270806. It passes as written here (20 s). This stage recomputes t, s, b in floating point (agreement 1e-12) and asks what a clock and a change of probe do to them.
+
+- **Exact.** A uniform clock scales t, s and b alike. The ratio does not move, so the planar gap √3|t − 2s| is proportional to the clock. No assumption about the two ranges is needed: both are projections of one operator.
+- **Numeric.** A clock that differs between kinds of edge moves the ratio little (exponents between −0.034 and +0.032 for the five classes; no single class weight between 0.2 and 5 reaches the massless ratio). The gap is not stiff: its exponents are −0.16, +0.16, −1.94, +1.13, +1.82 against +0.62, −0.61, −0.62, +1.03, +0.58 for t.
+- **Numeric.** Reweighting the corners inside a hole does not change t, s, b at all. Mixing a hole with its neighbours rotates s into the antipodal term b at fixed t; the massless ratio is reached at 6.49°, where b/s = −0.516. The note's probes have b/s = −1.4e-4.
+
+**Reading.** If every edge reads one clock, Lockwood's mass reads it too, and S14 then gives the fall. If seams and tile edges read the clock differently, as in S1, the mass and the limiting speed read different combinations, and the mass can change sign of response from one kind of edge to another. The ratio s/t is less arbitrary than the notes said: "no antipodal term" fixes the probe.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -463,6 +474,7 @@ The note's strip is H = κQ − gΣX, an Ising chain in a transverse field, mass
 | the noise | the price of sourcing one classical field from a state vector; least at η = 1, which is the convention used throughout (S10) |
 | the probe | free fall and reduction commute exactly; on a lattice the rule heats as much as it reduces (S11) |
 | matter with a rest energy from hops (Lockwood) | falls at −v²N∇N at rest for any gap; valleys differ at first order in the speed (S14) |
+| Lockwood's mass under a clock | proportional to a uniform clock, exactly; under a clock that differs by kind of edge the gap's exponents range from −1.94 to +1.82 (S16) |
 | the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
@@ -474,7 +486,7 @@ The note's strip is H = κQ − gΣX, an Ising chain in a transverse field, mass
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
 5. The heating of the vacuum under Rule D (S11, S13, S15): what cools it, or which rule does not heat. Lockwood's strip is the test case.
-6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; how his t and s depend on the clock (needs his corner model).
+6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
 ## Reproduce
@@ -487,6 +499,7 @@ The note's strip is H = κQ − gΣX, an Ising chain in a transverse field, mass
     python3 t18_smear.py                      # 2 minutes; writes results_smear.json
     python3 t18_planar.py                     # 2 minutes; writes results_planar.json
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
+    python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
     python3 t18_register.py                   # 30 s; writes results_register.json

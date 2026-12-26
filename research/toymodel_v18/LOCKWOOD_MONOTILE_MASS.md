@@ -122,12 +122,16 @@ The note asks that a curvature or matter observable keep spectral weight on the 
 - **C5: confirmed.** Without the rule the point is sharp; with Rule D the steady state is maximally mixed for all g and κ, so nothing sharp remains.
 - **C6: the kill test fails, and more strongly than guessed.** The width is not small against the gap at g = κ, and the vacuum itself loses its polarisation at 0.282 G whatever the gap.
 
+- **`Monotile_Check.py` rerun** (27 Dec 2026): passes as written. Its strip check confirms the flip charges used in S15.
+- **C2: holds exactly for a uniform clock** (`t18_corner.py`, S16), with no assumption: t and s are projections of one operator, so both scale with it. The massless clock rate guessed in C2 (c = 0.974 if s ∝ c², t ∝ c) does not arise this way. What replaces it: under a clock that differs by kind of edge, the gap has exponents from −1.94 to +1.82 across five classes of edge, while s/t itself barely moves.
+- **C8: revised.** s/t does not depend on how the corners inside a hole are weighted. It depends on mixing a hole with its neighbours, which turns s into the antipodal term b. The note's probes have b/s = −1.4e-4, so "no antipodal term" fixes the convention. Reaching s/t = 1/2 takes a mixing of 6.49° and b/s = −0.516.
+
 ## 4. What to do, in order
 
 1. *(done, S15)* **C4 and C6 together (M).** A module `t18_strip.py`: Lockwood's strip with v18's kernel and Rule D. Outputs: the couplings, the gap, the width of a flip's spectral function, and the massless point with the rule on. This needs only what is in the note's page 2 and v18's modules.
 2. *(done, S14)* **C3 (M).** The fall of the planar Majorana particle in a clock gradient, at rest and in both valleys. Needs the planar Bloch Hamiltonian of the note's page 4, which is fully specified there.
 3. **C7 (S).** Times and weights of the shortest flip histories under the rule. Needs `Flip_Paths.py` or its six-flip example.
-4. **C2 and C9 (L).** How t and s depend on the clock and on the inflation level. Needs the corner model of the moving-curvature paper and `corners.json`.
+4. *(C2 done in part, S16; C9 open)* **C2 and C9 (L).** How t and s depend on the clock and on the inflation level. Needs the corner model of the moving-curvature paper and `corners.json`.
 5. **C10 (L).** A mismatch measure for two cone geometries.
 
 ## 5. What this changes in v18 and in the paper
