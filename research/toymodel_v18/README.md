@@ -23,6 +23,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_planar.py` | S14 | Lockwood's planar particle: its band, its fall in a clock gradient, the two valleys | 4 | `results_planar.json` |
 | `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
+| `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -470,6 +471,21 @@ Rule D heats (S11, S13, S15). Dissipative collapse models cure this by giving ea
 
 **Reading.** The heating is a property of Rule D, not of reduction by the field. With Rule F the vacuum is heated to a fixed temperature set by τ, not without bound. Two prices. The rule now contains the Hamiltonian, through dZ/dt. And it cools a small system towards the ground state of its tunnelling term, which is a superposition: a body with gτ ≪ 1 is reduced as before, one with gτ of order 1 is cooled and stays quantum. So τ is also a line between what is reduced and what is not.
 
+## S18: Rule F on the state vector (`t18_rulef.py`)
+
+S17 gave Rule F as an equation for the average. R1 asks for a rule on ψ. **Definition:** for one pair, with L = Z − iaY, a = 2Γτ and z = ⟨ψ|Z|ψ⟩,
+
+    dψ = [ −iH − (κ/2)(L†L − 2zL + z²) ] ψ dt + √κ (L − z) ψ dW.
+
+The noise is still the record of Z. The anti-Hermitian part of L is that record applied back to the pair through F = −τ dZ/dt.
+
+- **Exact.** The average obeys ẋ = 4κa − 2κ(1 + a²)x, ẏ = −2κy + 2Γz, ż = −2Γy − 2a²κz (checked to 1e-15; 40000 films agree to 0.004).
+- **Exact.** Born's weights hold up to a decay 2a²κ of the mean weight, second order in Γτ. With Γ = 0 the rule is Rule D and the weights are a martingale.
+- **Exact.** A reduced pair forgets its tiling at the rate 2Γ²(1/κ + 4τ²κ). Under Rule D a stronger rule holds the pointer longer without limit. Under Rule F there is a floor 8Γ²τ at κ = 1/(2τ) (measured 0.1603, 0.4040, 0.8333 against 0.16, 0.4, 0.8).
+- **Numeric.** The lean of S5 survives: 0.2137, 0.2046, 0.1799, 0.1083, 0.0236, 0 for a = 0, 0.1, 0.2, 0.4, 0.7, 1 (κ = 2Γ). At a = 1 the film is pinned on the ground state of the tunnelling term and nothing is reduced. The films at a = 0.2 and a = −0.2 have the same lean and opposite ⟨X⟩ (±0.384).
+
+**Reading.** Two arrows and two input bits. The lean does not see the sign of τ. The average does: τ > 0 cools, τ < 0 inverts the populations. So "the arrow is in the film and absent from the density matrix" (S5) is a statement about Rule D; with friction the average has the ordinary arrow of a body in a cold bath, and its direction is a second input (input vii). **Argument:** Rule F is measurement of Z with the record fed back through the velocity; S10's record acting on the body it came from. The friction is a self-force.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -488,6 +504,7 @@ Rule D heats (S11, S13, S15). Dissipative collapse models cure this by giving ea
 | Lockwood's mass under a clock | proportional to a uniform clock, exactly; under a clock that differs by kind of edge the gap's exponents range from −1.94 to +1.82 (S16) |
 | the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
 | heating | Rule D heats without bound; Rule F (one more constant, a time τ) heats to kT = ħ/4τ, and Lockwood's mode is then sharp at the massless point (S17) |
+| Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -497,7 +514,7 @@ Rule D heats (S11, S13, S15). Dissipative collapse models cure this by giving ea
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17): its state-vector form and Born weights; the falling probe with L = x + iτv; what fixes τ; whether the two constants ℓ and τ are one.
+5. Rule F (S17, S18): what fixes τ and its sign; the falling probe with L = x + iτv; two pairs and the Bell value; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -512,6 +529,7 @@ Rule D heats (S11, S13, S15). Dissipative collapse models cure this by giving ea
     python3 t18_planar.py                     # 2 minutes; writes results_planar.json
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
+    python3 t18_rulef.py                      # 80 s; writes results_rulef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
