@@ -11,6 +11,8 @@
 #   make numbers       compute the numbers quoted in quantgrav.tex -> build/quantgrav_numbers.tex (about 20 s)
 #   make quantgrav     numbers + build/quantgrav.pdf (needs latexmk and pdflatex)
 #   make quantgravedit numbers + build/quantgravedit.pdf, the short focused paper
+#   make moving        build/quantgrav_moving_curvature.pdf (latexmk only)
+#   make beyond        build/beyond_chair44.pdf, the paper of research/toymodel_v17 (latexmk only)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -46,7 +48,7 @@ SLICE_PNG      := $(FIGDIR)/chair44_slice.png
 COMPARE_PNG    := $(FIGDIR)/chair44_compare.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
+.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
 
 help:  ## list the targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -141,6 +143,15 @@ bit:
 
 short:
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgravbits_arealaw_short.tex
+
+moving:  ## build/quantgrav_moving_curvature.pdf, moving curvature and the track to 3+1 (latexmk only)
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_moving_curvature.tex
+
+beyond:  ## build/beyond_chair44.pdf, the chair in four dimensions, staircases and the engine's sectors (latexmk only; reads research/toymodel_v17/figures)
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) beyond_chair44.tex
+
+beyond-figures:  ## rebuild research/toymodel_v17/figures/*.png from the results files (needs matplotlib)
+	cd research/toymodel_v17 && $(PYTHON) figures_v17.py
 
 show:  ## run the tests, then open the interactive per-edge variations window
 	$(PYTHON) spectre_operator.py
