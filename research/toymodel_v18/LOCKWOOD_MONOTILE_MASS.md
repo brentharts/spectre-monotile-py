@@ -126,6 +126,8 @@ The note asks that a curvature or matter observable keep spectral weight on the 
 - **C2: holds exactly for a uniform clock** (`t18_corner.py`, S16), with no assumption: t and s are projections of one operator, so both scale with it. The massless clock rate guessed in C2 (c = 0.974 if s ∝ c², t ∝ c) does not arise this way. What replaces it: under a clock that differs by kind of edge, the gap has exponents from −1.94 to +1.82 across five classes of edge, while s/t itself barely moves.
 - **C8: revised.** s/t does not depend on how the corners inside a hole are weighted. It depends on mixing a hole with its neighbours, which turns s into the antipodal term b. The note's probes have b/s = −1.4e-4, so "no antipodal term" fixes the convention. Reaching s/t = 1/2 takes a mixing of 6.49° and b/s = −0.516.
 
+- **C6, continued** (`t18_friction.py`, S17). With friction in the rule (Rule F, one more constant τ) the vacuum is heated only to kT = ħ/4τ, and the strip mode at g = κ has frequency over width 15.9 (G = κ/2) and 70.7 (G = κ/10) on a ring of 6, against 1.4 and 5.9 under Rule D. The mode is a particle again.
+
 ## 4. What to do, in order
 
 1. *(done, S15)* **C4 and C6 together (M).** A module `t18_strip.py`: Lockwood's strip with v18's kernel and Rule D. Outputs: the couplings, the gap, the width of a flip's spectral function, and the massless point with the rule on. This needs only what is in the note's page 2 and v18's modules.

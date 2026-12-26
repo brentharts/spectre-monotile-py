@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory (plan, revision 0, draft)
 
-Status: S0 to S16 done (S14 to S16: J. Lockwood's planar particle, strip and corner sector, see `LOCKWOOD_MONOTILE_MASS.md`), S6 included (paper: `quantgrav_reduction.tex` at the repository root; see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
+Status: S0 to S17 done (S17: Rule F, a reduction rule with friction; S14 to S16: J. Lockwood's planar particle, strip and corner sector, see `LOCKWOOD_MONOTILE_MASS.md`), S6 included (paper: `quantgrav_reduction.tex` at the repository root; see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
 
 ## 0. Why v18: the question turned round
 

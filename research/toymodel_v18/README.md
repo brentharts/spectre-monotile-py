@@ -22,6 +22,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_smear.py` | S13 | a smearing length: the pair, the cosine, and heating against reduction | 4 | `results_smear.json` |
 | `t18_planar.py` | S14 | Lockwood's planar particle: its band, its fall in a clock gradient, the two valleys | 4 | `results_planar.json` |
 | `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
+| `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -459,6 +460,16 @@ Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = t
 
 **Reading.** If every edge reads one clock, Lockwood's mass reads it too, and S14 then gives the fall. If seams and tile edges read the clock differently, as in S1, the mass and the limiting speed read different combinations, and the mass can change sign of response from one kind of edge to another. The ratio s/t is less arbitrary than the notes said: "no antipodal term" fixes the probe.
 
+## S17: a reduction rule with friction (`t18_friction.py`)
+
+Rule D heats (S11, S13, S15). Dissipative collapse models cure this by giving each operator of the rule a part proportional to its own velocity. **Definition (Rule F):** the operators Z_j of Rule D are replaced by L_j = Z_j + iτ dZ_j/dt, with the same kernel C = (G/4)M. τ = 0 is Rule D. The rule stays linear in ρ, so it does not signal. It has one new constant, a time.
+
+- **Exact (one diamond, a = 2gτ).** The steady state is thermal, with ⟨X⟩ = 2a/(1 + a²) and β = ln((1 + a)/(1 − a))/g, which is 4τ for small a: kT = ħ/(4τ). A coherence between flipped and not flipped decays at (G M₀/2)(1 + a²/2).
+- **Numeric (ring of 6).** For τ ≤ 0.1/g the steady state of the strip is thermal to 0.006 in trace distance, with β = 4τ to 5%. For larger τ it is not thermal (0.03 to 0.16).
+- **Numeric.** At the massless point g = κ the mode is now a particle. Frequency over width is 15.9 for G = κ/2 and 70.7 for G = κ/10 at τ = 0.2/g, against 1.4 and 5.9 under Rule D. The frequency is the closed gap to 0.5%. At τ = 0.35/g the width grows again.
+
+**Reading.** The heating is a property of Rule D, not of reduction by the field. With Rule F the vacuum is heated to a fixed temperature set by τ, not without bound. Two prices. The rule now contains the Hamiltonian, through dZ/dt. And it cools a small system towards the ground state of its tunnelling term, which is a superposition: a body with gτ ≪ 1 is reduced as before, one with gτ of order 1 is cooled and stays quantum. So τ is also a line between what is reduced and what is not.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -476,6 +487,7 @@ Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = t
 | matter with a rest energy from hops (Lockwood) | falls at −v²N∇N at rest for any gap; valleys differ at first order in the speed (S14) |
 | Lockwood's mass under a clock | proportional to a uniform clock, exactly; under a clock that differs by kind of edge the gap's exponents range from −1.94 to +1.82 (S16) |
 | the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
+| heating | Rule D heats without bound; Rule F (one more constant, a time τ) heats to kT = ħ/4τ, and Lockwood's mode is then sharp at the massless point (S17) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -485,7 +497,7 @@ Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = t
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. The heating of the vacuum under Rule D (S11, S13, S15): what cools it, or which rule does not heat. Lockwood's strip is the test case.
+5. Rule F (S17): its state-vector form and Born weights; the falling probe with L = x + iτv; what fixes τ; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -499,6 +511,7 @@ Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = t
     python3 t18_smear.py                      # 2 minutes; writes results_smear.json
     python3 t18_planar.py                     # 2 minutes; writes results_planar.json
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
+    python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
