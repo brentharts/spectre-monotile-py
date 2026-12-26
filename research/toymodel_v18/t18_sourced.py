@@ -28,7 +28,7 @@ PART A.  Attraction.
 PART B.  Can this gravity entangle two bodies before it reduces them?
   B1 (Numeric) Two bodies from a product state, Gamma = 0.  Entanglement (negativity) appears at some time if and only if
       the cosine m exceeds m* = 0.4472, 0.7071, 0.8945 for eta = 0.5, 1, 2.  These are eta / sqrt(1 + eta^2) to 1e-4
-      (found, not derived): for eta = 1, m* = 1 / sqrt 2.  The answer does not depend on G: both the coupling and the
+      (proved in t18_threshold.py, S9, where it turns out to be a published result): for eta = 1, m* = 1 / sqrt 2.  The answer does not depend on G: both the coupling and the
       reduction are proportional to it.  With tunnelling (Gamma up to 2 kappa) and from 300 random product states,
       nothing is entangled at m = 0.65.
   B2 (Numeric) The tile does not reach it.  Largest |m| between two flat pairs: 0.091 (S3).  Between any two disjoint
@@ -244,7 +244,7 @@ def test_entanglement_needs_a_cosine_above_a_threshold():
     t = b["threshold"]
     assert t["0.5"] < t["1.0"] < t["2.0"] < 1 and 0.5 < t["1.0"] < 0.9
     for e in (0.5, 1.0, 2.0):
-        assert abs(t[str(e)] - e / math.sqrt(1 + e * e)) < 2e-3            # the closed form found, not derived
+        assert abs(t[str(e)] - e / math.sqrt(1 + e * e)) < 2e-3            # the closed form, proved in S9
     assert max_negativity(t["1.0"] + 0.03) > 1e-6 and max_negativity(t["1.0"] - 0.03) < 1e-12
     assert b["below"] < 1e-10
 

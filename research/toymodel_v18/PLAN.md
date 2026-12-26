@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory (plan, revision 0, draft)
 
-Status: S0 to S5, S7 and S8 done (see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
+Status: S0 to S5 and S7 to S9 done (see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
 
 ## 0. Why v18: the question turned round
 
@@ -121,7 +121,10 @@ Size: S a few hours, M a day, L several days. Every stage has a test that can fa
 - R. Penrose, *On the gravitization of quantum mechanics 1: quantum state reduction*, Found. Phys. 44 (2014). Read for S2 through a summary of the publisher's page (doi 10.1007/s10701-013-9770-0); the equations in its figures were not read.
 - L. Diósi, *Models for universal reduction of macroscopic quantum fluctuations*, Phys. Rev. A 40 (1989).
 - S. Donadi et al., *Underground test of gravity-related wave function collapse*, Nature Physics 17 (2021).
-- By name only, not opened: Bose et al. and Marletto and Vedral (2017) on gravitationally induced entanglement; Kafri, Taylor and Milburn (2014) on gravity as a classical channel; Tilloy and Diósi (2016, 2017) on sourcing Newtonian gravity from spontaneous localisation. S8's entanglement threshold should be checked against these before it is quoted.
+- D. Trillo and M. Navascués, *The Diósi-Penrose model of classical gravity predicts gravitationally induced entanglement*, arXiv 2411.02287. Read for S9 through a summary of the arXiv page; its two critical distances are reproduced in `t18_threshold.py`.
+- A. Tilloy, *Does gravity have to be quantized? Lessons from non-relativistic toy models*, arXiv 1903.01823. Read for S9 through a summary (the factor 2 of the least-decoherence kernel).
+- D. Kafri, J. M. Taylor and G. J. Milburn, *A classical channel model for gravitational decoherence*, New J. Phys. 16 (2014) 065020. Abstract only.
+- By name only, not opened: Bose et al. and Marletto and Vedral (2017) on gravitationally induced entanglement; Tilloy and Diósi (2016, 2017); Altamirano et al., *Gravity is not a pairwise local classical channel* (arXiv 1612.07735); Angeli and Carlesso, *Entanglement in Markovian hybrid classical-quantum theories of gravity* (arXiv 2501.16253).
 - The two interview clips: youtube.com/watch?v=240u4yV19CI and youtube.com/watch?v=xjIjlaL0HEg (the author's transcripts).
 
 ## 8. Order

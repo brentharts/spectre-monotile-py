@@ -14,6 +14,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_arrow.py` | S5 | the arrow of the two rules, in the average and in the film of the state; the noise as a clock | 5 | `results_arrow.json` |
 | `t18_timelines.py` | S7 | v1's timelines: clocks, the place of the shock, v1 as the strong-reduction limit, an event as a pin | 5 | `results_timelines.json` |
 | `t18_sourced.py` | S8 | a clock sourced by masses: attraction, entanglement against reduction, v1's density and a delay | 5 | `results_sourced.json` |
+| `t18_threshold.py` | S9 | the entanglement threshold proved, and checked against the published Diósi–Penrose result | 5 | `results_threshold.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -282,7 +283,7 @@ Until here the clock field was given (S1, S2) or only its noise was used (S4, S5
 
 ### Can this gravity entangle two bodies before it reduces them?
 
-- **Numeric: only if the cosine exceeds a threshold.** From a product state, entanglement appears at some time if and only if m > m*, with m* = 0.4472, 0.7071, 0.8945 for η = 0.5, 1, 2. These equal η/√(1 + η²) to 1e-4 (found, not derived); for η = 1, m* = 1/√2. The answer does not depend on G, because coupling and reduction are both proportional to it. With tunnelling and from 300 random product states nothing is entangled at m = 0.65.
+- **Numeric: only if the cosine exceeds a threshold.** From a product state, entanglement appears at some time if and only if m > m*, with m* = 0.4472, 0.7071, 0.8945 for η = 0.5, 1, 2. These equal η/√(1 + η²) to 1e-4; for η = 1, m* = 1/√2. S9 proves this and finds that it is a published result. The answer does not depend on G, because coupling and reduction are both proportional to it. With tunnelling and from 300 random product states nothing is entangled at m = 0.65.
 - **Numeric: the tile does not reach it.** The largest |m| is 0.091 between two flat pairs, 0.283 between any two disjoint pairs of neighbouring tiles (level 3, 364 interior dipoles), and 0.581 for two that share a tile. On the Spectre's tile graph this gravity reduces before it entangles, at every G.
 - **Numeric: size helps in the plane and not in space.** Two parallel side-by-side dipoles of length l on the triangular lattice:
 
@@ -302,7 +303,37 @@ Until here the clock field was given (S1, S2) or only its noise was used (S4, S5
 - In this toy the gravity that reduces a superposition cannot also entangle two small bodies. Whether it can is a pure number of the geometry, a cosine, against 1/√2. This is the toy's answer to the question the gravitationally-induced-entanglement experiments ask, and it depends on η, which Penrose's τ ≈ ħ/E_G leaves open by a factor.
 - v6's violation of CHSH on two pairs used the ground state at K₀ = 1 and no reduction. With K tied to G and the reduction on, two flat pairs that start in a product state never become entangled (m ≤ 0.091); the entangled ground state would have to be prepared by something else.
 
-**Not done.** The closed form m* = η/√(1 + η²) is not derived. The sourced field is static: no retardation, no back-reaction of the probe on the source, no waves (v2 Stage 5's wave equation was not revisited). The noise and the mean field use the same kernel by definition, not by a derivation from one object.
+**Not done.** The sourced field is static: no retardation, no back-reaction of the probe on the source, no waves (v2 Stage 5's wave equation was not revisited). The noise and the mean field use the same kernel by definition, not by a derivation from one object.
+
+## S9: the entanglement threshold, derived and checked (`t18_threshold.py`)
+
+**Setting.** Two qubits, H = −c Z_A Z_B, and noise −½ Σ C_AB [Z_A, [Z_B, ρ]] with C = [[D, χ], [χ, D]]: D is the local dephasing rate of each body and χ the cross-correlation of the two noises. Start in |+ +⟩.
+
+**Theorem (Exact).** The state is entangled at some time if and only if c² + χ² > D².
+
+*Proof.* Everything is diagonal in z, so the partial transpose splits into two 2 × 2 blocks. One is always positive. The other has a negative eigenvalue at time t exactly when
+
+    cosh(4Dt) − cosh(4χt) < 1 − cos(4ct).
+
+The left side is at least 8(D² − χ²)t² and the right side at most 8c²t². So the inequality never holds if D² − χ² ≥ c², and holds for small t otherwise. For two qubits a negative partial transpose is the same as entanglement. The full steps are in the module.
+
+**Consequences.**
+- **Exact:** S8's case is D = ηκ, χ = ηc, c = mκ, which gives m > η/√(1 + η²). The correlation of the noise helps: with χ = 0 the condition would be m > η.
+- **Exact:** a classical channel in the sense of Kafri, Taylor and Milburn has local noise only (χ = 0) with D = |c|. It sits exactly on the boundary and never entangles, as their paper states for their model.
+- **Exact:** entanglement has a finite life, because the left side grows exponentially and the right side is bounded. For m = 0.9, η = 1 it ends at κt = 0.676.
+- **Numeric:** in 387 random cases the integrated master equation is entangled at some time exactly when c² + χ² > D², and the inequality gives the same answer time by time.
+
+**Against the literature.** Trillo and Navascués (arXiv 2411.02287) treat two particles, each in two places, in the Diósi–Penrose model with Gaussian smearing σ.
+- **Exact algebra:** their condition for entanglement, in both of their geometries, is m > 1/√2 in the notation here.
+- **Numeric:** solving m = 1/√2 with their smeared kernel gives critical distances 0.850872 σ (in line, short arms) and 2.210928 σ (side by side, long arms). They give 0.850872 and 2.21093.
+- So η = 1, the convention of S4, is the Diósi–Penrose model as they write it, and **the threshold of S8 is their result, not a new one.** They also report the same course in time: entanglement grows, falls to zero and stays there.
+
+**What the toy adds.** The form of the condition: a cosine between two dipole fields, against a number set by the ratio of noise to coupling, on any substrate. On a lattice the smearing length is one site. That is why point masses on the cubic lattice never reach it (0.334) and the Spectre's pairs do not either (0.091, 0.283): in their terms, the two bodies are further apart than the critical distance.
+
+**Open.**
+- **η.** Tilloy's review (arXiv 1903.01823) gives the least-decoherence model of Tilloy and Diósi a total kernel twice the Diósi–Penrose kernel of his eq. (50). Whether η = 1 here is that model or half of it was not settled from the summaries read. The threshold would be 0.894 for η = 2 and 0.447 for η = ½.
+- The proof is for |+ +⟩ and no tunnelling. Other product states and Γ > 0 were only searched numerically (S8).
+- Both papers were read through summaries of their arXiv pages, not in full.
 
 ## Where v18 stands
 
@@ -311,7 +342,7 @@ Until here the clock field was given (S1, S2) or only its noise was used (S4, S5
 | R1, one ontology | not empty (S0); met by a state vector with a rule (S4), at the price of events with put-in weights (Rule J) or a noise field (Rule D) |
 | R2, equivalence | met on the chain if the clock multiplies the rest energy, all matter reads one clock, and events run on rates (S1); Penrose's cubic phase is there |
 | what two branches share | a function of (g₂ − g₁)² only; their relative energy is not defined without a choice (S2) |
-| one constant | G sets the clock of a mass, the fall in it, the coupling of pairs and the reduction (S8); gravity entangles only if a cosine exceeds 1/√2, and the tile's is at most 0.28 |
+| one constant | G sets the clock of a mass, the fall in it, the coupling of pairs and the reduction (S8); gravity entangles only if a cosine exceeds 1/√2 (proved in S9; it is the published Diósi–Penrose criterion), and the tile's is at most 0.28 |
 | a number from the tile | E_Δ = 4 G q² R, R between 0.149 and 0.153 for interior pairs; one constant G (S3) |
 | quantum or classical | a threshold E_Δ = 4Γ in the nonlinear equation, which signals; a crossover up to 8Γ in rules that do not (S3, S4) |
 | an arrow | one bit of input, of a new kind, visible in the film of the state and not in the density matrix (S5) |
@@ -319,7 +350,7 @@ Until here the clock field was given (S1, S2) or only its noise was used (S4, S5
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
 
 **Open, in order of cost.**
-1. A derivation of m* = η/√(1 + η²), and what fixes η.
+1. What fixes η (S9), from the papers in full.
 2. Rule D on the probe of S1: does a falling packet reduce at G m² R(r)/2, and does free fall still remove the mean field when the clock fluctuates?
 3. A real-valued field for the register, so that S0's superposition of tilings has a rate.
 4. S6 (gated): the 4D chair hierarchy as a record of events.
@@ -331,6 +362,7 @@ Until here the clock field was given (S1, S2) or only its noise was used (S4, S5
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_threshold.py                  # 3 s; writes results_threshold.json
     python3 t18_sourced.py                    # 15 s; writes results_sourced.json
     python3 t18_timelines.py                  # 10 s; writes results_timelines.json (needs ../toymodel_v2)
     python3 t18_arrow.py                      # 40 s; writes results_arrow.json
