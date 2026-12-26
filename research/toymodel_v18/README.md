@@ -8,6 +8,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 |---|---|---|---|---|
 | `t18_ontology.py` | S0 | the state vector, the dephased matrix and the ensemble on the gauged K4 register | 5 | `results_ontology.json` |
 | `t18_equivalence.py` | S1 | v1's clock under three update schedules; a particle in a clock gradient | 6 | `results_equivalence.json` |
+| `t18_two_fields.py` | S2 | one probe in two clock fields: what every identification of the branches agrees on | 3 | `results_two_fields.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -83,12 +84,41 @@ The Exact statements hold on all 12 coupling sets tried (Γ = 0.2, 1, 3; κ = 0,
 
 **Reading.** R2 can be met on the chain, under three conditions the earlier models did not have: the clock multiplies the rest energy as well as the hopping; all matter reads the same clock (seam or tile, not both); events run on rates, not on sweeps. v6 Stage 4 already preferred the seam placement for another reason (it passes C7 to first order).
 
-## What S0 and S1 change in the plan
+## S2: one probe, two fields (`t18_two_fields.py`)
 
-- **S2** can be set up on the massive chain: two gradients α₁ and α₂, one probe. The cubic phases differ by m(γ₁² − γ₂²)t³/6 and the linear ones by m(γ₁ − γ₂)xt. Which part of that survives a choice of identification is the question.
-- **S3** has its comparison: the reduction rate of two tilings joined by a pair move, against Γ⟨Y⟩.
-- **S4:** jumps with rates (decision D5), because sweeps fail the removability test.
+**Source.** Penrose, *On the gravitization of quantum mechanics 1*, Found. Phys. 44 (2014), read through a summary of the publisher's page; its equations are in figures that were not read. What is used: the Newtonian and the free-fall wave functions differ by a phase with a term in t³ whose coefficient goes as g²; for two fields the measure of the mismatch is the squared difference of the free-fall accelerations, integrated over space, and that integral is E_G. In the falling coordinate the cubic coefficient is m g²/3; in the fixed coordinate used in S1 it is m g²/6. They are the same phase.
+
+**Setup.** A source in two places gives the massive probe of S1 two clocks, N_i = 1 + α_i (x − x_c). The probe starts in the same packet in both branches. γ_i = 4t²α_i is its free-fall acceleration in branch i, m = M/4t² its mass, and x_c the point where the two clocks agree.
+
+**Definition.** O(t) = ⟨ψ₁(t)|ψ₂(t)⟩. Its modulus is what the probe does to the source's superposition if the probe is traced out. An *identification* of the branches is a choice of x_c and of a common frame.
+
+**Exact algebra** (continuum, low velocity, from the transformation of S1):
+
+    O(t) = exp(i φ) I,   I real and a function of γ₂ − γ₁ only,
+    φ = M (α₂ − α₁)(x_c − x₀) t + m (γ₂² − γ₁²) t³ / 12,
+    −ln I = (γ₂ − γ₁)² ( m² σ² t² / 2 + t⁴ / 32σ² )      for a packet of width σ, before it spreads.
+
+On the chain (**Numeric**):
+
+- **The modulus depends on the difference of the fields only.** Four pairs with α₂ − α₁ = 2e-4 and mean fields from 0 to 5e-4 give the same |O| to 1.4e-6 at every time up to t = 150, where |O| = 0.814. Moving x_c by 50 sites changes it by 2.5e-6.
+- **Its exponent is quadratic in the difference.** At t = 100, −ln|O| = 0.0213, 0.0853, 0.3412 for α₂ − α₁ = 1, 2, 4 × 1e-4: ratios 1 : 4.000 : 16.00, and 1.003 of the formula.
+- **The phase depends on the identification.** It is zero (below 1e-13) for the symmetric pair with x_c at the packet. A mean field adds the cubic term, at 1.0000 of m(γ₂² − γ₁²)/12 for three pairs. Moving x_c adds a term linear in t, at 1.001 of M(α₂ − α₁)x_c.
+
+**Reading.**
+- What every identification agrees on is a function of (g₂ − g₁)². That is the integrand of Penrose's E_G. The plan's failing condition for S2 is not met by the modulus.
+- What they disagree on is the relative energy of the two branches: M(α₂ − α₁) times the distance from the probe to the point where the clocks are set equal. In Newtonian gravity that point is at infinity. A toy with only a local clock field has no such point, and the relative energy of two branches is then not defined. This is the toy's form of Penrose's statement that two superposed geometries have no common time translation.
+- The decoherence argument and Penrose's measure use the same integrand. The probe's exponent is (g₂ − g₁)² with the weight m²σ²t²/2, which depends on the probe and grows with time. E_G is (g₂ − g₁)² summed over space with a constant weight. The first needs a probe to be traced out; the second does not.
+
+**Definition for S3.** For two bit configurations with fields g₁ and g₂ on a substrate, E_Δ = Σ over edges of (g₁ − g₂)².
+
+**Not done.** The v1 form (a probe timeline next to two density profiles): with Poisson clocks the two branches have no common noise, which is the same lack of an identification, but nothing was computed.
+
+## What S0 to S2 change in the plan
+
+- **S3** has its definition (above) and its comparison: the rate E_Δ of two tilings joined by a pair move, against Γ⟨Y⟩ of S0.
+- **S4:** jumps with rates (decision D5), because sweeps fail the removability test. The rate must be built from the modulus side (E_Δ), since the phase side is not defined without a choice.
 - **v1 as written cannot carry R2** (no finite speed at ρ = 1). The version to carry forward is v1's rule with Poisson clocks.
+- **The clock must multiply the rest energy, and all matter must read one clock** (S1).
 
 ## Reproduce
 
@@ -96,3 +126,4 @@ The Exact statements hold on all 12 coupling sets tried (Γ = 0.2, 1, 3; κ = 0,
     python3 t18_ontology.py                   # 2.5 minutes; writes results_ontology.json
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
+    python3 t18_two_fields.py                 # 50 s; writes results_two_fields.json (`--tests-only`: the same checks, no file)

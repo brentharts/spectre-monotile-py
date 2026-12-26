@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory (plan, revision 0, draft)
 
-Status: S0 and S1 done (see `README.md`); C2, C3 and C4 are answered there, C7 in its S0 part. S2 to S6 not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
+Status: S0, S1 and S2 done (see `README.md`); C2, C3 and C4 are answered there, C7 in its S0 part. S3 to S6 not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
 
 ## 0. Why v18: the question turned round
 
@@ -118,7 +118,7 @@ Size: S a few hours, M a day, L several days. Every stage has a test that can fa
 ## 7. Sources, by name only (not opened for this plan, not yet in `quantgrav.bib`)
 
 - R. Penrose, *On gravity's role in quantum state reduction*, Gen. Rel. Grav. 28 (1996).
-- R. Penrose, *On the gravitization of quantum mechanics 1: quantum state reduction*, Found. Phys. 44 (2014).
+- R. Penrose, *On the gravitization of quantum mechanics 1: quantum state reduction*, Found. Phys. 44 (2014). Read for S2 through a summary of the publisher's page (doi 10.1007/s10701-013-9770-0); the equations in its figures were not read.
 - L. Diósi, *Models for universal reduction of macroscopic quantum fluctuations*, Phys. Rev. A 40 (1989).
 - S. Donadi et al., *Underground test of gravity-related wave function collapse*, Nature Physics 17 (2021).
 - The two interview clips: youtube.com/watch?v=240u4yV19CI and youtube.com/watch?v=xjIjlaL0HEg (the author's transcripts).
