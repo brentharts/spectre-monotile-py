@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Paper: `../../quantgrav_reduction.tex` (`make reduction`; `make reduction-test` runs every module's checks). Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -19,6 +19,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_probe.py` | S11 | Rule D on the falling probe: free fall, reduction and heating | 4 | `results_probe.json` |
 | `t18_register.py` | S12 | a real-valued field for the gauged register; the rate of S0's superposition | 4 | `results_register.json` |
 | `t18_chair4d.py` | S6 | the 4D chair hierarchy read as a record of events | 4 | `results_chair4d.json` |
+| `t18_smear.py` | S13 | a smearing length: the pair, the cosine, and heating against reduction | 4 | `results_smear.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -386,6 +387,43 @@ The plan gated this stage on having a rule. v17 S2 read each tile of the 4D chai
 - **Exact:** the times of the events are 2-adic. The number of tiles centred at time t takes one of two values for each 2-adic valuation of t and falls by 8 per unit of valuation (4096 or 3584 at odd t, at level 4). The variance of the count over its mean is 1530; a Poisson record has 1.
 - **Negative for (a) and (b).** The hierarchy is not a record of rate-driven reductions. It is closer to (c), with the whole arrow carried by a boundary condition at the largest scale: input (i) of v2's list, not the new input (vi) of S5.
 
+## S13: a smearing length (`t18_smear.py`)
+
+Two negatives have one cause. The rule heats a lattice probe as much as it reduces it (S11), and point masses never reach the cosine 1/√2 at which this gravity can entangle (S8, S9). In both, the kernel K = L⁺ acts at a single site. The published models regularise with a smearing length (S9, S10).
+
+**Definition.** A mass distribution ρ is smeared to Sρ with S = (1 + ℓ²L)⁻¹. S keeps the total mass, is positive, and spreads a point over about ℓ links. Every use of the kernel becomes K_ℓ = S K S: the field energy, the noise of Rule D and the pair potential alike, since S10 shows they are one kernel.
+
+**The Spectre's pairs** (level-4 tile graph, 310 interior flat pairs; 3086 pairs of neighbouring tiles):
+
+| ℓ | 0 | 0.5 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| R_ℓ of a flat pair | 0.1508 | 0.0167 | 0.0044 | 0.0012 | 0.0006 | 0.0004 |
+| least G for a classical stretch (S3) | 0.49 | 4.5 | 17 | 60 | 115 | 179 |
+| largest cosine, two flat pairs | 0.090 | 0.320 | 0.530 | 0.810 | 0.905 | 0.943 |
+| largest cosine, two disjoint neighbouring dipoles | 0.275 | 0.726 | 0.885 | 0.967 | 0.986 | 0.992 |
+
+- **Numeric: the pair is reduced much less.** E_Δ = 4 G q² R_ℓ falls by a factor 34 at ℓ of one tile.
+- **Numeric: the cosine crosses 1/√2.** With a smearing of half a tile the gravity of S8 can entangle neighbouring dipoles of the tile graph, and with between one and two tiles the Spectre's own pairs. The negative of S8 is a statement about ℓ = 0.
+- **Numeric: in space too.** On the cubic lattice two parallel neighbouring dipoles (arms of 40 sites) have cosine 0.334, 0.645, 0.846, 0.952, 0.977 at ℓ = 0, 0.5, 1, 2, 3, above 1/√2 from ℓ = 0.61. This is the critical distance of Trillo and Navascués in lattice form: a separation below about 1.6 ℓ.
+
+**Heating against reduction** for the probe of S11. The rule's short-range strength is R_ℓ(1) and its strength at range twenty is R_ℓ(20).
+
+- **Numeric:** their ratio falls from 0.377 to 0.127, 0.044, 0.015, 0.0088, 0.0065 at the ℓ above. Heating falls faster than reduction, so the kill condition set for this question is not met.
+- **Numeric: the probe itself,** at the same reduction at range twenty, after a fall of 10 sites:
+
+  | ℓ | 0 | 2 | 4 | no noise |
+  |---|---|---|---|---|
+  | width | 39.0 | 31.6 | 28.3 | 20.4 |
+  | negative-band weight | 8.5% | 1.6% | 0.9% | 0 |
+  | mean fall | 6.74 | 8.98 | 9.28 | 9.78 |
+  | purity | 0.22 | 0.34 | 0.37 | 1 |
+
+  The probe keeps more of its fall and of its band as ℓ grows. It is not left alone: its width still grows by 8 sites at ℓ = 4, because a reduction at range twenty is itself a spread in momentum of order 1/20.
+
+**Reading.** One length sets three things together: how much a small body is reduced (falling steeply with ℓ), whether gravity can entangle two bodies (rising towards 1), and how much a probe is heated (falling faster than it is reduced). ℓ = 0 is the extreme case for all three. What ℓ is, the toy does not say. One tile is the natural unit and already changes the answers, and it moves the constant: with ℓ of one tile the pair of S3 needs G above 17, not 0.49, to have a classical stretch at all.
+
+**Not done.** A smearing derived from the tile's own shape (mass spread over the area of a tile, not over the graph). The register and the timelines with a smearing. The crossover of S4 and the lean of S5 redone at ℓ > 0.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -400,11 +438,12 @@ The plan gated this stage on having a rule. v17 S2 read each tile of the 4D chai
 | the register (S0) | a real field once the uniform part is dropped; the superposition of tilings lasts about 5/G for every G (S12) |
 | the noise | the price of sourcing one classical field from a state vector; least at η = 1, which is the convention used throughout (S10) |
 | the probe | free fall and reduction commute exactly; on a lattice the rule heats as much as it reduces (S11) |
+| a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
 
 **Open.**
-1. A smearing length. S11's heating and S8's point masses both come from the kernel acting at one site. The tile has a size; a mass spread over a tile instead of put at a node is the natural next definition.
+1. What sets the smearing length ℓ (S13): the tile's own shape, an inflation level, or a principle like S10's.
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
@@ -417,6 +456,7 @@ The plan gated this stage on having a rule. v17 S2 read each tile of the 4D chai
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_smear.py                      # 2 minutes; writes results_smear.json
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
     python3 t18_register.py                   # 30 s; writes results_register.json
