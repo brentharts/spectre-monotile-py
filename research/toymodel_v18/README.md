@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Paper: `../../quantgrav_reduction.tex` (`make reduction`; `make reduction-test` runs every module's checks). Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Notes on J. Lockwood's mass-shell note and where it connects: `LOCKWOOD_MONOTILE_MASS.md`. Paper: `../../quantgrav_reduction.tex` (`make reduction`; `make reduction-test` runs every module's checks). Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
