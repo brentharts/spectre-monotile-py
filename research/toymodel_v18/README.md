@@ -13,6 +13,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_reduction.py` | S4 | two reduction rules on planar pairs: signalling, Born weights, heating, the Bell value, cats | 8 | `results_reduction.json` |
 | `t18_arrow.py` | S5 | the arrow of the two rules, in the average and in the film of the state; the noise as a clock | 5 | `results_arrow.json` |
 | `t18_timelines.py` | S7 | v1's timelines: clocks, the place of the shock, v1 as the strong-reduction limit, an event as a pin | 5 | `results_timelines.json` |
+| `t18_sourced.py` | S8 | a clock sourced by masses: attraction, entanglement against reduction, v1's density and a delay | 5 | `results_sourced.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -263,6 +264,46 @@ v1 is one timeline of six directions, a shock put in by hand, and a contract tha
 
 **Not done.** v1's own greedy contract was not compared with the chain. The alphabet's cubic control was not run. The grid of timelines (`GridWaveSimulator.py`) was not touched: it is where a field that the timelines source would have to live.
 
+## S8: the field that masses source (`t18_sourced.py`)
+
+Until here the clock field was given (S1, S2) or only its noise was used (S4, S5), and v1 puts its density in by hand.
+
+**Definition.** On a substrate with Laplacian L and kernel K = L⁺, masses ρ source the clock: N = 1 + φ, φ = −G K ρ. The clock is slowest at a mass. The interaction energy of two bodies is then −G ρ_A K ρ_B, and the reduction of S4 uses the same kernel and the same G. For two two-state bodies with dipoles d_A, d_B:
+
+    H = −C_AB Z_A Z_B − Γ Σ X,     reduction −(η/2) Σ C_AB [Z_A, [Z_B, ρ]],
+    C_AB = G d_A K d_B,   C_AA = κ,   m = C_AB / √(C_AA C_BB)   (the cosine of the two dipole fields).
+
+η = 1 is S4's convention (coherence decays at E_Δ/2).
+
+### Attraction
+
+- **Numeric: a mass falls to the source and orbits.** A probe (S1's massive particle, M = 4) on a chain with one source, released at rest 200 sites away: it crosses the source at 2035 (Newton: 2000), turns at −191 and is back at 168 after 8080 (Newton: 8000). The sign rests on two things only: the source lowers the clock, and a mass falls to slow clocks (S1). The agreement needs the momentum to stay small against the lattice.
+- **Exact, by the definitions:** for pair qubits the same kernel gives v6's Ising coupling, K_AB = C_AB = G q² M_AB. v6 set K₀ = 1 by hand. Here it is G times a number of the tile graph, at most 0.09 of the pair's own κ.
+
+### Can this gravity entangle two bodies before it reduces them?
+
+- **Numeric: only if the cosine exceeds a threshold.** From a product state, entanglement appears at some time if and only if m > m*, with m* = 0.4472, 0.7071, 0.8945 for η = 0.5, 1, 2. These equal η/√(1 + η²) to 1e-4 (found, not derived); for η = 1, m* = 1/√2. The answer does not depend on G, because coupling and reduction are both proportional to it. With tunnelling and from 300 random product states nothing is entangled at m = 0.65.
+- **Numeric: the tile does not reach it.** The largest |m| is 0.091 between two flat pairs, 0.283 between any two disjoint pairs of neighbouring tiles (level 3, 364 interior dipoles), and 0.581 for two that share a tile. On the Spectre's tile graph this gravity reduces before it entangles, at every G.
+- **Numeric: size helps in the plane and not in space.** Two parallel side-by-side dipoles of length l on the triangular lattice:
+
+  | l | 1 | 5 | 20 | 60 | 80 | 150 | 400 |
+  |---|---|---|---|---|---|---|---|
+  | m | 0.154 | 0.474 | 0.623 | 0.693 | 0.707 | 0.734 | 0.766 |
+
+  The threshold is reached at about 80 sites. On the cubic lattice m rises to 0.334 and stays there: a point mass of the lattice is too concentrated, at any separation of its two places.
+
+### v1's density, sourced
+
+- **Numeric:** on the cubic grid v1's density is ρ = 1/N = 1 + G m/(4πr) (kernel differences within 7% of those of 1/4πr from r = 3, within 1% from r = 6). v1 put in a Lorentzian. On the plane the field of a source grows as a logarithm and there is no far region where N = 1.
+- **Numeric:** v1's grid rule, with clocks, delays a signal that passes a mass at distance b by the sum of (ρ − 1) along its path. On the cubic grid the difference between two paths is (G m/2π) ln(b₂/b₁) to 3%: the logarithm of the Shapiro delay. It is the clock half only (v3).
+
+**Reading.**
+- One kernel and one constant now do four things: the clock a mass makes, the fall of another mass in it, the coupling between pairs that v6 put in, and the reduction.
+- In this toy the gravity that reduces a superposition cannot also entangle two small bodies. Whether it can is a pure number of the geometry, a cosine, against 1/√2. This is the toy's answer to the question the gravitationally-induced-entanglement experiments ask, and it depends on η, which Penrose's τ ≈ ħ/E_G leaves open by a factor.
+- v6's violation of CHSH on two pairs used the ground state at K₀ = 1 and no reduction. With K tied to G and the reduction on, two flat pairs that start in a product state never become entangled (m ≤ 0.091); the entangled ground state would have to be prepared by something else.
+
+**Not done.** The closed form m* = η/√(1 + η²) is not derived. The sourced field is static: no retardation, no back-reaction of the probe on the source, no waves (v2 Stage 5's wave equation was not revisited). The noise and the mean field use the same kernel by definition, not by a derivation from one object.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -270,6 +311,7 @@ v1 is one timeline of six directions, a shock put in by hand, and a contract tha
 | R1, one ontology | not empty (S0); met by a state vector with a rule (S4), at the price of events with put-in weights (Rule J) or a noise field (Rule D) |
 | R2, equivalence | met on the chain if the clock multiplies the rest energy, all matter reads one clock, and events run on rates (S1); Penrose's cubic phase is there |
 | what two branches share | a function of (g₂ − g₁)² only; their relative energy is not defined without a choice (S2) |
+| one constant | G sets the clock of a mass, the fall in it, the coupling of pairs and the reduction (S8); gravity entangles only if a cosine exceeds 1/√2, and the tile's is at most 0.28 |
 | a number from the tile | E_Δ = 4 G q² R, R between 0.149 and 0.153 for interior pairs; one constant G (S3) |
 | quantum or classical | a threshold E_Δ = 4Γ in the nonlinear equation, which signals; a crossover up to 8Γ in rules that do not (S3, S4) |
 | an arrow | one bit of input, of a new kind, visible in the film of the state and not in the density matrix (S5) |
@@ -277,7 +319,7 @@ v1 is one timeline of six directions, a shock put in by hand, and a contract tha
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
 
 **Open, in order of cost.**
-1. v1's grid: a field that the timelines source, in place of the density put in by hand.
+1. A derivation of m* = η/√(1 + η²), and what fixes η.
 2. Rule D on the probe of S1: does a falling packet reduce at G m² R(r)/2, and does free fall still remove the mean field when the clock fluctuates?
 3. A real-valued field for the register, so that S0's superposition of tilings has a rate.
 4. S6 (gated): the 4D chair hierarchy as a record of events.
@@ -289,6 +331,7 @@ v1 is one timeline of six directions, a shock put in by hand, and a contract tha
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_sourced.py                    # 15 s; writes results_sourced.json
     python3 t18_timelines.py                  # 10 s; writes results_timelines.json (needs ../toymodel_v2)
     python3 t18_arrow.py                      # 40 s; writes results_arrow.json
     python3 t18_reduction.py                  # 5 s; writes results_reduction.json (needs ../toymodel_v7 as well)
