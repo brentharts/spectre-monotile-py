@@ -11,6 +11,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_two_fields.py` | S2 | one probe in two clock fields: what every identification of the branches agrees on | 3 | `results_two_fields.json` |
 | `t18_pair_energy.py` | S3 | E_Δ of a pair qubit on the Spectre's tile graph; the threshold against tunnelling | 7 | `results_pair_energy.json` |
 | `t18_reduction.py` | S4 | two reduction rules on planar pairs: signalling, Born weights, heating, the Bell value, cats | 8 | `results_reduction.json` |
+| `t18_arrow.py` | S5 | the arrow of the two rules, in the average and in the film of the state; the noise as a clock | 5 | `results_arrow.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -194,14 +195,54 @@ The object is one state vector ψ of n pair qubits. Between events it follows v6
 
 **Not done.** The v1 form: a shock in `AxisNetwork.py` triggered by the field difference of two branches, with v2 Stage 1's solver. Rule J's events are v1's shocks with a rate and a place, but nothing was computed on the timelines.
 
-## What S0 to S4 change in the plan
+## S5: the arrow of the reduction rules, and who owns the noise (`t18_arrow.py`)
 
-- **S5 (the arrow)** has two rules to test. Both lower the purity of the average and neither is its own reverse in form; whether that is an arrow of the rule or of the initial state is the question.
-- **The noise of Rule D needs an owner.** If it is the fluctuation of the clock field of S1, it should act on every particle through the same N; that is a test.
-- **The register still has no E_Δ** (S3), so S0's superposition of tilings has no rule yet.
-- **v1 as written cannot carry R2** (no finite speed at ρ = 1). The version to carry forward is v1's rule with Poisson clocks.
-- **The clock must multiply the rest energy, and all matter must read one clock** (S1).
-- **The relative energy of two branches is not defined without a choice** (S2), so a rule must be built from E_Δ and not from a phase.
+Every dynamics the repo tried before was unitary and reversed exactly. The rules of S4 are not unitary. Plan C8 asks: with the rate fixed by E_Δ, is the direction of time still an input?
+
+**Setup.** One pair, H = −Γτˣ, Bloch vector (x, y, z) of the state vector. Time reversal is complex conjugation: it keeps x and z and turns y to −y. A stationary process is reversible if the reversed film, with y turned, has the same statistics.
+
+**In the average.**
+- **Exact:** under conjugation the Hamiltonian part of the generator changes sign and the reduction part does not. Run backwards, the average leaves the set of states (lowest eigenvalue −1.88 after a time 1 at κ = Γ = 1).
+- **Exact, checked:** Rule D's average never lowers the entropy. Rule J's can: from the fully mixed state of one pair it falls from 0.693 to 0.562.
+- These are statements about an average, which changes its entropy away from whichever end it is given. For Rule D this is v7 Stage 7's arrow again and nothing new.
+
+**In the film of the state (Definition).** The *lean* is E[z y] at one time: the state stands off the tiling it is near, on the side it is rotating to. It is zero for a reversible process.
+
+| Rule D, κ/Γ | 0 | 0.5 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|---|
+| lean E[z y] | 0.0000(1) | 0.1494(4) | 0.2075(4) | 0.2126(3) | 0.1620(2) | 0.0999(1) |
+
+- **Numeric: the film has a direction in the stationary state**, where no initial condition is involved. Rule J gives 0.1716 at κ = 2Γ and 0.0576 at 8Γ.
+- **Exact identity (Rule D), met to the time step:** E[z y] = (κ/Γ) E[y⁴]. A two-time statistic gives the same picture (in the module).
+- **Numeric: the lean is largest between S3's threshold and S4's critical damping** (κ between Γ and 2Γ, i.e. E_Δ between 4Γ and 8Γ). It is zero without reduction and falls again when reduction is strong, because the state then hardly leaves a tiling.
+- **The density matrix shows none of this.** In the same stationary state it is ½ and does not change at all. The arrow is in what R1 says exists, and not in the object the decoherence argument uses.
+- **Numeric: Born's rule holds in one direction only.** With Γ = 0 the weight p of a tiling is a martingale forwards (mean step 0.000(2) × (p − ½)); in the reversed film the mean step is −0.260(3) × (p − ½).
+
+**Reading (plan C8).** The direction is still an input, but of a new kind. It is one bit: the noise (Rule D) or the event (Rule J) is independent of the state before it and not of the state after it. It is not one of the five inputs of v2 C5 (a pinned end, a damping, the orientation of the flow, handedness, scale order), because it holds at every time and needs no special state. Call it input (vi). Three things point the same way because of it: the noise is not anticipated, Born's weights hold, and the state leans the way it rotates. The plan's failing condition for S5 (the rule's reverse is as good a rule) is not met: the reverse has no martingale and its average is not a map of states.
+
+**Who owns the noise of Rule D.**
+- **Exact, by the definitions:** Rule D's coupling Σ q τᶻ(φ_i − φ_j) is the rest energy of the bits in a clock field N = 1 + φ, which is what S1 asked of a clock. The noise is a fluctuating clock.
+- **Numeric: its uniform part is not defined in the plane.** The variance of φ at one tile grows with the patch (0.171, 0.205, 0.258 at levels 2, 3, 4; 0.021 per unit of ln(tiles)), while the variance of a difference across a pair does not (0.151). A uniform fluctuation of N is a fluctuation of the common clock: removable by S1 and without a meaning by S2. Only differences act, and Rule D uses only differences.
+- **Numeric, a prediction for the probe of S1:** two positions of a mass m at distance r lose coherence at G m² R(r)/2 with R(r) = 0.021 + 0.099 ln r (level 4, r from 2 to 40). In the plane the rate grows with the logarithm of the separation. Not simulated on the probe.
+
+## Where v18 stands
+
+| requirement or connection | status |
+|---|---|
+| R1, one ontology | not empty (S0); met by a state vector with a rule (S4), at the price of events with put-in weights (Rule J) or a noise field (Rule D) |
+| R2, equivalence | met on the chain if the clock multiplies the rest energy, all matter reads one clock, and events run on rates (S1); Penrose's cubic phase is there |
+| what two branches share | a function of (g₂ − g₁)² only; their relative energy is not defined without a choice (S2) |
+| a number from the tile | E_Δ = 4 G q² R, R between 0.149 and 0.153 for interior pairs; one constant G (S3) |
+| quantum or classical | a threshold E_Δ = 4Γ in the nonlinear equation, which signals; a crossover up to 8Γ in rules that do not (S3, S4) |
+| an arrow | one bit of input, of a new kind, visible in the film of the state and not in the density matrix (S5) |
+| the register (S0) | no E_Δ and no rule yet |
+| v1's timelines | carry R1 as written, cannot carry R2 as written; the rate-driven shock was not computed |
+
+**Open, in order of cost.**
+1. The v1 form: Poisson clocks, and a shock whose rate is the field difference of two branches, with v2 Stage 1's exact solver.
+2. Rule D on the probe of S1: does a falling packet reduce at G m² R(r)/2, and does free fall still remove the mean field when the clock fluctuates?
+3. A real-valued field for the register, so that S0's superposition of tilings has a rate.
+4. S6 (gated): the 4D chair hierarchy as a record of events.
 
 ## Reproduce
 
@@ -210,5 +251,6 @@ The object is one state vector ψ of n pair qubits. Between events it follows v6
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_arrow.py                      # 40 s; writes results_arrow.json
     python3 t18_reduction.py                  # 5 s; writes results_reduction.json (needs ../toymodel_v7 as well)
     python3 t18_two_fields.py                 # 50 s; writes results_two_fields.json (`--tests-only`: the same checks, no file)
