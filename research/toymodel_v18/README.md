@@ -24,7 +24,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
-| `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, and a two-band probe | 5 | `results_probef.json` |
+| `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -494,9 +494,10 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
 - **Numeric.** Friction lets the probe fall more. At GM² = 0.02 the fall is 0.714 of free fall under Rule D and 0.774, 0.815, 0.835 at τ = 0.05, 0.1, 0.2; the kinetic energy in a flat clock falls from 1.136 to 0.250, and the purity rises from 0.225 to 0.372 (it is reduced somewhat less). At GM² = 0.005: 0.917 to 0.949.
 - **Exact numerics.** Friction has a rest frame. The reduction part of Rule D commutes with a boost to 1e-13; that of Rule F has a defect 0.011, 0.033, 0.111 at τ = 0.1 for boosts 0.031, 0.094, 0.314, linear in the boost.
 - **Numeric.** The drag itself is small here: a coasting packet keeps 0.9499 of its speed after a time 40 under Rule D and 0.9517, 0.9501, 0.9368 at τ = 0.05, 0.1, 0.2.
+- **Exact algebra, numeric.** The drag depends on the mass. With a quadratic kernel the velocity of a slow probe decays at 2Λτ/m more under Rule F than under Rule D (measured 0.987 to 0.990 of that for two Λ, two τ and two inertial masses). Λ is G times the square of the rest mass, so the drag per unit of velocity grows as Gmτ: a heavier body is dragged more.
 - **Negative.** The two-band probe is drained: after a time 30 its weight in the negative-energy band is 2.7% under Rule D and 4.4% under Rule F, and its energy falls from 0.999 to 0.938 of the rest energy.
 
-**Reading.** R2 and friction do not agree exactly. Rule F's velocity is a velocity against the lattice, the frame in which the kernel is at rest, so the rule is not the same in a falling frame; the violation is first order in τ. At the strengths tried, cooling outweighs drag and the probe falls better than under Rule D. Rule F also needs matter whose lowest state is a vacuum: the strip is, one particle of a two-band chain is not.
+**Reading.** R2 and friction do not agree exactly. Rule F's velocity is a velocity against the lattice, the frame in which the kernel is at rest, so the rule is not the same in a falling frame; the violation is first order in τ, and the drag is not the same for all masses. At the strengths tried, cooling outweighs drag and the probe falls better than under Rule D. Rule F also needs matter whose lowest state is a vacuum: the strip is, one particle of a two-band chain is not.
 
 ## Where v18 stands
 
@@ -543,7 +544,7 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
-    python3 t18_probef.py                     # 5 minutes; writes results_probef.json
+    python3 t18_probef.py                     # 6 minutes; writes results_probef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json

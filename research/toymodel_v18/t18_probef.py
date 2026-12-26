@@ -32,6 +32,12 @@ Results (alpha = 5e-4, a free fall of 9.94 sites in a time 100, packet width 12)
   3. (Numeric) The drag itself is small here.  A packet coasting at speed 1.18 in a flat clock keeps 0.9499 of its
      speed after a time 40 under Rule D (a lattice effect: the noise spreads it over a band that is not a parabola)
      and 0.9517, 0.9501, 0.9368 under Rule F at tau = 0.05, 0.1, 0.2.  The extra loss appears at tau = 0.2.
+  3a. (Exact algebra; Numeric) The drag depends on the mass.  With a quadratic kernel -(Lam/2)(x - y)^2 the mean
+     velocity of a slow probe decays at Lam/2 under Rule D (the lattice effect) and at 2 Lam tau / m more under
+     Rule F, m the inertial mass: measured 0.987 to 0.990 of that for Lam = 1e-4 and 2e-4, tau = 0.1 and 0.2, and
+     m = 1/4 and 1/2.  Lam is G times the square of the rest mass times the curvature of the kernel, so the drag
+     per unit of velocity grows as G m tau: a heavier body is dragged more.  Under Rule F against the lattice,
+     bodies of different mass do not fall alike once they move.
   4. (Negative, Numeric) The two-band probe of S1 and S11 is drained.  In a flat clock, after a time 30 at
      G M^2 = 0.02, its weight in the negative-energy band is 2.7% under Rule D and 4.4% under Rule F (tau = 0.1), and
      its energy has fallen from 0.999 to 0.938 of its rest energy.  Friction cools towards the lowest states, and
@@ -46,7 +52,7 @@ Results (alpha = 5e-4, a free fall of 9.94 sites in a time 100, packet width 12)
 Not done: the drag in a regime where it dominates (terminal velocity); friction measured against the source of the
 field and not against the lattice; the planar matter of S14 as a many-body state under Rule F.
 
-Run:  python3 t18_probef.py    (`--tests-only` for the checks only; about 5 minutes)
+Run:  python3 t18_probef.py    (`--tests-only` for the checks only; about 6 minutes)
 """
 from __future__ import annotations
 
@@ -183,6 +189,36 @@ def coasting(g2, tau, k0=0.3, T=40.0, dt=0.1):
     return {"g2": g2, "tau": tau, "v0": v0, "v_ratio": v1 / v0, "rate": -math.log(v1 / v0) / T}
 
 
+def drag(Lam, tau, ts, k0=0.1, T=40.0, dt=0.1):
+    """A quadratic kernel, C(x - y) = -(Lam/2)(x - y)^2.  This is the single operator L = x + i tau v at rate Lam
+    together with a term -i (Lam tau / 2) [ {x, v}, rho ] that the x^2 part of the kernel brings.
+    Returns the decay rate of the mean velocity of a slow packet in a flat clock."""
+    x = np.arange(L) - L / 2
+    H = np.diag(np.full(L, M + 2 * ts)).astype(complex)
+    j = np.arange(L - 1)
+    H[j + 1, j] = -ts
+    H[j, j + 1] = -ts
+    psi = np.exp(-(x + 10.0) ** 2 / (4 * SIGMA ** 2) + 1j * k0 * x)
+    psi /= np.linalg.norm(psi)
+    rho = np.outer(psi, psi.conj())
+    V = 1j * (H * (x[None, :] - x[:, None]))
+    C = -0.5 * Lam * (x[:, None] - x[None, :]) ** 2
+    v0 = float(np.real(np.trace(rho @ V)))
+    rho = evolve(RuleF(H, C, tau), rho, T, dt)
+    return -math.log(float(np.real(np.trace(rho @ V))) / v0) / T
+
+
+def drag_table():
+    out = []
+    for ts, Lam in ((2.0, 1e-4), (2.0, 2e-4), (1.0, 1e-4)):
+        base = drag(Lam, 0.0, ts)
+        for tau in (0.1, 0.2):
+            r = drag(Lam, tau, ts)
+            out.append({"hopping": ts, "inertial_mass": 1 / (2 * ts), "Lambda": Lam, "tau": tau, "rate_rule_D": base, "extra_rate": r - base,
+                        "predicted": 2 * Lam * tau * 2 * ts, "ratio": (r - base) / (2 * Lam * tau * 2 * ts)})
+    return out
+
+
 def rule_d_check(g2=0.02, T=5.0):
     """tau = 0 against the closed form of S11 (rho times a decay) with H = 0."""
     H, x = band_chain(0.0)
@@ -216,6 +252,7 @@ def report(alpha=5e-4, T=100.0):
             print("falls", {a: (float("%.5g" % b) if isinstance(b, float) else b) for a, b in out["falls"][-1].items()}, flush=True)
     out["boost"] = [boost_defect(tau, u) for tau in (0.0, 0.1) for u in (0.03, 0.1, 0.3)]
     out["coasting"] = [coasting(0.02, tau) for tau in (0.0, 0.05, 0.1, 0.2)]
+    out["drag"] = drag_table()
     out["dirac"] = [dirac_probe(0.02, tau) for tau in (0.0, 0.1)]
     return out
 
@@ -264,6 +301,11 @@ def test_drag_is_small_here():
     assert abs(c[0.1] - c[0.0]) < 0.005 and c[0.2] < c[0.0] - 0.005
 
 
+def test_drag_is_two_lambda_tau_over_m():
+    for x in rep()["drag"]:
+        assert abs(x["ratio"] - 1) < 0.03 and abs(x["rate_rule_D"] / (x["Lambda"] / 2) - 1) < 0.01, x
+
+
 def test_two_band_probe_is_drained():
     d = {x["tau"]: x for x in rep()["dirac"]}
     assert d[0.1]["negative_band_weight"] > 1.3 * d[0.0]["negative_band_weight"] and d[0.1]["energy"] < d[0.0]["energy"] - 0.03
@@ -271,7 +313,7 @@ def test_two_band_probe_is_drained():
 
 def run_tests():
     tests = [test_tau_zero_is_s11s_rule, test_friction_cools_and_restores_part_of_the_fall, test_friction_has_a_rest_frame,
-             test_drag_is_small_here, test_two_band_probe_is_drained]
+             test_drag_is_small_here, test_drag_is_two_lambda_tau_over_m, test_two_band_probe_is_drained]
     for t in tests:
         t()
         print("ok  ", t.__name__)
@@ -282,7 +324,7 @@ def main(argv):
     r = rep()
     fmt = lambda d: {a: (float("%.5g" % b) if isinstance(b, float) else b) for a, b in d.items()}
     print("rule D check", r["rule_d_check"], "free", fmt(r["free_fall"]))
-    for k in ("boost", "coasting", "dirac"):
+    for k in ("boost", "coasting", "drag", "dirac"):
         for x in r[k]:
             print(k, fmt(x))
     run_tests()

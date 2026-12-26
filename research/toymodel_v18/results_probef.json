@@ -151,6 +151,68 @@
    "rate": 0.0016321743904353636
   }
  ],
+ "drag": [
+  {
+   "hopping": 2.0,
+   "inertial_mass": 0.25,
+   "Lambda": 0.0001,
+   "tau": 0.1,
+   "rate_rule_D": 5.000002888315032e-05,
+   "extra_rate": 7.915802106009981e-05,
+   "predicted": 8e-05,
+   "ratio": 0.9894752632512475
+  },
+  {
+   "hopping": 2.0,
+   "inertial_mass": 0.25,
+   "Lambda": 0.0001,
+   "tau": 0.2,
+   "rate_rule_D": 5.000002888315032e-05,
+   "extra_rate": 0.00015832085456847156,
+   "predicted": 0.00016,
+   "ratio": 0.9895053410529472
+  },
+  {
+   "hopping": 2.0,
+   "inertial_mass": 0.25,
+   "Lambda": 0.0002,
+   "tau": 0.1,
+   "rate_rule_D": 0.00010000037035196927,
+   "extra_rate": 0.00015784926225974357,
+   "predicted": 0.00016,
+   "ratio": 0.9865578891233973
+  },
+  {
+   "hopping": 2.0,
+   "inertial_mass": 0.25,
+   "Lambda": 0.0002,
+   "tau": 0.2,
+   "rate_rule_D": 0.00010000037035196927,
+   "extra_rate": 0.0003157215126291988,
+   "predicted": 0.00032,
+   "ratio": 0.9866297269662461
+  },
+  {
+   "hopping": 1.0,
+   "inertial_mass": 0.5,
+   "Lambda": 0.0001,
+   "tau": 0.1,
+   "rate_rule_D": 4.999999998564081e-05,
+   "extra_rate": 3.957840757641624e-05,
+   "predicted": 4e-05,
+   "ratio": 0.9894601894104059
+  },
+  {
+   "hopping": 1.0,
+   "inertial_mass": 0.5,
+   "Lambda": 0.0001,
+   "tau": 0.2,
+   "rate_rule_D": 4.999999998564081e-05,
+   "extra_rate": 7.915802183415582e-05,
+   "predicted": 8e-05,
+   "ratio": 0.9894752729269477
+  }
+ ],
  "dirac": [
   {
    "g2": 0.02,
