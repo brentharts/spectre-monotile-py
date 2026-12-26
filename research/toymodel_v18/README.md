@@ -24,6 +24,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
+| `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, and a two-band probe | 5 | `results_probef.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -486,6 +487,17 @@ The noise is still the record of Z. The anti-Hermitian part of L is that record 
 
 **Reading.** Two arrows and two input bits. The lean does not see the sign of τ. The average does: τ > 0 cools, τ < 0 inverts the populations. So "the arrow is in the film and absent from the density matrix" (S5) is a statement about Rule D; with friction the average has the ordinary arrow of a body in a cold bath, and its direction is a second input (input vii). **Argument:** Rule F is measurement of Z with the record fed back through the velocity; S10's record acting on the body it came from. The friction is a self-force.
 
+## S19: Rule F on a falling probe (`t18_probef.py`)
+
+Rule D on a falling probe is the same in every frame and heats (S11). Here Rule F, with L_x = n_x + iτ dn_x/dt and the kernel of S11, is put on a one-band probe with a rest energy (same fall and inertial mass as the probe of S11), and on the two-band probe itself.
+
+- **Numeric.** Friction lets the probe fall more. At GM² = 0.02 the fall is 0.714 of free fall under Rule D and 0.774, 0.815, 0.835 at τ = 0.05, 0.1, 0.2; the kinetic energy in a flat clock falls from 1.136 to 0.250, and the purity rises from 0.225 to 0.372 (it is reduced somewhat less). At GM² = 0.005: 0.917 to 0.949.
+- **Exact numerics.** Friction has a rest frame. The reduction part of Rule D commutes with a boost to 1e-13; that of Rule F has a defect 0.011, 0.033, 0.111 at τ = 0.1 for boosts 0.031, 0.094, 0.314, linear in the boost.
+- **Numeric.** The drag itself is small here: a coasting packet keeps 0.9499 of its speed after a time 40 under Rule D and 0.9517, 0.9501, 0.9368 at τ = 0.05, 0.1, 0.2.
+- **Negative.** The two-band probe is drained: after a time 30 its weight in the negative-energy band is 2.7% under Rule D and 4.4% under Rule F, and its energy falls from 0.999 to 0.938 of the rest energy.
+
+**Reading.** R2 and friction do not agree exactly. Rule F's velocity is a velocity against the lattice, the frame in which the kernel is at rest, so the rule is not the same in a falling frame; the violation is first order in τ. At the strengths tried, cooling outweighs drag and the probe falls better than under Rule D. Rule F also needs matter whose lowest state is a vacuum: the strip is, one particle of a two-band chain is not.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -505,6 +517,7 @@ The noise is still the record of Z. The anti-Hermitian part of L is that record 
 | the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
 | heating | Rule D heats without bound; Rule F (one more constant, a time τ) heats to kT = ħ/4τ, and Lockwood's mode is then sharp at the massless point (S17) |
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
+| Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -514,7 +527,7 @@ The noise is still the record of Z. The anti-Hermitian part of L is that record 
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17, S18): what fixes τ and its sign; the falling probe with L = x + iτv; two pairs and the Bell value; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): what fixes τ and its sign; friction against the source of the field instead of the lattice, so that R2 holds; two pairs and the Bell value; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -530,6 +543,7 @@ The noise is still the record of Z. The anti-Hermitian part of L is that record 
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
+    python3 t18_probef.py                     # 5 minutes; writes results_probef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
