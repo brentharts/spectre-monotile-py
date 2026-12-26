@@ -170,6 +170,16 @@ An assignment line lists π_v for v in the order of `itertools.product((0,1), re
 | `README.md`, sections S12, S14, S16, S17 | the account in order, with the mistakes we made on the way |
 | `../../beyond_chair44.tex`, Section 4 | the same in a draft paper |
 
+## Addendum, 26 December 2026, after this note was sent
+
+Three things were added the same day (README S18). None changes anything above.
+
+- **The enclosure list in your order.** `t17_c3` can search in the order of `HCert.enclosures_given` (the first uncovered panel, no look-ahead; `T17_C3_ORDER_FIRST=1`). For the assignment of Section 1 that is 78 040 470 nodes, 5 s in C, and it gives the same 156 131 enclosures as the fail-first search (identical fingerprint of the set). So item 1 of Section 5 now rests on a port of your search and not on a different one. Your Python `enclosures_given`, which we then let run, had not returned after 105 minutes of processor time.
+- **Three more classes with your functions, every enclosure** (as in Section 3 for the first): classes 1, 5 and 18 of `t17_closed4.classes()`, with 111 196, 266 306 and 331 761 enclosures. All violating enclosures are dead by `HCert.live` with `use_prop=False` (none, 8194 and 10 208), none cut off, and all the others get the same result from `HCert.compat` and `HCert.enclosures_given(U, patch)` as from the port. With the first class that is 865 394 enclosures.
+- **The double-transposition family.** 60 000 assignments drawn at random from its 47 775 744: all fail by an offset supertile.
+
+A remark we should have made: the cells of the children do not depend on the frames, so every certified marking forces the same unmarked tilings, those of the bare chair hierarchy. The many assignments of Section 5, item 5, are then many matching rules for one family of tilings.
+
 ## 8. Credit
 
 The marking formalism, the conditions C1 to C3, the theorem and the problem are yours, and so is the code that `t17_c3.c` ports (MIT licence, credited in the file). What is ours is the scan of the transposition family, the port, and any mistake in them.
