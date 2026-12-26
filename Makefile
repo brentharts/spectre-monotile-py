@@ -13,6 +13,8 @@
 #   make quantgravedit numbers + build/quantgravedit.pdf, the short focused paper
 #   make moving        build/quantgrav_moving_curvature.pdf (latexmk only)
 #   make beyond        build/beyond_chair44.pdf, the paper of research/toymodel_v17 (latexmk only)
+#   make reduction     build/quantgrav_reduction.pdf, the paper of research/toymodel_v18 (latexmk only)
+#   make reduction-test run the checks of every research/toymodel_v18 module (about 4 minutes)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -48,7 +50,7 @@ SLICE_PNG      := $(FIGDIR)/chair44_slice.png
 COMPARE_PNG    := $(FIGDIR)/chair44_compare.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
+.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
 
 help:  ## list the targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -152,6 +154,12 @@ beyond:  ## build/beyond_chair44.pdf, the chair in four dimensions, staircases a
 
 beyond-figures:  ## rebuild research/toymodel_v17/figures/*.png from the results files (needs matplotlib)
 	cd research/toymodel_v17 && $(PYTHON) figures_v17.py
+
+reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theory: equivalence, a reduction rule, one constant (latexmk only; no figures yet)
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_reduction.tex
+
+reduction-test:  ## run the checks behind quantgrav_reduction.tex: every research/toymodel_v18/t18_*.py with --tests-only (about 4 minutes)
+	cd research/toymodel_v18 && for f in t18_*.py; do echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 show:  ## run the tests, then open the interactive per-edge variations window
 	$(PYTHON) spectre_operator.py
