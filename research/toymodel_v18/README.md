@@ -20,6 +20,8 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_register.py` | S12 | a real-valued field for the gauged register; the rate of S0's superposition | 4 | `results_register.json` |
 | `t18_chair4d.py` | S6 | the 4D chair hierarchy read as a record of events | 4 | `results_chair4d.json` |
 | `t18_smear.py` | S13 | a smearing length: the pair, the cosine, and heating against reduction | 4 | `results_smear.json` |
+| `t18_planar.py` | S14 | Lockwood's planar particle: its band, its fall in a clock gradient, the two valleys | 4 | `results_planar.json` |
+| `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -424,6 +426,28 @@ Two negatives have one cause. The rule heats a lattice probe as much as it reduc
 
 **Not done.** A smearing derived from the tile's own shape (mass spread over the area of a tile, not over the graph). The register and the timelines with a smearing. The crossover of S4 and the lean of S5 redone at ℓ > 0.
 
+## S14: Lockwood's planar particle falls (`t18_planar.py`)
+
+J. Lockwood's note (`LOCKWOOD_MONOTILE_MASS.md`) proposes matter whose rest energy is not put in: one Majorana mode per vertex of the triangular lattice, signed hops t at range a and s at range √3 a, no on-site term. S1 needed a mass term added by hand. This stage builds his model in real space and drops it in a clock gradient.
+
+- **Exact numerics.** The real-space sign rule reproduces the note's band E = 2|t f + s g| on a 12 × 12 torus to 1e-14, with the gap √3|t − 2s|. The note's expansion (isotropic p² term, cubic term with cos 3θ) is confirmed with coefficient ratios 1.0000 and 1.0001.
+- **Exact algebra.** For H = N(x)E(k), ẍ_i = N ∂_jN (∂_iE ∂_jE − E ∂_i∂_jE). At a band minimum this is −v² N∇N with v² = 3(t² + 4ts − 6s²): towards the slow clocks, and the gap does not appear.
+- **Numeric.** On the lattice, with the clock multiplying every hop, a packet at rest in a valley accelerates at 0.9996, 0.9992, 0.9971 and 1.0020 of that value for s/t = 0.2, 0.3, 0.4 and 0.5131, while the gap changes from 1.04 to 0.045. The packet must be wide against the Compton length; with a width of 20 sites the first three ratios are 0.99, 0.98, 0.94.
+- **Numeric (from the band).** At the same velocity the two valleys fall differently. The difference of their fall tensors is 6.0 λ u along a₁ and 5.2 λ u at 30°, with u the speed over the limiting speed and λ = √3(t² + 4ts)·gap/v³ (0.238 at s/t = 0.3; 0.0258 at 0.5131). Each valley is half of that away from the relativistic tensor 2u_iu_j − δ_ij.
+
+**Reading.** A rest energy made of hops falls like one put in by hand, and no separate rule is needed for how the clock acts on mass. The valleys are two kinds of matter that fall alike at rest and differently at first order in the speed: the note's cubic term is a violation of universal free fall, 1.6% at a tenth of the limiting speed for the sphere's ratio, and it vanishes only with the gap.
+
+## S15: Lockwood's strip with v18's kernel and rule (`t18_strip.py`)
+
+The note's strip is H = κQ − gΣX, an Ising chain in a transverse field, massless at g = κ. Its Q is a field energy with the identity for a kernel. Here the kernel is v18's L⁺ and Rule D is switched on.
+
+- **Exact numerics.** Gram numbers of two flips k diamonds apart: 0.5640, −0.2440, −0.0302, −0.0053, −0.0014 (identity kernel: 4, −2, 0). The sourced field of S8 enters with the opposite sign to κ.
+- **Numeric, no rule.** The massless point stays sharp and moves to g_c = 1.0009, 0.9610, 0.9210, 0.8409 for G/κ = 0, 0.5, 1, 2 (rings of 8 and 10), that is κ − 0.080 G.
+- **Exact algebra, with the rule.** One diamond obeys S4's equation z″ + (G M₀/2) z′ + 4g² z = 0. The polarisation ⟨X⟩ of the vacuum decays from the ground state at exactly G M₀/2 = 0.282 G whatever the gap (measured 0.9992 to 0.9999). The maximally mixed state is stationary for every g and κ, so the steady state has no massless point.
+- **Numeric, with the rule.** The strip mode on a ring of 8 has a width 2.5 to 4.5 times the one-diamond value G M₀/4, not proportional to G, and a frequency above the closed gap. At g = κ the width is 0.71 of the frequency for G = κ/2 and 0.17 for G = κ/10, on a ring whose gap is still 0.2.
+
+**Reading (Negative for the hoped-for sharp particle).** Under Rule D the massless point is a crossover, as in S4, and the rule heats the vacuum the particle lives on. Lockwood's mode is a particle only if G M₀ is small against its gap. A smearing length helps (M₀ = 0.0118 at ℓ = 1). This is the heating problem of S11 and S13 seen from the matter side.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -438,6 +462,8 @@ Two negatives have one cause. The rule heats a lattice probe as much as it reduc
 | the register (S0) | a real field once the uniform part is dropped; the superposition of tilings lasts about 5/G for every G (S12) |
 | the noise | the price of sourcing one classical field from a state vector; least at η = 1, which is the convention used throughout (S10) |
 | the probe | free fall and reduction commute exactly; on a lattice the rule heats as much as it reduces (S11) |
+| matter with a rest energy from hops (Lockwood) | falls at −v²N∇N at rest for any gap; valleys differ at first order in the speed (S14) |
+| the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -447,7 +473,9 @@ Two negatives have one cause. The rule heats a lattice probe as much as it reduc
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
+5. The heating of the vacuum under Rule D (S11, S13, S15): what cools it, or which rule does not heat. Lockwood's strip is the test case.
+6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; how his t and s depend on the clock (needs his corner model).
+7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
 ## Reproduce
 
@@ -457,6 +485,8 @@ Two negatives have one cause. The rule heats a lattice probe as much as it reduc
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
     python3 t18_smear.py                      # 2 minutes; writes results_smear.json
+    python3 t18_planar.py                     # 2 minutes; writes results_planar.json
+    python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_eta.py                        # 6 s; writes results_eta.json
     python3 t18_probe.py                      # 20 s; writes results_probe.json
     python3 t18_register.py                   # 30 s; writes results_register.json

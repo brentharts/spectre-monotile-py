@@ -115,10 +115,17 @@ The tension: in 2+1 Einstein gravity a mass makes a cone and the space outside i
 
 The note asks that a curvature or matter observable keep spectral weight on the proposed branch. S0 did the corresponding thing for the register: it listed which gauge-invariant operators distinguish a superposition of tilings from a mixture (the pair moves), and S12 gave their decay. The same audit applies to the twelve hole modes: which gauge-invariant observable creates the mode from the ground state, and with what weight.
 
+## 3a. What has been run since (27 Dec 2026)
+
+- **C1, C3: confirmed** (`t18_planar.py`, S14). The planar particle at rest falls at −v²N∇N for gaps from 1.04 to 0.045. New: the two valleys fall differently at first order in the speed, by 6.0 λ u with λ = √3(t² + 4ts)·gap/v³. The note's cubic term is therefore also a test of universal free fall.
+- **C4: confirmed, with a correction** (`t18_strip.py`, S15). The massless point moves to κ − 0.080 G, not κ − 0.061 G: the second coupling counts twice.
+- **C5: confirmed.** Without the rule the point is sharp; with Rule D the steady state is maximally mixed for all g and κ, so nothing sharp remains.
+- **C6: the kill test fails, and more strongly than guessed.** The width is not small against the gap at g = κ, and the vacuum itself loses its polarisation at 0.282 G whatever the gap.
+
 ## 4. What to do, in order
 
-1. **C4 and C6 together (M).** A module `t18_strip.py`: Lockwood's strip with v18's kernel and Rule D. Outputs: the couplings, the gap, the width of a flip's spectral function, and the massless point with the rule on. This needs only what is in the note's page 2 and v18's modules.
-2. **C3 (M).** The fall of the planar Majorana particle in a clock gradient, at rest and in both valleys. Needs the planar Bloch Hamiltonian of the note's page 4, which is fully specified there.
+1. *(done, S15)* **C4 and C6 together (M).** A module `t18_strip.py`: Lockwood's strip with v18's kernel and Rule D. Outputs: the couplings, the gap, the width of a flip's spectral function, and the massless point with the rule on. This needs only what is in the note's page 2 and v18's modules.
+2. *(done, S14)* **C3 (M).** The fall of the planar Majorana particle in a clock gradient, at rest and in both valleys. Needs the planar Bloch Hamiltonian of the note's page 4, which is fully specified there.
 3. **C7 (S).** Times and weights of the shortest flip histories under the rule. Needs `Flip_Paths.py` or its six-flip example.
 4. **C2 and C9 (L).** How t and s depend on the clock and on the inflation level. Needs the corner model of the moving-curvature paper and `corners.json`.
 5. **C10 (L).** A mismatch measure for two cone geometries.
