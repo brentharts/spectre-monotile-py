@@ -343,9 +343,29 @@ S16 left conditions C2 and C3 of arXiv:2610.00916 unchecked and the paper's code
 
 Run: `python3 t17_cert4.py --tests` (25 s); `python3 t17_cert4.py classes` (25 minutes on two cores); with a clone of the author's repository, `python3 t17_kamenetsky_check.py CLONE n3`, `c1c2` (45 minutes), `c3 40` (6 minutes), `dead` (7 minutes), `pass 151327` (12 minutes). The control: `echo "012 021 210 120 102 012 201" | T17_C3_UNION="012 102 021 201 210 120 012" work/t17_c3 3 0 100000 20000 | tail -1` (3 minutes; add `T17_C3_PROP=1` to see it pass wrongly).
 
+## S18: after S17: the enclosure list in the author's own order, three more classes enclosure by enclosure, the double-transposition family sampled (`t17_c3.c`, `t17_kamenetsky_check.py`, `t17_frames_c.py random`)
+
+S17 left two things of ours under its result for the first class: the list of enclosures and the order of the tests. This section removes most of the first and widens the comparison.
+
+- **Exact: the enclosure list does not depend on the order of the search.** `t17_c3` can now search in `cert6.py`'s own order (`T17_C3_ORDER_FIRST=1`: the first uncovered panel, no look-ahead). For the first class that is 78 040 470 nodes against 303 863, 5 s in C, and it finds the same 156 131 enclosures: the fingerprint of the set (a hash of each enclosure's sorted tiles, summed and xor-ed) is identical. For N = 3 both orders give the 33. `cert6.HCert.enclosures_given` itself, in Python, was stopped after 105 minutes of processor time without returning (`t17_kamenetsky_check.py CLONE list`); the 9555 enclosures it had found after four minutes in S17 are in the list.
+- **Exact: three more classes, every enclosure, with the author's functions** (`t17_kamenetsky_check.py CLONE dead k` and `pass 100000000 k`, liveness without propagation):
+
+  | class | enclosures | violating as they stand: dead by `HCert.live` | the others: same line from `HCert.compat` and `enclosures_given` |
+  |---|---|---|---|
+  | 0 (S17) | 156 131 | 4804 of 4804 | 151 327 of 151 327 |
+  | 1 | 111 196 | none | 111 196 of 111 196 |
+  | 5 | 266 306 | 8194 of 8194 | 258 112 of 258 112 |
+  | 18 | 331 761 | 10 208 of 10 208 | 321 553 of 321 553 |
+
+  No search was cut off. That is 865 394 enclosures of the 7.9 million, about 25 minutes a class. The other 32 classes can be done the same way (about 13 hours on two cores); nothing suggests they would differ.
+- **Numeric: the double-transposition family, sampled.** 60 000 assignments drawn at random from the 47 775 744 invariant under (0 1)(2 3): all fail by an offset supertile (22 minutes). In the transposition family the closed ones are 72 in 1 327 104, so the same density would have given about three; the sample does not exclude closed members there.
+- **Argument: every certified marking forces the same unmarked tilings.** The cells of the children do not depend on the frame assignment (the bare chair is symmetric under all permutations of the axes), so the level-n patch is the same set of bare chairs for every assignment. If a marking is certified, its tilings are exactly the hierarchical ones, so with the marks erased they are the tilings of the bare hierarchy of S1, whichever certified marking was used. The many certified assignments of S17 are then many matching rules for one family of tilings. Whether two of them are locally derivable from each other is not known: a tile's frame is a product of the frames of all its ancestors.
+
+Run: `echo "$(python3 -c 'import t17_closed4 as K; print(K.classes()[0])')" | T17_C3_ORDER_FIRST=1 work/t17_c3 4 0 0`; `python3 t17_frames_c.py random D2 60000 1`.
+
 ## Next
 
-1. An independent check of S17: the author's review, or C3 by a second program that shares no code with `t17_c3.c`. Until then S17 is a certificate by our own port.
+1. An independent check of S17: the author's review (`KAMENETSKY.md` was sent to him on 26 December 2026), or C3 by a second program that shares no code with `t17_c3.c`. The other 32 classes enclosure by enclosure with the author's functions (S18) are 13 hours of computing.
 2. The closed set: which of the roughly 2 x 10^7 coarsening-closed assignments of S16 pass C2 and C3 (a sample is in `results_cert4.json` when `t17_cert4.py sample` has been run)? Is there a canonical one? What is the automorphism bound and the pose statistics (the analogue of 2388 -> 44 -> 33 -> 15 -> 1)?
 3. The double-transposition family (47 775 744 assignments), about a day on two cores with witnesses; it needs the enumeration streamed.
 4. The engine: one staircase and one block run of 3 x 10^5 sweeps with the core tracked (S13); a measurement of the potential term on round slices that does not use k4c (S15).

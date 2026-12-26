@@ -22,6 +22,8 @@
  * Liveness is plain extendability, cert6.py's "noprop": the paper's Theorem A was run that way.  With T17_C3_PROP set, an
  * extension must also give every enclosed tile a compatible supertile (cert6.py's default).  That presupposes part of what
  * is to be shown: a patch of another hierarchy then counts as dead.
+ * With T17_C3_ORDER_FIRST set, the enclosures are searched in cert6.py's own order (the first uncovered panel, no look-ahead);
+ * the line "# enclosure search" gives a fingerprint of the set found, which must not depend on the order.
  * With T17_C3_UNION="a second closed assignment" the rule is the union of the two closed sets, with the supertiles of the
  * first (a control: patches of the second hierarchy are then legal and have no compatible supertile; (U) must fail).
  * With T17_C3_LOOSE=k in the environment k per thousand of all touching poses, drawn at random, are allowed besides P*
@@ -230,7 +232,7 @@ typedef struct { Pose *t; int *start; long n, nt_cap, n_cap, used; } EnclList;
 static void el_init(EnclList *e) { e->n = 0; e->used = 0; e->n_cap = 1024; e->nt_cap = 8192; e->start = malloc((e->n_cap + 1) * sizeof(int)); e->t = malloc(e->nt_cap * sizeof(Pose)); e->start[0] = 0; }
 static void el_free(EnclList *e) { free(e->start); free(e->t); }
 static Pose ECAND[MAXCAND]; static int EM; static uint64_t ECOMP[MAXCAND][MW], ECOV[MAXCAND], EBYP[64][MW];
-static int ECH[64];
+static int ECH[64]; static int ORDER_FIRST = 0; static long long EBT_NODES = 0;
 static void el_push(EnclList *e, int nch)
 {
     if (e->n == e->n_cap) { e->n_cap *= 2; e->start = realloc(e->start, (e->n_cap + 1) * sizeof(int)); }
@@ -240,8 +242,17 @@ static void el_push(EnclList *e, int nch)
 }
 static void ebt(EnclList *e, int nch, uint64_t covered, const uint64_t *allowed, uint64_t full)
 {
+    EBT_NODES++;
     if (covered == full) { el_push(e, nch); return; }
     int bestk = -1, bestn = 1 << 30;
+    if (ORDER_FIRST) {                 /* cert6.py's own order: the first uncovered panel, no look-ahead */
+        for (int k = 0; k < NPAN; k++) if (!(covered >> k & 1)) { bestk = k; break; }
+        for (int w = 0; w < MW; w++) { uint64_t m = EBYP[bestk][w] & allowed[w];
+            while (m) { int i = w * 64 + __builtin_ctzll(m); m &= m - 1;
+                uint64_t al[MW]; for (int q = 0; q < MW; q++) al[q] = allowed[q] & ECOMP[i][q];
+                ECH[nch] = i; ebt(e, nch + 1, covered | ECOV[i], al, full); } }
+        return;
+    }
     for (int k = 0; k < NPAN; k++) if (!(covered >> k & 1)) {
         int n = 0; for (int w = 0; w < MW; w++) n += __builtin_popcountll(EBYP[k][w] & allowed[w]);
         if (n == 0) return;
@@ -340,7 +351,7 @@ int main(int argc, char **argv)
     N = atoi(argv[1]); if (N < 2 || N > MAXN) die("N must be 2, 3 or 4");
     long lo = atol(argv[2]), hi = atol(argv[3]); if (argc > 4) NODE_LIMIT = atol(argv[4]);
     int dump = argc > 5 && !strcmp(argv[5], "dump"), strict = argc > 5 && !strcmp(argv[5], "strict");
-    USE_PROP = getenv("T17_C3_PROP") != 0;
+    USE_PROP = getenv("T17_C3_PROP") != 0; ORDER_FIRST = getenv("T17_C3_ORDER_FIRST") != 0;
     NC = 1 << N; NL = NC - 1; build_group();
     { int l = 0; for (int u = 0; u < NC; u++) { if (u == NC - 1) continue; for (int i = 0; i < N; i++) LOC[l][i] = 2 * ((u >> (N - 1 - i)) & 1) + 1; l++; } }
     char line[4096]; int perm[MAXC][MAXN]; if (!fgets(line, sizeof(line), stdin)) die("no assignment");
@@ -377,6 +388,14 @@ int main(int argc, char **argv)
     Pose T; T.g = IDG; memset(T.t, 0, sizeof(T.t));
     patch_reset(); EnclList E; enclosures(&T, 0, &E);
     if (hi > E.n) hi = E.n;
+    { uint64_t hsum = 0, hxor = 0;      /* a fingerprint of the set of enclosures that does not depend on the order of the search */
+      for (long n = 0; n < E.n; n++) { uint64_t ks[64]; int ne = E.start[n + 1] - E.start[n];
+          for (int i = 0; i < ne; i++) ks[i] = pose_key(&E.t[E.start[n] + i]);
+          for (int a = 1; a < ne; a++) { uint64_t v = ks[a]; int b = a - 1; while (b >= 0 && ks[b] > v) { ks[b + 1] = ks[b]; b--; } ks[b + 1] = v; }
+          uint64_t h = 1469598103934665603ULL; for (int i = 0; i < ne; i++) h = (uint64_t)hmix(h ^ ks[i]) * 1099511628211ULL + 7;
+          hsum += h; hxor ^= h; }
+      printf("# enclosure search: %s, %lld nodes, %ld enclosures, set fingerprint %016llx %016llx\n", ORDER_FIRST ? "first uncovered panel (cert6.py's order)" : "fewest candidates",
+             EBT_NODES, E.n, (unsigned long long)hsum, (unsigned long long)hxor); fflush(stdout); }
     long nF, ntouch, pf = tightness(&nF, &ntouch);
     printf("# C1 closed: |P*| = %zu.  C2: |F*| = %ld, touching poses %ld, |P_F*| %s%ld: %s\n", P.n, nF, ntouch, pf < 0 ? "> " : "= ", pf < 0 ? -pf - 1 : pf,
            pf == (long)P.n ? "tight" : "NOT TIGHT");

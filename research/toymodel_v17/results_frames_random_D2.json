@@ -1,0 +1,11 @@
+{
+ "family": "D2",
+ "family_size": 47775744,
+ "drawn": 60000,
+ "seed": 1,
+ "status": {
+  "offset": 60000
+ },
+ "distinct_closed": 0,
+ "closed": []
+}

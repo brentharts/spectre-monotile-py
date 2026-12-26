@@ -13,8 +13,10 @@ downloaded here: give the path of the clone.  Only chairN.py, cert3.py and cert6
                                                             50 000 in both)
   python3 t17_kamenetsky_check.py CLONE dead [k]            every enclosure of class k (default 0) that violates (U) or (Pr) as it
                                                             stands, by cert6.HCert.live: all have to be dead (about 20 minutes)
-  python3 t17_kamenetsky_check.py CLONE pass [n]            n (default 200) enclosures of the first class that pass without a
+  python3 t17_kamenetsky_check.py CLONE pass [n [k]]        n (default 200; a large n means all) enclosures of class k (default 0) that pass without a
                                                             liveness test: (U) and (Pr) again with cert6.HCert's own functions
+  python3 t17_kamenetsky_check.py CLONE list [k]            cert6.HCert.enclosures_given run to the end for class k, against t17_c3's
+                                                            list of enclosures (about 10 minutes)
   python3 t17_kamenetsky_check.py CLONE n3                  cert6.claim1 itself for the certified N = 3 assignment, against
                                                             t17_c3 on all 33 enclosures
 
@@ -165,6 +167,7 @@ def passing(clone, n=200, k=0, seed=5):
     run = lambda *a: subprocess.run([T.BIN, "4"] + [str(x) for x in a], input=line + "\n", capture_output=True, text=True).stdout
     verdict = {int(l.split()[0]): l.split(None, 1)[1].strip() for l in run(0, 10 ** 9).splitlines() if not l.startswith("#")}
     ok = [i for i, v in verdict.items() if v != "dead"]
+    n = min(n, len(ok))
     pick = set(random.Random(seed).sample(ok, n))
     agree = done = 0; t0 = time.time()
     for l in run(0, 10 ** 9, 2000000, "dump").splitlines():
@@ -190,6 +193,24 @@ def passing(clone, n=200, k=0, seed=5):
         if done % 50 == 0:
             print(f"  {done} of {n}: agree {agree} ({time.time() - t0:.0f} s)", flush=True)
     print(f"class {k}: {done} enclosures that pass without a liveness test: cert6.py's functions give the same line for {agree}")
+
+
+def enclosure_list(clone, k=0):
+    """cert6.HCert.enclosures_given(origin, []) run to the end (about 78 million nodes for the first class), against t17_c3's list."""
+    import t17_cert4 as T
+    import t17_closed4 as K
+    T.build()
+    cert6, cert3 = load_clone(clone)
+    from chairN import Chair
+    line = K.classes()[k]
+    ch = Chair(4, frames_of(line, 4)); H = cert6.subgroup(4, 'trivial')
+    Pstar, hist, status, cand = cert6.closure(ch, H); assert status == 'closed'
+    C = cert6.HCert(ch, H, Pstar, use_prop=False)
+    t0 = time.time()
+    theirs = {frozenset(E) for E in C.enclosures_given(C.origin, [])}
+    out = subprocess.run([T.BIN, "4", "0", str(10 ** 9), "2000000", "dump"], input=line + "\n", capture_output=True, text=True).stdout
+    mine = {frozenset(pose(w) for w in l.split(":")[1].split()) for l in out.splitlines() if l.startswith("E ")}
+    print(f"class {k}: cert6.HCert.enclosures_given finds {len(theirs)} enclosures ({time.time() - t0:.0f} s); t17_c3 lists {len(mine)}; the same set: {theirs == mine}")
 
 
 def n3(clone):
@@ -223,5 +244,7 @@ if __name__ == "__main__":
         n3(a[0])
     elif a[1] == "dead":
         dead(a[0], int(a[2]) if len(a) > 2 else 0)
+    elif a[1] == "list":
+        enclosure_list(a[0], int(a[2]) if len(a) > 2 else 0)
     elif a[1] == "pass":
-        passing(a[0], int(a[2]) if len(a) > 2 else 200)
+        passing(a[0], int(a[2]) if len(a) > 2 else 200, int(a[3]) if len(a) > 3 else 0)

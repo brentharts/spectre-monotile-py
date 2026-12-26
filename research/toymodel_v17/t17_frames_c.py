@@ -9,6 +9,8 @@ Sigma(P) grows with P), or a fixed point with Sigma(P) = 2 P (the certificate). 
   python3 t17_frames_c.py scan NAME [lo hi]    the whole closure of every class of the family NAME (classes lo..hi-1),
                                                appended to work/framesc_NAME.txt;  NAME: V4, T (a transposition), D4, Z4, K2
   python3 t17_frames_c.py sample NAME n seed   the same for n classes drawn at random (work/framesc_NAME_sample.txt)
+  python3 t17_frames_c.py random NAME n seed   n members of the family drawn at random, without listing it (for D2, the
+                                               double transposition); writes results_frames_random_NAME.json
   python3 t17_frames_c.py table                reads work/framesc_*.txt, prints the table, writes results_frames_c.json
 
 A family is the set of homochiral assignments invariant under a group Gamma of axis permutations,
@@ -162,6 +164,57 @@ def scan(name, lo=None, hi=None, sample=None, seed=0, chunk=50, witness=True, jo
     print(f"{name}: {len(idx)} of {len(cls)} classes ({total} assignments) in {time.time() - t0:.0f} s -> {path}")
 
 
+def random_members(name, n, seed=0):
+    """n members of the family NAME drawn uniformly at random (pi_0000 = id), without listing the family."""
+    gens = FAMILIES[name]
+    Gam = F.group(gens, N)
+    S4 = list(itertools.permutations(range(N)))
+    orbits, seen = [], set()
+    for v in U:
+        if v not in seen:
+            orb = sorted({F.act_v(g, v) for g in Gam})
+            seen |= set(orb)
+            orbits.append(orb)
+    opts, place = [], []
+    for orb in orbits:
+        v = orb[0]
+        stab = [g for g in Gam if F.act_v(g, v) == v]
+        par = 1 if sum(v) % 2 == 0 else -1
+        ok = [p for p in S4 if F.perm_sign(p) == par and all(conj(g, p) == p for g in stab)]
+        opts.append(ok if any(v) else [tuple(range(N))])
+        place.append([(F.act_v(g, v), g) for g in Gam])
+    size = 1
+    for o in opts:
+        size *= len(o)
+    rng = random.Random(seed)
+    out = []
+    for _ in range(n):
+        fr = {}
+        for pl, o in zip(place, opts):
+            p = rng.choice(o)
+            for v, g in pl:
+                fr[v] = conj(g, p)
+        out.append(" ".join("".join(map(str, fr[v])) for v in U))
+    return out, size
+
+
+def random_scan(name, n, seed=0):
+    lines, size = random_members(name, n, seed)
+    build()
+    if not os.path.exists(WITNESS):
+        closure(lines[:1], maxP=MAXP, maxit=6, witness=WITNESS)
+    t0 = time.time()
+    res = closure(lines, maxP=MAXP, maxit=6, witness=WITNESS)
+    stat = {}
+    for r in res:
+        stat[r[0]] = stat.get(r[0], 0) + 1
+    closed = sorted({l for l, r in zip(lines, res) if r[0] == "closed"})
+    out = dict(family=name, family_size=size, drawn=n, seed=seed, status=stat, distinct_closed=len(closed), closed=closed[:200])
+    json.dump(out, open(os.path.join(HERE, f"results_frames_random_{name}.json"), "w"), indent=1)
+    print(f"{name}: {size} assignments in the family; {n} drawn at random in {time.time() - t0:.0f} s: {stat}; distinct closed {len(closed)}")
+    return out
+
+
 def table():
     out = {}
     for fn in sorted(os.listdir(WORK)) if os.path.isdir(WORK) else []:
@@ -244,6 +297,8 @@ if __name__ == "__main__":
     elif a and a[0] == "scan":
         scan(a[1], int(a[2]) if len(a) > 2 else None, int(a[3]) if len(a) > 3 else None)
         table()
+    elif a and a[0] == "random":
+        random_scan(a[1], int(a[2]), int(a[3]) if len(a) > 3 else 0)
     elif a and a[0] == "sample":
         scan(a[1], sample=int(a[2]), seed=int(a[3]) if len(a) > 3 else 0)
         table()
