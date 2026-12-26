@@ -1,0 +1,358 @@
+% quantgrav_reduction.tex - gravity brought into quantum theory on the monotile substrate: equivalence, a reduction rule, one constant.
+% Build:  latexmk -pdf -outdir=build quantgrav_reduction.tex   (needs quantgrav.bib; no figures yet)
+% Source: research/toymodel_v18/README.md (S0 to S12) and PLAN.md.  Preamble, labels and layout are those of beyond_chair44.tex.
+% DRAFT 0.  To do before this is shown to anyone:
+%   - figures (none yet; candidates: the lean against kappa/Gamma, the cosine against arm length, the Bell value against hold time);
+%   - read in full: Penrose 2014, Tilloy 2019, Trillo and Navascues 2024, Kafri-Taylor-Milburn 2014 (used here through summaries or abstracts);
+%   - check the bibliography entries added for this paper (marked "added for quantgrav_reduction" in quantgrav.bib).
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{orcidlink}
+
+\newcommand{\exact}{\textbf{\textsc{Exact}}}
+\newcommand{\numeric}{\textbf{\textsc{Numeric}}}
+\newcommand{\negres}{\textbf{\textsc{Negative}}}
+\newcommand{\defn}{\textbf{\textsc{Definition}}}
+\newcommand{\argu}{\textbf{\textsc{Argument}}}
+\newcommand{\hypo}{\textbf{\textsc{Hypothesis}}}
+\newcommand{\ED}{E_\Delta}
+\setlength{\emergencystretch}{3em}
+\theoremstyle{definition}
+\newtheorem{result}{Result}
+
+\title{Gravity Brought into Quantum Theory on a Monotile Substrate:\\ Equivalence, a Reduction Rule, and One Constant}
+\author{Brent Hartshorn \orcidlink{0009-0004-2853-655X}, James Lockwood, and Tristan Romanov}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent Earlier work in this series tried to obtain gravity from a quantum or combinatorial structure built on aperiodic monotiles, and its negative results are on the gravity side. Here the question is turned round, after Penrose: gravity is the one interaction with a principle of equivalence, and it is to be brought into quantum theory to complete it, not quantized. We put two requirements on small exact models: a model says what exists and no step replaces it by another kind of object, and what is called gravity can be removed locally by a change of frame. On a chain, a particle whose whole Hamiltonian carries a clock factor falls towards slow clocks at a rate independent of its mass, and free fall removes a clock gradient up to Penrose's phase cubic in time; the hopping particle of our earlier clock falls the wrong way, as light does. For a probe in two clock fields, what every identification of the two branches agrees on is a function of the squared difference of the fields, and the relative energy of the branches is not defined without a choice. On the Spectre's tile graph the field energy of the difference of two tilings is finite, $4Gq^2R$ for one pair qubit with $R=0.151$ for every interior pair. A reduction rule built from it does not signal, gives Born's weights, and has an arrow of time that is visible in the film of the state vector and absent from the density matrix. The first model of the series, a timeline with a shock and a contract, is its strong-reduction limit. With the clock sourced by masses, one kernel and one constant give attraction, the coupling of pairs, and the reduction; two bodies become entangled only if the cosine of their dipole fields exceeds $1/\sqrt2$, which we prove and which reproduces the published criterion for the Di\'osi--Penrose model, and the tile's pairs reach at most $0.28$. The noise of the rule is the price of sourcing one classical field from a state vector and cannot be smaller. Negative results: the nonlinear mean-field equation signals, a lattice probe is heated as much as it is reduced, and the four-dimensional chair hierarchy is not a record of rate-driven events. Every statement is labelled exact, numeric, negative or a definition; nothing here is a derivation of gravity or of state reduction.
+\end{abstract}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+The models of this series \cite{qwla,gauging2026,moving2026,beyond2026} start from a tile: the Spectre \cite{smith2023}, whose two states at a flat vertex are a bit, and Chair44 \cite{tsiokos2026,flicker2026}. They asked how a clock, an inverse-distance law, a horizon and a moving curvature might come out of that structure, and where they failed they failed on the gravity side: no arrow of time from any dynamics, no source for the clock, coupling constants put in by hand, and a $3{+}1$ engine whose slices are not three-dimensional \cite{moving2026,beyond2026}.
+
+Penrose has argued for the opposite order \cite{penrose1996,penrose2014}. Gravity is the only interaction that can be removed by falling freely, and he takes this to be the key to how quantum mechanics is to be completed: the task is to repair quantum theory with gravity, not to quantize gravity. He also objects to decoherence as an answer to the measurement problem: the argument starts with a state vector, replaces it by a density matrix, and reads the diagonal of that matrix as a probability mixture of state vectors, so that what is said to exist changes twice. This paper takes both points as requirements on small models that can be solved exactly:
+\begin{itemize}[nosep]
+\item[R1] (one ontology) a model states what exists, one history or one state vector, and no step replaces it by another kind of object;
+\item[R2] (equivalence) what the model calls gravity can be removed locally by a change of frame, and the reduction of a superposition comes from the part that cannot.
+\end{itemize}
+The first model of the series, here called v1, is the natural place to return to: it has one timeline, an event forced on it (a shock), and a contract by which the same timeline settles in both directions. It never traces anything out.
+
+The results, in order. Whether R1 has content in the gauged register (Result~\ref{res:ontology}). The equivalence principle on the two clocks of the series (Results~\ref{res:vone} and~\ref{res:fall}). What two branches with different fields share (Result~\ref{res:two}). The field energy of a pair qubit on the tile graph and a threshold against tunnelling (Result~\ref{res:energy}). Two reduction rules (Result~\ref{res:rule}) and their arrow (Result~\ref{res:arrow}). The timelines of v1 as a limit (Result~\ref{res:timelines}). The clock sourced by masses, with one constant (Result~\ref{res:sourced}), the entanglement threshold (Result~\ref{res:threshold}) and what fixes the noise (Result~\ref{res:eta}). The rule on a falling probe, on the register, and against the four-dimensional chair hierarchy (Results~\ref{res:probe} to~\ref{res:chair}).
+
+Labels: \exact\ (an identity, a proof or an exhausted enumeration), \numeric\ (a computed number on a finite system), \negres\ (an expectation the computation refutes), \defn\ (a choice of ours), \argu\ and \hypo. Units: $\hbar=1$, lattice spacing $1$. Code and data: \url{https://github.com/brentharts/spectre-monotile-py}, folder \texttt{research/toymodel\_v18}; each result names its module, and each module runs its own checks with \texttt{--tests-only}.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{What is carried over}\label{sec:carried}
+\paragraph{The pair qubit and the flow.} The Spectre and the Hat are the ends of one family of tiles, with parameter $\tau\in[0,1]$ ($\tau=0$ the Spectre) \cite{smith2023,smith2024hat}. At a flat vertex the shared vertex of two tiles is displaced by $\pm h(\tau)$, $h=\tan\bigl(60^\circ(1-\tau)\bigr)$: one tile has a bump and the other a dent, or the reverse. This is a qubit \cite{qwla} with
+\begin{equation}\label{eq:heff}
+H=-\Gamma\sum_A\tau^x_A-\sum_{A<B}K_{AB}\,\tau^z_A\tau^z_B,\qquad \Gamma=J_0\,c,\quad c=e^{-h^2/2},
+\end{equation}
+$c$ the overlap of the two shapes ($0.223$ at the Spectre, $1$ at the Hat). Read as charges $\pm q$, $q=h$, a pair is a dipole; $K_{AB}$ was given the three-dimensional dipolar form with a constant $K_0$ put in by hand. A hop of a particle past a bit carries the factor $c$ (a seam bit) or $c^2$ (a tile bit), which was read as a clock rate.
+
+\paragraph{The tile graph.} A patch of the Spectre tiling gives a graph: tiles are nodes and each shared edge (seam) is a link. The level-$4$ patch has $4401$ tiles, $29\,208$ seams and $804$ flat pairs.
+
+\paragraph{The gauged register.} On a closed surface the pair qubits become $\mathbb{Z}_2$ links with a law at each cone point, $G_p=(-1)^{1-\sigma_p}\prod_{e\ni p}\tau^x_e=+1$ \cite{gauging2026}. On $K_4$ ($4$ bits, $6$ links) the physical space has $64$ states, and the Hamiltonian $H_{\mathrm{gauge}}$ contains the pair move $Y_{pq}=X_pX_q\tau^z_{pq}$ with coefficient $\Gamma$. In every physical state the reduced state of the bits is diagonal, and the entropy between geometry and matter is the Shannon entropy of the distribution of tilings.
+
+\paragraph{The timelines of v1.} A timeline is a chronological list of nodes, each one of six directions. A shock forces one node; a contract then changes nodes before and after it. A density $\rho_t\ge1$ gates the update of node $t$ with probability $1/\rho_t$ and was read as a clock. An audit in the second model of the series found that every arrow of time in v1 is put in by hand and that, with a flux constraint, the influence of a forced node does not decay along the timeline.
+
+\paragraph{The chair hierarchy in four dimensions.} The four-dimensional chair, $15$ tesseracts with $16$ children, has a hierarchy in which, reading the last axis as time, tiles whose notch points forward outnumber the others by $2^n$ of $16^n$ at level $n$ \cite{beyond2026}.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The ontology audit}\label{sec:ontology}
+Does R1 exclude anything? The gauged register is a place where Penrose's objection can be computed, because there the diagonal reduced state arises with no environment. For the ground state $\psi$ of $H_{\mathrm{gauge}}$ on $K_4$ let A be $\psi$ itself, B the matrix obtained from $|\psi\rangle\langle\psi|$ by deleting every term between different tilings, and C the ensemble ``tiling $s$ with probability $p_s$''. B and C are the same matrix and differ in what is said to exist.
+
+\begin{result}\label{res:ontology}
+\texttt{t18\_ontology.py}; default couplings of \cite{gauging2026}, the \exact\ items on $12$ coupling sets.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) Tracing out the bits, or the links, gives the same matrix from A and from B. An observer of bits only, or of links only, cannot tell A from C.
+\item (\exact.) The bits are a copy. On the physical space the six pair moves $Y_{pq}$ and the six $\tau^x_e$ are six independent qubits, and a tiling is the vertex parity of their $x$ components. The diagonal form of the reduced state comes from tracing one copy of a quantity while the other is kept. No dynamics is involved.
+\item (\exact.) Of the $4096$ gauge-invariant Pauli operators, $512$ keep the tiling, and A and B agree on all of them; $3584$ change it, and B gives $0$ for every one.
+\item (\numeric.) A gives a non-zero value for $1792$ of the $3584$; the largest is $0.9805$, reached by each pair move. The trace distance between A and B is $0.873$.
+\item (\exact.) $\langle H\rangle_{\mathrm A}-\langle H\rangle_{\mathrm B}=-\Gamma\sum\langle Y_{pq}\rangle$ ($-6.774$ against $-0.890$): a mixture of tilings is not stationary.
+\end{enumerate}
+\end{result}
+\noindent So a superposition of geometries is observable in this model, by whoever can apply a pair move, and it costs an energy $\Gamma$ per pair move. The geometry--matter entropy of \cite{gauging2026} is the first step of the argument Penrose objects to, and the model has no rule for the second. R1 is not empty: the register needs a rule that takes A to one member of C. Section~\ref{sec:register} gives it one.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The equivalence principle on the clocks}\label{sec:equiv}
+The series has two clocks, the density of v1 and the overlap $c$ of \eqref{eq:heff}.
+
+\begin{result}\label{res:vone}
+\texttt{t18\_equivalence.py}, part A; node $0$ of a timeline is the source.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) The rule of v1 is: in each sweep, node $t$ copies node $t-1$ with probability $1/\rho_t$. A restatement in four lines gives the same timelines as the original program for $300$ seeds.
+\item (\defn.) A uniform clock field is \emph{removable} if every statistic of the delay of a signal per node, in units of its own mean, is independent of $\rho$.
+\item (\exact.) The delay per node is $\mathrm{Geom}(1/\rho)-1$ for the sweep of v1 (mean $\rho-1$), $\mathrm{Geom}(1/\rho)$ for a synchronous sweep (mean $\rho$), and exponential with mean $\rho$ for Poisson clocks. The variance over the squared mean is $\rho/(\rho-1)$, $(\rho-1)/\rho$ and $1$. Only Poisson clocks pass: a sweep is a universal tick against which $\rho$ can be measured.
+\item (\negres, \exact.) In the schedule of v1 the flat timeline, $\rho=1$, has no delay at all: a signal crosses it in one sweep.
+\item (\exact.) With a profile and Poisson clocks the arrival time has mean $\sum\rho$ and variance $\sum\rho^2$. The coordinate $u=\sum\rho$ removes the profile from every mean; what remains between neighbours is the ratio of their $\rho$, a redshift. Nothing moves on one timeline, so nothing falls.
+\end{enumerate}
+\end{result}
+
+For a particle, let the clock factor multiply the whole Hamiltonian (\defn): $H=N(x)\,h(k)$, ordered symmetrically. Hamilton's equations give
+\begin{equation}\label{eq:fall}
+\ddot x=N N'\bigl(h'(k)^2-h(k)\,h''(k)\bigr).
+\end{equation}
+
+\begin{result}\label{res:fall}
+\texttt{t18\_equivalence.py}, part B; chains of $700$ to $1200$ sites, $N=1+\alpha x$, hopping $t=1$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\negres, \numeric.) For the hopping particle of \cite{qwla}, $h=-2t\cos k$, the bracket of \eqref{eq:fall} is $4t^2$ at every $k$. Packets at $k=0$, $0.5$, $\pi/2$ and $2.5$ accelerate at $1.000$ of $4t^2NN'$, towards larger $N$: towards the fast clocks, as light does in a metric with a clock factor only. That particle is massless.
+\item (\numeric.) With a rest energy, $h=\sqrt{M^2+4t^2\sin^2k}$ (a two-band chain), a packet at rest accelerates at $-4t^2NN'$ for $M=0.5$, $1$, $2$ ($0.987$, $0.996$, $0.999$ of it). The bracket is $2v^2-1$ in units of the limiting speed: a function of the local velocity only. Free fall is universal for particles that read the same $N$.
+\item (\negres, \numeric.) Seam bits give $N=c$ and tile bits $N=c^2$. In one field $c(x)$ the two accelerations are in the ratio $2c^2$: $0.7204$ measured at $c=0.6$. The weak equivalence principle holds within each kind and fails between them.
+\item (\numeric.) Free fall removes the gradient. The solution in the field is compared with the flat solution, shifted by $\gamma t^2/2$ and multiplied by $\exp(-im\gamma xt-im\gamma^2t^3/6)$, $m=M/4t^2$, $\gamma=4t^2\alpha$ (Table~\ref{tab:cubic}). The cubic phase of \cite{penrose2014} is there to $1$--$3\%$. The remainder is $0.26\,(v/c)^2$: $N=1+\alpha x$ is the Rindler form, which is flat, and the transformation used is its low-velocity limit.
+\end{enumerate}
+\end{result}
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\alpha$ & $(v/c)^2$ & $1-{}$fidelity & coefficient of $t^3$, in units of $m\gamma^2/6$\\
+\midrule
+$10^{-3}$ & $0.040$ & $1.06\times10^{-2}$ & $0.966$\\
+$3\times10^{-4}$ & $0.012$ & $3.1\times10^{-3}$ & $0.982$\\
+$10^{-4}$ & $0.004$ & $1.06\times10^{-3}$ & $0.987$\\
+\bottomrule
+\end{tabular}
+\caption{The solution in a clock gradient against the freely falling flat solution, after a fall of $20$ sites (packet width $20$, $M=1$).}\label{tab:cubic}
+\end{table}
+\noindent R2 can therefore be met on the chain, on three conditions that the earlier models did not have: the clock multiplies the rest energy as well as the hopping; all matter reads one clock; and events run on rates, not on sweeps.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{One probe, two fields}\label{sec:two}
+A source in two places gives the massive probe two clocks, $N_i=1+\alpha_i(x-x_c)$, with $\gamma_i=4t^2\alpha_i$; $x_c$ is the point at which the two clocks agree. Let $O(t)=\langle\psi_1(t)|\psi_2(t)\rangle$ be the overlap of the two branch states of the probe, started in the same packet at $x_0$. Its modulus is what the probe does to the source if the probe is traced out. From the transformation of Result~\ref{res:fall}(iv), for a packet of width $\sigma$ before it spreads,
+\begin{equation}\label{eq:overlap}
+O=e^{i\varphi}\,I,\qquad \varphi=M(\alpha_2-\alpha_1)(x_c-x_0)\,t+\frac{m(\gamma_2^2-\gamma_1^2)\,t^3}{12},\qquad
+-\ln I=(\gamma_2-\gamma_1)^2\Bigl(\frac{m^2\sigma^2t^2}{2}+\frac{t^4}{32\sigma^2}\Bigr),
+\end{equation}
+with $I$ real.
+
+\begin{result}\label{res:two}
+\texttt{t18\_two\_fields.py}; chain of $900$ sites, $\sigma=20$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\numeric.) The modulus depends on the difference of the fields only: four pairs with $\alpha_2-\alpha_1=2\times10^{-4}$ and mean fields from $0$ to $5\times10^{-4}$ give the same $|O|$ to $1.4\times10^{-6}$ at every time up to $t=150$, where $|O|=0.814$; moving $x_c$ by $50$ sites changes it by $2.5\times10^{-6}$.
+\item (\numeric.) Its exponent is quadratic in the difference: $1:4.000:16.00$ for $\alpha_2-\alpha_1=1,2,4\times10^{-4}$ at $t=100$, and $1.003$ of \eqref{eq:overlap}.
+\item (\numeric.) The phase depends on the identification. It is zero (below $10^{-13}$) for a symmetric pair with $x_c$ at the packet; a mean field adds the cubic term, at $1.0000$ of \eqref{eq:overlap}; moving $x_c$ adds the linear term, at $1.001$.
+\end{enumerate}
+\end{result}
+\noindent What every identification of the two branches agrees on is a function of $(g_2-g_1)^2$, the integrand of Penrose's $E_G$ \cite{penrose2014}. What they disagree on is the relative energy of the branches, $M(\alpha_2-\alpha_1)$ times the distance from the probe to the point where the clocks are set equal. Newtonian gravity fixes that point at infinity. A model with only a local clock field has none, and the relative energy of two branches is then not defined: this is the form, in these models, of Penrose's statement that two superposed geometries have no common time translation. The exponent of the probe and $E_G$ have the same integrand; the first carries the weight $m^2\sigma^2t^2/2$, which belongs to the probe, and the second a constant. We therefore define (\defn), for two configurations of mass on a graph with fields $g_1$, $g_2$,
+\begin{equation}\label{eq:edelta}
+\ED=G\sum_{\text{links}}(g_1-g_2)^2=G\,(\rho_1-\rho_2)\,L^{+}(\rho_1-\rho_2),
+\end{equation}
+$L$ the graph Laplacian and $L^+$ its pseudo-inverse.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The field energy of a pair, and a threshold}\label{sec:energy}
+On the tile graph, with the charges $\pm q$ of a pair on its two tiles $i$, $j$, \eqref{eq:edelta} gives $\ED=4Gq^2R_{ij}$ for the two states of the pair, $R_{ij}$ the effective resistance between the tiles.
+
+\begin{result}\label{res:energy}
+\texttt{t18\_pair\_energy.py}; $J_0=1$, so $G$ is the one free constant.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) The difference of two tilings is neutral, so $\ED$ is finite on the planar graph: there is no logarithm.
+\item (\numeric.) The two tiles of every flat pair share exactly two seams. For the $318$ pairs at least $15$ from the rim of the level-$4$ patch, $R$ lies between $0.1489$ and $0.1531$, mean $R=0.1508$.
+\item (\exact, given the definitions.) $\ED=4GRh^2$ falls along the flow from $1.809\,G$ at the Spectre to $0$ at the Hat, while $\Gamma$ rises from $0.223$ to $1$. This holds by the definition of the charge.
+\item (\exact.) The stationary states of a pair, $(|{+}{-}\rangle\pm|{-}{+}\rangle)/\sqrt2$, have the same mean charge, so $\ED$ between them is $0$; the two tilings have $\ED>0$ and are not stationary.
+\item (\exact.) In the field of its own mean charge, $H[z]=-\Gamma\tau^x-(\ED/4)\,z\,\tau^z$ with $z=\langle\tau^z\rangle$ (the Schr\"odinger--Newton form), a pair has localised stationary states if and only if $\ED>4\Gamma$; then $z=\pm\sqrt{1-(4\Gamma/\ED)^2}$.
+\item (\exact, given the definitions.) The threshold is crossed once along the flow, at $\tau^*$ with $GRh^2e^{h^2/2}=1$, and only if $G>0.4934$: $\tau^*=0.001$, $0.066$, $0.205$, $0.598$ for $G=0.5$, $1$, $3$, $30$.
+\item (\numeric.) Flipping two pairs together costs $4Gq^2(R_A+R_B\pm2M_{AB})$; on the tile graph the root mean square of $M_{AB}$ falls as the distance to the power $-2.1$, not the $-3$ put in before, and $|M_{AB}|\le0.091\,R$.
+\end{enumerate}
+\end{result}
+\noindent The old statement that the bit is frozen at the Spectre and plastic at the Hat becomes a threshold with one constant. Item (v) is as far as the mean-field equation can be taken; Result~\ref{res:rule}(iii) shows why.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{A reduction rule}\label{sec:rule}
+What exists is one state vector $\psi$ of the pair qubits, following \eqref{eq:heff} between events. Write $\kappa=\ED/4=Gq^2R$. Two rules (\defn):
+\begin{description}[nosep,leftmargin=1.5em]
+\item[Rule J.] Above the threshold a pair has events at the rate $\ED-16\Gamma^2/\ED$. At an event it is found in $|{+}{-}\rangle$ or $|{-}{+}\rangle$ with the weights of $\psi$ and is set to the corresponding localised state of Result~\ref{res:energy}(v). Below the threshold nothing happens.
+\item[Rule D.] $\psi$ diffuses in a noise potential on the tile graph with covariance $G L^{+}$, coupled to the charges. The average obeys
+\begin{equation}\label{eq:ruled}
+\dot\rho=-i[H,\rho]-\tfrac12\sum_{A,B}C_{AB}\bigl[\tau^z_A,[\tau^z_B,\rho]\bigr],\qquad C_{AA}=\kappa,\quad C_{AB}=Gq^2M_{AB},
+\end{equation}
+so the coherence between two configurations decays at $\ED/2$. This is the form of Di\'osi \cite{diosi1989} with the Green function of the tile graph in place of $1/r$.
+\end{description}
+
+\begin{result}\label{res:rule}
+\texttt{t18\_reduction.py}.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) Events that send a pair to one of the two localised states cannot be repeatable: the states are not orthogonal (overlap $0.446$ at $\Gamma=0.223$, $\kappa=0.5$), and a two-outcome rule with a linear average that leaves both fixed needs them orthogonal. Rule J applied to one gives the other with probability $(1-z)/2=0.052$.
+\item (\exact\ numerics.) Neither rule signals: for two uncoupled pairs in an entangled state, whatever is done to one, the reduced state of the other changes by less than $10^{-15}$, also with correlated noise.
+\item (\negres.) The Schr\"odinger--Newton equation used as the dynamics does signal, as expected for a nonlinear evolution \cite{gisin1990}: the two ensembles that the far side can prepare, with one density matrix, separate, and $\langle\tau^x\rangle$ differs by up to $0.89$. The localised states of Result~\ref{res:energy}(v) can be where a rule sends a pair; they cannot be how it gets there.
+\item (\exact; simulated as a check.) Under Rule D with $\Gamma=0$ the weight of every configuration is a martingale, so the chance of ending in $s$ is $|\langle s|\psi\rangle|^2$: $0.2925$ of $4000$ trajectories from weights $(0.3,0.7)$. Under Rule J the weights are put in at each event.
+\item (\exact.) For one pair under Rule D, $\ddot z+2\kappa\dot z+4\Gamma^2z=0$: oscillation for $\ED<8\Gamma$, overdamped above, where a reduced pair flips at the rate $4\Gamma^2/\ED$. The sharp threshold $\ED=4\Gamma$ belongs to the nonlinear equation and becomes a crossover in a rule that does not signal.
+\item (\exact.) From its ground state a pair gains energy at $\ED\Gamma/2$ and at most $\Gamma$ in all; heating is bounded because a pair has two states.
+\item (\numeric.) The Bell value of two pairs at the Spectre end ($2.454$ with the read-out visibility \cite{qwla}), held before the read-out, reaches $2$ after a time $29.6$, $2.96$, $0.621$, $0.307$ for $G=0.01$, $0.1$, $0.493$, $1$ under Rule D: $0.54/\ED$.
+\item (\numeric.) The many-body cat state of the frozen end \cite{qwla}, for the central $6$, $10$, $14$ pairs of the level-$3$ patch, has $\ED$ equal to $5.27$, $9.13$, $12.45$ times that of one pair. It is the first thing a reduction rule removes.
+\end{enumerate}
+\end{result}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The arrow}\label{sec:arrow}
+For one pair with $H=-\Gamma\tau^x$, time reversal is complex conjugation; it keeps the components $x$, $z$ of the Bloch vector of $\psi$ and reverses $y$. A stationary process is reversible if the reversed film, with $y$ turned, has the same statistics. Define the \emph{lean} $E[zy]$ at one time (\defn): the state stands off the tiling it is near, on the side it is rotating to. It vanishes for a reversible process.
+
+\begin{result}\label{res:arrow}
+\texttt{t18\_arrow.py}; $3000$ trajectories in the stationary regime.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) In the average, the reduction part of \eqref{eq:ruled} is even under conjugation where the Hamiltonian part is odd; run backwards, the average leaves the set of states. Its entropy never falls under Rule D. These are statements about an average, which changes its entropy away from whichever end it is given.
+\item (\numeric.) The film of $\psi$ has a direction in the stationary state, where no initial condition enters (Table~\ref{tab:lean}); Rule J gives $0.1716$ at $\kappa=2\Gamma$.
+\item (\exact.) For Rule D, $E[zy]=(\kappa/\Gamma)\,E[y^4]$, met to the time step.
+\item (\numeric.) The lean is largest for $\ED$ between $4\Gamma$ and $8\Gamma$, between the threshold of Result~\ref{res:energy} and the critical damping of Result~\ref{res:rule}. The density matrix in the same stationary state is $\tfrac12$ and does not change at all.
+\item (\numeric.) Born's rule holds in one direction: with $\Gamma=0$ the mean step of a weight $p$ is $0.000(2)\,(p-\tfrac12)$ forwards and $-0.260(3)\,(p-\tfrac12)$ in the reversed film.
+\end{enumerate}
+\end{result}
+\begin{table}[t]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$\kappa/\Gamma$ & $0$ & $0.5$ & $1$ & $2$ & $4$ & $8$\\
+\midrule
+$E[zy]$ & $0.0000(1)$ & $0.1494(4)$ & $0.2075(4)$ & $0.2126(3)$ & $0.1620(2)$ & $0.0999(1)$\\
+\bottomrule
+\end{tabular}
+\caption{The lean of the state vector of one pair in the stationary state of Rule D.}\label{tab:lean}
+\end{table}
+\noindent The direction of time is still an input, but of a kind the series has not had. It is one bit: the noise, or the event, is independent of the state before it and not of the state after it. It is not a boundary condition or a special state, since it holds at every time. Three things point the same way because of it: the noise is not anticipated, Born's weights hold, and the state leans the way it rotates. And it is in the object that R1 keeps, not in the one the decoherence argument uses.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The timelines of v1 again}\label{sec:timelines}
+Take the six hexagonal directions as the alphabet. A timeline of $n$ steps is a walk on the triangular lattice, node $t$ at $x_t$, the sum of the first $t$ steps. Give each node a unit mass at its place and use \eqref{eq:edelta} with the triangular lattice: $\ED(H,H')=G\sum_tR(x_t-x'_t)$.
+
+\begin{result}\label{res:timelines}
+\texttt{t18\_timelines.py}.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) With Poisson clocks a shock is a pulse that fades: on a flat timeline it reaches node $s+k$ with probability $\binom{2k}{k}/4^k\simeq1/\sqrt{\pi k}$. In v1 as written it is erased in one sweep; with the flux constraint its influence does not decay.
+\item (\exact.) Density holds a record: with the well of v1 at the shocked node the probability of reaching $s+10$ rises from $0.176$ to $0.437$.
+\item (\exact\ numerics.) $R=1/3$, $0.4360$, $0.4613$ at distances $1$, $\sqrt3$, $2$, growing as $0.183\ln r$.
+\item (\exact, by dynamic programming.) For two branches that start together and step independently, the first event falls at a node of median index $14$, $2$, $1$ for $G=0.1$, $1$, $10$. The place of the shock, put in by hand in v1, is decided by when the branches part.
+\item (\numeric.) Let the state be a vector over the $24$ closed four-step timelines with steps $\{a,-a,b,-b\}$, with Hamiltonian $-\Gamma$ times the exchanges of consecutive steps and Rule D. For strong reduction the weights follow a classical chain with rates $4\Gamma^2/\ED(H,H')$ between neighbouring timelines: largest difference in any weight $0.0105$, $0.00076$, $0.00008$ for $G=30$, $100$, $300$. Exchanging steps $60^\circ$ apart has the rate $12.00\,\Gamma^2/G$, $120^\circ$ apart $9.17$, opposite $8.67$: small rewrites are the fast ones.
+\item (\exact.) That chain is symmetric, hence reversible: the lean vanishes in the limit in which v1 lives.
+\item (\exact; all $2040$ closed six-step timelines.) An event that reads the place of node $3$ carries $0.4347$ bits about each of the six steps, those after it as much as those before. On open timelines it carries $0.7296$ bits about each earlier step and none about a later one.
+\end{enumerate}
+\end{result}
+\noindent So v1 was right about the object, one timeline, and about the event, a condition on a whole history whose effect is not local along it; its two-way contract is the symmetry of the closed ensemble and needs no signal in either direction. What it had to be given are clocks in place of sweeps, a rate for the shock, and rates for the rewrites. With those it is the classical limit of a state over timelines, and in that limit it cannot have an arrow.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The field that masses source}\label{sec:sourced}
+So far the clock was given, or only its noise was used. Let masses source it (\defn): on a substrate with kernel $K=L^{+}$,
+\begin{equation}\label{eq:source}
+N=1+\phi,\qquad \phi=-G\,K\rho .
+\end{equation}
+The clock is slowest at a mass. The energy of two bodies is then $-G\rho_AK\rho_B$, with the kernel and the constant of \eqref{eq:edelta}. For two two-state bodies whose two mass distributions differ by $2d_A$, $2d_B$,
+\begin{equation}\label{eq:two}
+H=-C_{AB}Z_AZ_B,\qquad \dot\rho=-i[H,\rho]-\frac{\eta}{2}\sum C_{AB}\bigl[Z_A,[Z_B,\rho]\bigr],\qquad C_{AB}=G\,d_AKd_B,
+\end{equation}
+with $\eta=1$ the convention of \eqref{eq:ruled}. Let $m=C_{AB}/\sqrt{C_{AA}C_{BB}}$, the cosine of the two dipole fields.
+
+\begin{result}\label{res:sourced}
+\texttt{t18\_sourced.py}.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\numeric.) A massive probe on a chain with one source, released at rest $200$ sites away, crosses the source at $t=2035$ (Newton: $2000$), turns at $-191$ and is back after $8080$ ($8000$). The sign rests on two things only: the source lowers the clock, and a mass falls to slow clocks (Result~\ref{res:fall}).
+\item (\exact, by the definitions.) For pair qubits the same kernel gives the Ising coupling of \eqref{eq:heff}: $K_{AB}=C_{AB}=Gq^2M_{AB}$, at most $0.09$ of the pair's own $\kappa$, in place of the constant put in by hand.
+\item (\numeric.) On the cubic grid the density of v1 is $1/N=1+Gm/4\pi r$. With the grid rule of v1 on clocks, a signal passing a mass at distance $b$ is delayed by $\sum(\rho-1)$ along its path, and the difference between two paths is $(Gm/2\pi)\ln(b_2/b_1)$ to $3\%$: the logarithm of the Shapiro delay, the clock half only.
+\item (\numeric.) From a product state the two bodies become entangled at some time if and only if $m>m^*$, with $m^*=0.4472$, $0.7071$, $0.8945$ for $\eta=\tfrac12$, $1$, $2$, independent of $G$.
+\item (\numeric.) The tile does not reach $m^*$: $|m|\le0.091$ between two flat pairs, $0.283$ between two disjoint pairs of neighbouring tiles, $0.581$ for two that share a tile.
+\item (\numeric.) Two parallel dipoles of length $\ell$, side by side on the triangular lattice, have $m=0.154$, $0.474$, $0.623$, $0.693$, $0.707$, $0.766$ at $\ell=1$, $5$, $20$, $60$, $80$, $400$. On the cubic lattice $m$ rises to $0.334$ and stays there.
+\end{enumerate}
+\end{result}
+
+\begin{result}\label{res:threshold}
+\texttt{t18\_threshold.py}. Let $H=-cZ_AZ_B$ with noise $-\tfrac12\sum C_{AB}[Z_A,[Z_B,\rho]]$, $C=\bigl(\begin{smallmatrix}D&\chi\\ \chi&D\end{smallmatrix}\bigr)$: $D$ the local dephasing rate and $\chi$ the correlation of the two noises. Start in $|{+}{+}\rangle$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact, a proof.) The state is entangled at some time if and only if $c^2+\chi^2>D^2$. \emph{Proof.} Everything is diagonal in $z$, so $\rho_{ss'}(t)=\tfrac14e^{-i(E_s-E_{s'})t-g_{ss'}t}$. With $a=e^{-2Dt}$, $u=e^{-4(D+\chi)t}$, $v=e^{-4(D-\chi)t}$ and $\theta=2ct$, the partial transpose splits into two $2\times2$ blocks. One has determinant $(1+u)(1+v)-4a^2\cos^2\theta\ge(1+a^2)^2-4a^2\ge0$, since $uv=a^4$. The other has a negative eigenvalue exactly when $(1-u)(1-v)<4a^2\sin^2\theta$, that is
+\begin{equation}\label{eq:ppt}
+\cosh(4Dt)-\cosh(4\chi t)<1-\cos(4ct).
+\end{equation}
+The left side is at least $8(D^2-\chi^2)t^2$, every term of its series being non-negative, and the right side is at most $8c^2t^2$. So \eqref{eq:ppt} never holds if $D^2-\chi^2\ge c^2$ and holds for small $t$ otherwise. For two qubits a negative partial transpose is equivalent to entanglement \cite{peres1996,horodecki1996}. $\square$
+\item (\exact.) For \eqref{eq:two}, $D=\eta C_{AA}$, $\chi=\eta C_{AB}$: $m>\eta/\sqrt{1+\eta^2}$, which is Result~\ref{res:sourced}(iv). The correlation of the noise helps; without it the condition would be $m>\eta$.
+\item (\exact.) Local noise only, $\chi=0$, with $D=|c|$ sits on the boundary and never entangles: the classical channel of Kafri, Taylor and Milburn \cite{kafri2014}.
+\item (\exact.) The entanglement has a finite life, since the left side of \eqref{eq:ppt} grows without bound: until $\kappa t=0.676$ for $m=0.9$, $\eta=1$.
+\item (\numeric.) In $387$ random cases the integrated master equation is entangled at some time exactly when $c^2+\chi^2>D^2$.
+\item (\exact\ algebra, then \numeric.) Trillo and Navascu\'es \cite{trillo2024} treat two particles, each in two places, in the Di\'osi--Penrose model with Gaussian smearing $\sigma$. Their condition for entanglement, in both of their geometries, is $m>1/\sqrt2$ in the notation here, and solving $m=1/\sqrt2$ with their kernel gives their two critical distances, $0.850872\,\sigma$ and $2.21093\,\sigma$ (we find $0.850872$ and $2.210928$). So $\eta=1$ is the model as they write it, and the threshold of Result~\ref{res:sourced}(iv) is their result.
+\end{enumerate}
+\end{result}
+\noindent What these models add to \cite{trillo2024} is the form of the condition, a cosine between two dipole fields on any substrate, and its reading on a lattice: the smearing length is one site, so point masses on the cubic lattice and the pairs of the Spectre lie beyond the critical distance. In these models the gravity that reduces a superposition does not entangle two small bodies.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The field as a record}\label{sec:eta}
+Three things are open at this point: the factor $\eta$; whose the noise of Rule D is; and the fact that the mean field of a state gives the right stationary states and signals. One construction, due to Kafri, Taylor and Milburn and to Tilloy and Di\'osi \cite{kafri2014,tilloy2016,tilloy2017,tilloy2019}, answers all three on the kernel used here. Let the mass density be monitored continuously with strength $2\lambda GK$, $\lambda>0$, giving a classical record $dS=\langle m\rangle\,dt+{}$noise; let the clock be sourced by the record through \eqref{eq:source} and act back on the masses \cite{wiseman1993}. What exists is one state vector and one classical field.
+
+\begin{result}\label{res:eta}
+\texttt{t18\_eta.py}; two bodies.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact\ numerics.) The master equation built from the measurement and feedback operators equals \eqref{eq:two} with $\eta=(\lambda+1/\lambda)/2$, to $10^{-15}$ for $\lambda=\tfrac12$, $1$, $2$, $3$. The measurement contributes $-(\lambda/4)\sum C[Z,[Z,\rho]]$, the feedback $-(1/4\lambda)\sum C[Z,[Z,\rho]]$ and the whole pair potential, which is not put in: it is the mean of the feedback.
+\item (\exact.) $\eta\ge1$, with equality at $\lambda=1$, the principle of least decoherence \cite{tilloy2017}. If the field is one classical thing sourced by the matter, $\eta=1$ is the least noise there can be, and the convention of \eqref{eq:ruled} was that minimum. A smaller $\eta$ with the full pair potential is not a classical field.
+\item (\exact.) The threshold for entanglement is then at least $1/\sqrt2$: $0.7071$, $0.7809$, $0.8575$ for $\lambda=1$, $2$, $3$.
+\item (\numeric.) $4000$ trajectories of the state vector with its record and feedback average to the master equation within $0.004$ ($\lambda=1$) and $0.008$ ($\lambda=2$).
+\item (\exact.) In a trajectory the field is the mean field of the state plus white noise in the record. Without the noise it is the Schr\"odinger--Newton field, which signals (Result~\ref{res:rule}(iii)); with it the average is linear.
+\end{enumerate}
+\end{result}
+\noindent The noise of Rule D is thus the price of sourcing one classical field from a state vector, and its size is not free. R1 is met by two things that exist, the state and the record, with a rule that connects them.
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{The probe, the register, and the four-dimensional hierarchy}\label{sec:register}
+\begin{result}\label{res:probe}
+\texttt{t18\_probe.py}. The massive probe of Result~\ref{res:fall} in $N=1+\alpha x$, with noise on its rest energy: $\rho(x,x')$ decays at $(GM^2/2)\,R(|x-x'|)$. A fall of $10$ sites in a time $100$; $GM^2=0$, $0.005$, $0.02$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) The reduction term commutes with the free-fall transformation, which is a shift and a phase linear in $x$, because the term multiplies $\rho(x,x')$ by a function of $x-x'$ (checked to $10^{-16}$).
+\item (\numeric.) The probe is reduced at the predicted rate: at short times the coherence between sites $r$ apart decays at $0.998$, $0.999$, $1.000$ of $(GM^2/2)R(r)$ for $r=4$, $10$, $20$; its purity falls to $0.68$ and $0.22$.
+\item (\negres, \numeric.) It is heated as much as it is reduced. Its width grows from $20.4$ to $27.5$ and $39.0$, weight $2.2\%$ and $8.5\%$ reaches the negative-energy band, and the mean fall drops from $9.78$ sites to $8.91$ and $6.74$. The kernel is $0.33$ at one site and $0.88$ at twenty: the rule cannot act at long range without acting almost as strongly at short range, which is momentum diffusion.
+\end{enumerate}
+\end{result}
+\noindent The equivalence principle and the reduction rule are compatible exactly, because the noise depends on differences of position only. What limits the probe is the short-range part of the kernel on a lattice, the form here of the known heating of the Di\'osi--Penrose model \cite{donadi2021}, whose cure there is a smearing length.
+
+For the register (\defn) let the mass be at the vertices, $\mu(1-\sigma_p)$, a cone point present or absent, and use \eqref{eq:edelta} on the graph of the register. The pseudo-inverse drops the uniform part of any source. This is not an additional choice: a uniform change of the clock is the common clock, which Result~\ref{res:vone} removes and Result~\ref{res:two} leaves without a meaning. So $\ED=G\mu^2\,dL^{+}d$ is defined for every pair of tilings, neutral or not.
+
+\begin{result}\label{res:regrate}
+\texttt{t18\_register.py}; $K_4$, $\mu=1$, Rule D with $C=(G/4)L^{+}$.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) The rule is gauge invariant: every $Z_p$ commutes with every Gauss law.
+\item (\exact.) A pair move that opens or closes two cones together has $\ED=G/4$; one that moves a cone to the next vertex has $G/2$.
+\item (\numeric.) From the ground state the pair-move expectation of Result~\ref{res:ontology} decays at $0.187\,G$ at first; its half-life is $4.8/G$ while $G\le\Gamma$ and falls towards $3.7/G$ for large $G$.
+\item (\numeric.) The end state is the fully mixed state of the $64$ physical states, with energy $+1.000$ against $-6.774$.
+\end{enumerate}
+\end{result}
+\noindent Unlike the pair of Result~\ref{res:energy}, the register has no stretch in which the rule leaves it alone: the superposition of geometries of Section~\ref{sec:ontology} lasts about $5/G$ for every $G$.
+
+\begin{result}\label{res:chair}
+\texttt{t18\_chair4d.py}; the hierarchy of \cite{beyond2026} at levels $2$, $3$, $4$, each tile read as an event along the last axis.
+\begin{enumerate}[label=(\roman*),nosep]
+\item (\exact.) Forward minus backward is $2^n$: a fraction $8^{-n}$ of the tiles.
+\item (\exact.) The asymmetry of the three-letter words along time columns under time reversal is $0.0156$, $0.0031$, $0.00043$; it falls towards a factor $8$ per level. The rule treats all sixteen orientations alike, so only the notch of the outermost chair prefers a direction.
+\item (\exact.) The times of the events are $2$-adic: the number of tiles centred at time $t$ takes one of two values for each $2$-adic valuation of $t$ and falls by $8$ per unit of valuation. Its variance over its mean is $1530$ at level $4$; a Poisson record has $1$.
+\item (\negres.) The hierarchy is not a record of rate-driven reductions. It is reversible in the limit, with its whole arrow in a boundary condition at the largest scale.
+\end{enumerate}
+\end{result}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Open questions, with their tests}\label{sec:hyp}
+Dead: the mean-field equation as a dynamics (Result~\ref{res:rule}(iii)); a sharp threshold between quantum and classical in a rule that does not signal (Result~\ref{res:rule}(v)); the hopping particle of \cite{qwla} as matter that falls (Result~\ref{res:fall}(i)); two clocks for two kinds of matter (Result~\ref{res:fall}(iii)); the four-dimensional hierarchy as a record of events (Result~\ref{res:chair}). Open, in the order in which we would take them:
+\begin{enumerate}[label=Q\arabic*,nosep]
+\item (\hypo.) A smearing length. The heating of Result~\ref{res:probe} and the failure of point masses to reach $m^*$ both come from the kernel acting at one site. The tile has a size. \emph{Test:} spread the mass of a bit over its tile, or over a patch of the tile graph of radius $\ell$, and repeat Results~\ref{res:energy}, \ref{res:sourced}(v) and~\ref{res:probe}. \emph{Kill:} the heating falls no faster than the reduction as $\ell$ grows.
+\item The proof of Result~\ref{res:threshold}(i) for other product states and with tunnelling, which were only searched numerically.
+\item The record of Section~\ref{sec:eta} on the register and on the timelines: the field as a record of where the cones, or the nodes, are. \emph{Test:} the classical chain of Result~\ref{res:timelines}(v) should then be driven by the record.
+\item Retardation and waves. The sourced field of \eqref{eq:source} is static; the grid of v1 and its wave equation were not revisited.
+\item A clock that multiplies the hopping as well as the rest energy in the noise term, left out in Result~\ref{res:probe}.
+\end{enumerate}
+
+%------------------------------------------------------------------------------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+Turning the question round was productive in a specific way. The earlier models had one unexplained constant for each thing they wanted, and no arrow. Here one kernel, the Green function of the substrate, and one constant $G$ do four things: the clock a mass makes, the fall of another mass in it, the coupling between pairs, and the reduction of superpositions; and the size of the noise relative to the coupling is fixed by the requirement that there be one classical field. The two requirements taken from Penrose did real work. R2 killed the clock the series had used, because its particle is massless, and fixed what a clock must multiply. R1 turned the entropy between geometry and matter of the gauged register from an answer into a question, and the answer to that question, a rule on the state vector, is where the arrow was found: in the film of the state, and nowhere in its average.
+
+The limits are definite. Everything is non-relativistic, on small systems, and static: no retardation, no back-reaction of a probe on its source, no waves. The reading of a bit as a charge equal to its vertex jump, the unit conductance per seam, and the constant $G$ are put in. The direction of time is put in, as one bit. The sharpest statement about experiment, that this gravity reduces before it entangles unless two bodies overlap, is the published criterion of \cite{trillo2024} read on a lattice, not a new one; we reproduce their numbers but have not followed their derivation, and several sources of Sections~\ref{sec:two}, \ref{sec:sourced} and~\ref{sec:eta} were used through their abstracts and summaries. The simplest parameter-free form of gravity-related collapse is disfavoured by experiment \cite{donadi2021}; nothing here depends on that form, but nothing here escapes the heating that is its problem either (Result~\ref{res:probe}). And nothing here is a result about gravity: a kernel on a tile graph is called a field, and a rate built from it is called a reduction, only in the sense that the tests of the corresponding sections were passed.
+
+\bibliographystyle{plain}
+\bibliography{quantgrav}
+\end{document}
