@@ -146,6 +146,8 @@ So there are two kinds of slice: stacked ones, where the engine lives and the re
 
 ## S11: started from staircase or block slices, the engine keeps rounder slices for 10 000 sweeps, but no flips (H4″; `t17_start.py`)
 
+*Qualified by S13: with more seeds and longer runs the difference is a slow relaxation, not two sectors.*
+
 ![Mean distance in a slice against its size for three starts, and the standing moves by type](figures/starts.png)
 
 `t17_start.py` adds a loader to a copy of the engine: `CAUSAL_START=file` puts the cubes of the file into every slice, with empty steps, exactly as the engine's own start does with the 8-cube sphere. The full consistency check of `causal.c` passes on a staircase start. Three runs at the working couplings (thin layers, k2s = 1, k2t = 0.5, δ = −1.5, μ0 = 4, po = 5), 8 slices, target volume 8 times the start slice, 2000 sweeps of thermalisation and 8000 measured, one seed each:
@@ -191,21 +193,161 @@ D. Kamenetsky, *Towards Strongly Aperiodic Monotiles in Higher Dimensions* (arXi
   | D_4 | 32 | fails (paper) |
   | Z_2 x Z_2 not normal, ⟨(03), (12)⟩ | 768 | fails (paper) |
   | Z_4 | 6912 | fails (paper) |
-  | **Z_2 x Z_2 normal (Klein group)** | 9216 | **fails (here)** |
-  | Z_2, a transposition (the symmetry type of the 3D solution) | 1 327 104 | open |
+  | **Z_2 x Z_2 normal (Klein group)** | 9216 | **fails (here, S14)** |
+  | Z_2, a transposition (the symmetry type of the 3D solution) | 1 327 104 | **72 pass C1, the rest fail (S16)** |
   | Z_2, a double transposition | 47 775 744 | open |
   | trivial | 12¹⁵ | open |
 
-- **Numeric (exhaustive over the family):** all 9216 assignments invariant under the normal Klein group fail at the first step of the closure: each has new admissible supertile poses. The smallest number of admissible supertile poses is 158 (12 assignments), then 234 (72) and 286 (540); the other 8592 exceed the cap of 300 that the paper uses for N = 3. The family was run up to relabelling of the axes (1552 classes). 158 is the paper's minimum for its families too.
-- So every symmetric family whose group has more than two elements is now closed off. What remains has at most one non-trivial symmetry. For the transposition family, at about one second per assignment in this pure Python, the scan is two weeks of one core; it splits trivially over cores, and the reduction by relabelling used here applies again.
+- **Exact (exhaustive over the family; corrected in S14):** all 9216 assignments invariant under the normal Klein group fail: an admissible supertile at an odd offset appears at the third step of the closure. The first-step numbers that follow do not show failure by themselves (the certified N = 3 assignment also has new poses at its first step, 30 → 44, and then closes); they were what this section first reported as the failure. The smallest number of admissible supertile poses is 158 (12 assignments), then 234 (72) and 286 (540); the other 8592 exceed the cap of 300 that the paper uses for N = 3. The family was run up to relabelling of the axes (1552 classes). 158 is the paper's minimum for its families too.
+- So every symmetric family whose group has more than two elements is now closed off. What remains has at most one non-trivial symmetry. For the transposition family see S14: the whole closure in C takes about 5 s per class, and there are 663 936 classes.
+
+## S13: more seeds and runs eight times longer: the staircase memory is real at 10 000 sweeps and fading at 80 000 (`t17_sectors.py`, `results_sectors.json`)
+
+S11 rested on one seed for each start and 10 000 sweeps. `t17_sectors.py` repeats the three starts on two more seeds at the same length, and once each with 72 000 sweeps before the 8000 measured ones. Same engine copy, couplings and sizes as S11. The table gives the mean distance between the cubes of a slice divided by that of a round three-sphere of the same number of cubes (4.58 at 196 cubes, scaled as the cube root), read at 200 cubes.
+
+| start | 10 000 sweeps, seeds 7, 11, 12 | 80 000 sweeps, seed 7 | types 1 and 7 at 10 000 / 80 000 | k4 at 10 000 / 80 000 |
+|---|---|---|---|---|
+| 8-cube sphere (the engine's own) | 1.178, 1.134, 1.090 | 1.145 | 99.2 to 99.4% / 99.5% | 6.82 to 6.84 / 6.76 |
+| staircase sphere, 256 cubes | 1.013, 1.015, 1.017 | 1.056 | 95.9 to 97.4% / 99.5% | 6.85 to 6.89 / 6.84 |
+| boundary of a 3⁴ block, 216 cubes | 1.037, 1.030, 1.101 | 1.034 | 88.7 to 96.2% / 95.2% | 6.94 to 7.03 / 7.00 |
+
+- **Numeric (three seeds): the staircase start's memory at 10 000 sweeps is real.** Its three seeds agree to 0.002 (1.013 to 1.017); the engine's own start gives 1.09 to 1.18. The gap is larger than the spread.
+- **Numeric (one seed): it fades.** After 80 000 sweeps the staircase run is at 1.056 (1.04 to 1.06 at 170 to 230 cubes), about a third of the way to the lower edge of the engine's own band, and its moves are 99.5% of types 1 and 7, as in the engine's own start. The engine's own start at 80 000 sweeps is inside its band at 10 000.
+- **Numeric: the block start is not uniform.** Two seeds stay near 1.03 and keep 8 to 11% of moves of other types; the third is at 1.10 after 10 000 sweeps with 96% of types 1 and 7. The long run (seed 7) is still at 1.034 with 4.8% of other types and k4 = 7.00.
+- **Reading.** S11's "two sectors that do not mix" is too strong. What the data show is slow relaxation: a round core dissolves into stacked slices on a scale of 10^5 sweeps for the staircase start, sooner or later for the block start depending on the seed. The stacked slices look like the equilibrium at these couplings, and round slices like a long transient. H8's kill condition ("the two sectors merge when the runs are ten times longer") is half met: one more factor of three to ten in length should decide it.
+- **What survives for v16.** A relaxation time of 10^5 sweeps at 2000 four-cubes is a second slow variable beside the profile (v16 S38, S41), and it is one the v16 tests could not see, because all their starts were stacked. It is also a tool: a history started round stays round long enough (10^4 sweeps) to measure the two-slice kernel there, which is the test of H8 in its weaker form: does a round slice have the N^{1/3} term while it lasts?
+- **Limits.** One seed at 80 000 sweeps. The reference is one measured point scaled by the cube root. Whether the original cubes of the core survive is still not tracked.
+
+Run: `python3 t17_sectors.py run long` (about 2.5 hours on two cores), `python3 t17_sectors.py run short` (about 35 minutes), `python3 t17_sectors.py table`.
+
+## S14: the whole closure in C: what "fails" means, and four families settled (`t17_frames.c`, `t17_frames_c.py`, `results_frames_c.json`)
+
+**Why.** S12 judged the Klein-group family by the first step of the closure ("each has new admissible supertile poses", and more than 300 poses for most). That is not a failure: the certified N = 3 assignment has 14 new poses at its first step and closes at the second. What fails an assignment is an admissible supertile at an odd offset. This is rigorous at whatever step it appears, because Σ(P) grows with P and every P along the closure lies inside the closed set, if there is one. `t17_frames.py` needs about a second for the first step of one N = 4 assignment and far longer for the third, so the closure was written again in C.
+
+`t17_frames.c` follows `t17_frames.py` function by function. Each step after the first begins with a search over the odd candidates only. `t17_frames_c.py` enumerates a family up to conjugation by the normaliser of its group, feeds the classes to the C program and tabulates.
+
+- **Exact (C against Python):** the certified N = 3 assignment and its two conjugates: closed, 30 → 44, |Σ| = 44 twice. The canonical N = 4 assignment: |P| = 46, 158, 3354 and |Σ| = 158, 3354, 43 326, then offset (1 s in C, 38 s in Python). The first-step numbers of five Klein-group classes agree with `t17_frames.proxy`.
+- **Exact (N = 3, all assignments):** of the 729 homochiral assignments with π_0 = id, 726 fail by an offset pose and exactly 3 close, the three of S12. This is the paper's Theorem B for these assignments, with a rigorous failure for every other one.
+- **Exact (H9, first half):** the eight child poses of `chair44_core.CHILDREN` (Tsiokos' data) are, as a frame assignment, one of the three closed ones: the conjugate of the paper's by the cyclic permutation (x, y, z) → (z, x, y). So Chair44 as this repo has always used it is one state of the three; whether the three fillings of v16's block are the three assignments is still to be checked (the block is a different cluster).
+
+**N = 4, the whole closure (Exact for the families scanned in full).**
+
+| family (symmetry group) | classes | assignments | result |
+|---|---|---|---|
+| D_4 | 32 | 32 | all fail: offset at step 3 |
+| Z_2 x Z_2 not normal | 400 | 768 | all fail: offset at step 3 |
+| Z_2 x Z_2 normal (Klein) | 1552 | 9216 | all fail: offset at step 3 |
+| Z_4 | 3472 | 6912 | sample of 200 classes (398 assignments): all fail at step 3 |
+| Z_2, a transposition | 663 936 | 1 327 104 | sample of 200 classes (400 assignments): all fail at step 3. **In full in S16: 36 classes close** |
+
+- The counts of assignments (32, 768, 6912, 9216, 1 327 104) are those of the paper and of S12. The first two rows confirm the paper's failures independently, with the offset pose as the criterion.
+- **The pattern (Numeric).** In every assignment evaluated, of every family, no offset pose is admissible under P0 or under the second P, and one is under the third. |P| typically goes 54 → 286 → 6674 or about 110 → 1566 → about 39 870. The value 1566 recurs across families (it is the second |P| in 182 of the 200 transposition classes), which suggests that the second step already admits every relative pose that the geometry allows; this was not checked.
+- **Cost.** About 5 s per class on this machine (two cores, shared with engine runs), nearly all of it in the third step. The transposition family is then about 38 days of one core, not the day that S12 hoped for. It splits trivially over cores. A cheaper rigorous test would have to find the offset pose without building the third P.
+
+**What this changes.** The Klein-group row of S12's table stands, now with a proof for each assignment. The statement in S12 and in the first version of `beyond_chair44.tex` that the family "fails at the first step" was wrong as a reason and is corrected in both. The sample says nothing certain about the 663 736 transposition classes not drawn; it does say that a solution there, if it exists, is rare. (S16 ran them all: 36 classes close.)
+
+Run: `python3 t17_frames_c.py --tests` (36 s); `python3 t17_frames_c.py scan V4` (about 75 minutes here), `scan D4`, `scan K2`; `python3 t17_frames_c.py sample T 200 1`, `sample Z4 200 1`; `python3 t17_frames_c.py table`.
+
+## S15: the two-slice kernel of round slices: the window is too short to measure the potential term (`t17_tm2round.py`, `results_tm2round.json`)
+
+H8 in its weaker form (S13): while a slice is round, does the effective action of two slices have the N^(1/3) term that v16 S34 and S39 found weak or absent on the engine's own slices? The term shows as k4c(N4) = λ − c N4^(−2/3). Test: T = 2, both slices loaded with the same staircase or block sphere, the model proper (no term by hand), k4 = 6.9, 1000 sweeps discarded and 8000 measured, four seeds for each of five sizes; next to each, one run from the engine's own start at the same volume (20 000 + 30 000 sweeps).
+
+| start | cubes | N4 | k4c, round start (4 seeds) | k4c, own start | difference | Var(n−m)/(n+m) round / own | distance / round sphere, round / own |
+|---|---|---|---|---|---|---|---|
+| staircase R = 2 | 64 | 156 | 6.974 ± 0.036 | 6.862 ± 0.016 | +0.112 ± 0.039 | 2.62 / 3.75 | 1.02 / 1.03 |
+| block 3⁴ | 216 | 527 | 7.004 ± 0.019 | 6.902 ± 0.007 | +0.102 ± 0.020 | 3.12 / 3.71 | 1.02 / 1.13 |
+| staircase R = 3 | 256 | 625 | 6.961 ± 0.014 | 6.911 ± 0.006 | +0.050 ± 0.015 | 3.62 / 3.66 | 0.99 / 1.28 |
+| block 4⁴ | 512 | 1249 | 6.968 ± 0.009 | 6.910 ± 0.003 | +0.058 ± 0.009 | 3.49 / 3.91 | 0.96 / 1.24 |
+| staircase R = 4 | 640 | 1562 | 6.969 ± 0.011 | 6.895 ± 0.004 | +0.074 ± 0.012 | 3.42 / 3.91 | 0.94 / 1.23 |
+
+- **Numeric: the slices are round for the whole window.** Their distances are 0.94 to 1.02 of the round-sphere reference; the engine's own slices at the same volumes are at 1.13 to 1.28 (1.03 at 64 cubes, where there is little room to differ).
+- **Negative: the potential term cannot be read off.** The fit gives c = +0.7 ± 1.2 for the round starts and c = −0.75 ± 0.50 for the engine's own (v16 S34: −0.76 ± 0.05 on the same system). An error of 1.2 decides nothing; v16 needed ± 0.15. The seeds scatter by 0.01 to 0.04 in k4c, and 8000 sweeps is all the window allows.
+- **Numeric: and k4c is not stationary inside the window.** By quarters of the measured sweeps, pooled over seeds, it falls: 7.006, 6.971, 6.955, 6.943 for the largest start, and by 0.04 to 0.09 for every start. So the excess of 0.05 to 0.11 over the engine's own slices is not the derivative of a free energy; it is a state still taking up volume. A fresh round surface offers a type-1 move in every cube, and the run is filling them.
+- **Numeric: the kinetic term is a little smaller.** Var(n − m)/(n + m) is 3.4 to 3.6 on the three larger round starts against 3.7 to 3.9, about a tenth less (Γ near 14 against 15.3).
+- **Reading.** H8's weaker form is not killed and not supported: this test cannot do it. The slices keep their distances for 10^4 sweeps while their volume balance is already relaxing, so "round while it lasts" is not a state with a well-defined k4c. A measurement that could work compares the distribution of n − m and of n at fixed total volume directly between the two kinds of slice, or holds the core fixed and lets only the nested cubes fluctuate; neither is built.
+
+Run: `python3 t17_tm2round.py run` (about 50 minutes on two cores), `python3 t17_tm2round.py table`, `python3 t17_tm2round.py --tests`.
+
+## S16: the transposition family in full, and 72 coarsening-closed assignments in four dimensions (`t17_frames.c` witnesses, `t17_frames_c.py scan T`, `t17_closed4.py`, `results_closed4.json`)
+
+**A faster rigorous failure.** S14 needed the third set of poses (about 40 000) to find the offset supertile, 5 s a class. But membership in the sets of the closure can be decided pose by pose: r is in P_{k+1} iff it is in P_k or the supertile pose 2r is admissible under P_k. So an offset pose that failed one assignment (a witness) can be tested on the next without building any set. `t17_frames.c` keeps a list of witnesses, tries them first, and runs the full search only when none is admissible. A failure by a witness is as rigorous as one by the full search. On the 729 N = 3 assignments the two give the same result line by line (11 witnesses fail the 726). In four dimensions one pose fails most classes; the whole scan below needed 56.
+
+**The transposition family, exhausted (Exact).** All 663 936 classes (1 327 104 assignments with π_0000 = id, invariant under the transposition of axes 0 and 1), 95 minutes on two cores:
+
+| result | classes | assignments |
+|---|---|---|
+| fail: an offset supertile is admissible at the third step | 663 900 | 1 327 032 |
+| **closed: the closure stops, no offset pose, Σ(P\*) = 2 P\*** | **36** | **72** |
+
+**The 36 classes.** Nine children are the same in all of them (child v: π_v as a permutation of the axes): 0000: 0123, 0001: 0132, 0010: 1023, 0100: 3201, 0110: 0231, 1000: 2310, 1010: 2130, 1101: 1023, 1110: 0132. The others are free: 0011 and 1100 each take 0123 or 1032; the pair (0101, 1001) takes (0312, 3102), (1203, 2013) or (3021, 1320); the pair (0111, 1011) takes (2031, 1230), (2103, 0213) or (2310, 3201). 2 × 2 × 3 × 3 = 36. For each, |P0| = 84 or 88 and the closure stops after one or two steps with |P\*| between 215 and 288.
+
+**Checks (Exact).**
+- All 36 are homochiral and invariant under the transposition (`t17_closed4.py --tests`).
+- The Python closure of `t17_frames.py`, written before the C and not used by it, gives the same result on two of them: closed, |P| = 88, 220, 228 with |Σ| = 220, 228, 228, and 88, 222, 238 with 222, 238, 238.
+- Σ(P\*) by exhaustion, for all 36: every signed permutation and every translation that brings the two supertiles within a cube of each other, tested directly, with no use of the candidate search. In each case the admissible supertile poses are exactly the |P\*| aligned ones whose halves are P\*, and none is offset. The same check gives 44 for the certified N = 3 assignment.
+- The definitions these programs implement reproduce the paper's published numbers for N = 3 and for the canonical N = 4 assignment (S12, S14).
+
+**What this is, and what it is not.** Problem 9.1 of arXiv:2610.00916 asks first whether a homochiral frame assignment with π_0 = id is coarsening-closed (the paper's condition C1), and then whether its conditions C2 (tightness) and C3 (enclosures) also hold; all three together give a marked strongly aperiodic monotile of R⁴. **By our implementation of the paper's definitions, 72 assignments satisfy C1.** C2 and C3 were not checked; we have not implemented them. The paper's own code was not run on these assignments. Until both are done this is a candidate answer to the first half of the problem and no more. (Both are done in S17: C2 and C3 hold for all 36 classes.)
+
+**The closed set is large (Numeric).** Around the first class, with one child at a time taken through its 12 permutations, 50 of 168 assignments close: 3 options for each child with |v| = 1 or 3 (5 for child 0001), 4 for each child with |v| = 2. The options of a child with |v| = 3 differ by the three-cycle of the three axes on which v is 1; those of a child with |v| = 2 by the Klein group. The product of these options has 44 789 760 members, and of 3000 drawn at random 1393 close (|P\*| from 125 to 735). So there are of the order of 2 × 10^7 coarsening-closed assignments in this one neighbourhood, almost none of them symmetric. This fits two earlier facts: the families with larger symmetry groups have none (the Klein and D_4 families fail entirely), and a search from random starts ends on the plateau the paper reports (the closed set is a tiny structured part of all assignments).
+- **Caution (Inferred).** That C1 is satisfied so often makes it likely that C1 is the weak condition in four dimensions and that C2 and C3 carry the weight. In three dimensions exactly 3 of 729 assignments pass C1 and they are one orbit; here a child can be turned on its own without losing C1. Whether any of the closed assignments passes C2 and C3 is the question now.
+- **For the register (Hypothesis).** The freedom found is one three-cycle for each child with |v| = 1 or 3 and one Klein element for each child with |v| = 2, child by child. In three dimensions the same turn, applied to all children at once, permutes the three solutions and is the trit (S12). If the four-dimensional closed assignments pass C2 and C3, the four-dimensional register is not "a trit and an axis" (dead, S12) but a choice per child inside one supertile. This is a guess until C2 and C3 are known.
+
+Run: `python3 t17_frames_c.py scan T` (95 minutes on two cores; it writes `work/witness_N4.txt`); `python3 t17_closed4.py --tests` (10 s), `python3 t17_closed4.py check` (15 minutes), `python3 t17_closed4.py map` (1 minute).
+
+## S17: the whole certificate for the 36 classes: C1, C2 and C3 hold (`t17_c3.c`, `t17_cert4.py`, `t17_kamenetsky_check.py`, `results_cert4.json`)
+
+S16 left conditions C2 and C3 of arXiv:2610.00916 unchecked and the paper's code unrun. Both are done here. The clone used is https://github.com/dimkadimon/Monotile-RN at commit b174f72; its `cert6.py` is the certificate (closure, tightness, enclosure analysis).
+
+**C1 and C2 by the author's own functions (Exact).** `cert6.closure` and `cert6.tightness_H`, run unchanged on each of the 36 classes: every one is closed with Σ = 2P\*, with the same sizes as S16 (first class: 88, 220, 228), and every one is tight (first class: |F\*| = 1484 facet triples, 80 496 touching poses, |P_F\*| = 228 = |P\*|). 75 s a class.
+
+**C3 needs C.** C3 runs over the complete enclosures of a tile. In three dimensions there are 33. In four the first class has 156 131, and `cert6.py`'s search for them did not finish in half an hour. `t17_c3.c` is a port of `cert6.py` (compat, enclosed, propagate, live, _dfs, enclosures_given, claim1), with two changes that do not alter a verdict:
+- the enclosures are found by an exact-cover search that branches on the panel with the fewest candidates (the same set: two tiles that cover one panel overlap, so each enclosure is found once in any order);
+- the liveness of an enclosure is tested only where the verdict depends on it. `cert6.py` asks first whether an enclosure is live and then checks (U) and (Pr) on the live ones. An enclosure that satisfies (U) and (Pr) as it stands passes whether it is live or dead, so `t17_c3` checks them first and runs a liveness search only to excuse a violation. With "strict" it follows `cert6.py`'s order.
+
+**Which liveness (a trap we fell into).** `cert6.py` has two. By default an extension must also give every enclosed tile a compatible supertile ("propagation"); with `noprop` liveness is plain extendability under the rule. The repository's own command for the paper's Theorem A uses `noprop`. The default presupposes part of what is to be shown: a control in which the rule is the union of the closed sets of two different N = 3 solutions (so that patches of the second hierarchy are legal and have no supertile of the first) passes C3 with propagation, with 1855 of 2112 enclosures called dead, and fails it without: 847 failures of (U) and 112 of (Pr). Our first run of the 36 classes used propagation. Everything below is with plain extendability, which is now the default of `t17_c3` (`T17_C3_PROP=1` gives the other).
+
+**The result (Exact, by `t17_c3`, plain extendability).** All 36 classes, 7 889 250 enclosures in all (111 196 to 331 761 a class):
+
+| | enclosures |
+|---|---|
+| exactly one compatible supertile, all its children present (type A) | 36 (one a class) |
+| exactly one compatible supertile; every enclosure of the central child brings the missing children (1 839 600 joint patches), or the central child has no enclosure at all | 7 726 320 |
+| a violation of (U) or (Pr) as it stands, and the enclosure proved not extendable by an exhausted search | 162 894 |
+| (U) fails on an enclosure not proved dead | **0** |
+| (Pr) fails | **0** |
+| searches cut off at the node limit (2 000 000) | **0** |
+
+**The port against the original (Exact).**
+- N = 3, the certified assignment, all 33 enclosures in `cert6.py`'s order and with `noprop`: 18 dead, 1 type A, 14 type B, 14 joint patches live, no failure; identical to `cert6.claim1`. The C2 numbers are identical too (135, 2388, 44).
+- N = 4, first class, **every enclosure, with `cert6.py`'s own functions**:
+  - all 4804 enclosures that violate (U) or (Pr) as they stand are dead by `cert6.HCert.live` with `use_prop=False`, none cut off (7 minutes);
+  - all 151 327 others get the same line from `cert6.HCert.compat` and `cert6.HCert.enclosures_given` as from `t17_c3` (one type A; type B with the same number of joint patches, all complete);
+  - 40 enclosures (the first 10 and 30 of the violating ones) through `cert6.claim1`'s whole loop and `t17_c3 strict`: identical lines.
+- The list of enclosures is the one thing the original could not supply. `cert6.py`'s own search, stopped after 240 s, had found 9555 enclosures, all of them in `t17_c3`'s list of 156 131; a second exact-cover search, in Python, also finds 156 131.
+- The C2 numbers of `t17_c3` for the first class are those of `cert6.py` (1484, 80 496, 228).
+
+**So C1, C2 and C3 hold for all 36 classes, 72 assignments, and for the first class C3 is confirmed enclosure by enclosure with the author's functions.** By Proposition 7.1 and Problem 9.1 of arXiv:2610.00916, as we read them, each is then a frame marking of the four-dimensional chair C_4 = [0,2]⁴ \ (1,2]⁴ whose lattice-registered tilings are all uniquely hierarchical: a marked strongly aperiodic monotile of R⁴, of the same kind and under the same hypothesis (lattice registration) as the paper's three-dimensional Theorem A.
+
+**What stands between this and a theorem.**
+1. The list of enclosures and the order of the tests are ours. For the first class everything else was done with the author's functions; for the other 35 classes C3 rests on the port.
+2. The theorem that turns C1 to C3 into aperiodicity is the paper's. We have read its statement, not checked its proof, and we rely on Problem 9.1 for the claim that it applies in four dimensions with the certificate as coded. Which liveness the proof needs is the author's to say; we used the stricter test (plain extendability), the one behind Theorem A.
+3. Lattice registration is a hypothesis of the theorem in every dimension.
+4. Nobody else has looked at this yet.
+
+**Where this leaves the earlier sections.** S12's obstruction stands (no three-fold symmetry) and so do the families that fail. S16's caution, that C1 looked weak because so many nearby assignments pass it, is answered for the 36 classes: C2 and C3 hold as well.
+
+**And beyond the 36 (Exact for the sample).** 60 coarsening-closed assignments drawn at random from the product of S16, none of them invariant under the transposition: all 60 pass C1, C2 and C3 (7 719 384 enclosures, no failure, no search cut off; `t17_cert4.py sample`). So the certified markings are not confined to the symmetric family; if the sample is typical there are millions of them in this neighbourhood. How they are related to each other (the same tilings with the marks renamed, or different ones) is not known.
+
+Run: `python3 t17_cert4.py --tests` (25 s); `python3 t17_cert4.py classes` (25 minutes on two cores); with a clone of the author's repository, `python3 t17_kamenetsky_check.py CLONE n3`, `c1c2` (45 minutes), `c3 40` (6 minutes), `dead` (7 minutes), `pass 151327` (12 minutes). The control: `echo "012 021 210 120 102 012 201" | T17_C3_UNION="012 102 021 201 210 120 012" work/t17_c3 3 0 100000 20000 | tail -1` (3 minutes; add `T17_C3_PROP=1` to see it pass wrongly).
 
 ## Next
 
-1. Longer runs of the three starts of S11, several seeds, with the spectral dimension on: do the sectors merge? Mostly CPU time: `python3 t17_start.py run` with a larger `meas`.
-2. H8: the two-slice transfer matrix from a round start (S11).
-3. H9: v16's three fillings as frames of the paper's kind (S12); minutes to an hour.
-4. The transposition-invariant family in 4D (S12), if a machine is free for it. A compiled version of `sigma` would bring it within reach of a day.
-5. H3′ in the two-slice transfer matrix (S8).
+1. An independent check of S17: the author's review, or C3 by a second program that shares no code with `t17_c3.c`. Until then S17 is a certificate by our own port.
+2. The closed set: which of the roughly 2 x 10^7 coarsening-closed assignments of S16 pass C2 and C3 (a sample is in `results_cert4.json` when `t17_cert4.py sample` has been run)? Is there a canonical one? What is the automorphism bound and the pose statistics (the analogue of 2388 -> 44 -> 33 -> 15 -> 1)?
+3. The double-transposition family (47 775 744 assignments), about a day on two cores with witnesses; it needs the enumeration streamed.
+4. The engine: one staircase and one block run of 3 x 10^5 sweeps with the core tracked (S13); a measurement of the potential term on round slices that does not use k4c (S15).
+5. H9, second half; H3′ (S8). And a new one: the four-dimensional marked chair as the tile of a four-dimensional register.
 
 Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
 
@@ -220,6 +362,11 @@ Details of the earlier items: `BEYOND_CHAIR44.md` Section 6.
     python3 t17_moves.py table     # prints the tables, writes results_moves.json
     python3 t17_reject.py run      # S9: two engine runs, about 4 minutes; writes results_reject.json
     python3 t17_start.py run       # S11: three engine runs, about 11 minutes on two cores; writes results_start.json
+    python3 t17_sectors.py --tests # S13: checks of the table code; 'run long', 'run short', 'table' as in S13
+    python3 t17_frames_c.py --tests   # S14, S16: the C closure against the Python, all 729 N = 3 assignments, witnesses; 40 s (needs cc)
+    python3 t17_closed4.py --tests    # S16: the 36 closed N = 4 classes again; 10 s
+    python3 t17_cert4.py --tests      # S17: C1, C2, C3 in C for N = 3 and for the first N = 4 class; 25 s
+    python3 t17_tm2round.py --tests   # S15: checks of the table code
     python3 figures_v17.py         # writes figures/*.png, about 40 s (needs matplotlib)
 
 The engine runs and the family scan write to `work/`, which is not part of the repo; the `results_*.json` files hold the tables and what the figures draw.
