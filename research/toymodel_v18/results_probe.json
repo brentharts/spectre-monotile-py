@@ -1,0 +1,62 @@
+{
+ "T": 100.0,
+ "commutation_defect": 1.2500118630236502e-16,
+ "g2=0": {
+  "overlap_with_transformed_flat": 0.997226693018459,
+  "trace_distance_to_transformed_flat": 0.05266219689249083,
+  "purity": 1.000000000000004,
+  "mean_position_in_field": -9.78299851267554,
+  "width_in_field": 20.20813627885301,
+  "width_flat": 20.369717156259913,
+  "coherence_length_flat": 28.71025995575882,
+  "negative_band_weight": -1.1944270687664443e-16,
+  "energy_flat": 1.0034370021913277
+ },
+ "g2=0.005": {
+  "overlap_with_transformed_flat": 0.9972304469630376,
+  "trace_distance_to_transformed_flat": 0.06308999545209973,
+  "purity": 0.6802030037277944,
+  "mean_position_in_field": -8.907680993268876,
+  "width_in_field": 27.41905587240774,
+  "width_flat": 27.45896526911241,
+  "coherence_length_flat": 27.635250522479144,
+  "negative_band_weight": 0.022404918170547447,
+  "energy_flat": 1.0000494607147647
+ },
+ "g2=0.02": {
+  "overlap_with_transformed_flat": 0.9969855122158784,
+  "trace_distance_to_transformed_flat": 0.08207393118935682,
+  "purity": 0.2245024968531602,
+  "mean_position_in_field": -6.737583318826619,
+  "width_in_field": 39.10198296322141,
+  "width_flat": 39.04754916500284,
+  "coherence_length_flat": 24.27810558706793,
+  "negative_band_weight": 0.08481249583995754,
+  "energy_flat": 0.9630184910751132
+ },
+ "mean_position_difference": 0.8753175194066642,
+ "short_time": [
+  {
+   "r": 4,
+   "rate": 0.005876929794863034,
+   "predicted": 0.005891315520776616,
+   "ratio": 0.9975581470958654
+  },
+  {
+   "r": 10,
+   "rate": 0.007568320032421187,
+   "predicted": 0.007574448158772398,
+   "ratio": 0.9991909474825419
+  },
+  {
+   "r": 20,
+   "rate": 0.008841826661577573,
+   "predicted": 0.00884447954444761,
+   "ratio": 0.9997000521221507
+  }
+ ],
+ "initial": {
+  "width": 12.0,
+  "coherence_length": 17.000315339224127
+ }
+}

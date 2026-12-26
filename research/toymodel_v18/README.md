@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7` and `../toymodel_v13`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -15,6 +15,10 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_timelines.py` | S7 | v1's timelines: clocks, the place of the shock, v1 as the strong-reduction limit, an event as a pin | 5 | `results_timelines.json` |
 | `t18_sourced.py` | S8 | a clock sourced by masses: attraction, entanglement against reduction, v1's density and a delay | 5 | `results_sourced.json` |
 | `t18_threshold.py` | S9 | the entanglement threshold proved, and checked against the published Diósi–Penrose result | 5 | `results_threshold.json` |
+| `t18_eta.py` | S10 | the field as a record: measurement and feedback give Rule D with η ≥ 1 | 4 | `results_eta.json` |
+| `t18_probe.py` | S11 | Rule D on the falling probe: free fall, reduction and heating | 4 | `results_probe.json` |
+| `t18_register.py` | S12 | a real-valued field for the gauged register; the rate of S0's superposition | 4 | `results_register.json` |
+| `t18_chair4d.py` | S6 | the 4D chair hierarchy read as a record of events | 4 | `results_chair4d.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
 
@@ -331,9 +335,56 @@ The left side is at least 8(D² − χ²)t² and the right side at most 8c²t².
 **What the toy adds.** The form of the condition: a cosine between two dipole fields, against a number set by the ratio of noise to coupling, on any substrate. On a lattice the smearing length is one site. That is why point masses on the cubic lattice never reach it (0.334) and the Spectre's pairs do not either (0.091, 0.283): in their terms, the two bodies are further apart than the critical distance.
 
 **Open.**
-- **η.** Tilloy's review (arXiv 1903.01823) gives the least-decoherence model of Tilloy and Diósi a total kernel twice the Diósi–Penrose kernel of his eq. (50). Whether η = 1 here is that model or half of it was not settled from the summaries read. The threshold would be 0.894 for η = 2 and 0.447 for η = ½.
+- **η: settled in S10 within the toy.** η = 1 is the least-decoherence model of a classical field. By the factor 2 in Tilloy's review (read as a summary), the Diósi–Penrose kernel of his eq. (50) alone would be η = ½ (threshold 0.447), which S10 shows a classical field with the full pair potential cannot have.
 - The proof is for |+ +⟩ and no tunnelling. Other product states and Γ > 0 were only searched numerically (S8).
 - Both papers were read through summaries of their arXiv pages, not in full.
+
+## S10: what fixes η. The field as a record (`t18_eta.py`)
+
+S9 left the noise factor η open. S5 left the noise of Rule D without an owner. S3 and S4 found that the mean field of a state gives the right stationary states and signals. One construction answers all three (Kafri, Taylor and Milburn; Tilloy and Diósi; here on the toy's kernel).
+
+**Definition.** The mass density is monitored continuously with strength 2λ G K (λ > 0), which gives a classical record: the mean mass plus noise. The clock field is sourced by the record and acts back on the masses through their rest energy. What exists is one state vector and one classical field.
+
+- **Exact numerics:** for two bodies, the master equation built from the measurement and feedback operators equals Rule D with H = −C_AB Z_A Z_B and η = (λ + 1/λ)/2, to 1e-15 for λ = 0.5, 1, 2, 3. The pair potential is not put in. It is the mean of the feedback, with Newton's constant in full.
+- **Exact: η ≥ 1, with equality at λ = 1.** This is the principle of least decoherence of Tilloy and Diósi on the toy. If the field is one classical thing sourced by the matter, η = 1 is the least noise there can be, and S4's convention was that minimum. η < 1 with the full pair potential is not a classical field: the coupling would be a quantum one, put in beside the noise.
+- **Exact:** the threshold for entanglement is then at least 1/√2 for any such field: 0.7071, 0.7809, 0.8575 for λ = 1, 2 (or ½), 3.
+- **Numeric: one ontology.** 4000 trajectories of the state vector with its record and feedback: their average equals the master equation to 0.004 (λ = 1) and 0.008 (λ = 2), and every trajectory stays a unit vector.
+- **Exact: the owner of the noise.** In a trajectory the field is the mean field of the state plus white noise in the record. Without the noise it is the Schrödinger–Newton field, which signals (S4). With it the average is linear. The noise of Rule D is the price of sourcing a classical field from a state vector, and its size is not free.
+
+**Sources.** Tilloy's review (arXiv 1903.01823), whose eq. (57) has the same two decoherence terms, read through a summary. Wiseman and Milburn's feedback equation, from memory. Neither read in full.
+
+## S11: Rule D on the falling probe (`t18_probe.py`)
+
+The probe is the massive particle of S1 in the field N = 1 + αx. The noise couples to its rest energy: ρ(x, x′) decays at (G M²/2) R(|x − x′|), with R the resistance of the triangular lattice along a line. Its effect on the hopping is left out. Fall of 10 sites in a time 100; G M² = 0, 0.005, 0.02.
+
+- **Exact: the reduction term commutes with the free-fall transformation.** The transformation is a shift and a phase linear in x; the term multiplies ρ(x, x′) by a function of x − x′. Checked to 1e-16.
+- **Numeric:** the solution in the field and the transformed flat solution differ by a trace distance 0.053 without noise and 0.063, 0.082 with it. The excess is the weight that has left the positive-energy band.
+- **Numeric: the probe is reduced at the predicted rate.** Its purity falls from 1 to 0.68 and 0.22. At short times the coherence between sites r apart decays at 0.998, 0.999, 1.000 of (G M²/2) R(r) for r = 4, 10, 20.
+- **Negative, Numeric: it is heated as much as it is reduced.** Its width grows from 20.4 to 27.5 and 39.0. Weight in the negative-energy band: 0, 2.2%, 8.5%. The mean fall drops from 9.78 sites to 8.91 and 6.74. The reason is in the kernel: R is 0.33 at one site and 0.88 at twenty, so the rule cannot act at long range without acting almost as strongly at short range, which is momentum diffusion. A heated lattice probe leaves the regime of S1, and there it falls less.
+
+**Reading.** The equivalence principle of S1 is compatible with the reduction rule, exactly, because the noise depends on differences of position only. What limits the probe is the short-range part of the kernel on a lattice. This is the toy's form of the known heating of the Diósi–Penrose model, whose cure there is a smearing length; here the smearing length is one site.
+
+## S12: a field for the gauged register (`t18_register.py`)
+
+S3 could not give S0's superposition of tilings a rate: a pair move changes two bits by the same sign, which is not neutral on a closed surface.
+
+**Definition.** The mass of the register is at its vertices, μ(1 − σ_p): a cone point present or absent. The field is the real potential of that mass on the register's graph, with kernel K = L⁺. The pseudo-inverse drops the uniform part of any source. That is not an extra choice: a uniform change of the clock is the common clock, which S1 removes and S2 and S5 leave without a meaning. So E_Δ = G μ² d K d is defined for every pair of tilings. Rule D with C = (G μ²/4) K.
+
+- **Exact:** the rule is gauge invariant. Every Z_p commutes with every Gauss law.
+- **Exact (K4):** a pair move that opens or closes two cones together has E_Δ = G/4; one that moves a cone to the next vertex has G/2.
+- **Numeric: the superposition has a rate.** From the ground state the pair-move expectation (0.9805) decays at 0.187 G at first. Its half-life is 4.8/G while G ≤ Γ (160, 48.2, 15.9, 4.84 at G = 0.03, 0.1, 0.3, 1) and falls towards 3.7/G for large G (1.40, 0.383 at G = 3, 10).
+- **Numeric:** the end state is the fully mixed state of the 64 physical states (purity 1/64), with energy +1.000 against −6.774 in the ground state. Heating is bounded only because the register is finite.
+- **Reading.** Unlike the pair of S3 there is no stretch where the rule leaves the register alone. The superposition of geometries that S0 found lasts about 5/G for every G.
+
+## S6: the 4D chair hierarchy as a record of events (`t18_chair4d.py`)
+
+The plan gated this stage on having a rule. v17 S2 read each tile of the 4D chair hierarchy as an event along the last axis: a cube that loses a corner (notch forward) or a notch that is filled (notch backward). A record of reductions should show (a) an arrow in the film at every time and place (S5), (b) events at rates, so Poissonian in time (S1, S4), or (c) in the strong-reduction limit a reversible chain with no arrow (S7).
+
+- **Exact:** forward minus backward is 2ⁿ at every level: 8⁻ⁿ of the tiles.
+- **By the definition of the rule (not computed):** the rule treats all sixteen orientations alike, so it prefers no direction of time. A patch does, through the one notch of its outermost chair.
+- **Exact:** the asymmetry of the three-letter words along time columns, under time reversal, is 0.0156, 0.0031, 0.00043 at levels 2, 3, 4. It falls towards a factor 8 per level, like the excess. In the limit the film is reversible.
+- **Exact:** the times of the events are 2-adic. The number of tiles centred at time t takes one of two values for each 2-adic valuation of t and falls by 8 per unit of valuation (4096 or 3584 at odd t, at level 4). The variance of the count over its mean is 1530; a Poisson record has 1.
+- **Negative for (a) and (b).** The hierarchy is not a record of rate-driven reductions. It is closer to (c), with the whole arrow carried by a boundary condition at the largest scale: input (i) of v2's list, not the new input (vi) of S5.
 
 ## Where v18 stands
 
@@ -346,14 +397,18 @@ The left side is at least 8(D² − χ²)t² and the right side at most 8c²t².
 | a number from the tile | E_Δ = 4 G q² R, R between 0.149 and 0.153 for interior pairs; one constant G (S3) |
 | quantum or classical | a threshold E_Δ = 4Γ in the nonlinear equation, which signals; a crossover up to 8Γ in rules that do not (S3, S4) |
 | an arrow | one bit of input, of a new kind, visible in the film of the state and not in the density matrix (S5) |
-| the register (S0) | no E_Δ and no rule yet |
+| the register (S0) | a real field once the uniform part is dropped; the superposition of tilings lasts about 5/G for every G (S12) |
+| the noise | the price of sourcing one classical field from a state vector; least at η = 1, which is the convention used throughout (S10) |
+| the probe | free fall and reduction commute exactly; on a lattice the rule heats as much as it reduces (S11) |
+| the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
 
-**Open, in order of cost.**
-1. What fixes η (S9), from the papers in full.
-2. Rule D on the probe of S1: does a falling packet reduce at G m² R(r)/2, and does free fall still remove the mean field when the clock fluctuates?
-3. A real-valued field for the register, so that S0's superposition of tilings has a rate.
-4. S6 (gated): the 4D chair hierarchy as a record of events.
+**Open.**
+1. A smearing length. S11's heating and S8's point masses both come from the kernel acting at one site. The tile has a size; a mass spread over a tile instead of put at a node is the natural next definition.
+2. The proof of S9 for other product states and with tunnelling.
+3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
+4. Retardation and waves: the sourced field of S8 is static.
+5. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
 ## Reproduce
 
@@ -362,6 +417,10 @@ The left side is at least 8(D² − χ²)t² and the right side at most 8c²t².
     python3 t18_equivalence.py --tests-only   # 20 s
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
+    python3 t18_eta.py                        # 6 s; writes results_eta.json
+    python3 t18_probe.py                      # 20 s; writes results_probe.json
+    python3 t18_register.py                   # 30 s; writes results_register.json
+    python3 t18_chair4d.py                    # 2 s; writes results_chair4d.json (needs ../toymodel_v17)
     python3 t18_threshold.py                  # 3 s; writes results_threshold.json
     python3 t18_sourced.py                    # 15 s; writes results_sourced.json
     python3 t18_timelines.py                  # 10 s; writes results_timelines.json (needs ../toymodel_v2)

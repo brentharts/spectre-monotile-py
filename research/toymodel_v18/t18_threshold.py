@@ -45,7 +45,7 @@ Consequences.
      the ratio of noise to coupling, valid on any substrate.  On a lattice the smearing length is one site, which is why
      point masses on the cubic lattice never get there (S8: 0.334) and the Spectre's pairs do not either (0.091, 0.283).
 
-Open.  eta.  Tilloy's review (arXiv 1903.01823) gives the least-decoherence model of Tilloy and Diosi a total kernel twice
+Open (taken up in t18_eta.py, S10: eta = 1 is the least a classical field can have).  eta.  Tilloy's review (arXiv 1903.01823) gives the least-decoherence model of Tilloy and Diosi a total kernel twice
 the Diosi-Penrose one of his eq. (50).  Whether eta = 1 here is that model or half of it was not settled from the
 summaries read; the threshold would be 0.894 for eta = 2 and 0.447 for eta = 1/2.  The proof is for the state |+ +> and
 no tunnelling; other product states and Gamma > 0 were only searched numerically (S8).
