@@ -31,6 +31,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_retard.py` | S22 | where the friction comes from: the field of S10 arriving late; beyond first order for a slow rule (S25) | 5 | `results_retard.json` |
 | `t18_stripd.py` | S23 | the strip with a field that arrives late, in place of Rule F | 4 | `results_stripd.json` |
 | `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip; no second window (S25) | 4 | `results_stripw.json` |
+| `t18_window.py` | S26 | the window derived: a generator with nothing fitted for the strip with a late field | 5 | `results_window.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -592,6 +593,32 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 - **Numeric (the strip, G = κ/10, single runs).** S24's delays 1.6, 3.2, 6.4 lie near half and whole periods of a flip, where one pair is not cooled either, so they did not decide between "one window" and "periodic". At 2gd = π/2, 3π/2, 5π/2 (d = 0.785, 2.356, 3.927) the energy above the ground state per site is 0.571, 0.944, 0.844, against 0.928 with no delay and 0.091 at d = 0.4.
 - **Negative.** The strip has no second window. A period later it is 0.08 below the value with no delay, an echo at most. Its flips have a band of frequencies, and only a delay short against all of them cools. So the single window of S24 is not the pair's quarter period; it is narrower, and the best delay (0.4) is half of the pair's (0.79).
 
+## S26: the window, derived (`t18_window.py`)
+
+S25's argument for one pair, made for the strip. Between the record and its feedback the strip moves by H0 = κQ − gΣX, so the operator fed back, referred to the time of the record, is B_m = exp(iH0d) O_m exp(−iH0d), with O_m = Σ_j v_mj Z_j the monitored mode. The rule for feedback gives a generator with nothing fitted:
+
+    dρ/dt = −i[H0 + Σ_m (g_m√k_m/2)(O_m B_m + B_m O_m), ρ] + Σ_m D[√k_m O_m − i g_m B_m] ρ,   k_m = c_m/2, g_m = −√(c_m/2).
+
+At d = 0 it is Rule D with the sourced field of S8 (**Exact**, up to a constant); for one pair it is S25's formula (**Exact**).
+
+- **Numeric.** It reproduces the trajectories of S23 to S25 (energy above the ground state per site, same protocol):
+
+| G = κ/10, delay d | 0 | 0.4 | 0.785 | 1.6 | 2.356 | 3.2 | 3.927 | 6.4 |
+|---|---|---|---|---|---|---|---|---|
+| trajectories | 0.928 | 0.091 | 0.571 | 1.006 | 0.944 | 0.932 | 0.844 | 0.950 |
+| generator | 0.939 | 0.084 | 0.571 | 1.025 | 0.937 | 0.942 | 0.861 | 0.991 |
+
+| G = κ/2, delay d | 0 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.8 | 1.6 |
+|---|---|---|---|---|---|---|---|---|
+| trajectories | 1.109 | 0.455 | 0.233 | 0.144 | 0.202 | 0.348 | 0.658 | 1.144 |
+| generator | 1.124 | 0.466 | 0.226 | 0.118 | 0.167 | 0.317 | 0.641 | 1.164 |
+
+  The largest differences are 0.041 and 0.034; the trajectories are single runs. The echo of S25 at d = 3.927 is in the generator too (0.861 against 0.939), so it is not noise.
+- **Argument.** A transition of frequency w is cooled as sin(wd). A body with one frequency is cooled again a period later; a body with a band is not, because a delay that suits one transition again heats another. That is the single window.
+- **Negative.** The simplest number from that argument fails. If the free band e(k) = 2√(g² + κ² − 2gκ cos k) and its fastest flip decided, the best delay would be π/(4(g + κ)). From the generator (G = κ/10, steps of 0.05): at (g, κ) = (1, 1) the best delay is 0.40 against 0.393; at (1, 0.5) it is 0.60 against 0.524; at (1, 2) it is 0.20 against 0.262. Right at the massless point, wrong on both sides of it. The best delay does shorten for a stiffer strip.
+
+**Reading.** The window of S24 is a property of a generator with nothing fitted, valid here even at G = κ/2. What sets the best delay away from the massless point is open.
+
 ## Figures (`t18_figures.py`)
 
 `python3 t18_figures.py` draws five figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
@@ -623,7 +650,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
-| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -633,7 +660,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the strip's window derived from its band of flips; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; a formula for the best delay on the strip (the free-band guess fails off the massless point, S26); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources. Checked against the texts on 2026-12-27 for the final paper: Trillo and Navascués, Tilloy and Diósi 2016 and 2017, Tilloy's review, Kafri, Taylor and Milburn, Donadi et al., Smirne and Bassi, Bahrami et al. Penrose 2014 on the publisher's page only (its figures not read). Not opened: Diósi 1989, Gisin 1990, Wiseman and Milburn 1993, Peres, the Horodeckis, and *The Road to Reality*.
 8. What is model-dependent in S14 to S25 is sorted, statement by statement, in Section 16 of the final paper (structural, within a family, or a choice of discretization). Two points from it: the mapping τ = d/2η of S22 holds to first order only (at η = 1.25 reached two ways the formula gives 0.159 and the films 0.141 and 0.093); and S20's trade-off is a statement about rules built on the mass density and its first time derivative.
@@ -652,6 +679,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
     python3 t18_stripd.py                     # 5 minutes; writes results_stripd.json
+    python3 t18_window.py                     # 6 minutes; writes results_window.json (needs results_stripd.json, results_stripw.json)
     python3 t18_stripw.py                     # 9 minutes; writes results_stripw.json (needs results_stripd.json)
     python3 t18_retard.py                     # 3 minutes; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json
