@@ -37,18 +37,31 @@ of a mean polarisation is about 0.003)
      0.75, 1, 1.5: it peaks near d = 0.35 and falls.  The largest polarisation, 0.28, is that of Rule F with
      a = 0.14.  Here 1 / (kappa + g^2) = 0.5 and a quarter of the pair's own period is pi / (4 Gamma) = 0.79; S24 separates the two.
   5. (Reading; Hypothesis) Rule F need not be a second rule.  It is S10's field arriving late: tau is the delay over
-     2 eta, its sign is the sign of gravity, and the friction a = 2 Gamma tau did not exceed 0.14 here.
+     2 eta, its sign is the sign of gravity, and the friction a = 2 Gamma tau did not exceed 0.14 with this fast rule (item 6: a slow rule reaches 1).
      In words: the friction grows with the delay and is lost when the delay exceeds the rule's own time or about a
      quarter of the pair's own period, whichever is shorter (the second limit is shown in S24).  A body that the rule
      reduces fast has almost no friction and is not cooled; a body that it reduces slowly is cooled by its own late
      field.  If the delay is the time the field takes to cross the body, tau = ell / (2 eta c) with ell the smearing
      length of S13, and the three constants G, ell, tau are two.
+  6. (Argument; Numeric; S25) Beyond first order, for a slow rule.  If the rule is slow against the pair
+     (kappa + g^2 << Gamma), the pair turns by theta = 2 Gamma d about X between the record and its feedback, and
+     the operator fed back is Z cos(theta) - Y sin(theta).  Then
+           L = (sqrt(kappa) - i g cos(theta)) Z + i g sin(theta) Y ,      a = sin(theta) / (1 + cos(theta)^2)
+     for |g| = sqrt(kappa), attractive; a = theta / 2 = Gamma d at small theta, which is item 5's tau = d / 2.
+     The lean 2a/(1+a^2) is 1 at a quarter period, 0 at half a period, -1 at three quarters, 0 at a whole one.
+     Trajectories at kappa = g^2 = 0.05, Gamma = 1 (1000, a time 100 after a burn-in of 150):
+           2 Gamma d                       0.4      0.8      pi/2     2.4      pi       3pi/2    2pi
+           <X> simulated                   0.384    0.692    0.922    0.594    -0.003   -0.773   0.004
+           formula times exp(-(kappa+g^2)d) 0.382   0.689    0.924    0.599    0        -0.790   0
+     So the friction is periodic in the delay, with the pair's own period; a field late by three quarters of a
+     period heats (anti-friction), and the upper limit a = 0.14 of item 4 belonged to the fast rule, not to the
+     late field: a slow rule reaches a = 1, the ground state of the pair.  The damping factor is still fitted.
 
-Not done: the generator beyond first order in d (the factor in item 3 is fitted, not derived); two bodies with a
+Not done: the generator beyond first order in d for a rule that is not slow (the factor in items 3 and 6 is fitted, not derived); two bodies with a
 delay between them (a retarded pair potential); the strip with a delayed field in place of Rule F; a delay on a
 lattice, where it is a distance over a speed.
 
-Run:  python3 t18_retard.py    (`--tests-only` for the checks only; about 90 s)
+Run:  python3 t18_retard.py    (`--tests-only` for the checks only; about 3 min)
 """
 from __future__ import annotations
 
@@ -85,6 +98,23 @@ def predicted(Gam, kappa, g, d):
     L = (math.sqrt(kappa) - 1j * g) * Z + 2j * Gam * g * d * Y
     tau = -d * g * math.sqrt(kappa) / (kappa + g * g)
     return {"bloch": steady_bloch(Gam, L), "tau": tau, "a": 2 * Gam * tau}
+
+
+def predicted_weak(Gam, kappa, g, d):
+    """A slow rule, any delay: between the record and its feedback the pair turns by theta = 2 Gam d about X, so the
+    operator applied is Z cos(theta) - Y sin(theta):  L = (sqrt(kappa) - i g cos(theta)) Z + i g sin(theta) Y."""
+    th = 2 * Gam * d
+    L = (math.sqrt(kappa) - 1j * g * math.cos(th)) * Z + 1j * g * math.sin(th) * Y
+    a = -g * math.sqrt(kappa) * math.sin(th) / (kappa + (g * math.cos(th)) ** 2)
+    return {"bloch": steady_bloch(Gam, L), "a": a, "theta": th}
+
+
+def weak_case(Gam, kappa, d, **kw):
+    g = -math.sqrt(kappa)
+    p = predicted_weak(Gam, kappa, g, d)
+    s = simulate(Gam, kappa, g, d, **kw)
+    return {"Gamma": Gam, "kappa": kappa, "g": g, "delay": d, "theta": p["theta"], "a": p["a"],
+            "x_simulated": s[0], "x_predicted": p["bloch"][0], "y_simulated": s[1], "y_predicted": p["bloch"][1], "z_simulated": s[2]}
 
 
 def rule_f_x(a):
@@ -141,6 +171,12 @@ def report():
     out = {"cases": [case(1.0, 1.0, g, d) for g, d in ((-1.0, 0.0), (-1.0, 0.05), (-1.0, 0.1), (-1.0, 0.2), (1.0, 0.1), (-0.5, 0.1), (-2.0, 0.1))]}
     out["cases"].append(case(0.5, 1.0, -1.0, 0.2))
     out["long_delays"] = [case(1.0, 1.0, -1.0, d) for d in (0.35, 0.5, 0.75, 1.0, 1.5)]
+    out["weak_rule"] = []
+    for d in (0.2, 0.4, math.pi / 4, 1.2, math.pi / 2, 0.75 * math.pi, math.pi):
+        out["weak_rule"].append(weak_case(1.0, 0.05, d, ntraj=1000, T=250.0, burn=150.0, dt=2e-3))
+        w = out["weak_rule"][-1]
+        w["x_cut"] = w["x_predicted"] * math.exp(-(w["kappa"] + w["g"] ** 2) * w["delay"])
+        print("weak", {k: float("%.4g" % v) for k, v in w.items()}, flush=True)
     return out
 
 
@@ -181,9 +217,20 @@ def test_friction_is_bounded():
     assert max(xs) < 0.3 and xs[0] == max(xs) and xs[-1] < 0.5 * xs[0]
 
 
+def test_slow_rule_follows_the_turned_operator():
+    """x = 2a/(1+a^2), a = sin(theta)/(1+cos(theta)^2), theta = 2 Gamma d, times exp(-(kappa+g^2) d): zero at half a
+    period and at a whole one, reversed between."""
+    for w in rep()["weak_rule"]:
+        cut = w["x_predicted"] * math.exp(-(w["kappa"] + w["g"] ** 2) * w["delay"])
+        assert abs(w["x_simulated"] - cut) < 0.03, w
+        assert abs(w["y_simulated"]) < 0.01
+    ws = {round(w["theta"] / math.pi, 2): w["x_simulated"] for w in rep()["weak_rule"]}
+    assert ws[0.5] > 0.9 and abs(ws[1.0]) < 0.02 and ws[1.5] < -0.7 and abs(ws[2.0]) < 0.02
+
+
 def run_tests():
     tests = [test_no_delay_is_rule_d, test_late_attraction_cools_and_late_repulsion_inverts, test_first_order_formula_is_approached,
-             test_friction_is_bounded]
+             test_friction_is_bounded, test_slow_rule_follows_the_turned_operator]
     for t in tests:
         t()
         print("ok  ", t.__name__)

@@ -27,9 +27,9 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
 | `t18_frames.py` | S20 | reduction, equivalence, bounded energy: Rules D, F, G and the late field on a ring where boosts are exact | 6 | `results_frames.json` |
 | `t18_bellf.py` | S21 | two pairs under Rule F: no signalling, the Bell value, what the rule cools towards | 4 | `results_bellf.json` |
-| `t18_retard.py` | S22 | where the friction comes from: the field of S10 arriving late | 4 | `results_retard.json` |
+| `t18_retard.py` | S22 | where the friction comes from: the field of S10 arriving late; beyond first order for a slow rule (S25) | 5 | `results_retard.json` |
 | `t18_stripd.py` | S23 | the strip with a field that arrives late, in place of Rule F | 4 | `results_stripd.json` |
-| `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip | 3 | `results_stripw.json` |
+| `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip; no second window (S25) | 4 | `results_stripw.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -535,7 +535,7 @@ In S10 the field is a record of the masses, fed back through their rest energy. 
 - **Numeric.** The first-order formula is approached as d → 0 (ratio 0.92 at d = 0.05) and overshoots beyond. Up to d = 0.2 the shortfall is the factor exp(−(κ + g²)d) to 7%, for three strengths and two tunnelling rates.
 - **Numeric.** The friction is bounded: ⟨X⟩ peaks at 0.277 near d = 0.35 and falls to 0.118 at d = 1.5.
 
-**Reading (Hypothesis).** Rule F need not be a second rule: it is S10's field arriving late. The sign of τ is the sign of gravity together with the field being late and not early, so input (vii) of S18 is not a new input. The friction grows with the delay and is lost when the delay exceeds the rule's own time 1/(κ + g²) or about a quarter of the body's own period (S24), whichever is shorter. If the delay is the time the field takes to cross a body, τ = ℓ/(2ηc), and G, ℓ, τ are two constants.
+**Reading (Hypothesis).** Rule F need not be a second rule: it is S10's field arriving late. The sign of τ is the sign of gravity together with the field being late and not early, so input (vii) of S18 is not a new input. The friction grows with the delay and is lost when the delay exceeds the rule's own time 1/(κ + g²) or about a quarter of the body's own period (S24, S25), whichever is shorter. If the delay is the time the field takes to cross a body, τ = ℓ/(2ηc), and G, ℓ, τ are two constants.
 
 ## S23: the strip with a late field (`t18_stripd.py`)
 
@@ -573,6 +573,22 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
 
 **Reading (corrects S22 and S23).** The window is set by the strip. The late field cools while the delay is short against the tunnelling, dg below about 0.7; a quarter of the flip's period is π/(4g) = 0.79. The rule's own time is a second limit, seen in S22 at short delays. If the delay is a distance over a speed, bodies whose own motion is slow against the crossing time of their field are cooled, and fast ones are not.
 
+## S25: the late field beyond first order (in `t18_retard.py` and `t18_stripw.py`)
+
+S22's formula was first order in the delay, and S24's window was measured, not derived. For a rule that is slow against the pair both can be done.
+
+- **Argument.** If κ + g² ≪ Γ, the pair turns by θ = 2Γd about X between the record and its feedback, so the operator fed back is Z cos θ − Y sin θ. Then L = (√κ − i g cos θ) Z + i g sin θ Y, and for an attractive field with |g| = √κ the friction is a = sin θ / (1 + cos² θ). At small θ this is a = Γd, which is S22's τ = d/2.
+- **Numeric.** Trajectories at κ = g² = 0.05, Γ = 1 against 2a/(1 + a²) times S22's factor exp(−(κ + g²)d):
+
+| 2Γd | 0.4 | 0.8 | π/2 | 2.4 | π | 3π/2 | 2π |
+|---|---|---|---|---|---|---|---|
+| ⟨X⟩ simulated | 0.384 | 0.692 | 0.922 | 0.594 | −0.003 | −0.773 | 0.004 |
+| formula | 0.382 | 0.689 | 0.924 | 0.599 | 0 | −0.790 | 0 |
+
+- **Reading.** For one pair the friction is periodic in the delay, with the pair's own period. A quarter period late cools the pair almost to its ground state; half a period late does nothing; three quarters late heats it (the friction has the wrong sign). The bound a = 0.14 of S22 belonged to its fast rule, not to the late field. The factor exp(−(κ + g²)d) is still fitted.
+- **Numeric (the strip, G = κ/10, single runs).** S24's delays 1.6, 3.2, 6.4 lie near half and whole periods of a flip, where one pair is not cooled either, so they did not decide between "one window" and "periodic". At 2gd = π/2, 3π/2, 5π/2 (d = 0.785, 2.356, 3.927) the energy above the ground state per site is 0.571, 0.944, 0.844, against 0.928 with no delay and 0.091 at d = 0.4.
+- **Negative.** The strip has no second window. A period later it is 0.08 below the value with no delay, an echo at most. Its flips have a band of frequencies, and only a delay short against all of them cools. So the single window of S24 is not the pair's quarter period; it is narrower, and the best delay (0.4) is half of the pair's (0.79).
+
 ## Figures (`t18_figures.py`)
 
 `python3 t18_figures.py` draws five figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
@@ -604,7 +620,7 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
-| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -614,7 +630,7 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): the late field of S22 and S23 beyond first order and between two bodies; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the strip's window derived from its band of flips; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -631,8 +647,8 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
     python3 t18_stripd.py                     # 5 minutes; writes results_stripd.json
-    python3 t18_stripw.py                     # 6 minutes; writes results_stripw.json (needs results_stripd.json)
-    python3 t18_retard.py                     # 90 s; writes results_retard.json
+    python3 t18_stripw.py                     # 9 minutes; writes results_stripw.json (needs results_stripd.json)
+    python3 t18_retard.py                     # 3 minutes; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json
     python3 t18_frames.py                     # 2 minutes; writes results_frames.json
     python3 t18_figures.py                    # seconds; draws figures/*.png from the result files

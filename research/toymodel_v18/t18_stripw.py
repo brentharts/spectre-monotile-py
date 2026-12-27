@@ -24,7 +24,17 @@ Results
      value 1.27 after the burn-in.)
   3. (Numeric) A weaker rule gives a colder strip and a sharper mode at the same delay: 0.091 against 0.144 above the
      ground energy, frequency over width 91 against 22.
-  4. (Reading; corrects S22 and S23) The window is set by the strip, not by the rule.  The late field cools while the
+  4. (Numeric; added with S25) No second window.  One pair with a slow rule is cooled again a whole period later
+     (S22 item 6: its lean goes as sin(2 Gamma d)), and the delays 1.6, 3.2, 6.4 of item 2 lie near half and whole
+     periods of a flip (2 g d = 3.2, 6.4, 12.8), where one pair is not cooled either.  So the strip was run at
+     2 g d = pi/2, 3 pi/2, 5 pi/2, same rule (single runs):
+            delay d                       0.785    2.356    3.927
+            energy above ground / site    0.571    0.944    0.844
+            largest response              0.218    0.058    0.154
+     At the pair's best delay the strip is half as hot as with no delay and six times hotter than at d = 0.4.  A
+     period later it is 0.08 below the value with no delay: an echo at most, and from single runs.  The flips of
+     the strip have a band of frequencies, not one, and only delays short against all of them cool.
+  5. (Reading; corrects S22 and S23) The window is set by the strip, not by the rule.  The late field cools while the
      delay is short against the tunnelling: d g below about 0.7, the best near 0.4.  The first-order argument of S22
      replaces Z(t) by Z + d dZ/dt, which holds while the flip has turned little in the time d; a quarter of its
      period is pi / (4 g) = 0.79.  S22's one-pair runs showed the other limit, the rule's own time, at short delays.
@@ -34,11 +44,12 @@ Results
 
 Not done: the edge located more finely than between 0.6 and 0.8; a ring longer than 6; a derivation.
 
-Run:  python3 t18_stripw.py    (`--tests-only` for the checks only; about 6 minutes; needs results_stripd.json)
+Run:  python3 t18_stripw.py    (`--tests-only` for the checks only; about 9 minutes; needs results_stripd.json)
 """
 from __future__ import annotations
 
 import json
+import math
 import os
 import sys
 
@@ -56,7 +67,8 @@ def row(G, d, **kw):
 
 def report():
     out = {"strong": [row(0.5, d) for d in (0.3, 0.5, 0.6)],
-           "weak": [row(0.1, d, ntraj=200, burn=120.0) for d in (0.0, 0.4, 1.6, 3.2, 6.4)]}
+           "weak": [row(0.1, d, ntraj=200, burn=120.0) for d in (0.0, 0.4, 1.6, 3.2, 6.4)],
+           "weak_quarters": [row(0.1, k * math.pi / 4, ntraj=200, burn=120.0) for k in (1, 3, 5)]}
     with open(os.path.join(HERE, "results_stripd.json")) as f:
         out["strong_s23"] = json.load(f)["late_field"]
     return out
@@ -94,8 +106,16 @@ def test_weaker_rule_is_colder_and_sharper():
     assert w[0.4]["energy_above_ground_per_site"] < s23[0.4]["energy_above_ground_per_site"] and w[0.4]["sharpness"] > 2 * s23[0.4]["sharpness"]
 
 
+def test_no_second_window():
+    """S22: one pair is cooled again when the delay is a whole period later (2 g d = 5 pi / 2).  The strip is not."""
+    e = [x["energy_above_ground_per_site"] for x in rep()["weak_quarters"]]
+    best = [x for x in rep()["weak"] if x["delay"] == 0.4][0]["energy_above_ground_per_site"]
+    assert e[0] > 3 * best and e[1] > 0.8 and e[2] > 0.7
+
+
 def run_tests():
-    tests = [test_one_minimum_at_the_strong_rule, test_window_does_not_move_with_the_rule, test_weaker_rule_is_colder_and_sharper]
+    tests = [test_one_minimum_at_the_strong_rule, test_window_does_not_move_with_the_rule, test_weaker_rule_is_colder_and_sharper,
+             test_no_second_window]
     for t in tests:
         t()
         print("ok  ", t.__name__)
