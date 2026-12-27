@@ -15,7 +15,7 @@
 #   make beyond        build/beyond_chair44.pdf, the paper of research/toymodel_v17 (latexmk only)
 #   make reduction     build/quantgrav_reduction.pdf, the paper of research/toymodel_v18 (latexmk only)
 #   make reduction-figures rebuild its figures in research/toymodel_v18/figures
-#   make reduction-test run the checks of every research/toymodel_v18 module (about 20 minutes)
+#   make reduction-test run the checks of every research/toymodel_v18 module (about 25 minutes)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -162,7 +162,7 @@ reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theor
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
 	cd research/toymodel_v18 && $(PYTHON) t18_figures.py
 
-reduction-test:  ## run the checks behind quantgrav_reduction.tex: every research/toymodel_v18/t18_*.py with --tests-only except the figure script (about 20 minutes)
+reduction-test:  ## run the checks behind quantgrav_reduction.tex: every research/toymodel_v18/t18_*.py with --tests-only except the figure script (about 25 minutes)
 	cd research/toymodel_v18 && for f in t18_*.py; do [ $$f = t18_figures.py ] && continue; echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 show:  ## run the tests, then open the interactive per-edge variations window
