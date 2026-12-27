@@ -33,6 +33,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip; no second window (S25) | 4 | `results_stripw.json` |
 | `t18_window.py` | S26 | the window derived: a generator with nothing fitted for the strip with a late field | 5 | `results_window.json` |
 | `t18_rates.py` | S27 | the late field for a slow rule as a bath with a temperature for each frequency; the best delay; the mode in the steady state | 6 | `results_rates.json` |
+| `t18_kernel.py` | S28 | a field with a spread of delays: no kernel is cold across a band; the field of a body softens the far edge of the window | 6 | `results_kernel.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -650,6 +651,45 @@ The two points left open by S26: what sets the best delay, and the mode from the
 
 **Reading.** For a slow rule a field late by d is a bath at kT = 1/(2d) for motion slow against d, at zero for motion of period 4d, and hot or inverting for faster motion. One sharp delay cannot cool the slow and the fast motion of a body together. Lockwood's particle at the massless point is the slow mode: the short delay that freezes the flips leaves it warm, and a delay that would cool it (d near 5.4) heats the flips. Open: a field with a spread of delays.
 
+## S28: a field with a spread of delays (`t18_kernel.py`)
+
+A body of some size sends its field back to itself after a spread of delays, not one. The record acts back through a kernel, H_fb = g O ∫K(s) I(t − s) ds, with K ≥ 0, ∫K = 1 and mean delay d̄.
+
+- **Argument (a slow rule).** With φ(w) = ∫K(s) e^{iws} ds the rate is ½ S_ba (1 + |φ|² − 2 Im φ), so p(w) = tanh(w/2kT) = 2 Im φ(w)/(1 + |φ(w)|²). A sharp delay gives S27.
+- **Exact.** p(w) = 1 only if φ(w) = i: every delay in the kernel is a quarter period of w plus whole periods. A kernel with any spread is nowhere at zero temperature, and no kernel is on an interval of w.
+- **Exact.** Over a band from w1 to r·w1 the mean of Im φ with weight dw/w is at most Si(π)/ln r = 1.852/ln r. No kernel is cold across a band without limit.
+- **Numeric.** The formula holds on trajectories. One pair (w = 2, κ = g² = 0.05): exponential kernel at d̄ = 0.25, 0.707, 2 gives ⟨X⟩ = 0.432, 0.682, 0.436 against 0.444, 0.707, 0.444; box at 0.5, 1.2 gives 0.798, 0.335 against 0.829, 0.352; four relaxation times in a row at 0.6, 2 gives 0.864, 0.019 against 0.906, 0. The strip with an exponential kernel (G = κ/2, S23's burn-in): 0.333, 0.450 against 0.319, 0.445 from the rates run for the same time.
+
+Kernels: sharp; gamma4 (four relaxation times in a row); ball (the retarded self-field of a uniform ball, pair distances weighted by 1/r); gauss (the same for the Gaussian body of S13); box (uniform from 0 to 2d̄); exp (one relaxation time).
+
+| one frequency | sharp | gamma4 | ball | gauss | box | exp |
+|---|---|---|---|---|---|---|
+| largest p | 1 | 0.958 | 0.961 | 0.949 | 0.928 | 0.707 |
+| at w·d̄ | π/2 | 1.54 | 1.48 | 1.49 | 1.39 | 1.41 |
+| least p beyond | −1 | −0.138 | 0 | 0 | 0 | > 0 |
+
+| least p over a band of ratio r, best d̄ | sharp | gamma4 | ball | gauss | box | exp | Si(π)/ln r |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.861 | 0.842 | 0.828 | 0.828 | 0.785 | 0.666 | 2.67 |
+| 4 | 0.582 | 0.592 | 0.564 | 0.577 | 0.520 | 0.563 | 1.34 |
+| 10 | 0.281 | 0.307 | 0.277 | 0.297 | 0.249 | 0.407 | 0.80 |
+| 30 | 0.100 | 0.119 | 0.105 | 0.118 | 0.091 | 0.249 | 0.54 |
+
+| the strip, g = κ = 1, steady state | sharp | gamma4 | ball | gauss | box | exp |
+|---|---|---|---|---|---|---|
+| least energy per site | 0.153 | 0.194 | 0.204 | 0.211 | 0.256 | 0.435 |
+| at d̄ | 0.39 | 0.41 | 0.39 | 0.40 | 0.37 | 0.47 |
+| filling of the mode there, p0 − p1 | 0.063 | 0.131 | 0.117 | 0.130 | 0.118 | 0.106 |
+| largest filling | 0.272 | 0.251 | 0.246 | 0.240 | 0.214 | 0.116 |
+| at d̄ | 0.52 | 0.55 | 0.52 | 0.53 | 0.48 | 0.60 |
+| energy at d̄ = 1.6 | 1.277 | 0.938 | 0.917 | 0.902 | 0.867 | 0.690 |
+
+- **Negative.** A spread of delays does not make the strip colder. The sharp delay gives the least energy and the largest filling of the mode. For one frequency any spread lowers the best polarisation.
+- **Numeric.** What the spread buys is the far side of the window. The kernels of a body never invert, and at four times the best delay they leave the strip at 0.90 to 0.92 where the sharp delay leaves it fully hot (1.28). For a band wider than about 4 one relaxation time is the best of the six, and still warm (0.41 at a decade).
+- **Numeric (qualifies S27).** The weight of the mode depends on the delay. From the steady state of S26's generator at G = κ/2 the largest |χ| is 0.170 at d = 0.40 (energy 0.153) and 0.337 at d = 0.52 (energy 0.255), against 1.176 from the ground state: a sixth at the coldest delay, more than a quarter at a delay a third longer.
+
+**Reading.** The retarded field of a body of finite size is a thermostat that cannot be cold across a band. It is coldest for motion whose quarter period is the mean crossing time, warm at kT = 1/(2d̄) for slower motion, and, unlike a sharp delay, harmless for faster motion. Lockwood's mode under such a field is sharp and partly filled.
+
 ## Figures (`t18_figures.py`)
 
 `python3 t18_figures.py` draws five figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
@@ -681,7 +721,7 @@ The two points left open by S26: what sets the best delay, and the mode from the
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
-| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26); for a slow rule it is a bath with kT = 1/(2d) for slow motion and zero at a quarter period, so the strip's slow mode stays sharp and keeps a sixth of its weight (S27) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26); for a slow rule it is a bath with kT = 1/(2d) for slow motion and zero at a quarter period, so the strip's slow mode stays sharp and keeps a sixth to a quarter of its weight (S27, S28); a spread of delays, as from a body of finite size, is no colder and no kernel is cold across a band (S28) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -691,7 +731,7 @@ The two points left open by S26: what sets the best delay, and the mode from the
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; a field with a spread of delays, and whether it can be cold over a band (S27: one sharp delay cannot); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the best kernel of delays for a given band, and kernels that are not positive (S28: no positive kernel is cold across a band); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources. Checked against the texts on 2026-12-27 for the final paper: Trillo and Navascués, Tilloy and Diósi 2016 and 2017, Tilloy's review, Kafri, Taylor and Milburn, Donadi et al., Smirne and Bassi, Bahrami et al. Penrose 2014 on the publisher's page only (its figures not read). Not opened: Diósi 1989, Gisin 1990, Wiseman and Milburn 1993, Peres, the Horodeckis, and *The Road to Reality*.
 8. What is model-dependent in S14 to S25 is sorted, statement by statement, in Section 16 of the final paper (structural, within a family, or a choice of discretization). Two points from it: the mapping τ = d/2η of S22 holds to first order only (at η = 1.25 reached two ways the formula gives 0.159 and the films 0.141 and 0.093); and S20's trade-off is a statement about rules built on the mass density and its first time derivative.
@@ -712,6 +752,7 @@ The two points left open by S26: what sets the best delay, and the mode from the
     python3 t18_stripd.py                     # 5 minutes; writes results_stripd.json
     python3 t18_window.py                     # 6 minutes; writes results_window.json (needs results_stripd.json, results_stripw.json)
     python3 t18_rates.py                      # 3 minutes, 2 GB; writes results_rates.json (needs t18_window.py and the two strip result files)
+    python3 t18_kernel.py                     # 3 minutes, 2 GB; writes results_kernel.json (needs t18_rates.py)
     python3 t18_stripw.py                     # 9 minutes; writes results_stripw.json (needs results_stripd.json)
     python3 t18_retard.py                     # 3 minutes; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json

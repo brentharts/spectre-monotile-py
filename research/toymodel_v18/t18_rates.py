@@ -48,7 +48,7 @@ Results (ring of 6; energy above the ground state per diamond; "steady" is the n
   5. (Numeric; qualifies S23 item 2) In the steady state the mode is as sharp and much weaker.  The eigenvalue of
      the generator at the mode gives frequency 0.281 and width 0.0135 at G = kappa/2, d = 0.4 (ratio 21), and 0.267
      and 0.0026 at G = kappa/10 (ratio 101).  But the largest |chi| from the steady state is 0.170 and 0.192, against
-     1.176 from the ground state: the mode keeps about a sixth of its weight.  Reason, from the argument: the mode is the
+     1.176 from the ground state: the mode keeps about a sixth of its weight (S28: more than a quarter at d = 0.52).  Reason, from the argument: the mode is the
      slowest transition (w = 0.28 to 0.30), w d = 0.12, so the two levels are filled almost equally
      (0.42 and 0.33 at d = 0.4), while the fast flips are frozen out.
   6. (Reading) A field late by d is, for a slow rule, a bath at kT = 1/(2d) for motion slow against d, at zero for
@@ -57,8 +57,8 @@ Results (ring of 6; energy above the ground state per diamond; "steady" is the n
      a long one would cool the mode (w d = pi/2 at d = 5.4) and heat the flips.  Lockwood's particle at the massless
      point is the slow mode.  So S23's "the mode comes back" stands for its sharpness, and not for its weight.
 
-Not done: a field with a spread of delays (a kernel in time), which is what a retarded field of a body of some size
-would give, and whether such a kernel can be cold over a band; rings longer than 6; trajectories run to the steady
+Not done (the first is S28, t18_kernel.py): a field with a spread of delays (a kernel in time), which is what a
+retarded field of a body of some size would give, and whether such a kernel can be cold over a band; rings longer than 6; trajectories run to the steady
 state; the rule that is not slow.
 
 Run:  python3 t18_rates.py    (`--tests-only` for the checks only; about 3 minutes; about 2 GB of memory)
