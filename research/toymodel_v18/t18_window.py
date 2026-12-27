@@ -27,7 +27,8 @@ ground state: the protocol of S23 and S24)
             trajectories   1.109   0.455   0.233   0.144   0.202   0.348   0.658   1.144
             generator      1.124   0.466   0.226   0.118   0.167   0.317   0.641   1.164
      The largest difference is 0.041 (G = kappa/10, d = 6.4) and 0.034 (G = kappa/2, d = 0.5); the trajectories are
-     single runs.  The echo at d = 3.927 (S25) is in the generator too: 0.861 against 0.939 with no delay.
+     single runs.  The echo at d = 3.927 (S25) is in the generator too: 0.861 against 0.939 with no delay (S27: it is a
+     slower heating; none of these energies is steady).
   2. (Argument, and what it gives) Where the window comes from.  A transition of frequency w is cooled as sin(w d):
      cooled for w d below pi, not at all at pi, heated beyond (S25, one pair, w = 2 Gamma).  A body with one
      frequency is cooled again a period later.  A body with a band is not, because a delay that suits one transition
@@ -44,7 +45,7 @@ ground state: the protocol of S23 and S24)
      were not run on trajectories; the energies are after a burn-in of 60 and are still rising.)
   4. (Reading) The window of S24 is now a property of a generator with nothing fitted: a late field cools a body when
      it is late by less than about half a period of the body's fast internal motion, and for a body with a band of
-     frequencies there is no second window.  What sets the best delay off the massless point is open.  If the delay
+     frequencies there is no second window.  What sets the best delay off the massless point is answered in S27 (t18_rates.py).  If the delay
      is a length over a speed, d = ell / c, bodies whose internal motion is slow against the crossing time of their
      field are cooled.
 

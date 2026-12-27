@@ -22,7 +22,8 @@ Results
      The rule's own time is now 35, and delays of 1.6, 3.2 and 6.4 still do not cool.  The upper edge of the window
      did not move with the rule.  (The hot runs start in the ground state and have not reached the fully mixed
      value 1.27 after the burn-in.)
-  3. (Numeric) A weaker rule gives a colder strip and a sharper mode at the same delay: 0.091 against 0.144 above the
+  3. (Numeric; corrected by S27: the steady energy is 0.154 for both rules, the weaker one warms more slowly)
+     After these burn-ins a weaker rule gives a colder strip and a sharper mode at the same delay: 0.091 against 0.144 above the
      ground energy, frequency over width 91 against 22.
   4. (Numeric; added with S25) No second window.  One pair with a slow rule is cooled again a whole period later
      (S22 item 6: its lean goes as sin(2 Gamma d)), and the delays 1.6, 3.2, 6.4 of item 2 lie near half and whole

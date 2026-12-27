@@ -46,9 +46,9 @@ of a mean polarisation is about 0.003)
   6. (Argument; Numeric; S25) Beyond first order, for a slow rule.  If the rule is slow against the pair
      (kappa + g^2 << Gamma), the pair turns by theta = 2 Gamma d about X between the record and its feedback, and
      the operator fed back is Z cos(theta) - Y sin(theta).  Then
-           L = (sqrt(kappa) - i g cos(theta)) Z + i g sin(theta) Y ,      a = sin(theta) / (1 + cos(theta)^2)
-     for |g| = sqrt(kappa), attractive; a = theta / 2 = Gamma d at small theta, which is item 5's tau = d / 2.
-     The lean 2a/(1+a^2) is 1 at a quarter period, 0 at half a period, -1 at three quarters, 0 at a whole one.
+           L = (sqrt(kappa) - i g cos(theta)) Z + i g sin(theta) Y ,      <X> = sin(theta)
+     for |g| = sqrt(kappa), attractive; at small theta this is Rule F with a = theta / 2 = Gamma d, item 5's tau = d / 2.
+     The lean sin(theta) (corrected in S27; a Rule F with a = tan(theta/2) gives the same) is 1 at a quarter period, 0 at half a period, -1 at three quarters, 0 at a whole one.
      Trajectories at kappa = g^2 = 0.05, Gamma = 1 (1000, a time 100 after a burn-in of 150):
            2 Gamma d                       0.4      0.8      pi/2     2.4      pi       3pi/2    2pi
            <X> simulated                   0.384    0.692    0.922    0.594    -0.003   -0.773   0.004
@@ -105,7 +105,7 @@ def predicted_weak(Gam, kappa, g, d):
     operator applied is Z cos(theta) - Y sin(theta):  L = (sqrt(kappa) - i g cos(theta)) Z + i g sin(theta) Y."""
     th = 2 * Gam * d
     L = (math.sqrt(kappa) - 1j * g * math.cos(th)) * Z + 1j * g * math.sin(th) * Y
-    a = -g * math.sqrt(kappa) * math.sin(th) / (kappa + (g * math.cos(th)) ** 2)
+    a = -g * math.sqrt(kappa) * math.sin(th) / (kappa + (g * math.cos(th)) ** 2)          # kept for the result file; not Rule F's a (S27: the lean is sin(th))
     return {"bloch": steady_bloch(Gam, L), "a": a, "theta": th}
 
 
@@ -218,7 +218,7 @@ def test_friction_is_bounded():
 
 
 def test_slow_rule_follows_the_turned_operator():
-    """x = 2a/(1+a^2), a = sin(theta)/(1+cos(theta)^2), theta = 2 Gamma d, times exp(-(kappa+g^2) d): zero at half a
+    """x = sin(theta), theta = 2 Gamma d, times exp(-(kappa+g^2) d): zero at half a
     period and at a whole one, reversed between."""
     for w in rep()["weak_rule"]:
         cut = w["x_predicted"] * math.exp(-(w["kappa"] + w["g"] ** 2) * w["delay"])

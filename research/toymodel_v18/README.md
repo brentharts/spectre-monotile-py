@@ -32,6 +32,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_stripd.py` | S23 | the strip with a field that arrives late, in place of Rule F | 4 | `results_stripd.json` |
 | `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip; no second window (S25) | 4 | `results_stripw.json` |
 | `t18_window.py` | S26 | the window derived: a generator with nothing fitted for the strip with a late field | 5 | `results_window.json` |
+| `t18_rates.py` | S27 | the late field for a slow rule as a bath with a temperature for each frequency; the best delay; the mode in the steady state | 6 | `results_rates.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -556,7 +557,7 @@ The test S22 named. Ring of 6 diamonds at the massless point g = κ, G = κ/2. E
 - **Numeric.** There is a window: at d = 1.6 the strip is hot again, though the rule's own time is 7.1 (S24 finds what sets the edge).
 - **Numeric.** Near the best delay the steady state is that of Rule F at τ = d/2 (⟨X⟩ 0.575 against 0.537, energy 0.144 against 0.155). At d = 0.8 it is not (0.333 against 0.556).
 
-**Reading.** The kill condition of S22 is not met. A late field restores the mode with no second rule; Rule F was a stand-in for a delay. A delay has a frame. S20 with a late field (to first order) is done: for the motion of a body through space the late field behaves as Rule F or Rule G, and the choice of two stands. What the late field cools without a frame is internal motion, the flips.
+**Reading.** The kill condition of S22 is not met. A late field restores the mode with no second rule (S27: its sharpness, and a sixth of its weight in the steady state); Rule F was a stand-in for a delay. A delay has a frame. S20 with a late field (to first order) is done: for the motion of a body through space the late field behaves as Rule F or Rule G, and the choice of two stands. What the late field cools without a frame is internal motion, the flips.
 
 ## S24: what sets the window (`t18_stripw.py`)
 
@@ -573,7 +574,7 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
 | frequency / width | – | 91 | – | – | – |
 
 - **Numeric.** One minimum, at d = 0.4. With the weaker rule, whose own time is 35, delays of 1.6 to 6.4 still do not cool: the upper edge did not move with the rule.
-- **Numeric.** A weaker rule gives a colder strip and a sharper mode at the same delay (91 against 22).
+- **Numeric.** A weaker rule gives a sharper mode at the same delay (91 against 22). It does not give a colder strip: the 0.091 above was taken before the steady state, which is 0.154 for both strengths (S27).
 
 **Reading (corrects S22 and S23).** The window is set by the strip. The late field cools while the delay is short against the tunnelling, dg below about 0.7; a quarter of the flip's period is π/(4g) = 0.79. The rule's own time is a second limit, seen in S22 at short delays. If the delay is a distance over a speed, bodies whose own motion is slow against the crossing time of their field are cooled, and fast ones are not.
 
@@ -581,8 +582,8 @@ S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the
 
 S22's formula was first order in the delay, and S24's window was measured, not derived. For a rule that is slow against the pair both can be done.
 
-- **Argument.** If κ + g² ≪ Γ, the pair turns by θ = 2Γd about X between the record and its feedback, so the operator fed back is Z cos θ − Y sin θ. Then L = (√κ − i g cos θ) Z + i g sin θ Y, and for an attractive field with |g| = √κ the friction is a = sin θ / (1 + cos² θ). At small θ this is a = Γd, which is S22's τ = d/2.
-- **Numeric.** Trajectories at κ = g² = 0.05, Γ = 1 against 2a/(1 + a²) times S22's factor exp(−(κ + g²)d):
+- **Argument.** If κ + g² ≪ Γ, the pair turns by θ = 2Γd about X between the record and its feedback, so the operator fed back is Z cos θ − Y sin θ. Then L = (√κ − i g cos θ) Z + i g sin θ Y, and for an attractive field with |g| = √κ the lean is ⟨X⟩ = sin θ (S27; an earlier version of this line gave a closed form in a that was wrong, the numbers below were not affected). At small θ this is Rule F with a = Γd, which is S22's τ = d/2.
+- **Numeric.** Trajectories at κ = g² = 0.05, Γ = 1 against sin θ times S22's factor exp(−(κ + g²)d):
 
 | 2Γd | 0.4 | 0.8 | π/2 | 2.4 | π | 3π/2 | 2π |
 |---|---|---|---|---|---|---|---|
@@ -591,7 +592,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 
 - **Reading.** For one pair the friction is periodic in the delay, with the pair's own period. A quarter period late cools the pair almost to its ground state; half a period late does nothing; three quarters late heats it (the friction has the wrong sign). The bound a = 0.14 of S22 belonged to its fast rule, not to the late field. The factor exp(−(κ + g²)d) is still fitted.
 - **Numeric (the strip, G = κ/10, single runs).** S24's delays 1.6, 3.2, 6.4 lie near half and whole periods of a flip, where one pair is not cooled either, so they did not decide between "one window" and "periodic". At 2gd = π/2, 3π/2, 5π/2 (d = 0.785, 2.356, 3.927) the energy above the ground state per site is 0.571, 0.944, 0.844, against 0.928 with no delay and 0.091 at d = 0.4.
-- **Negative.** The strip has no second window. A period later it is 0.08 below the value with no delay, an echo at most. Its flips have a band of frequencies, and only a delay short against all of them cools. So the single window of S24 is not the pair's quarter period; it is narrower, and the best delay (0.4) is half of the pair's (0.79).
+- **Negative.** The strip has no second window. A period later it is 0.08 below the value with no delay, an echo at most (S27: 0.012 in the steady state). Its flips have a band of frequencies, and only a delay short against all of them cools. So the single window of S24 is not the pair's quarter period; it is narrower, and the best delay (0.4) is half of the pair's (0.79).
 
 ## S26: the window, derived (`t18_window.py`)
 
@@ -613,11 +614,41 @@ At d = 0 it is Rule D with the sourced field of S8 (**Exact**, up to a constant)
 | trajectories | 1.109 | 0.455 | 0.233 | 0.144 | 0.202 | 0.348 | 0.658 | 1.144 |
 | generator | 1.124 | 0.466 | 0.226 | 0.118 | 0.167 | 0.317 | 0.641 | 1.164 |
 
-  The largest differences are 0.041 and 0.034; the trajectories are single runs. The echo of S25 at d = 3.927 is in the generator too (0.861 against 0.939), so it is not noise.
+  The largest differences are 0.041 and 0.034; the trajectories are single runs. The echo of S25 at d = 3.927 is in the generator too (0.861 against 0.939), so it is not noise; S27 shows it is a slower heating, 0.012 in the steady state.
 - **Argument.** A transition of frequency w is cooled as sin(wd). A body with one frequency is cooled again a period later; a body with a band is not, because a delay that suits one transition again heats another. That is the single window.
 - **Negative.** The simplest number from that argument fails. If the free band e(k) = 2√(g² + κ² − 2gκ cos k) and its fastest flip decided, the best delay would be π/(4(g + κ)). From the generator (G = κ/10, steps of 0.05): at (g, κ) = (1, 1) the best delay is 0.40 against 0.393; at (1, 0.5) it is 0.60 against 0.524; at (1, 2) it is 0.20 against 0.262. Right at the massless point, wrong on both sides of it. The best delay does shorten for a stiffer strip.
 
 **Reading.** The window of S24 is a property of a generator with nothing fitted, valid here even at G = κ/2. What sets the best delay away from the massless point is open.
+
+## S27: the late field as a bath with a temperature for each frequency (`t18_rates.py`)
+
+The two points left open by S26: what sets the best delay, and the mode from the generator.
+
+- **Argument (a slow rule).** Between eigenstates of the strip, ⟨b|B_m|a⟩ = e^{iwd}⟨b|O_m|a⟩ with w = E_b − E_a, so S26's generator gives the rate W(a→b) = S_ba (1 − sin wd), with S_ba = Σ_jk C_jk ⟨b|Z_j|a⟩⟨a|Z_k|b⟩. Down over up is (1 + sin wd)/(1 − sin wd): each transition sees a bath of its own temperature, tanh(w/2kT) = sin(wd).
+  - wd small: kT = 1/(2d), which is Rule F's kT = 1/(4τ) (S17) at τ = d/2 (S22). **Exact.**
+  - wd = π/2: kT = 0. wd = π: kT infinite, as with no delay. Beyond π: negative.
+  - G is one overall factor of the rates, so the steady state does not depend on G.
+- **Numeric.** The rates give the steady state of S26's generator (energy above the ground state per site):
+
+| G, κ, d | 0.1, 1, 0.4 | 0.5, 1, 0.4 | 0.02, 1, 0.4 | 0.5, 1, 0.2 | 0.5, 1, 0.8 | 0.1, 0.5, 0.6 | 0.1, 2, 0.2 |
+|---|---|---|---|---|---|---|---|
+| generator, steady | 0.1536 | 0.1527 | 0.1539 | 0.5390 | 0.6602 | 0.0843 | 0.1659 |
+| rates | 0.1535 | 0.1527 | 0.1537 | 0.5279 | 0.6621 | 0.0840 | 0.1650 |
+
+- **Corrections to S23 to S26.** Their energies were taken after a burn-in and are not steady. At d = 0.4 the steady energy is 0.154 for G = κ/50, κ/10 and κ/2: a weaker rule is not colder, it warms more slowly. With no delay the steady energy is 1.284 and at d = 3.927 it is 1.272: the echo is a slower heating. The closed form for one pair in S25 was wrong; the lean is sin(2Γd).
+- **Numeric: what sets the best delay.** From the rates, in steps of 0.01:
+
+| g, κ | least steady energy at | least heating of the ground state at | π/(2 w_mean) | top of the free band gives | S26 (steps of 0.05) |
+|---|---|---|---|---|---|
+| 1, 1 | 0.39 | 0.39 | 0.418 | 0.393 | 0.40 |
+| 1, 0.5 | 0.63 | 0.59 | 0.611 | 0.524 | 0.60 |
+| 1, 2 | 0.20 | 0.20 | 0.200 | 0.262 | 0.20 |
+
+  w_mean is the mean frequency of the transitions the rule drives out of the ground state, weighted by the energy they carry: 3.76, 2.57, 7.86. The best delay is a quarter period of it. It is not the top of the free band because Z is not one flip of that band; in the ordered strip (κ = 2) it makes pairs of walls, near 4κ.
+- **Numeric: the response from the generator.** With S23's protocol (a kick after the burn-in) it reproduces the trajectories: largest |χ| 0.129, 0.598, 0.096, 0.810 against 0.128, 0.560, 0.090, 0.802; frequency 0.283, 0.281, 0.215, 0.266 against 0.292, 0.280, 0.221, 0.266; width 0.047, 0.0133, 0.108, 0.0025 against 0.033, 0.0127, 0.103, 0.0029 (G = κ/2 at d = 0.2, 0.4, 0.8; G = κ/10 at d = 0.4).
+- **Numeric: the mode in the steady state (qualifies S23).** The eigenvalue of the generator at the mode: frequency 0.281, width 0.0135 at G = κ/2 (ratio 21); 0.267 and 0.0026 at G = κ/10 (ratio 101). The mode is as sharp as S23 found. But its weight is not: the largest |χ| from the steady state is 0.170 and 0.192, against 1.176 from the ground state. The mode is the slowest transition, wd = 0.12 at d = 0.4, so its two levels are filled almost equally (0.42 and 0.33), while the fast flips are frozen out.
+
+**Reading.** For a slow rule a field late by d is a bath at kT = 1/(2d) for motion slow against d, at zero for motion of period 4d, and hot or inverting for faster motion. One sharp delay cannot cool the slow and the fast motion of a body together. Lockwood's particle at the massless point is the slow mode: the short delay that freezes the flips leaves it warm, and a delay that would cool it (d near 5.4) heats the flips. Open: a field with a spread of delays.
 
 ## Figures (`t18_figures.py`)
 
@@ -650,7 +681,7 @@ At d = 0 it is Rule D with the sourced field of S8 (**Exact**, up to a constant)
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
-| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26); for a slow rule it is a bath with kT = 1/(2d) for slow motion and zero at a quarter period, so the strip's slow mode stays sharp and keeps a sixth of its weight (S27) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -660,7 +691,7 @@ At d = 0 it is Rule D with the sourced field of S8 (**Exact**, up to a constant)
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; a formula for the best delay on the strip (the free-band guess fails off the massless point, S26); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; a field with a spread of delays, and whether it can be cold over a band (S27: one sharp delay cannot); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources. Checked against the texts on 2026-12-27 for the final paper: Trillo and Navascués, Tilloy and Diósi 2016 and 2017, Tilloy's review, Kafri, Taylor and Milburn, Donadi et al., Smirne and Bassi, Bahrami et al. Penrose 2014 on the publisher's page only (its figures not read). Not opened: Diósi 1989, Gisin 1990, Wiseman and Milburn 1993, Peres, the Horodeckis, and *The Road to Reality*.
 8. What is model-dependent in S14 to S25 is sorted, statement by statement, in Section 16 of the final paper (structural, within a family, or a choice of discretization). Two points from it: the mapping τ = d/2η of S22 holds to first order only (at η = 1.25 reached two ways the formula gives 0.159 and the films 0.141 and 0.093); and S20's trade-off is a statement about rules built on the mass density and its first time derivative.
@@ -680,6 +711,7 @@ At d = 0 it is Rule D with the sourced field of S8 (**Exact**, up to a constant)
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
     python3 t18_stripd.py                     # 5 minutes; writes results_stripd.json
     python3 t18_window.py                     # 6 minutes; writes results_window.json (needs results_stripd.json, results_stripw.json)
+    python3 t18_rates.py                      # 3 minutes, 2 GB; writes results_rates.json (needs t18_window.py and the two strip result files)
     python3 t18_stripw.py                     # 9 minutes; writes results_stripw.json (needs results_stripd.json)
     python3 t18_retard.py                     # 3 minutes; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json
