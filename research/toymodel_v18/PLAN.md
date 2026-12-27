@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory (plan, revision 0, draft)
 
-Status: S0 to S25 done (S25, the late field beyond first order, lives in `t18_retard.py` and `t18_stripw.py`) (S17 to S20: Rule F, a reduction rule with friction, as an average, on the state vector and on a falling probe, and the trade-off between reduction, equivalence and bounded energy; S14 to S16: J. Lockwood's planar particle, strip and corner sector, see `LOCKWOOD_MONOTILE_MASS.md`), S6 included (paper: `quantgrav_reduction.tex` at the repository root; see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
+Status: S0 to S25 done (S25, the late field beyond first order, lives in `t18_retard.py` and `t18_stripw.py`) (S17 to S20: Rule F, a reduction rule with friction, as an average, on the state vector and on a falling probe, and the trade-off between reduction, equivalence and bounded energy; S14 to S16: J. Lockwood's planar particle, strip and corner sector, see `LOCKWOOD_MONOTILE_MASS.md`), S6 included (paper: `quantgrav_reduction_final.tex` at the repository root, `make reduction-final`; the draft is `quantgrav_reduction.tex`; see `README.md`, which ends with a table of where v18 stands); C1 to C6 and C8 are answered there (C1 in S7, the v1 form), C7 in part. S6 (gated) not started. Labels as in v2 to v17: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Nothing here is a derivation of gravity or of state reduction. "Collapse", "free fall", "clock" and "equivalence principle" name parts of small models and are used for a result only when a test shows the part behaves that way.
 
 ## 0. Why v18: the question turned round
 
@@ -115,16 +115,17 @@ Size: S a few hours, M a day, L several days. Every stage has a test that can fa
 | D4 | dimension of the field rule in S3 | all three substrates, the planar one labelled as logarithmic |
 | D5 | reduction as jumps or as diffusion in S4 | jumps first (closest to v1's shock) |
 
-## 7. Sources, by name only (not opened for this plan, not yet in `quantgrav.bib`)
+## 7. Sources (by name only when the plan was written; the entries marked *checked* were read in their arXiv source or publisher's page on 2026-12-27 for the final paper and are in `quantgrav.bib`)
 
 - R. Penrose, *On gravity's role in quantum state reduction*, Gen. Rel. Grav. 28 (1996).
-- R. Penrose, *On the gravitization of quantum mechanics 1: quantum state reduction*, Found. Phys. 44 (2014). Read for S2 through a summary of the publisher's page (doi 10.1007/s10701-013-9770-0); the equations in its figures were not read.
+- R. Penrose, *On the gravitization of quantum mechanics 1: quantum state reduction*, Found. Phys. 44 (2014). Read for S2 on the publisher's page (doi 10.1007/s10701-013-9770-0); the equations in its figures were not read. It does not contain the time-translation argument, which is in the 1996 paper.
 - L. Diósi, *Models for universal reduction of macroscopic quantum fluctuations*, Phys. Rev. A 40 (1989).
 - S. Donadi et al., *Underground test of gravity-related wave function collapse*, Nature Physics 17 (2021).
-- D. Trillo and M. Navascués, *The Diósi-Penrose model of classical gravity predicts gravitationally induced entanglement*, arXiv 2411.02287. Read for S9 through a summary of the arXiv page; its two critical distances are reproduced in `t18_threshold.py`.
-- A. Tilloy, *Does gravity have to be quantized? Lessons from non-relativistic toy models*, arXiv 1903.01823. Read for S9 through a summary (the factor 2 of the least-decoherence kernel).
-- D. Kafri, J. M. Taylor and G. J. Milburn, *A classical channel model for gravitational decoherence*, New J. Phys. 16 (2014) 065020. Abstract only.
-- By name only, not opened: Bose et al. and Marletto and Vedral (2017) on gravitationally induced entanglement; Tilloy and Diósi (2016, 2017); Altamirano et al., *Gravity is not a pairwise local classical channel* (arXiv 1612.07735); Angeli and Carlesso, *Entanglement in Markovian hybrid classical-quantum theories of gravity* (arXiv 2501.16253).
+- D. Trillo and M. Navascués, *The Diósi-Penrose model of classical gravity predicts gravitationally induced entanglement*, arXiv 2411.02287, Phys. Rev. D 111, L121101 (2025). *Checked*: its equations are compared in its own notation in Result 10(vi) of the final paper; its two critical distances and its worked example are reproduced.
+- A. Tilloy, *Does gravity have to be quantized? Lessons from non-relativistic toy models*, arXiv 1903.01823, J. Phys. Conf. Ser. 1275, 012006 (2019). *Checked* (the factor 2 of the least-decoherence kernel; the feedback master equation).
+- D. Kafri, J. M. Taylor and G. J. Milburn, *A classical channel model for gravitational decoherence*, New J. Phys. 16 (2014) 065020, arXiv 1401.0946. *Checked* (the local noise and its minimum at Γ = K/2).
+- By name only, not opened: Bose et al. and Marletto and Vedral (2017) on gravitationally induced entanglement; Altamirano et al., *Gravity is not a pairwise local classical channel* (arXiv 1612.07735); Angeli and Carlesso, *Entanglement in Markovian hybrid classical-quantum theories of gravity* (arXiv 2501.16253).
+- A. Tilloy and L. Diósi, arXiv 1509.08705 (2016) and 1706.01856 (2017). *Checked* (κ/4 + 1/κ, least at κ = 2; the doubling of the Diósi–Penrose decoherence by the feedback).
 - The two interview clips: youtube.com/watch?v=240u4yV19CI and youtube.com/watch?v=xjIjlaL0HEg (the author's transcripts).
 
 ## 8. Order

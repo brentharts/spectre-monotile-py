@@ -1,6 +1,6 @@
 # toymodel_v18: gravity as the repair of quantum theory
 
-Plan: `PLAN.md`. Notes on J. Lockwood's mass-shell note and where it connects: `LOCKWOOD_MONOTILE_MASS.md`. Paper: `../../quantgrav_reduction.tex` (`make reduction`; `make reduction-test` runs every module's checks). Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
+Plan: `PLAN.md`. Notes on J. Lockwood's mass-shell note and where it connects: `LOCKWOOD_MONOTILE_MASS.md`. Paper: `../../quantgrav_reduction_final.tex` (`make reduction-final`; the draft is `../../quantgrav_reduction.tex`, `make reduction`; `make reduction-test` runs every module's checks). Labels: **Exact**, **Numeric**, **Definition**, **Hypothesis**, **Negative**. Needs `../toymodel_v1`, `../toymodel_v2`, `../toymodel_v6`, `../toymodel_v7`, `../toymodel_v13` and `../toymodel_v17`. Nothing here is a derivation of gravity or of state reduction.
 
 The plan has two requirements, after Penrose. **R1:** a model says what exists and no step replaces it by another kind of object. **R2:** what the toy calls gravity can be removed locally by a change of frame. S0 asks whether R1 means anything in the models the repo has. S1 asks the same of R2.
 
@@ -22,6 +22,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_smear.py` | S13 | a smearing length: the pair, the cosine, and heating against reduction | 4 | `results_smear.json` |
 | `t18_planar.py` | S14 | Lockwood's planar particle: its band, its fall in a clock gradient, the two valleys | 4 | `results_planar.json` |
 | `t18_corner.py` | S16 | the clock and the probe on Lockwood's 380-corner sector (needs his `Monotile_Check.py` here) | 5 | `results_corner.json` |
+| `t18_corner_split.py` | S16b | S16's exponents under coarser splits of the links: by contact with a cone point, and by degree | 3 | `results_corner_split.json` |
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
 | `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
@@ -108,7 +109,7 @@ The Exact statements hold on all 12 coupling sets tried (Γ = 0.2, 1, 3; κ = 0,
 
 ## S2: one probe, two fields (`t18_two_fields.py`)
 
-**Source.** Penrose, *On the gravitization of quantum mechanics 1*, Found. Phys. 44 (2014), read through a summary of the publisher's page; its equations are in figures that were not read. What is used: the Newtonian and the free-fall wave functions differ by a phase with a term in t³ whose coefficient goes as g²; for two fields the measure of the mismatch is the squared difference of the free-fall accelerations, integrated over space, and that integral is E_G. In the falling coordinate the cubic coefficient is m g²/3; in the fixed coordinate used in S1 it is m g²/6. They are the same phase.
+**Source.** Penrose, *On the gravitization of quantum mechanics 1*, Found. Phys. 44 (2014), read on the publisher's page (checked again 2026-12-27); its full equations are in figures that were not read. The paper has neither the time-translation argument (that is Penrose 1996) nor the density-matrix form of the objection to decoherence (the final paper cites *The Road to Reality*, ch. 29, for it, from memory). What is used: the Newtonian and the free-fall wave functions differ by a phase with a term in t³ whose coefficient goes as g²; for two fields the measure of the mismatch is the squared difference of the free-fall accelerations, integrated over space, and that integral is E_G. In the falling coordinate the cubic coefficient is m g²/3; in the fixed coordinate used in S1 it is m g²/6. They are the same phase.
 
 **Setup.** A source in two places gives the massive probe of S1 two clocks, N_i = 1 + α_i (x − x_c). The probe starts in the same packet in both branches. γ_i = 4t²α_i is its free-fall acceleration in branch i, m = M/4t² its mass, and x_c the point where the two clocks agree.
 
@@ -347,9 +348,9 @@ The left side is at least 8(D² − χ²)t² and the right side at most 8c²t².
 **What the toy adds.** The form of the condition: a cosine between two dipole fields, against a number set by the ratio of noise to coupling, on any substrate. On a lattice the smearing length is one site. That is why point masses on the cubic lattice never reach it (0.334) and the Spectre's pairs do not either (0.091, 0.283): in their terms, the two bodies are further apart than the critical distance.
 
 **Open.**
-- **η: settled in S10 within the toy.** η = 1 is the least-decoherence model of a classical field. By the factor 2 in Tilloy's review (read as a summary), the Diósi–Penrose kernel of his eq. (50) alone would be η = ½ (threshold 0.447), which S10 shows a classical field with the full pair potential cannot have.
+- **η: settled in S10 within the toy, and against the sources (2026-12-27).** η = 1 is the least-decoherence model of a classical field. Tilloy and Diósi (arXiv 1509.08705) write the monitoring kernel as κ G/|r − s| and find the two decoherence terms adding to (κ/4 + 1/κ) times one form, least at κ = 2; with κ = 2λ that factor is S10's η. They state that the feedback doubles the decoherence of the original Diósi–Penrose model, and Tilloy's review gives the least total kernel as twice the Diósi–Penrose one. So the collapse model alone is η = ½ with no pair potential (threshold 0.447 if it had one), and the equation Trillo and Navascués use is η = 1 with the potential.
 - The proof is for |+ +⟩ and no tunnelling. Other product states and Γ > 0 were only searched numerically (S8).
-- Both papers were read through summaries of their arXiv pages, not in full.
+- Checked against the arXiv sources on 2026-12-27. Trillo and Navascués' master equation restricted to two two-place bodies is S8's equation with η = 1 and no factor left over; their E₋ is C_AA − √2 |C_AB| in both geometries; their example (L = σ/8, d = 3σ/8) gives E₋ = −0.00019156 here against their −0.0001915, and the limits L → 0 in line and L → ∞ across give 0.850872 σ and 2.210928 σ. Kafri, Taylor and Milburn's noise is −(Γ/2 + K²/8Γ) Σ [x_k, [x_k, ρ]], least at Γ = K/2: D = |c|, χ = 0.
 
 ## S10: what fixes η. The field as a record (`t18_eta.py`)
 
@@ -363,7 +364,7 @@ S9 left the noise factor η open. S5 left the noise of Rule D without an owner. 
 - **Numeric: one ontology.** 4000 trajectories of the state vector with its record and feedback: their average equals the master equation to 0.004 (λ = 1) and 0.008 (λ = 2), and every trajectory stays a unit vector.
 - **Exact: the owner of the noise.** In a trajectory the field is the mean field of the state plus white noise in the record. Without the noise it is the Schrödinger–Newton field, which signals (S4). With it the average is linear. The noise of Rule D is the price of sourcing a classical field from a state vector, and its size is not free.
 
-**Sources.** Tilloy's review (arXiv 1903.01823), whose eq. (57) has the same two decoherence terms, read through a summary. Wiseman and Milburn's feedback equation, from memory. Neither read in full.
+**Sources.** Tilloy's review (arXiv 1903.01823) and Tilloy and Diósi (arXiv 1509.08705), read in their arXiv sources on 2026-12-27: the review derives the feedback equation step by step and has the same two decoherence terms (see S9, Open). Wiseman and Milburn's 1993 paper itself was not opened.
 
 ## S11: Rule D on the falling probe (`t18_probe.py`)
 
@@ -465,7 +466,9 @@ Lockwood's `Monotile_Check.py` carries the 380-corner sector and certifies K = t
 - **Numeric.** A clock that differs between kinds of edge moves the ratio little (exponents between −0.034 and +0.032 for the five classes; no single class weight between 0.2 and 5 reaches the massless ratio). The gap is not stiff: its exponents are −0.16, +0.16, −1.94, +1.13, +1.82 against +0.62, −0.61, −0.62, +1.03, +0.58 for t.
 - **Numeric.** Reweighting the corners inside a hole does not change t, s, b at all. Mixing a hole with its neighbours rotates s into the antipodal term b at fixed t; the massless ratio is reached at 6.49°, where b/s = −0.516. The note's probes have b/s = −1.4e-4.
 
-**Reading.** If every edge reads one clock, Lockwood's mass reads it too, and S14 then gives the fall. If seams and tile edges read the clock differently, as in S1, the mass and the limiting speed read different combinations, and the mass can change sign of response from one kind of edge to another. The ratio s/t is less arbitrary than the notes said: "no antipodal term" fixes the probe.
+- **Numeric (S16b, `t18_corner_split.py`, added 2026-12-27).** The exponents add when classes are merged. For the 180 edges that touch a hole (ring and spoke) against the 270 that do not: +0.007 and +0.993 for t, ∓0.0004 for s/t, −0.008 and +1.008 for the gap; a weight 0.5 or 2 on the edges at the holes changes the gap by +1.2% or −0.3%. By degree, (2,3) against the rest: −1.95 and +2.95 for the gap, −0.61 and +1.61 for t.
+
+**Reading.** If every edge reads one clock, Lockwood's mass reads it too, and S14 then gives the fall. If seams and tile edges read the clock differently, as in S1, the mass and the limiting speed can read different combinations. Whether they do belongs to the split (S16b): by contact with a hole the gap and t read the same edges to 1%; by degree they differ at order one. No violation of universal fall should be quoted from the five-class exponents until the seams are identified. The ratio s/t is less arbitrary than the notes said: "no antipodal term" fixes the probe.
 
 ## S17: a reduction rule with friction (`t18_friction.py`)
 
@@ -614,7 +617,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 | the noise | the price of sourcing one classical field from a state vector; least at η = 1, which is the convention used throughout (S10) |
 | the probe | free fall and reduction commute exactly; on a lattice the rule heats as much as it reduces (S11) |
 | matter with a rest energy from hops (Lockwood) | falls at −v²N∇N at rest for any gap; valleys differ at first order in the speed (S14) |
-| Lockwood's mass under a clock | proportional to a uniform clock, exactly; under a clock that differs by kind of edge the gap's exponents range from −1.94 to +1.82 (S16) |
+| Lockwood's mass under a clock | proportional to a uniform clock, exactly; under a clock that differs by kind of edge the gap's exponents range from −1.94 to +1.82 for five classes, and are −0.008 and +1.008 for edges at a hole and away from one (S16, S16b) |
 | the strip's massless point | sharp without the rule at κ − 0.080 G; a crossover with it, on a vacuum that heats at 0.282 G (S15) |
 | heating | Rule D heats without bound; Rule F (one more constant, a time τ) heats to kT = ħ/4τ, and Lockwood's mode is then sharp at the massless point (S17) |
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
@@ -632,7 +635,8 @@ S22's formula was first order in the delay, and S24's window was measured, not d
 4. Retardation and waves: the sourced field of S8 is static.
 5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the strip's window derived from its band of flips; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
-7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
+7. The sources. Checked against the texts on 2026-12-27 for the final paper: Trillo and Navascués, Tilloy and Diósi 2016 and 2017, Tilloy's review, Kafri, Taylor and Milburn, Donadi et al., Smirne and Bassi, Bahrami et al. Penrose 2014 on the publisher's page only (its figures not read). Not opened: Diósi 1989, Gisin 1990, Wiseman and Milburn 1993, Peres, the Horodeckis, and *The Road to Reality*.
+8. What is model-dependent in S14 to S25 is sorted, statement by statement, in Section 16 of the final paper (structural, within a family, or a choice of discretization). Two points from it: the mapping τ = d/2η of S22 holds to first order only (at η = 1.25 reached two ways the formula gives 0.159 and the films 0.141 and 0.093); and S20's trade-off is a statement about rules built on the mass density and its first time derivative.
 
 ## Reproduce
 
@@ -642,6 +646,7 @@ S22's formula was first order in the delay, and S24's window was measured, not d
     python3 t18_equivalence.py                # 1.5 minutes; writes results_equivalence.json
     python3 t18_pair_energy.py                # 3 s; writes results_pair_energy.json (needs ../toymodel_v6, ../toymodel_v4, ../../models)
     python3 t18_smear.py                      # 2 minutes; writes results_smear.json
+    python3 t18_corner_split.py               # a few seconds; writes results_corner_split.json (needs Monotile_Check.py here)
     python3 t18_planar.py                     # 2 minutes; writes results_planar.json
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
