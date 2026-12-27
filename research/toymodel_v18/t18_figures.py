@@ -9,8 +9,9 @@ No number is computed here; every point is read from a results file written by i
     matter that falls      figures/matter_fall.png   results_planar.json (S14)
     the strip mode         figures/strip_mode.png    results_strip.json (S15), results_friction.json (S17)
     a choice of two        figures/frames.png        results_frames.json (S20)
+    a field that is late   figures/late_field.png    results_retard.json (S22), results_stripd.json (S23)
 
-Run:  python3 t18_figures.py        (writes the four PNG files into figures/)
+Run:  python3 t18_figures.py        (writes the five PNG files into figures/)
 """
 from __future__ import annotations
 
@@ -198,7 +199,52 @@ def fig_frames():
     return fig
 
 
-FIGURES = {"arrow_lean.png": fig_arrow, "matter_fall.png": fig_matter, "strip_mode.png": fig_strip, "frames.png": fig_frames}
+def fig_late():
+    """A field that arrives late: one pair, and the strip at its massless point, against the delay."""
+    rt, sd = load("retard"), load("stripd")
+    fig, axs = plt.subplots(1, 3, figsize=(PAGE - 0.12, 2.35), layout="constrained")
+    ax = axs[0]
+    rows = sorted((x for x in rt["cases"] + rt["long_delays"] if x["g"] == -1.0 and x["Gamma"] == 1.0), key=lambda x: x["delay"])
+    d = [x["delay"] for x in rows]
+    dd = [i / 200 for i in range(0, 61)]
+    ax.plot(dd, [2 * t / (1 + t * t) for t in dd], "--", color=GREY, lw=1.0, zorder=1)          # first order: a = d (Gamma = 1, eta = 1)
+    ax.plot(d, [x["x_simulated"] for x in rows], "-o", color=INK, zorder=3)
+    rep = [x for x in rt["cases"] if x["g"] == 1.0][0]
+    ax.plot([rep["delay"]], [rep["x_simulated"]], "s", mfc="white", mec=ORANGE, ms=6.5, zorder=3)
+    ax.axhline(0.0, color=GREY, lw=0.6, zorder=0)
+    ax.text(0.33, 0.50, "first order", color=GREY, fontsize=8, ha="left", va="center")
+    ax.text(0.62, 0.31, "attractive", color=INK, fontsize=8, ha="left", va="bottom")
+    ax.text(0.17, -0.16, "repulsive", color=ORANGE, fontsize=8, ha="left", va="center")
+    ax.set_xlim(-0.06, 1.6)
+    ax.set_ylim(-0.25, 0.62)
+    ax.set_xlabel(r"delay of the field, $d$")
+    ax.set_ylabel(r"one pair: polarisation $E[x]$")
+    letter(ax, "a")
+    rows = sorted(sd["late_field"], key=lambda x: x["delay"])
+    d = [x["delay"] for x in rows]
+    ax = axs[1]
+    hot = [x for x in sd["rule_f"] if x["tau"] == 0.0][0]["energy_above_ground_per_site"]
+    ax.axhline(hot, color=GREY, lw=0.8, ls=":", zorder=1)
+    ax.text(1.62, hot - 0.04, "fully mixed", color=GREY, fontsize=7, ha="right", va="top")
+    ax.plot(d, [x["energy_above_ground_per_site"] for x in rows], "-o", color=INK, zorder=3)
+    ax.set_xlim(-0.08, 1.7)
+    ax.set_ylim(0, 1.4)
+    ax.set_xticks([0, 0.4, 0.8, 1.2, 1.6])
+    ax.set_xlabel(r"delay of the field, $d$")
+    ax.set_ylabel("strip: energy above ground\nper diamond")
+    letter(ax, "b")
+    ax = axs[2]
+    ax.plot(d, [x["chi_max"] for x in rows], "-o", color=INK, zorder=3)
+    ax.set_xlim(-0.08, 1.7)
+    ax.set_ylim(0, 0.62)
+    ax.set_xticks([0, 0.4, 0.8, 1.2, 1.6])
+    ax.set_xlabel(r"delay of the field, $d$")
+    ax.set_ylabel(r"strip: largest response $|\chi|$")
+    letter(ax, "c")
+    return fig
+
+
+FIGURES = {"arrow_lean.png": fig_arrow, "matter_fall.png": fig_matter, "strip_mode.png": fig_strip, "frames.png": fig_frames, "late_field.png": fig_late}
 
 
 def main():

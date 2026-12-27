@@ -58,6 +58,33 @@
      "force": -0.002953124999999996,
      "trace_rate": 1.1379202120428872e-18,
      "boost_defect": 0.06949478465647503
+    },
+    {
+     "rule": "L",
+     "centre": 0,
+     "v": 0.0,
+     "heating": 0.0009734863281250002,
+     "force": -1.0842021724855044e-19,
+     "trace_rate": 1.4094628242311558e-18,
+     "boost_defect": 0.07052194135220075
+    },
+    {
+     "rule": "L",
+     "centre": 6,
+     "v": 1.5,
+     "heating": -0.0011710449218750006,
+     "force": -0.001453125,
+     "trace_rate": -3.3881317890172014e-20,
+     "boost_defect": 0.08138674930308121
+    },
+    {
+     "rule": "L",
+     "centre": 12,
+     "v": 3.0,
+     "heating": -0.007604638671875011,
+     "force": -0.002906250000000007,
+     "trace_rate": -2.4171448188454583e-18,
+     "boost_defect": 0.08633314443492725
     }
    ]
   },
@@ -119,6 +146,33 @@
      "force": -0.005953125000000008,
      "trace_rate": -3.075505700742838e-18,
      "boost_defect": 0.0661207878342511
+    },
+    {
+     "rule": "L",
+     "centre": 0,
+     "v": 0.0,
+     "heating": 0.0022172119140625004,
+     "force": 8.673617379884035e-19,
+     "trace_rate": 4.119968255444917e-18,
+     "boost_defect": 0.07037571631914737
+    },
+    {
+     "rule": "L",
+     "centre": 6,
+     "v": 0.75,
+     "heating": 1.9946289062498115e-05,
+     "force": -0.002953125000000006,
+     "trace_rate": -3.2255014631443757e-18,
+     "boost_defect": 0.07591587714461422
+    },
+    {
+     "rule": "L",
+     "centre": 12,
+     "v": 1.5,
+     "heating": -0.0065718505859374944,
+     "force": -0.005906249999999986,
+     "trace_rate": 4.3469761872363664e-18,
+     "boost_defect": 0.07340101518405892
     }
    ]
   }
@@ -174,6 +228,7 @@
   }
  ],
  "one_body_G_minus_D": 0.0,
+ "one_body_LG_minus_D": 0.0,
  "two_bodies": [
   {
    "ms": 4.0,
@@ -299,6 +354,84 @@
      "trace_rate": 8.673617379884035e-18,
      "boost_defect": 1.3770740657768292e-18,
      "rates_change_under_boost": 1.3877787807814457e-17
+    },
+    {
+     "rule": "L",
+     "source_n": 0,
+     "probe_n": 0,
+     "relative_velocity": 5.204170427930421e-18,
+     "total_force": 6.032410352562259e-05,
+     "cm_variance_rate": 0.04133718427881219,
+     "internal_heating": 0.0018821866643362857,
+     "relative_velocity_rate": 2.2621538822109773e-05,
+     "trace_rate": 0.0,
+     "boost_defect": 0.014024205520797441,
+     "rates_change_under_boost": 0.004215683186207891
+    },
+    {
+     "rule": "L",
+     "source_n": 0,
+     "probe_n": 4,
+     "relative_velocity": 1.0000000000000004,
+     "total_force": -0.0010920672141160014,
+     "cm_variance_rate": 0.04207695917485626,
+     "internal_heating": 0.0010171192669423887,
+     "relative_velocity_rate": -0.001014993955293482,
+     "trace_rate": 3.469446951953614e-18,
+     "boost_defect": 0.013867210836190531,
+     "rates_change_under_boost": 0.004288915954224546
+    },
+    {
+     "rule": "L",
+     "source_n": -4,
+     "probe_n": 4,
+     "relative_velocity": 1.2499999999999998,
+     "total_force": 0.0032145762700381084,
+     "cm_variance_rate": 0.04052096511578558,
+     "internal_heating": 0.00010522953349403636,
+     "relative_velocity_rate": -0.0018804713987357119,
+     "trace_rate": -7.806255641895632e-18,
+     "boost_defect": 0.013289908554293024,
+     "rates_change_under_boost": 0.004107874222009928
+    },
+    {
+     "rule": "LG",
+     "source_n": 0,
+     "probe_n": 0,
+     "relative_velocity": 5.204170427930421e-18,
+     "total_force": 3.159664522399408e-05,
+     "cm_variance_rate": 0.042772658224841456,
+     "internal_heating": 0.0018560932713446144,
+     "relative_velocity_rate": 1.1848741958998647e-05,
+     "trace_rate": -3.8163916471489756e-17,
+     "boost_defect": 2.020117177417587e-17,
+     "rates_change_under_boost": 3.469446951953614e-17
+    },
+    {
+     "rule": "LG",
+     "source_n": 0,
+     "probe_n": 4,
+     "relative_velocity": 1.0000000000000004,
+     "total_force": 0.002361332633713488,
+     "cm_variance_rate": 0.043565244179143224,
+     "internal_heating": 0.000512724135303174,
+     "relative_velocity_rate": -0.0015988752623574617,
+     "trace_rate": -6.938893903907228e-18,
+     "boost_defect": 3.0210907556662435e-17,
+     "rates_change_under_boost": 2.220446049250313e-16
+    },
+    {
+     "rule": "LG",
+     "source_n": -4,
+     "probe_n": 4,
+     "relative_velocity": 1.2499999999999998,
+     "total_force": 0.003183573749685094,
+     "cm_variance_rate": 0.04197751280216704,
+     "internal_heating": 5.295561580551979e-05,
+     "relative_velocity_rate": -0.0019116285938681069,
+     "trace_rate": -1.6479873021779667e-17,
+     "boost_defect": 3.618542106426639e-18,
+     "rates_change_under_boost": 2.0816681711721685e-17
     }
    ]
   },
@@ -426,6 +559,84 @@
      "trace_rate": 1.734723475976807e-18,
      "boost_defect": 9.276440086372129e-16,
      "rates_change_under_boost": 8.326672684688674e-17
+    },
+    {
+     "rule": "L",
+     "source_n": 0,
+     "probe_n": 0,
+     "relative_velocity": -1.734723475976807e-18,
+     "total_force": 6.440582294786265e-05,
+     "cm_variance_rate": 0.04863264690228832,
+     "internal_heating": 0.00320331674569891,
+     "relative_velocity_rate": 8.05072786848153e-06,
+     "trace_rate": -3.8163916471489756e-17,
+     "boost_defect": 0.0134804550223924,
+     "rates_change_under_boost": 0.004962616372415777
+    },
+    {
+     "rule": "L",
+     "source_n": 0,
+     "probe_n": 4,
+     "relative_velocity": 0.5000000000000002,
+     "total_force": -0.00210953180874674,
+     "cm_variance_rate": 0.05009187297372105,
+     "internal_heating": 0.002420027303100576,
+     "relative_velocity_rate": -0.001001972726093349,
+     "trace_rate": -3.469446951953614e-17,
+     "boost_defect": 0.013400053390568694,
+     "rates_change_under_boost": 0.005109081908449119
+    },
+    {
+     "rule": "L",
+     "source_n": -4,
+     "probe_n": 4,
+     "relative_velocity": 0.75,
+     "total_force": 0.0021848165900391217,
+     "cm_variance_rate": 0.046694118382668806,
+     "internal_heating": 0.0014241352662582505,
+     "relative_velocity_rate": -0.0019534604262451435,
+     "trace_rate": -3.122502256758253e-17,
+     "boost_defect": 0.012885082866223736,
+     "rates_change_under_boost": 0.004746998444019848
+    },
+    {
+     "rule": "LG",
+     "source_n": 0,
+     "probe_n": 0,
+     "relative_velocity": -1.734723475976807e-18,
+     "total_force": 1.6170516837155785e-05,
+     "cm_variance_rate": 0.05000905184749782,
+     "internal_heating": 0.0032074739848697957,
+     "relative_velocity_rate": 2.021314604645774e-06,
+     "trace_rate": 2.0816681711721685e-17,
+     "boost_defect": 3.7315602422824374e-17,
+     "rates_change_under_boost": 2.358139725155972e-17
+    },
+    {
+     "rule": "LG",
+     "source_n": 0,
+     "probe_n": 4,
+     "relative_velocity": 0.5000000000000002,
+     "total_force": 0.0013163531674130805,
+     "cm_variance_rate": 0.05153920157830607,
+     "internal_heating": 0.0021997066886462417,
+     "relative_velocity_rate": -0.0013276433540733712,
+     "trace_rate": -2.7755575615628914e-17,
+     "boost_defect": 9.13236082096959e-16,
+     "rates_change_under_boost": 2.0816681711721685e-16
+    },
+    {
+     "rule": "LG",
+     "source_n": -4,
+     "probe_n": 4,
+     "relative_velocity": 0.75,
+     "total_force": 0.0021118800076063704,
+     "cm_variance_rate": 0.04810460222797118,
+     "internal_heating": 0.00141017421174846,
+     "relative_velocity_rate": -0.0019742962490491675,
+     "trace_rate": 2.949029909160572e-17,
+     "boost_defect": 9.602025477884776e-16,
+     "rates_change_under_boost": 4.85722573273506e-17
     }
    ]
   }

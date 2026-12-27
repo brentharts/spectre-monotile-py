@@ -25,8 +25,11 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
 | `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
-| `t18_frames.py` | S20 | reduction, equivalence, bounded energy: Rules D, F and G on a ring where boosts are exact | 5 | `results_frames.json` |
+| `t18_frames.py` | S20 | reduction, equivalence, bounded energy: Rules D, F, G and the late field on a ring where boosts are exact | 6 | `results_frames.json` |
 | `t18_bellf.py` | S21 | two pairs under Rule F: no signalling, the Bell value, what the rule cools towards | 4 | `results_bellf.json` |
+| `t18_retard.py` | S22 | where the friction comes from: the field of S10 arriving late | 4 | `results_retard.json` |
+| `t18_stripd.py` | S23 | the strip with a field that arrives late, in place of Rule F | 4 | `results_stripd.json` |
+| `t18_stripw.py` | S24 | what sets the window of delays in which a late field cools the strip | 3 | `results_stripw.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -508,6 +511,7 @@ S19 asked for a friction against the source of the field in place of the lattice
 - **Exact numerics, one body.** Rule D is the same in every frame and heats at Σ c_q m² q²/2m whatever the state. Rule F is not the same in every frame (defect 0.07), has a drag whose rate doubles when the mass doubles, and a steady state with kT = 1/(4τ) to 1%. Rule G is Rule D exactly: an isolated body has no friction that is the same in every frame.
 - **Exact numerics, two bodies** (masses 4 and 1, or 4 and 2). Rules D and G are the same in every frame (2e-15). Under Rule D the variance of the total momentum grows at Σ c_q q² ⟨n_q†n_q⟩, which no velocity enters. Under Rule G it grows at the same rate to 3%, while the relative motion is damped and the internal heating falls from 0.0020 to 0.00004.
 - **Negative.** Under Rule G the drag between probe and source depends on the probe's mass (0.0016 for mass 1, 0.0027 for mass 2), and the mean total momentum is not kept: the pair is pushed.
+- **Negative for S22's hope.** The late field does not escape the trade-off. Taken to first order with the delay in the ring's frame (Rule L) it behaves as Rule F: a frame (defect 0.07 to 0.09) and a drag rate that doubles with the mass. Taken in the frame of the centre of mass (Rule LG) it behaves as Rule G: Rule D for one body, the centre of mass heated, the drag dependent on the probe's mass. The friction of S22 and S23 acts on flips, which are internal and have no frame.
 
 **Reading.** Three things were wanted: reduce a superposition of positions, be the same in every frame (R2), keep the energy bounded. Rule D has the first two, Rule F the first and third. Rule G has the first two and bounds only the relative motion. Within this family no rule has all three: the heating of the centre of mass of an isolated body is the price of equivalence.
 
@@ -522,13 +526,61 @@ The two pairs of S4, in their joint ground state (Bell value 2.454), now under R
 
 **Reading.** Friction changes nothing about locality and little about how fast a Bell violation goes. It changes where the pairs end: cold, correlated, and reduced.
 
+## S22: where the friction comes from (`t18_retard.py`)
+
+In S10 the field is a record of the masses, fed back through their rest energy. The record of a body is fed back to that body too, and with no delay that term is a constant. Here the field arrives late by a time d: the pair's own record acts on it through H_fb = g I(t − d) Z, with g < 0 for an attractive field.
+
+- **Argument (first order in d).** A potential applied a time d after the record was made is the operator Z + d dZ/dt applied then. With the rule for feedback this gives Rule F, with friction time τ = d/(2η) for an attractive field and −d/(2η) for a repulsive one.
+- **Numeric.** Trajectories with the delay written in: no delay gives ⟨X⟩ = 0.001 (Rule D); an attractive field late by 0.05, 0.1, 0.2 gives 0.092, 0.161, 0.247; a repulsive one late by 0.1 gives −0.161.
+- **Numeric.** The first-order formula is approached as d → 0 (ratio 0.92 at d = 0.05) and overshoots beyond. Up to d = 0.2 the shortfall is the factor exp(−(κ + g²)d) to 7%, for three strengths and two tunnelling rates.
+- **Numeric.** The friction is bounded: ⟨X⟩ peaks at 0.277 near d = 0.35 and falls to 0.118 at d = 1.5.
+
+**Reading (Hypothesis).** Rule F need not be a second rule: it is S10's field arriving late. The sign of τ is the sign of gravity together with the field being late and not early, so input (vii) of S18 is not a new input. The friction grows with the delay and is lost when the delay exceeds the rule's own time 1/(κ + g²) or about a quarter of the body's own period (S24), whichever is shorter. If the delay is the time the field takes to cross a body, τ = ℓ/(2ηc), and G, ℓ, τ are two constants.
+
+## S23: the strip with a late field (`t18_stripd.py`)
+
+The test S22 named. Ring of 6 diamonds at the massless point g = κ, G = κ/2. Each mode of the kernel is monitored; its record acts back a time d later through the rest energy (S10 at least decoherence). The sourced field of S8 is the mean of that feedback and is not put into H. Measured on trajectories of the state vector: the steady state, and the response χ(t) of the mode to a small rotation of one diamond, from twin trajectories with the same noise.
+
+| delay d | 0 | 0.2 | 0.4 | 0.8 | 1.6 |
+|---|---|---|---|---|---|
+| polarisation ⟨X⟩ | 0.080 | 0.427 | 0.575 | 0.333 | 0.067 |
+| energy above ground, per site | 1.109 | 0.455 | 0.144 | 0.658 | 1.144 |
+| largest response | 0.012 | 0.128 | 0.560 | 0.090 | 0.020 |
+| frequency / width | – | 8.9 | 22.1 | 2.1 | – |
+
+- **Numeric.** With no delay the strip is hot and does not ring (Rule D). With the field late by 0.4/g it is 0.144 above its ground energy and rings at 0.279 (closed gap 0.297) with width 0.0127: frequency over width 22, against 1.4 under Rule D and 15.9 under Rule F.
+- **Numeric.** There is a window: at d = 1.6 the strip is hot again, though the rule's own time is 7.1 (S24 finds what sets the edge).
+- **Numeric.** Near the best delay the steady state is that of Rule F at τ = d/2 (⟨X⟩ 0.575 against 0.537, energy 0.144 against 0.155). At d = 0.8 it is not (0.333 against 0.556).
+
+**Reading.** The kill condition of S22 is not met. A late field restores the mode with no second rule; Rule F was a stand-in for a delay. A delay has a frame. S20 with a late field (to first order) is done: for the motion of a body through space the late field behaves as Rule F or Rule G, and the choice of two stands. What the late field cools without a frame is internal motion, the flips.
+
+## S24: what sets the window (`t18_stripw.py`)
+
+S23 found cooling near d = 0.4/g and none at 0 or 1.6/g, at one strength. Is the window set by the strip or by the rule? The delays are filled in, and the rule is made five times weaker.
+
+| G = κ/2, delay d | 0 | 0.2 | 0.3 | 0.4 | 0.5 | 0.6 | 0.8 | 1.6 |
+|---|---|---|---|---|---|---|---|---|
+| energy above ground, per site | 1.109 | 0.455 | 0.233 | 0.144 | 0.202 | 0.348 | 0.658 | 1.144 |
+| frequency / width | – | 8.9 | 16.0 | 22.1 | 10.9 | 5.7 | 2.1 | – |
+
+| G = κ/10, delay d | 0 | 0.4 | 1.6 | 3.2 | 6.4 |
+|---|---|---|---|---|---|
+| energy above ground, per site | 0.928 | 0.091 | 1.006 | 0.932 | 0.950 |
+| frequency / width | – | 91 | – | – | – |
+
+- **Numeric.** One minimum, at d = 0.4. With the weaker rule, whose own time is 35, delays of 1.6 to 6.4 still do not cool: the upper edge did not move with the rule.
+- **Numeric.** A weaker rule gives a colder strip and a sharper mode at the same delay (91 against 22).
+
+**Reading (corrects S22 and S23).** The window is set by the strip. The late field cools while the delay is short against the tunnelling, dg below about 0.7; a quarter of the flip's period is π/(4g) = 0.79. The rule's own time is a second limit, seen in S22 at short delays. If the delay is a distance over a speed, bodies whose own motion is slow against the crossing time of their field are cooled, and fast ones are not.
+
 ## Figures (`t18_figures.py`)
 
-`python3 t18_figures.py` draws four figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
+`python3 t18_figures.py` draws five figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
 
 - **`arrow_lean.png`.** The lean of the film of one pair. (a) Under Rule D the lean E[zy] (filled circles) equals (κ/Γ)E[y⁴] (open squares) and is largest near κ = 2Γ; triangles are the jump rule. (b) Under Rule F the lean falls with the friction a = 2Γτ and vanishes at a = 1 (κ = 2Γ). (c) The same films: E[z²], how reduced the pair is, falls to zero, while E[x] rises along 2a/(1 + a²) (line). Standard errors are smaller than the markers; 3000 films per point.
 - **`matter_fall.png`.** Matter whose rest energy is made of hops. (a) The acceleration of a packet at rest in a clock gradient, over −v²N∇N, for four hopping ratios s/t whose gaps span a factor 23. (b) The difference between the falls of the two valleys at equal velocity, in units of v², against the speed; it is linear in the speed and smaller for the smaller gap. Panel b is read from the band, not from a moving packet.
 - **`strip_mode.png`.** The mode of the strip at the massless point g = κ: frequency over width against the friction time τ. Open markers at τ = 0 are Rule D (ring of 8 diamonds); filled markers are Rule F (ring of 6). Fits at τ < 0.1 are left out because one damped cosine does not fit them.
+- **`late_field.png`.** A field that arrives late, against the delay d. (a) One pair: the steady polarisation for an attractive field (filled), a repulsive one at d = 0.1 (open square), and the first-order prediction (dashed). (b) The strip at its massless point: energy above the ground state per diamond; dotted, the fully mixed state. (c) The same runs: the largest response of the strip to a small rotation of one diamond. Panels b and c are single runs.
 - **`frames.png`.** One body on a ring under Rule D (open markers, dashed) and Rule F (filled, solid), τ = 0.2, masses 1 and 2. (a) The heating rate over Rule D's value: Rule D heats alike at every speed; Rule F cools a moving body. (b) The acceleration the rule gives: none under Rule D; under Rule F a drag that at equal speed decelerates the body of mass 2 twice as much as the body of mass 1. Three speeds per series.
 
 ## Where v18 stands
@@ -552,6 +604,7 @@ The two pairs of S4, in their joint ground state (Bell value 2.454), now under R
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -561,7 +614,7 @@ The two pairs of S4, in their joint ground state (Bell value 2.454), now under R
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): what fixes τ and its sign; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 beyond first order and between two bodies; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -577,8 +630,11 @@ The two pairs of S4, in their joint ground state (Bell value 2.454), now under R
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
+    python3 t18_stripd.py                     # 5 minutes; writes results_stripd.json
+    python3 t18_stripw.py                     # 6 minutes; writes results_stripw.json (needs results_stripd.json)
+    python3 t18_retard.py                     # 90 s; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json
-    python3 t18_frames.py                     # 80 s; writes results_frames.json
+    python3 t18_frames.py                     # 2 minutes; writes results_frames.json
     python3 t18_figures.py                    # seconds; draws figures/*.png from the result files
     python3 t18_probef.py                     # 6 minutes; writes results_probef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)

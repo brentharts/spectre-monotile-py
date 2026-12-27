@@ -13,6 +13,11 @@ wave number q = j kappa is n_q = sum_a m_a exp(i q x_a).  A rule of the kernel t
   Rule D   L_q = n_q
   Rule F   L_q = n_q + i tau dn_q/dt,  dn_q/dt = i [H, n_q]                         (friction against the ring)
   Rule G   L_q = n_q + i tau i [H_int, n_q],  H_int = H - P^2 / 2 M_tot             (friction against the centre of mass)
+  Rule L   L_q = n_q + (d/2)(1 + i) dn_q/dt                                          (S22's late field to first order in
+           the delay d, at least decoherence; d/2 = tau in the tables.  Its Hermitian part is the density half a
+           delay later, its anti-Hermitian part the friction of Rule F)
+  Rule LG  Rule L with H_int in place of H                                           (a field that is late in the frame
+           of the centre of mass)
 Here c_j = c0 / j^2 for j = +-1, +-2, c0 = 0.01, kappa = 0.25.
 
 Results (tau = 0.2 unless said)
@@ -47,12 +52,19 @@ Results (tau = 0.2 unless said)
      mass as Rule D does, and has a drag between a probe and its source that depends on the probe's mass.  Within
      this family no rule has all three.  The heating of the centre of mass of an isolated body is the price of
      equivalence, not an accident of Rule D.
+  6. (Exact numerics; Negative for S22's hope) The late field does not escape.  Rule L, the late field of S22 to first
+     order with the delay taken in the ring's frame, behaves as Rule F: boost defect 0.07 to 0.09 for one body, a
+     drag rate 0.00097 for m = 1 and 0.00197 for m = 2, defect 0.014 for two bodies.  Rule LG, late in the frame of
+     the centre of mass, behaves as Rule G: it is Rule D for one body (difference 0.0), the same in every frame for
+     two (below 1e-15), heats the centre of mass as Rule D does, and drags a probe of mass 2 at 0.0027 against 0.0016
+     for mass 1.  The friction of S22 and S23 acts on the flips of a pair or a diamond, which are internal motion
+     and have no frame; for the motion of a body through space the choice of two stands.
 
 Not done: a proof beyond this family (rules whose operators are not built from the mass density); a rule G with the
 velocity of each body taken against a mean weighted by mass squared, which would keep the total momentum to first
 order in tau; the long-time state of two bodies under Rule G.
 
-Run:  python3 t18_frames.py    (`--tests-only` for the checks only; about 80 s)
+Run:  python3 t18_frames.py    (`--tests-only` for the checks only; about 2 minutes)
 """
 from __future__ import annotations
 
@@ -97,9 +109,10 @@ class Bodies:
         N = sum(m * self.shift(a, j) for a, m in enumerate(self.m))
         if rule == "D" or tau == 0:
             return N.tocsr()
-        E = self.kin if rule == "F" else self.kin_int
+        E = self.kin if rule in ("F", "L") else self.kin_int
         Hd = sp.diags(E.astype(complex))
-        return (N - tau * (Hd @ N - N @ Hd)).tocsr()
+        coef = -tau if rule in ("F", "G") else tau * (1j - 1)       # L, LG: n + (d/2)(1 + i) dn/dt, tau = d/2
+        return (N + coef * (Hd @ N - N @ Hd)).tocsr()
 
     def dissipator(self, rule, tau):
         Ls = [(C0 / j ** 2, self.jump(s * j, rule, tau)) for j in JS for s in (1, -1)]
@@ -140,7 +153,7 @@ def one_body(m=1.0, cut=40, tau=0.2):
     heat_D = sum(2 * C0 / j ** 2 * m * m * (j * KAPPA) ** 2 / (2 * m) for j in JS)
     out["heating_formula_D"] = heat_D
     rows = []
-    for rule in ("D", "F"):
+    for rule in ("D", "F", "L"):
         D = B.dissipator(rule, tau)
         for centre in (0, 6, 12):
             rho = B.state([centre], 2.0, seed=centre)
@@ -176,11 +189,11 @@ def steady_populations(m, tau, cut=80):
             "edge_weight": float(p[:3].sum() + p[-3:].sum()), "min_p": float(p.min())}
 
 
-def one_body_G(m=1.0, cut=40, tau=0.2):
+def one_body_G(m=1.0, cut=40, tau=0.2, rule="G"):
     """For one body H_int = 0: friction against the centre of mass is no friction.  | D_G - D_D | on a state."""
     B = Bodies([m], [cut])
     rho = B.state([6], 2.0, seed=1)
-    a, b = B.dissipator("G", tau)(rho), B.dissipator("D", tau)(rho)
+    a, b = B.dissipator(rule, tau)(rho), B.dissipator("D", tau)(rho)
     return float(np.linalg.norm(a - b) / np.linalg.norm(b))
 
 
@@ -189,7 +202,7 @@ def two_bodies(ms=4.0, mp=1.0, tau=0.2, cut=(24, 20)):
     out = {"ms": ms, "mp": mp, "tau": tau}
     rows = []
     vrel = B.k[1] / mp - B.k[0] / ms
-    for rule in ("D", "F", "G"):
+    for rule in ("D", "F", "G", "L", "LG"):
         D = B.dissipator(rule, tau)
         for cs, cp in ((0, 0), (0, 4), (-4, 4)):
             rho = B.state([cs, cp], 1.2, seed=cs + 7 * cp)
@@ -225,7 +238,7 @@ def two_bodies(ms=4.0, mp=1.0, tau=0.2, cut=(24, 20)):
 def report():
     out = {"one_body": [one_body(1.0), one_body(2.0)],
            "steady": [steady_populations(m, tau) for m in (1.0, 2.0) for tau in (0.1, 0.2, 0.4)],
-           "one_body_G_minus_D": one_body_G(),
+           "one_body_G_minus_D": one_body_G(), "one_body_LG_minus_D": one_body_G(rule="LG"),
            "two_bodies": [two_bodies(4.0, 1.0), two_bodies(4.0, 2.0)]}
     return out
 
@@ -287,10 +300,27 @@ def test_rule_g_cools_the_relative_motion_and_not_the_centre_of_mass():
     assert r2 / r1 > 1.4                                                            # and the drag depends on the probe's mass
 
 
+def test_late_field_does_not_escape():
+    r = rep()
+    o1, o2 = r["one_body"]
+    l1, l2 = rows(o1, "L"), rows(o2, "L")
+    assert all(x["boost_defect"] > 0.05 for x in l1)
+    assert abs((-l2[1]["force"] / (l2[1]["v"] * o2["m"])) / (-l1[1]["force"] / (l1[1]["v"] * o1["m"])) - 2) < 0.05
+    assert r["one_body_LG_minus_D"] < 1e-14
+    t1, t2 = r["two_bodies"]
+    for o in (t1, t2):
+        assert all(x["boost_defect"] > 0.01 for x in rows(o, "L")) and all(x["boost_defect"] < 1e-12 for x in rows(o, "LG"))
+        for a, b in zip(rows(o, "D"), rows(o, "LG")):
+            assert abs(b["cm_variance_rate"] / a["cm_variance_rate"] - 1) < 0.03
+    g1 = -rows(t1, "LG")[1]["relative_velocity_rate"] / rows(t1, "LG")[1]["relative_velocity"]
+    g2 = -rows(t2, "LG")[1]["relative_velocity_rate"] / rows(t2, "LG")[1]["relative_velocity"]
+    assert g2 / g1 > 1.4
+
+
 def run_tests():
     tests = [test_rule_d_one_body, test_rule_f_one_body_has_a_frame_and_a_temperature,
              test_one_body_has_no_friction_that_is_the_same_in_every_frame, test_two_bodies_frames,
-             test_rule_g_cools_the_relative_motion_and_not_the_centre_of_mass]
+             test_rule_g_cools_the_relative_motion_and_not_the_centre_of_mass, test_late_field_does_not_escape]
     for t in tests:
         t()
         print("ok  ", t.__name__)
@@ -304,7 +334,7 @@ def main(argv):
         print("one body", fmt(o))
         for x in o["rows"]:
             print("   ", fmt(x))
-    print("one body, G against D:", r["one_body_G_minus_D"])
+    print("one body, G against D:", r["one_body_G_minus_D"], " LG against D:", r["one_body_LG_minus_D"])
     for x in r["steady"]:
         print("steady", fmt(x))
     for o in r["two_bodies"]:
