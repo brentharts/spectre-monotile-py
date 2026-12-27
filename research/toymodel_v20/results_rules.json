@@ -1,0 +1,109 @@
+{
+ "mix": [
+  {
+   "q": 0.0,
+   "replace": 0.0,
+   "known": 1.0,
+   "fix_half": 0.0,
+   "max_fixes": 48,
+   "fix_after_pure": 0,
+   "free": 0.0
+  },
+  {
+   "q": 0.05,
+   "replace": 0.11519000949627785,
+   "known": 0.884809990503722,
+   "fix_half": 0.0,
+   "max_fixes": 48,
+   "fix_after_pure": 0,
+   "free": 0.0
+  },
+  {
+   "q": 0.2,
+   "replace": 0.3646503973085398,
+   "known": 0.6353496026914601,
+   "fix_half": 0.0,
+   "max_fixes": 48,
+   "fix_after_pure": 0,
+   "free": 0.0
+  },
+  {
+   "q": 0.5,
+   "replace": 0.6299752623789482,
+   "known": 0.37002473762105176,
+   "fix_half": 0.0,
+   "max_fixes": 48,
+   "fix_after_pure": 0,
+   "free": 0.0
+  },
+  {
+   "q": 1.0,
+   "replace": 0.8351414718625203,
+   "known": 0.16485852813747973,
+   "fix_half": 0.0,
+   "max_fixes": 48,
+   "fix_after_pure": 0,
+   "free": 0.0
+  }
+ ],
+ "inflow": [
+  {
+   "a": 0.0,
+   "arrived": 0,
+   "fixes": 32,
+   "events": 797,
+   "share": 0.04015056461731493,
+   "free_in_contact": 0,
+   "bound": 32
+  },
+  {
+   "a": 0.02,
+   "arrived": 58,
+   "fixes": 71,
+   "events": 797,
+   "share": 0.0890840652446675,
+   "free_in_contact": 19,
+   "bound": 90
+  },
+  {
+   "a": 0.05,
+   "arrived": 157,
+   "fixes": 127,
+   "events": 797,
+   "share": 0.15934755332496864,
+   "free_in_contact": 62,
+   "bound": 189
+  }
+ ],
+ "ghz": {
+  "kinds": {
+   "XXX": [
+    "replace",
+    "replace",
+    "known"
+   ],
+   "XYY": [
+    "replace",
+    "replace",
+    "known"
+   ],
+   "YXY": [
+    "replace",
+    "replace",
+    "known"
+   ],
+   "YYX": [
+    "replace",
+    "replace",
+    "known"
+   ]
+  },
+  "values": {
+   "XXX": 0.9999999999999998,
+   "XYY": -0.9999999999999998,
+   "YXY": -0.9999999999999998,
+   "YYX": -0.9999999999999998
+  },
+  "no_signalling": 0.0
+ }
+}

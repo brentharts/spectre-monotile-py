@@ -1,6 +1,6 @@
 # toymodel_v20: events that fix the initial state (plan, revision 0)
 
-Status: S0 to S2 done (`t20_events.py`, `README.md`). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
+Status: S0 to S4 done (`t20_events.py`, `t20_rules.py`, `README.md`). S4's question was answered by counting and is replaced (Section 5). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
 
 ## 0. Why v20
 
@@ -39,9 +39,9 @@ Stabilizer states are the smallest setting where "fixed bits and free bits" is l
 - **S0 (done).** The three kinds of event; the entropy never rises; the initial state given the record has the entropy of the state now. Checked against density matrices.
 - **S1 (done).** How many bits get fixed, against the rate of events. Outcome: Section 5.
 - **S2 (done).** Is the beginning more ordered than the present, given the record? Outcome: no.
-- **S3 (S).** Bell in this language. GHZ and Mermin's inequality with Pauli measurements: which initial bit an event fixes depends on the setting chosen far away or later. State exactly what is given up, and check no signalling.
-- **S4 (M).** A rule for events. Candidates: an event is an interaction (every gate asks one question about the pair); an event happens where it fixes rather than replaces; an event is whatever lowers a local entropy most. Measure for each the split fix/replace and whether the record survives. *Kill:* every rule either replaces at a finite rate for ever or freezes the dynamics.
-- **S5 (M).** Agreement as geometry. From the fixed bits, a graph of who has agreed with whom; its dimension and distance. Relational events (do we agree?) against absolute ones.
+- **S3 (done).** Bell in this language. GHZ and Mermin's inequality with Pauli measurements: which initial bit an event fixes depends on the setting chosen far away or later. State exactly what is given up, and check no signalling.
+- **S4 (done, as a Negative).** A rule for events. Candidates: an event is an interaction (every gate asks one question about the pair); an event happens where it fixes rather than replaces; an event is whatever lowers a local entropy most. Measure for each the split fix/replace and whether the record survives. *Kill:* every rule either replaces at a finite rate for ever or freezes the dynamics.
+- **S5 (M, next).** The supply as geometry: free bits arrive only at a boundary; who has agreed with whom as a graph. From the fixed bits, a graph of who has agreed with whom; its dimension and distance. Relational events (do we agree?) against absolute ones.
 - **S6 (M, gated on S5).** The area law: bits a block can fix against its size and boundary. *Kill:* volume law in the phase where bits get fixed.
 - **S7 (L, gated on S6).** Jacobson's argument on the toy: a local horizon, a temperature, heat, and the relation that would be Einstein's equation. Not planned in detail until S6 is positive.
 - **S8 (M).** Beyond stabilizers: unequal weights, so that Born's rule is not flat and the arrow of S2 can be asked again where forward and backward weights differ.
@@ -53,6 +53,15 @@ Stabilizer states are the smallest setting where "fixed bits and free bits" is l
 - **Most events replace.** At every rate tried, 73% to 90% of events give up a fixed bit for a new one; at most 11% fix a free bit. The dynamics turns the fixed bits between events. So the preferred reading of Section 1 is the rare case, and S4 has a definite job: find a rule under which it is the common one.
 - **At low rates the events do not reach the initial state.** Below a rate near 0.1 to 0.16 per site per layer, bits stay free for as long as was run (28 of 48 at 0.02). This is the purification transition of monitored circuits, known; the reading is that mixing dynamics hides the beginning from sparse events.
 - **No arrow from conditioning.** Given the record, the beginning is as ordered as the present and no more (**Exact** by symmetry; local entropies 0.640 against 0.629 per site). A low-entropy past is not produced by events alone. The one thing that tells the ends apart is which end started with nothing fixed.
+
+## 5b. Outcomes of S3 and S4 (`t20_rules.py`)
+
+- **At most N events can ever fix a bit (Exact).** Once the state is pure, every event is already known or replaces. A replacement changes the initial state to another pure one: one fixed bit of the beginning is given up for another, at constant entropy. So the "replace" reading is forced after N events, whatever the rule. S4 as written (a rule that makes fixing the common case) has no solution in a closed system.
+- **Classical gates never replace (Exact, Numeric).** If the gates map the events' operators among themselves, every event fixes or is known, records are permanent and the beginning is fully determined: a world of facts. Replacement is exactly the non-classical part: 0, 11%, 37%, 63%, 84% of events as the share of non-classical gates goes 0, 0.05, 0.2, 0.5, 1.
+- **Bell (Exact numerics).** On a GHZ state built by three fixing events, a question at site 1 replaces, a question at site 2 replaces, and the answer at site 3 is then known. Which bit becomes fixed about sites 2 and 3 depends on the question asked at site 1; nothing can be read at 2 and 3 without the outcome at 1 (the difference is 0). The four products are +1, −1, −1, −1, which no assignment of values allows. What is given up: which bit of the beginning an event fixes depends on a question asked elsewhere.
+- **Fixing at a steady rate needs a supply of free bits (Exact bound, Numeric).** With untouched qubits brought into contact at a rate a per site per layer, the fixing events are the supply less what is still free (32, 71, 127 for a = 0, 0.02, 0.05), and their share of all events rises from 4% to 16%.
+
+**What replaces S4.** The proposal splits in two after N events: a classical world with a determined beginning and no Bell correlations, or a beginning that keeps changing at constant entropy. "The entropy of the initial state keeps falling" needs free bits to keep arriving. So the next question is the supply: what brings untouched parts of the initial state into contact, and at what rate. This is where space and its growth would enter (S5), and it gives S6 a sharper form: the supply to a region should scale with its boundary.
 
 ## 6. What is not in v20 yet
 
