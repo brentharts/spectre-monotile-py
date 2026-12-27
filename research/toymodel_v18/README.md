@@ -34,6 +34,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_window.py` | S26 | the window derived: a generator with nothing fitted for the strip with a late field | 5 | `results_window.json` |
 | `t18_rates.py` | S27 | the late field for a slow rule as a bath with a temperature for each frequency; the best delay; the mode in the steady state | 6 | `results_rates.json` |
 | `t18_kernel.py` | S28 | a field with a spread of delays: no kernel is cold across a band; the field of a body softens the far edge of the window | 6 | `results_kernel.json` |
+| `t18_retpair.py` | S29 | a retarded field between bodies: only a body's own record cools it, and a delay that grows with distance heats the strip | 5 | `results_retpair.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -541,7 +542,7 @@ In S10 the field is a record of the masses, fed back through their rest energy. 
 - **Numeric.** The first-order formula is approached as d → 0 (ratio 0.92 at d = 0.05) and overshoots beyond. Up to d = 0.2 the shortfall is the factor exp(−(κ + g²)d) to 7%, for three strengths and two tunnelling rates.
 - **Numeric.** The friction is bounded: ⟨X⟩ peaks at 0.277 near d = 0.35 and falls to 0.118 at d = 1.5.
 
-**Reading (Hypothesis).** Rule F need not be a second rule: it is S10's field arriving late. The sign of τ is the sign of gravity together with the field being late and not early, so input (vii) of S18 is not a new input. The friction grows with the delay and is lost when the delay exceeds the rule's own time 1/(κ + g²) or about a quarter of the body's own period (S24, S25), whichever is shorter. If the delay is the time the field takes to cross a body, τ = ℓ/(2ηc), and G, ℓ, τ are two constants.
+**Reading (Hypothesis).** Rule F need not be a second rule: it is S10's field arriving late. The sign of τ is the sign of gravity together with the field being late and not early, so input (vii) of S18 is not a new input. The friction grows with the delay and is lost when the delay exceeds the rule's own time 1/(κ + g²) or about a quarter of the body's own period (S24, S25), whichever is shorter. If the delay is the time the field takes to cross a body, τ = ℓ/(2ηc), and G, ℓ, τ are two constants (S29: this holds for a body's own field; between bodies a delay that grows with distance heats).
 
 ## S23: the strip with a late field (`t18_stripd.py`)
 
@@ -690,6 +691,28 @@ Kernels: sharp; gamma4 (four relaxation times in a row); ball (the retarded self
 
 **Reading.** The retarded field of a body of finite size is a thermostat that cannot be cold across a band. It is coldest for motion whose quarter period is the mean crossing time, warm at kT = 1/(2d̄) for slower motion, and, unlike a sharp delay, harmless for faster motion. Lockwood's mode under such a field is sharp and partly filled.
 
+## S29: a retarded field between bodies (`t18_retpair.py`)
+
+S22 to S28 used one delay for every record: on the strip the field of a diamond came back to it, and reached every other diamond, after the same time. A field of finite speed reaches a farther body later. Here the record of site j acts on site k after its own delay d_jk.
+
+- **Definition.** The modes of the kernel C are monitored as before; the record of site j is dY_j = Σ_m (A⁻¹)_jm dI_m, and H_fb = Σ_jk V_jk Y′_j(t − d_jk) Z_k with V = −C/2. With all d_jk equal this is S23 (**Exact**, and the trajectory code returns S23's 0.144).
+- **Exact (two bodies, C = [[a, b], [b, a]], self delay d_s, cross delay d_x, a slow rule).** ⟨X⟩ = sin(w d_s) / (1 + 2b² sin²(w(d_x − d_s)/2)/(a² − b²)).
+  - Only a body's own record, coming back to it, cools it. The field of the other body cools nothing at any delay.
+  - If the cross field arrives at another time than the self field, it heats. The least-noise rule of S10 works by a cancellation between the noises that the two fields carry, and a difference of delays undoes it, without bound as b approaches a.
+- **Numeric.** Two bodies on trajectories (w = 2, a = 0.1): equal delays 0.920 and 0.918 (formula 1; the 8% is S25's shortfall); cross field half a period after the self field 0.554 (b = 0.05, formula 0.600) and 0.200 (b = 0.08, formula 0.220); a quarter period after, 0.307 (formula 0.360); no self delay 0.006 (formula 0).
+- **Negative: the strip with a delay that grows with distance,** d_jk = 0.4 + t_c |j − k|. Steady energy per site from the rates:
+
+| t_c | 0 | 0.05 | 0.1 | 0.2 | 0.4 | 0.8 |
+|---|---|---|---|---|---|---|
+| least-noise rule | 0.153 | 0.336 | 0.582 | 0.909 | 1.126 | 1.201 |
+| best strength of measurement λ | 1.0 | 1.2 | 1.4 | 2.2 | 3.4 | 4.7 |
+| energy at that λ | 0.153 | 0.332 | 0.546 | 0.809 | 0.996 | 1.068 |
+
+  With no delay at all the energy is 1.284. A step of one eighth of the self delay doubles the energy; a step equal to it leaves the strip hot. The kernel of the strip has eigenvalues from 0.0103 to 0.997, which is the "b near a" of the two-body formula. On trajectories with a delay for each pair of sites (G = κ/2, S23's burn-in): 0.144, 0.559, 1.126 at t_c = 0, 0.1, 0.4, against 0.113, 0.494, 1.110 from the rates run for the same time.
+- **Numeric (rates only).** A local rule, each site monitored on its own with independent noise, is robust and warmer: 0.371, 0.417, 0.504, 0.364 at t_c = 0, 0.1, 0.4, 1.6. It does not fill the mode.
+
+**Reading (corrects the reading of S22 to S24).** The friction of a late field is each body's own record coming back to it. "The delay is a length over a speed" holds for that self term, with the length the size of the body. It does not extend to the field between bodies: in the least-noise rule the fields of different bodies must arrive together, and a field of finite speed does not. S23's cooling of the strip took one delay for all pairs of diamonds, a rigid delay and not a retarded field. The rule with the least noise is the one that a finite speed breaks; a local rule survives it at 0.37 to 0.50 per site instead of 0.15.
+
 ## Figures (`t18_figures.py`)
 
 `python3 t18_figures.py` draws five figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
@@ -721,7 +744,7 @@ Kernels: sharp; gamma4 (four relaxation times in a row); ball (the retarded self
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
 | reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
-| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26); for a slow rule it is a bath with kT = 1/(2d) for slow motion and zero at a quarter period, so the strip's slow mode stays sharp and keeps a sixth to a quarter of its weight (S27, S28); a spread of delays, as from a body of finite size, is no colder and no kernel is cold across a band (S28) |
+| the friction as a late field | the field of S10 arriving late gives the friction and its sign (S22) and restores the strip's mode in a window of delays (S23); for one pair it is periodic in the delay, for the strip there is one window (S25), which a generator with nothing fitted reproduces (S26); for a slow rule it is a bath with kT = 1/(2d) for slow motion and zero at a quarter period, so the strip's slow mode stays sharp and keeps a sixth to a quarter of its weight (S27, S28); a spread of delays, as from a body of finite size, is no colder and no kernel is cold across a band (S28); between bodies only a body's own record cools it, and a delay that grows with distance heats the strip under the least-noise rule (S29) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -731,7 +754,7 @@ Kernels: sharp; gamma4 (four relaxation times in a row); ball (the retarded self
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the best kernel of delays for a given band, and kernels that are not positive (S28: no positive kernel is cold across a band); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): the late field of S22 and S23 for a rule that is not slow (the damping factor of S25 is fitted) and between two bodies; the best kernel of delays for a given band, and kernels that are not positive (S28: no positive kernel is cold across a band); rules between least noise and local noise under a field of finite speed (S29); a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources. Checked against the texts on 2026-12-27 for the final paper: Trillo and Navascués, Tilloy and Diósi 2016 and 2017, Tilloy's review, Kafri, Taylor and Milburn, Donadi et al., Smirne and Bassi, Bahrami et al. Penrose 2014 on the publisher's page only (its figures not read). Not opened: Diósi 1989, Gisin 1990, Wiseman and Milburn 1993, Peres, the Horodeckis, and *The Road to Reality*.
 8. What is model-dependent in S14 to S25 is sorted, statement by statement, in Section 16 of the final paper (structural, within a family, or a choice of discretization). Two points from it: the mapping τ = d/2η of S22 holds to first order only (at η = 1.25 reached two ways the formula gives 0.159 and the films 0.141 and 0.093); and S20's trade-off is a statement about rules built on the mass density and its first time derivative.
@@ -753,6 +776,7 @@ Kernels: sharp; gamma4 (four relaxation times in a row); ball (the retarded self
     python3 t18_window.py                     # 6 minutes; writes results_window.json (needs results_stripd.json, results_stripw.json)
     python3 t18_rates.py                      # 3 minutes, 2 GB; writes results_rates.json (needs t18_window.py and the two strip result files)
     python3 t18_kernel.py                     # 3 minutes, 2 GB; writes results_kernel.json (needs t18_rates.py)
+    python3 t18_retpair.py                    # 4 minutes; writes results_retpair.json (needs t18_rates.py)
     python3 t18_stripw.py                     # 9 minutes; writes results_stripw.json (needs results_stripd.json)
     python3 t18_retard.py                     # 3 minutes; writes results_retard.json
     python3 t18_bellf.py                      # a second; writes results_bellf.json
