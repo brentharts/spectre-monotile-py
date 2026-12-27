@@ -284,6 +284,26 @@ N = 512, cut in the middle. A wave packet at distance D of width w is a one-part
 
 **Reading.** The kill condition is not met. At the critical point the free bits of a cut respond to energy at every distance, with the first-law value, for excitations as large as they are far. What they count is scales: a twelfth of a bit per doubling. Limits: the cut feels what is far only through wavelengths of the order of the distance; this is one dimension and first order, a first law and not a field equation for a metric.
 
+## S7, fourth test: the relative entropy, and what obeys the field equation (`t20_relative.py`)
+
+The modular derivations of the Einstein equations (Jacobson's argument in the form of Dorau and Much, and its extension to the compact Nariai horizon; see `NARIAI_RELATIVE_ENTROPY.md`) do not use the entropy of a region. They use the relative entropy of a coherent excitation to the vacuum, identify it with a quarter of the change of area, and find the modular weight to be the Green kernel of the linearized equation for the area. This stage is the lattice form of those statements, in the gapped chain where the free bits failed (`t20_cut.py`).
+
+Ising chain, h = 2, c = 2.1565, R the right half. Excitation at distance d: a unitary on the sites d and d+1 from the cut. S_rel = Tr rho' (ln rho' - ln rho) from the definition, with ln rho from the exact correlations at 200 or more digits; the local-energy form of K is not used.
+
+| | statement | label |
+|---|---|---|
+| 1 | For a unitary inside the region dS = 0 and S_rel = d<K> at any strength. What equals c x E is the relative entropy, not the change of the free bits. | Exact |
+| 2 | S_rel against the first-law value c sum x de(x) (table): equal to 1e-16 at d = 2 and 2.8e-4 at d = 12 on 72 sites; the difference is a finite-size effect, falling by 15 to 10000 from 56 to 72 sites. Slope 1.60237 a site against c E = 1.60241: the second difference in the position of the cut is c times the energy at the cut. | Exact numerics |
+| 3 | dS = 0 to 1e-190; the half that does not hold the excitation is unchanged (0). | Exact numerics |
+| 4 | In a finite pure chain a region of n sites facing m < n has n - m exactly pure modes (40 sites, 24 facing 16: 8), and an excitation that reaches them has infinite relative entropy. | Exact |
+
+    distance d            2          4          6          8          10         12
+    first-law value       4.70979    7.91460    11.11942   14.32423   17.52904   20.73385   (nats)
+    S_rel, N = 56         4.70979    7.91460    11.11940   14.32312   17.51279   20.64791
+    S_rel, N = 72         4.70979    7.91460    11.11942   14.32422   17.52872   20.72803
+
+**Reading.** The lattice separates two readings of "area". The count of free bits across a cut does not change when energy is added inside the region, at any distance. The distinguishability of the region's state from its ground state does, and it is the energy weighted by the distance, exactly. The modular derivations use the second and posit that the geometry answers with a change of area; on a gapped lattice nothing countable at the cut changes. The two meet only at the critical point, for small wide mixed perturbations (`t20_critical.py`). As in the continuum, the response is one-sided (retarded data) and the coefficient to an area is not fixed.
+
 ## Reproduce
 
     python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
@@ -292,6 +312,7 @@ N = 512, cut in the middle. A wave packet at distance D of width w is a one-part
     python3 t20_cut.py                        # seconds; writes results_cut.json
     python3 t20_events.py                     # 15 seconds; writes results_events.json
     python3 t20_heat.py                       # seconds; writes results_heat.json
+    python3 t20_relative.py                   # four minutes; writes results_relative.json (needs mpmath)
     python3 t20_rules.py                      # 10 seconds; writes results_rules.json
     python3 t20_forming.py                    # 30 seconds; writes results_forming.json
     python3 t20_global.py                     # a second; writes results_global.json
