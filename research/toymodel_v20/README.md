@@ -304,9 +304,25 @@ Ising chain, h = 2, c = 2.1565, R the right half. Excitation at distance d: a un
 
 **Reading.** The lattice separates two readings of "area". The count of free bits across a cut does not change when energy is added inside the region, at any distance. The distinguishability of the region's state from its ground state does, and it is the energy weighted by the distance, exactly. The modular derivations use the second and posit that the geometry answers with a change of area; on a gapped lattice nothing countable at the cut changes. The two meet only at the critical point, for small wide mixed perturbations (`t20_critical.py`). As in the continuum, the response is one-sided (retarded data) and the coefficient to an area is not fixed.
 
+## S7, fifth test: a back-reaction (`t20_backreaction.py`)
+
+For the count at a cut to follow the relative entropy in a gapped state, something at the cut has to answer the energy. The smallest model: a classical, static link variable phi_k on every bond with elastic energy (K/2) sum (phi_k+1 - phi_k)^2, coupled to the Ising chain (N = 120, h = 2) in one of two ways. **Lapse:** phi_k scales the whole energy at the cut (the bond and half of each of its sites). **Agreement:** phi_k scales only the agreement term of the bond. The vacuum value of the source is removed by a counterterm. R is the answer of the matter to the link field. Equation, to first order: (K L + lam^2 R) phi = - lam de, with retarded data. Prediction if the link follows the relative entropy: phi_k = (lam / (K c)) x (first-law value of the region right of k).
+
+**Kill condition (set before the run).** The route stops if the matter gives the link field a mass, so that phi does not follow the prediction at a distance.
+
+| | statement | label |
+|---|---|---|
+| 1 | With the lapse coupling a uniform phi multiplies the Hamiltonian by a number and changes no state: every row of R sums to zero, for any matter. No mass is induced at any coupling. | Exact |
+| 2 | Measured rows of R. Lapse: sum -8e-10, second moment -3e-7 (zero to the accuracy of the differences): the matter's answer starts at the fourth power of the wave number. Agreement: sum -0.2779, a mass term of the destabilizing sign. | Numeric |
+| 3 | Lapse, K = 1: phi equals the prediction at distances 5 to 70 to within 4e-8 (lam = 0.1), 4e-7 (0.3), 4e-6 (1). Vacuum energy removed: -2.127 per bond. | Numeric |
+| 4 | Agreement, K = 1: phi over the prediction is 0.989, 0.955, 0.826, 0.410, -0.140 at distances 5, 10, 20, 40, 70 for lam = 0.1, and 0.904, 0.639, -0.002, 0.004, -0.090 for lam = 0.3: sin(q d)/(q d), q = lam sqrt(0.2779/K), to 0.007. | Numeric, Negative |
+
+**Reading.** A link variable whose value at a cut is (lam / K c) times the relative entropy of the region exists on one condition: it multiplies the whole local energy, not the agreement term alone. Then nothing the matter does can give it a mass, and the count at the cut follows the distinguishability of the region at every distance in a gapped state. A link that only strengthens or weakens agreement gets a mass from the matter and fails. Put in by hand: the massless elastic energy, the lapse coupling, the counterterm for the vacuum energy, the retarded data. The coefficient lam / (K c) is free: this model's Newton constant. One dimension, a static classical link, first order.
+
 ## Reproduce
 
     python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
+    python3 t20_backreaction.py               # ten seconds; writes results_backreaction.json
     python3 t20_choices.py                    # ten seconds; writes results_choices.json
     python3 t20_critical.py                   # ten seconds; writes results_critical.json
     python3 t20_cut.py                        # seconds; writes results_cut.json

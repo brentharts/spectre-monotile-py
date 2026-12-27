@@ -54,6 +54,14 @@ Rindler wedge to the Nariai spacetime, where the horizon is a compact sphere and
 4. **Stabilizer states have no modular weight.** The reduced state is flat, K is a constant, and neither quantity
    responds to energy (`t20_heat.py`). Everything before S7 in v20 is in that world.
 
+## A back-reaction on the lattice (`t20_backreaction.py`)
+
+The question at the end of this note, tried in the smallest form: a classical static link variable on every bond,
+elastic and massless. If it multiplies the whole local energy (a lapse), the matter can give it no mass (a uniform lapse
+changes no state), and its value at a cut equals (lam / K c) times the relative entropy of the region, to 4e-6 at distances
+5 to 70. If it scales only the agreement term, the matter gives it a mass and it does not. The coefficient lam / (K c) is
+free, as 1/4 G is in the paper; the vacuum energy has to be removed by a counterterm; the retarded data are chosen.
+
 ## What the paper has that the lattice does not
 
 A geometry that responds (the dilaton equation is derived from the Einstein–Hilbert action, not from the state); the

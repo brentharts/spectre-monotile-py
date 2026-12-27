@@ -1,6 +1,6 @@
 # toymodel_v20: events that fix the initial state (plan, revision 0)
 
-Status: S0 to S6 and S9 to S15 done (`t20_events.py`, `t20_rules.py`, `t20_tiling.py`, `t20_forming.py`, `t20_soft.py`, `t20_signal.py`, `t20_global.py`, `t20_unseen.py`, `t20_choices.py`, `t20_area.py`, `t20_heat.py`, `t20_cut.py`, `t20_critical.py`, `t20_relative.py`, `README.md`, `NARIAI_RELATIVE_ENTROPY.md`). S12 met its kill condition (Section 5f); S13 is the condition on the whole history (Section 5g); S14 is whether it can be unseen (Section 5h); S15 is what survives every arrangement (Section 5i). S6 passed its gate (Section 5j). S7's first test is done (Section 5k): killed for stabilizer states, alive one step outside them. Its second test met its kill condition (Section 5l): no response at a distance in a gapped state. Its third test passed (Section 5m): at the critical point the response is there at every distance. Its fourth test (Section 5n) is the relative entropy: it obeys the field equation exactly, in the gapped chain, where the free bits did not. The paper is `quantgrav_initial_state.tex` at the repository root (`make initial`). S4's question was answered by counting and is replaced (Section 5). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
+Status: S0 to S6 and S9 to S15 done (`t20_events.py`, `t20_rules.py`, `t20_tiling.py`, `t20_forming.py`, `t20_soft.py`, `t20_signal.py`, `t20_global.py`, `t20_unseen.py`, `t20_choices.py`, `t20_area.py`, `t20_heat.py`, `t20_cut.py`, `t20_critical.py`, `t20_relative.py`, `t20_backreaction.py`, `README.md`, `NARIAI_RELATIVE_ENTROPY.md`). S12 met its kill condition (Section 5f); S13 is the condition on the whole history (Section 5g); S14 is whether it can be unseen (Section 5h); S15 is what survives every arrangement (Section 5i). S6 passed its gate (Section 5j). S7's first test is done (Section 5k): killed for stabilizer states, alive one step outside them. Its second test met its kill condition (Section 5l): no response at a distance in a gapped state. Its third test passed (Section 5m): at the critical point the response is there at every distance. Its fourth test (Section 5n) is the relative entropy: it obeys the field equation exactly, in the gapped chain, where the free bits did not. Its fifth test (Section 5o) is a back-reaction: a link that multiplies the whole local energy follows the relative entropy; one that scales only agreement does not. The paper is `quantgrav_initial_state.tex` at the repository root (`make initial`). S4's question was answered by counting and is replaced (Section 5). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
 
 ## 0. Why v20
 
@@ -205,6 +205,22 @@ Prompted by reading the Nariai relative-entropy paper (`NARIAI_RELATIVE_ENTROPY.
 **What this means for the route.** (1) If area is the count of free bits (S6 and the proposal: space is agreement), Jacobson's relation needs a critical state (5m). (2) If area is whatever responds to S_rel (the modular derivations), the relation is the first law plus the form of K, and it holds in any state that is not a stabilizer state; but then the area is not a count of anything in the state, and the response has to be supplied by a dynamics of the links, which v20 does not have. That dynamics is what the continuum papers call the Einstein equations and assume.
 
 **Next, if wanted.** The smallest model in which (1) and (2) could be compared: links as quantum variables with an energy that depends on agreement, where a unitary excitation inside a region changes, through the Hamiltonian's evolution, the number of links cut. Then ask whether the change of that count over time follows S_rel. Kill: it does not, at first order. This is a model with a real back-reaction and is larger than the stages so far.
+
+## 5o. Outcome of the fifth test of S7 (`t20_backreaction.py`): a back-reaction
+
+**The model.** A classical static link variable on every bond, elastic and massless, coupled to the Ising chain either as a lapse (it scales the whole energy at the cut) or to the agreement term alone. This replaces the model sketched at the end of 5n (links present or absent, evolving in time): the question there was whether a count at the cut can follow S_rel, and the smallest model that can answer it is static and linear.
+
+**Kill condition, set before the run:** the matter gives the link a mass, so that it does not follow the prediction at a distance.
+
+**Not met for the lapse.** Exact: a uniform lapse changes no state, so the matter induces no mass. Measured: the matter's answer has zero sum and zero second moment; phi equals (lam / K c) x (first-law value) to 4e-6 or better at distances 5 to 70, for lam up to 1.
+
+**Met for the agreement coupling.** Induced mass term -0.2779 lam^2 phi^2 / 2; phi over the prediction falls as sin(q d) / (q d).
+
+**What this says about the proposal.** In v20 a link is an agreement. A variable that measures or sets the strength of agreement cannot be the thing whose value is the area in the modular derivations. The variable that can is one that sets the local rate of everything (a lapse: the local unit of energy, or of time). In the proposal's own words, that is "time as an operator" made local: how fast the refinement runs at each place. That reading is a hypothesis and is not tested here.
+
+**What is put in by hand, and so not explained.** No mass for the link's own elastic energy; the counterterm for the vacuum energy (-2.127 per bond here, the cosmological-constant problem in small); the retarded data; the coefficient lam / (K c).
+
+**Open, in order of cost.** (1) Two excitations: does the link give an attraction with the same constant (the lattice form of "the same G at the horizon and at infinity")? Cheap. (2) The link as a quantum variable with its own dynamics: does the constraint survive, and what are its fluctuations? (3) Two dimensions, where a lapse is not the whole metric and a tensor is needed. (4) Where the lapse comes from in a model whose only primitives are events and agreement.
 
 ## 6. What is not in v20 yet
 
