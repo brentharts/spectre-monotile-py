@@ -6,6 +6,11 @@ Plan: `PLAN.md`. Labels as in v2 to v19.
 |---|---|---|---|---|
 | `t20_events.py` | S0 to S2 | stabilizer states as fixed and free bits; three kinds of event; how many bits get fixed; the beginning against the present | 3 | `results_events.json` |
 | `t20_rules.py` | S3, S4 | what an event can do: the budget of free bits, classical gates, GHZ, a supply of free bits | 4 | `results_rules.json` |
+| `t20_tiling.py` | S5 | the free bits of a Spectre tiling, from the substitution of the nine tiles | 3 | `results_tiling.json` |
+| `t20_forming.py` | S9 | forming the tiling from disorder: as a condition on the initial state, and as a change | 2 | `results_forming.json` |
+| `t20_soft.py` | S10, S11 | the soft condition: supply against selection; agreement that leaves the frame free, GHZ, and what a Bell test spends | 4 | `results_soft.json` |
+| `t20_signal.py` | S12 | does a tilt toward agreement signal? | 3 | `results_signal.json` |
+| `t20_global.py` | S13 | a condition on the whole history: Born's rule as counting, and the departure from it as a likelihood ratio | 3 | `results_global.json` |
 
 ## S0 to S2 (`t20_events.py`)
 
@@ -50,7 +55,247 @@ N qubits on a ring. A state is a list of r commuting Pauli operators with fixed 
 
 **Reading.** The entropy of the initial state can fall for N events and no more. After that either the world is classical for its events (facts, a determined beginning, no Bell correlations) or events replace (the beginning keeps changing at constant entropy, with Bell correlations). A steady fall needs free bits to keep arriving: untouched parts of the initial state. The question that replaces "which rule makes fixing common" is what supplies them.
 
+## S5: the initial state as a Spectre tiling (`t20_tiling.py`)
+
+The nine tiles of the Spectre substitution and its table (`spectre_patch.py`). A tiling seen from one of its tiles is given by that tile's address: its slot in its supertile, that supertile's slot in the next, and so on. The first k steps fix every tile of the level-k supertile.
+
+- **Exact numerics.** The number of tiles grows by 4 + √15 = 7.873 per level.
+
+| level k | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| tiles fixed (mean) | 7.9 | 62.1 | 489 | 3849 | 30304 | 238580 |
+| bits | 5.87 | 8.85 | 11.82 | 14.80 | 17.78 | 20.75 |
+| bits − log2(tiles) | 2.890 | 2.890 | 2.890 | 2.890 | 2.890 | 2.890 |
+
+- **Exact.** A perfect tiling has log2 n free bits in n tiles (plus 4.6 once, for the 12 orientations and the mirror image). All its information is where you are in it. Nine tile types with no rule would have 3.17 n; an area law would have of order √n.
+
+**Reading.** A perfect tiling as the initial state is a state with almost nothing left to fix: by S3 and S4, a classical world of facts. It fits the end of the proposal, the perfect glass, and not a beginning from which events keep lowering the entropy. The free bits have to be in what is not yet tiling.
+
+## S9: forming the tiling from disorder (`t20_forming.py`)
+
+The hierarchy as a tree of depth D with 8 slots a node. A node of type P asks that the child in slot s be SUB[P][s]; a tenth type, "no tile", fills Gamma's empty slot. Disorder: any of 10 types at every node, 3.32 bits a node. A tiling: every link satisfied; it is fixed by the type of the root.
+
+- **Rule A (Exact).** An event is a link that agrees, as a condition on the initial state. Each removes exactly log2 10 = 3.32 bits, in any order, and none replaces. Depth 3, 585 nodes, random order: 1943.33 bits, 1617.78 after 98 events, 1295.55 after 195, 3.32 after all 584. An agreeing link is one outcome of 10, so this is a condition and not a measurement: weight 10⁻⁵⁸⁴ among histories of measurements. The events commute.
+- **Rule B (Numeric).** Types definite and random; a node at random tells one child what to be, or with probability u listens to its children. Depth 4, 4681 nodes, 5 runs, stopped at 400 events a node:
+
+| u | 0 | 0.1 | 0.3 |
+|---|---|---|---|
+| runs that reach the tiling | 5 | 5 | 1 |
+| events per node | 12.6 | 25.3 | 365 |
+| share agree | 0.089 | 0.052 | 0.009 |
+| share replace | 0.010 | 0.013 | 0.007 |
+| share known | 0.901 | 0.935 | 0.983 |
+| root keeps its first type | 5 of 5 | 2 of 5 | 0 of 5 |
+
+- **Exact.** Rule B maps 10ⁿ states onto at most 10: it erases 3.32 bits an event.
+
+**Reading.** The tiling can be formed as a condition on the initial state, exactly and in any order, at the price of selecting one outcome in ten at every event; or by a dynamics that erases, which forms it from the top down and fails when agreement starts from below. Neither has events that do not commute.
+
+## S10 and S11 (`t20_soft.py`)
+
+**S10: a soft condition.** Born's weight for a link to agree is q = 1/10. A tilt by a factor w gives p = wq/(wq + 1 − q); w = 1 is ordinary measurement, w = ∞ is Rule A. A failed try leaves a definite wrong tile, which must be exchanged for a free one. Per link formed (**Exact**):
+
+| w | 1 | 3 | 10 | 100 | ∞ |
+|---|---|---|---|---|---|
+| p | 0.100 | 0.250 | 0.526 | 0.917 | 1 |
+| supply: free bits brought in, log2(10)/p | 33.22 | 13.29 | 6.31 | 3.62 | 3.32 |
+| selection: departure from Born's weights, KL(p‖q)/p | 0 | 0.53 | 1.56 | 2.89 | 3.32 |
+
+Forming a tree of depth 4 takes 134, 51, 21, 8.3 steps for w = 1, 3, 10, 100 (**Numeric**, 20 runs), and 4 for Rule A.
+
+**S11: agreement that does not commute with the questions.** n = 12 qubits on a line; a link asks whether two neighbours agree (ZZ). All **Exact numerics**:
+
+- The 11 links are 11 fixing events and leave one bit free: which way the whole line points.
+- X on all sites at once commutes with every link and fixes that bit. The state is the GHZ state.
+- Asking single sites X: the links still known are 11, 10, 9, 8, …, 0 as 0, 1, 2, 3, …, 11 sites are asked. Each question replaces; the last answer is known.
+- Forming again: all 11 links are events with two equally likely outcomes.
+
+**Reading.** Supply and selection trade against each other, and the supply is never below 3.32 bits a link. Local agreement leaves the frame free; that one bit is where the Bell correlations are, and a Bell test unforms the tiling site by site.
+
+## S12: the tilt signals (`t20_signal.py`)
+
+Three qubits. A1 and A2 form a link; A2 and a far qubit B share a Bell pair. The link is asked whether it agrees, with Born's weights tilted toward "agree" by w. All **Exact numerics**.
+
+| w | 1 | 1.1 | 3 | 10 | ∞ |
+|---|---|---|---|---|---|
+| polarisation of B (A1 definite, link asks ZZ) | 0 | 0.048 | 0.500 | 0.818 | 1 |
+
+- The polarisation is (w − 1)/(w + 1); its slope at w = 1 is 1/2. With A1 prepared the other way the sign reverses.
+- With the link asking XX, or with A1 free, B is unpolarised: B can read which question was asked.
+- With Born's weights (w = 1) B's state never depends on what is done at A.
+
+**Reading (Negative).** A tilt toward agreement signals at first order whenever one side of the link is definite and the other is entangled with something far away. The soft condition is not a local rule. What survives: forming with no tilt (ordinary quantum theory with a supply of free bits), or the condition as a single statement about the whole history with no choice of where it applies, whose price is a departure from Born's rule at far partners of the size in the table.
+
+## S13: a condition on the whole history (`t20_global.py`)
+
+The initial state has nothing fixed (ρ₀ = 1/d). A history h has an operator K_h: its gates and the projectors of the outcomes that occurred.
+
+- **Exact: Born's rule is counting.** P(h) = Tr(K_h†K_h)/d, the share of the initial state space that the record leaves; for classical gates, the number of compatible initial bit strings over 2ᴺ. Checked on 20 random circuits of 4 qubits (1e-16) and 20 classical circuits of 6 bits (exact).
+- **Exact: a condition C on the whole history** gives P(h | C) = P(h and C)/P(C): a reweighting of ordinary histories.
+- **Exact: the departure from Born's rule.** P(k | C) = p_k L_k / Σ_j p_j L_j with L_k = P(C | k). Checked against a direct sum over histories on 20 random 3-qubit circuits (mean departure there: 0.14).
+- **Exact numerics.** A qubit in |+⟩, measured in Z, turned by θ, then conditioned to agree with a definite tile:
+
+| θ | 0 | π/6 | π/4 | π/3 | π/2 |
+|---|---|---|---|---|---|
+| P(k = 0 given C), pure condition | 1 | 0.933 | 0.854 | 0.750 | 0.500 |
+| with a tilt w = 3 | 0.750 | 0.717 | 0.677 | 0.625 | 0.500 |
+
+  Born's rule gives 1/2. A condition that comes before the event is a prepared state and gives no departure.
+
+**Reading.** In this picture Born's rule says that every part of an unfixed initial state counts equally. A condition on the whole history favours an outcome by the factor by which it makes the rest of the condition likelier, and is otherwise ordinary quantum theory: no rewriting of the past, no preferred "now". Outcomes that do not bear on later agreement follow Born's rule exactly.
+
+## S14: a condition that no local observer sees (`t20_unseen.py`)
+
+The question left by S13: is there a condition on the whole history whose departures from Born's rule vanish for every local observer.
+
+**Definitions.** The record is the outcomes x_1 .. x_n. The *departure* at an event is the relative entropy (bits) of its outcome's distribution given the condition and the earlier record from Born's, averaged over earlier records. The *selection* of a condition is D(P_C || P), which is log2(1/P(C)) for an indicator. An observer holds a set of events and sees their joint statistics. A *linear* condition is m independent parity checks on the record; d is the least weight of a nonzero sum of checks.
+
+| | statement | label |
+|---|---|---|
+| 1 | The departures add up to the selection (chain rule). 20 random circuits of 3 qubits, 6 events: equal to 2e-15, for an indicator (mean selection 0.96 bits) and for a weight (0.19 bits). | Exact |
+| 2 | So a condition on the record with no departure at any event is no condition. | Exact |
+| 3 | If the events are fair and independent (each a fix or a replace), a linear condition leaves every set of fewer than d events with exactly Born's statistics. Quantum history of 15 fair events on 4 qubits (all 2^15 records have probability 2^-15), four simplex checks: P(C) = 1/16, selection 4 bits, d = 8; all 6435 sets of 7 events unchanged (difference 0); 15 of the 6435 sets of 8 see 1 bit. In time order the departures are 0 at events 1 to 10 and 12, and 1 bit at events 11, 13, 14, 15. | Exact numerics |
+| 4 | The trade: d <= n 2^(m-1) / (2^m - 1) (Plotkin). Simplex checks m = 2, 3, 4, 5 reach it (n = 3, 7, 15, 31; d = 2, 4, 8, 16). Random checks on 24 events, best of 300, m = 1, 2, 4, 6, 8: d = 20, 14, 10, 9, 7 against 24, 16, 12, 12, 12. | Exact numerics |
+| 5 | A link that must agree is a check of weight 1 (the link's record) or 2 (its two tiles). The forming condition has d <= 2: the conditions that hide do no forming. | Negative |
+| 6 | d counts free outcomes, and a choice of question changes which are free. Bell pair A, B and 3 other fair bits, condition: the parity of all five records is even. B's outcome is 1/2 for either question of A. The parity of the other three is even with probability 1 if A asks Z and 1/2 if A asks X: whoever holds those three records reads A's question. With the condition a = 0 alone, B's outcome is 0 with probability 1 (A asks Z) or 1/2 (A asks X). | Exact numerics, Negative |
+
+**Reading.** A condition can remove bits from the record, even a fixed share of a bit per event, and be exactly invisible to every observer who holds too few records. It cannot make neighbours agree unseen. And the reach of a condition is not fixed by the condition: it is counted on the free outcomes, which the questions decide, so a hidden condition is safe from signalling only if it stays long for every choice of questions. Still open: whether any condition does.
+
+## S15: a hidden condition against every arrangement (`t20_choices.py`)
+
+S14 left open whether a condition can stay hidden for every choice of questions. Here the experimenters may also apply gates and bring helper qubits.
+
+**Definitions.** A *check* is a set of events whose outcomes must have even parity. An *arrangement* is everything else the experimenters do: questions, gates, helper qubits, further events. An observer *reaches* an event by holding its record or by coupling a helper to its system before it.
+
+| | statement | label |
+|---|---|---|
+| 1 | The number of records does not protect a check. Four fair events on four qubits, check: even parity; without a helper every three records are Born's. A helper coupled (gates only) to the four and asked first answers 0 with probability 1 (Born 1/2); departures in order 1, 0, 0, 0, 0 bits. | Exact numerics, Negative |
+| 2 | The same for events in a row that do not commute: one qubit asked Z then X (fair, independent), check: they agree. One event on two helpers, made between the two questions, answers 0 with probability 1 (Born 1/2). The least reach of any check is one event, for an observer who reaches all its events. | Exact numerics, Negative |
+| 3 | A check of three or more events carries a later choice backwards. Bell pair A, B, three other fair bits, a helper carrying the parity of the three and asked before anything else: it answers 0 with probability 1 if A will ask Z, 1/2 if A will ask X. | Exact numerics, Negative |
+| 4 | A condition that says what is fixed at the start is ordinary quantum theory, P_C(h) = Tr(K rho K^dag): Born's rule for rho, and no arrangement signals. Same six qubits with Z Z Z Z Z fixed at the start: the helper answers 0 with probability 1 whatever A asks; the largest change of the others' statistics with A's question is 0. The five records are even with probability 1 (A asks Z) or 1/2 (A asks X): it is a statement about operators, not records. | Exact numerics |
+| 5 | With Z Z Z Z fixed on four qubits, every three qubits are exactly unfixed (difference 0); a helper coupled to all four reads it. | Exact numerics |
+| 6 | Gates bring hidden bits into reach. Ring of 48 with every site fixed, scrambled by 48 layers; at the start every block of 14 neighbouring sites is exactly unfixed. Run forward through the inverse layers with no events: 48 bits fixed throughout, local entropy per site falls to 0 (table). | Numeric |
+
+    layers run       0       12      24      30      36      42      45      48
+    block of 1       1.000   1.000   1.000   1.000   0.958   0.771   0.646   0
+    block of 4       1.000   1.000   1.000   0.990   0.859   0.495   0.260   0
+    block of 8       1.000   0.997   0.982   0.891   0.612   0.255   0.130   0
+
+**Reading.** A condition on records does not survive arrangements. What survives is a condition on the start: bits that are fixed but out of every local observer's reach. That is ordinary quantum theory with a special initial state, and it can still do what was asked of the condition: the start looks like nothing fixed to everyone, and the dynamics brings the fixed bits into reach as local order, with no event, no signal and no departure from Born's rule. The price: the special initial state is put in, and read backwards the same history is ordinary scrambling, so the tiling end is the low-entropy end. **Hypothesis** (not tested): every condition on the whole history that cannot signal under any arrangement is a condition on the initial state.
+
+## S6: the area law (`t20_area.py`)
+
+The plan's question: is there any constraint under which the bits still free in a region scale with its boundary. S5 gave a logarithm and disorder a volume.
+
+**Definitions.** The free bits of a region A are S(A) = |A| minus the independent fixed operators supported in A. Fixed bits are *local* if the state is fixed by operators each on a bounded set of neighbouring sites; one is *cut* by A if it acts inside and outside. Formed states: (a) two-sided agreement on a square lattice, a qubit on every link, every vertex fixing X on its four links and every square Z on its four links (the toric code); (b) on a tiling, a qubit on every tile and, for every tile, X on it times Z on every tile it shares an edge with (the graph state of the meeting graph); (c) one-sided agreement, Z Z on neighbours with X on all sites (S11).
+
+| | statement | label |
+|---|---|---|
+| 1 | Local fixed bits, pure state: S(A) <= (generators cut by A) / 2. A world whose fixed bits have all come into local reach has an area law. | Exact |
+| 2 | Toric code, 6 x 6 torus, 72 links: 70 fixed, 2 free (the frame). Blocks of k x k squares, k = 1, 2, 3: S = 3, 7, 11 = perimeter - 1. | Exact numerics |
+| 3 | Spectre patch of 4401 tiles (11412 meeting pairs), graph state of the meeting graph, 10 discs of 12 to 616 tiles: S / (meeting pairs cut) between 0.447 and 0.497; fit S = 0.503 (pairs cut) - 1.9. | Exact numerics |
+| 4 | One-sided agreement (c): S = 1 for every interval. Commuting agreement gives no area law; the tiling as a classical pattern gives log2 n (S5). | Exact numerics |
+| 5 | Forming is volume to area. The toric state scrambled by 24 layers and run forward through the inverse layers, no events, 70 bits fixed throughout: S of the blocks goes from 4, 12, 24 (their sizes) to 3, 7, 11. | Numeric |
+| 6 | The budget of a region. An event inside A never raises S(A). Block k = 3 (S = 11), 400 events on random links inside: S never rises, reaches 0, and exactly 11 events lower it. One random two-qubit gate across the boundary at each of 12 places then gives S = 8 (bound 24). | Exact, Exact numerics |
+
+    Spectre discs: tiles     12     50     113    201    314    452    616
+    meeting pairs cut        22     44     76     97     122    145    169
+    free bits S              10     21     35     45     60     71     84
+
+    forming: layers run      0     18    20    22    23    24
+    k = 1                    4     4     4     4     4     3
+    k = 2                    12    12    12    11    9     7
+    k = 3                    24    24    23    18    14    11
+
+**Reading.** The kill condition of S6 (a volume law where bits get fixed) is not met: the formed end has an area law, about half a bit per meeting pair cut on the Spectre graph, provided agreement is two-sided. What a region can still fix is then its boundary, and the supply to it is what crosses the boundary. This is the first thing Jacobson's argument needs and the only one here: there is no energy, no temperature, and the gates have a preferred frame. S7 is open, not started.
+
+## S7, first test: do a region's free bits respond to energy (`t20_heat.py`)
+
+Jacobson's argument needs dS = dQ / T at a boundary, with a temperature tied to acceleration. The weakest lattice form: write the state of a region as rho_A = exp(-K_A) / Z; then dS(A) = d<K_A> at first order for any change of state. The questions are what K_A is and whether it is a local energy with a local temperature.
+
+**Kill condition (set before the run).** S7 stops if, in the formed states of this toymodel, S(A) does not respond at first order to energy put in at the boundary of A.
+
+| | statement | label |
+|---|---|---|
+| 1 | In a stabilizer state rho_A is flat: K_A is a constant on its support and S(A) is the same in every eigenstate of H = - (sum of fixed operators). Cluster chain of 10 qubits, right half: energies -10, -8, -6, -4, S = 1 bit and eigenvalues 1/2, 1/2 in all four. The kill condition is met in the stabilizer world. | Exact, Negative |
+| 2 | Ising chain H = - sum s^x s^x - h sum s^z (agreement against a term that does not commute with it), h > 1, N = 240, A the right half. K_A = c sum_x x h_x, with x the distance from the cut and h_x the energy at x, reproduces every correlation in the 60 sites next to the cut to 6e-7. | Numeric |
+| 3 | The fitted c h equals 2 K'(1/h) (the corner transfer matrix value) to 1e-5, and tends to pi = 2 pi / v at h = 1, v = 2 the speed of the excitations of H / h. Temperature T(x) = 1 / (c x). | Numeric |
+| 4 | First law with that K, h = 1.25, field raised by d on the 4 sites next to the cut: d<K> - dS = 7.4e-5, 1.9e-5, 4.6e-6 bits for d = 0.004, 0.002, 0.001, against dS = -1.2e-3, -6.1e-4, -3.0e-4: positive and second order. | Numeric |
+
+    h                 1.05      1.25      1.5       2         3
+    S(A), bits        0.577     0.330     0.221     0.128     0.062
+    fitted c h        3.2187    3.5015    3.8085    4.3130    5.0573
+    2 K'(1/h)         3.2187    3.5015    3.8085    4.3130    5.0573
+
+**Reading.** Everything before this stage was computed in the stabilizer world, and there a region's free bits are blind to energy: no temperature, S7 killed. One step outside it the region is a local energy at a temperature that falls as one over the distance from its boundary, the Unruh form with the excitation speed for the speed of light, and the free bits respond to energy at first order. This is known lattice physics, reproduced because it is what the proposal needs next. It is not gravity: the boundary does not move in response to the energy, and the coefficient depends on the lattice.
+
+## S7, second test: are the free bits of a cut a field sourced by energy (`t20_cut.py`)
+
+The only "area" this toymodel has for a cut is the free bits across it (S6). If the first law held at all distances, with K = c sum x h_x for every region, the change da(m) of the free bits of the cut at m would obey da(m+1) - 2 da(m) + da(m-1) = c de(m), with the energy at the cut as source, and energy E at distance x would change a cut by c x E.
+
+**Kill condition (set before the run).** The route stops if the equation does not hold for energy at a distance from the cut, up to a remainder that shrinks with the size of the perturbation.
+
+Ising chain of `t20_heat.py`, N = 240, c = 2 K'(1/h) / h with no fit. Excited state: the ground state with the field raised by 1 on sites 149 to 151 (pure, E = 0.134 at h = 1.25). Mixed perturbation: correlations moved a fraction eps from the ground state's toward the excited state's.
+
+| | statement | label |
+|---|---|---|
+| 1 | dS(A) <= d<K_A> always. With K = c sum x h_x this is Bekenstein's bound: energy E at distance x raises a region's free bits by at most c x E; a pure state obeys it from both sides of the cut. | Exact |
+| 2 | Where the energy is outside the region the equation holds: cuts 152 to 180, difference 3.7e-4, 2.1e-4, 1.1e-4 of the peak for eps = 1e-4, 5e-5, 2.5e-5. | Numeric |
+| 3 | Where the energy is inside the region it fails and the remainder does not shrink: cuts 120 to 151, 0.644, 0.642, 0.635 of the peak. da stops growing with distance (slope 0.002 of the first-law slope). | Numeric, Negative |
+| 4 | The pure excited state changes the free bits of a cut only where it sits: da is below both first-law values at all 61 cuts, follows the value of the side that does not hold the excitation, and falls by about 40 every 6 sites. | Numeric, Negative |
+
+    share of the first-law value reached, by distance of the cut (eps = 1e-4)
+    distance      1        2        3        5        10       20       30
+    h = 1.05      0.87     0.80     0.70     0.53     0.33     0.19     0.13
+    h = 1.25      0.86     0.77     0.66     0.47     0.27     0.14     0.09
+    h = 2         0.80     0.69     0.56     0.37     0.20     0.10     0.07
+
+    pure excited state, h = 1.25, bits
+    cut m     140       146       148       149       150       151       152       154       160
+    da        -0.0002   -0.0096   -0.0487   -0.1629   -0.2161   -0.2161   -0.1629   -0.0203   -0.0004
+    d<K_L>    -0.0002   -0.0094   -0.0458   -0.1387   -0.0849   0.1865    0.6756    1.8802    5.1565
+    d<K_R>    5.6995    2.4333    1.3113    0.6756    0.1865    -0.0849   -0.1387   -0.0197   -0.0004
+
+**Reading.** The kill condition is met. In a gapped formed state the free bits of a cut respond to energy only where the energy is; c x E is a ceiling, not a field. The reason is the gap (lightest excitation 2 (h - 1)): c x E outgrows the perturbation's own entropy within a few sites. Reaching far needs excitations whose energy falls as one over their size, and those exist only at the critical point, where the free bits of a cut are no longer a count of links.
+
+## S7, third test: the critical point (`t20_critical.py`)
+
+The same chain at h = 1, where the gap closes. Whether the first law is reached at every distance, and what the free bits of a cut count there.
+
+**Kill condition (set before the run).** The route stops here too if, for excitations whose size grows in proportion to their distance from the cut, the share of the first-law value that the free bits reach falls with the distance.
+
+N = 512, cut in the middle. A wave packet at distance D of width w is a one-particle state with a Gaussian wave function; the perturbed state moves the correlations a fraction eps toward the packet's. First-law value: K = pi sum beta(x) h_x with the form for a region at the end of a finite critical chain (beta -> x for x << N; pi = 2 pi / v). No number is fitted.
+
+| | statement | label |
+|---|---|---|
+| 1 | The free bits of a cut count scales. Half chain, N = 128, 256, 512, 1024: 0.8725, 0.9567, 1.0405, 1.1240 bits, that is 0.0842, 0.0838, 0.0836 per doubling (1/12 = 0.0833). Over 49 cuts of the chain of 512, against log2 of the chord length: slope 0.0837, deviation 6e-5 bits. | Numeric |
+| 2 | Packets of width D / 2 at h = 1: E w = 1.12 to 1.20, and the share of the first-law value reached does not fall with distance: 0.900 to 0.929 at eps = 1e-6, 0.958 to 0.973 at 1e-8. It tends to 1 as eps falls (width D, D = 64: 0.941, 0.987, 0.998 for eps = 1e-4, 1e-6, 1e-8). | Numeric |
+| 3 | The same packets at h = 1.25: the energy stops at the gap (0.50) and the share falls from 0.909 to 0.082. | Numeric |
+| 4 | Packets of fixed width 2 at h = 1: the share falls from 0.900 to 0.072. A small excitation far away is not felt, critical or not. | Numeric, Negative |
+
+    distance D                  4        8        16       32       64       128
+    h = 1, width D/2:  E        0.558    0.281    0.141    0.071    0.035    0.019
+                       d<K>     7.90     7.53     7.31     7.15     6.88     6.46
+            share, eps 1e-6     0.900    0.907    0.912    0.917    0.928    0.929
+            share, eps 1e-8     0.958    0.961    0.964    0.967    0.973    0.964
+    h = 1.25, width D/2: E      0.850    0.620    0.536    0.510    0.502    0.501
+            share, eps 1e-6     0.909    0.839    0.573    0.316    0.162    0.082
+    h = 1, width 2:  share      0.900    0.700    0.436    0.242    0.129    0.072
+
+**Reading.** The kill condition is not met. At the critical point the free bits of a cut respond to energy at every distance, with the first-law value, for excitations as large as they are far. What they count is scales: a twelfth of a bit per doubling. Limits: the cut feels what is far only through wavelengths of the order of the distance; this is one dimension and first order, a first law and not a field equation for a metric.
+
 ## Reproduce
 
+    python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
+    python3 t20_choices.py                    # ten seconds; writes results_choices.json
+    python3 t20_critical.py                   # ten seconds; writes results_critical.json
+    python3 t20_cut.py                        # seconds; writes results_cut.json
     python3 t20_events.py                     # 15 seconds; writes results_events.json
+    python3 t20_heat.py                       # seconds; writes results_heat.json
     python3 t20_rules.py                      # 10 seconds; writes results_rules.json
+    python3 t20_forming.py                    # 30 seconds; writes results_forming.json
+    python3 t20_global.py                     # a second; writes results_global.json
+    python3 t20_signal.py                     # instant; writes results_signal.json
+    python3 t20_soft.py                       # seconds; writes results_soft.json
+    python3 t20_unseen.py                     # seconds; writes results_unseen.json
+    python3 t20_tiling.py                     # a second; writes results_tiling.json (needs spectre_patch.py at the repository root)

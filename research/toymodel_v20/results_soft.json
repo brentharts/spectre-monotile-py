@@ -1,0 +1,119 @@
+{
+ "costs": [
+  {
+   "w": 1.0,
+   "p": 0.1,
+   "supply": 33.21928094887362,
+   "selection": 0.0
+  },
+  {
+   "w": 3.0,
+   "p": 0.25000000000000006,
+   "supply": 13.287712379549445,
+   "selection": 0.5328248773859808
+  },
+  {
+   "w": 10.0,
+   "p": 0.5263157894736842,
+   "supply": 6.311663380285989,
+   "selection": 1.562529199630538
+  },
+  {
+   "w": 100.0,
+   "p": 0.9174311926605504,
+   "supply": 3.620901623427225,
+   "selection": 2.8874368991951
+  },
+  {
+   "w": "infinity",
+   "p": 1.0,
+   "supply": 3.321928094887362,
+   "selection": 3.321928094887362
+  }
+ ],
+ "time": [
+  {
+   "w": 1.0,
+   "steps": 134.15,
+   "tries": 9.984978632478633
+  },
+  {
+   "w": 3.0,
+   "steps": 50.55,
+   "tries": 3.9964423076923077
+  },
+  {
+   "w": 10.0,
+   "steps": 21.45,
+   "tries": 1.8975320512820513
+  },
+  {
+   "w": 100.0,
+   "steps": 8.25,
+   "tries": 1.0894123931623931
+  }
+ ],
+ "line": {
+  "n": 12,
+  "kinds_links": [
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix",
+   "fix"
+  ],
+  "free_after_links": 1,
+  "all_x_commutes": true,
+  "kind_all_x": "fix",
+  "free_after_all_x": 0,
+  "links_known": [
+   11,
+   10,
+   9,
+   8,
+   7,
+   6,
+   5,
+   4,
+   3,
+   2,
+   1,
+   0,
+   0
+  ],
+  "kinds_sites": [
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "known"
+  ],
+  "kinds_again": [
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace",
+   "replace"
+  ],
+  "free_at_end": 0
+ }
+}

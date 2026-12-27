@@ -1,0 +1,199 @@
+{
+ "toric": {
+  "links": 72,
+  "fixed": 70,
+  "free": 2,
+  "blocks": [
+   {
+    "k": 1,
+    "links": 4,
+    "perimeter": 4,
+    "S": 3
+   },
+   {
+    "k": 2,
+    "links": 12,
+    "perimeter": 8,
+    "S": 7
+   },
+   {
+    "k": 3,
+    "links": 24,
+    "perimeter": 12,
+    "S": 11
+   }
+  ]
+ },
+ "spectre": {
+  "tiles": 4401,
+  "meeting_pairs": 11412,
+  "discs": [
+   {
+    "tiles": 12,
+    "pairs_cut": 22,
+    "S": 10,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 28,
+    "pairs_cut": 38,
+    "S": 17,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 50,
+    "pairs_cut": 44,
+    "S": 21,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 79,
+    "pairs_cut": 61,
+    "S": 29,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 113,
+    "pairs_cut": 76,
+    "S": 35,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 154,
+    "pairs_cut": 87,
+    "S": 42,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 201,
+    "pairs_cut": 97,
+    "S": 45,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 314,
+    "pairs_cut": 122,
+    "S": 60,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 452,
+    "pairs_cut": 145,
+    "S": 71,
+    "S_one_sided": 1
+   },
+   {
+    "tiles": 616,
+    "pairs_cut": 169,
+    "S": 84,
+    "S_one_sided": 1
+   }
+  ],
+  "slope": 0.5031508591713459,
+  "intercept": -1.9212889746528692
+ },
+ "one_sided_line": [
+  1
+ ],
+ "volume_to_area": [
+  {
+   "layers_run": 0,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    24
+   ]
+  },
+  {
+   "layers_run": 6,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    24
+   ]
+  },
+  {
+   "layers_run": 12,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    24
+   ]
+  },
+  {
+   "layers_run": 18,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    24
+   ]
+  },
+  {
+   "layers_run": 19,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    24
+   ]
+  },
+  {
+   "layers_run": 20,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    23
+   ]
+  },
+  {
+   "layers_run": 21,
+   "fixed": 70,
+   "S": [
+    4,
+    12,
+    23
+   ]
+  },
+  {
+   "layers_run": 22,
+   "fixed": 70,
+   "S": [
+    4,
+    11,
+    18
+   ]
+  },
+  {
+   "layers_run": 23,
+   "fixed": 70,
+   "S": [
+    4,
+    9,
+    14
+   ]
+  },
+  {
+   "layers_run": 24,
+   "fixed": 70,
+   "S": [
+    3,
+    7,
+    11
+   ]
+  }
+ ],
+ "budget": {
+  "S_start": 11,
+  "S_after_events": 0,
+  "events": 400,
+  "lowered": 11,
+  "raised": 0,
+  "boundary_gates": 12,
+  "S_after_gates": 8
+ }
+}
