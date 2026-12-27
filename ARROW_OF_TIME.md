@@ -64,7 +64,7 @@ The tunnelling angle is proportional to the overlap, which is exponentially smal
 
 ## 4. What the toy does not establish
 
-1. **The direction is an input.** The laws `ω(τ) = ω₀(1 − τ)`, `h(τ)`, `k(τ)`, `b(τ)` run one way because they were written that way. Rule D6 of `spectre_hat_time_model.py` forbids stepping back. Section 3.5 shows that choosing the other orientation moves the cheap ticks to the other end. The arrow in the toy is therefore assumed, and the cost asymmetry is a consequence of it, not an explanation of it.
+1. **The direction is an input.** The laws `ω(τ) = ω₀(1 − τ)`, `h(τ)`, `k(τ)`, `b(τ)` run one way because they were written that way. Rule D6 of `spectre_hat_time_model.py` forbids stepping back. Section 3.5 shows that choosing the other orientation moves the cheap ticks to the other end. The arrow in the toy is therefore assumed, and the cost asymmetry is a consequence of it, not an explanation of it. Section 9 (`research/toymodel_v18`) has the first dynamics in the repository that is not reversible; the direction is still an input there, but a smaller one: one bit.
 2. **General relativity does not supply the direction.** The field equations are invariant under reversing time, and a time-reversed gravitational wave is also a solution. A smooth surface that "stretches and bends" does not by itself prefer a direction. In the toy the surface's stiffness is also a rule: no bit can change any edge except 7 and 8 (rule R4), and the surface's response to a bit is only the area `a·h` it adds. A finite, energy-dependent stiffness is not modelled.
 3. **The toy's direction points toward forgetting.** Along `τ` the two bit states merge (register dimension 2 → 1, readable fraction 1 → 0). Read as entropy that is a *decrease* of the register's distinguishable states, the opposite of the usual thermodynamic arrow, unless the erased information goes somewhere. The flow is non-unitary (the odd sector, norm² `1 − c`, is annihilated at the Hat) and the model does not say where the information goes. A full account would have to; this is the place where the toy and the entropy arrow would meet.
 4. **Superposition and backward snaps are separate features.** Two amplitudes come from Definition Q1 (two overlapping packets). They do not come from time reversal. The toy does not show that "in many places at once" is a consequence of backward steps.
@@ -94,6 +94,8 @@ Each item below is something the toy could be extended to test; none is done.
 3. **Track the erased information.** Couple the register to an environment so that the odd sector's norm goes somewhere, then compare the register's entropy with the environment's along the flow. That is where the standard entropy arrow and the toy's arrow would be compared directly.
 4. **Give the surface finite stiffness.** Let bits bend the surface at a cost that depends on density, then see whether "bending is hard, rewriting is cheap at small scale" holds as a quantitative statement.
 5. **Non-commuting dynamics.** Section 3.2 relies on commuting tunnelling operators. With non-commuting steps the time of a snap would be encoded in the present, and the rewrite would no longer be free.
+
+*Update, 2026-12-27.* Items 2 and 3 were taken up in another form in `research/toymodel_v18` (section 9): a reduction rule in place of an observer, and a classical record of the masses in place of an environment.
 
 Related ideas in the literature, by name only (sources not opened here, so not cited): time-symmetric and two-boundary formulations of quantum mechanics, the Feynman–Stückelberg reading of antiparticles, consistent histories, retrocausal interpretations, the "past hypothesis" for the thermodynamic arrow. Entries enter `quantgrav.bib` only after the source is checked.
 
@@ -186,7 +188,58 @@ Where a two-ended check lands, on the shared past or only on the ends, is worked
 
 Not done: pins and the flux base on timelines that live on the ensemble; a coupling of γ to the live side.
 
-## 9. Reproduce
+## 9. A reduction rule has an arrow, and it is one bit (added 2026-12-27)
+
+Sections 4 and 7.2 end with the same statement: every dynamics tried is reversible, and each arrow is put in by hand as boundary data, as the sign of a damping, or as the orientation of `τ`. `research/toymodel_v18` (paper: `quantgrav_reduction_final.tex`, `make reduction-final`) tries the first dynamics that is not unitary: a rule that reduces a superposition of two tilings, with a rate set by the field energy of their difference. Everything below is for one pair qubit with `H = −Γ τˣ` and a rule of strength `κ`, unless said; labels as in the paper.
+
+### 9.1 The lean
+
+Write the state vector of the pair as a Bloch vector `(x, y, z)`, with `z = ±1` the two tilings. Time reversal keeps `x` and `z` and turns `y`. A *film* is one trajectory of the state vector.
+
+* **Definition.** The lean is `E[z y]`, the mean over films in the stationary regime. It is odd under reversal, so it is zero for a reversible process.
+* **Exact.** Its meaning is a flux. The Hamiltonian changes `z²` at `−4Γ z y`, and the rule (Rule D, a diffusion of the state in a noise field) raises it at `4κ(1 − z²)²`. In a stationary state the two balance: `Γ E[z y] = κ E[(1 − z²)²]`. The lean is the rate at which the rule reduces, in units of the tunnelling that undoes it.
+* **Numeric** (`t18_arrow.py`, 3000 films):
+
+| κ / Γ | 0 | 0.5 | 1 | 2 | 4 | 8 |
+|---|---|---|---|---|---|---|
+| lean | 0.0000(1) | 0.1494(4) | 0.2075(4) | 0.2126(3) | 0.1620(2) | 0.0999(1) |
+
+* **Exact.** The density matrix in the same stationary state is ½ and does not change at all. The arrow is in the film and absent from the average.
+* **Numeric.** Born's rule holds in one direction: with `Γ = 0` the mean step of a weight `p` is `0.000(2) (p − ½)` forwards and `−0.260(3) (p − ½)` in the reversed film.
+
+### 9.2 What kind of input this is
+
+The direction is still put in (section 4, item 1 stands). What is put in is one bit: the noise, or the event, is independent of the state before it and not of the state after it. It is not boundary data, a pinned end, a damping, a flow or a handedness, the inputs counted in 7.2 and 8, because it holds at every time in a stationary state with no initial condition. Three things point the same way because of it: the noise is not anticipated, Born's weights hold, and the state stands off a tiling on the side it is rotating to.
+
+How this meets the earlier sections:
+
+| earlier statement | with a reduction rule |
+|---|---|
+| the present does not store when a snap happened (3.2) | still true of the average, which is ½; the film does have a direction, so the statement is about the density matrix |
+| early ticks frozen, late ticks plastic (3.4) | a threshold with one constant: a pair has localised states only if `E_Δ > 4Γ`, crossed once along the flow; the lean is largest for `E_Δ` between `4Γ` and `8Γ` |
+| the past exists as structure, not as memory (7.2) | the field is a classical record of the masses (`t18_eta.py`): one state vector and one record exist, and the noise of the rule is the least that such a record allows |
+| records sit at the solid end (7.2) | on open timelines an event carries 0.73 bit about each earlier step and none about a later one; on closed ones 0.43 bit about each, before and after alike (`t18_timelines.py`) |
+| the 4D chair hierarchy as a history (`beyond_chair44.tex`) | **Negative**: it is not a record of rate-driven events; it is reversible in the limit, with its whole arrow in a boundary condition at the largest scale |
+| v1's timelines | the strong-reduction limit of a state over timelines is a symmetric classical chain: the lean vanishes in the limit in which v1 lives |
+
+### 9.3 A second arrow, and where it could come from
+
+The rule above heats without bound. A rule with friction (Rule F, one more constant, a time `τ_f`; not the flow parameter `τ` of this note) bounds the heating, and has a second arrow:
+
+* **Numeric.** The lean survives and falls with the friction `a = 2Γτ_f`: 0.2137, 0.1799, 0.1083, 0.0236, 0 for `a` = 0, 0.2, 0.4, 0.7, 1 at `κ = 2Γ`.
+* **Exact.** The lean does not see the sign of `τ_f`. The average does: `⟨X⟩ = +0.384` at `a = 0.2` and `−0.384` at `a = −0.2`, a cooled pair and an inverted one. With friction the density matrix has the ordinary arrow of a body in a cold bath, so "in the film and absent from the average" is a statement about the rule without friction.
+* **Hypothesis, tested on one pair and on a strip.** The second bit need not be separate. If the field that the masses source arrives late by a delay `d`, the friction comes out with `τ_f = d/2η` to first order, positive for an attractive field and negative for a repulsive one (`t18_retard.py`, `t18_stripd.py`). The sign of `τ_f` is then the sign of gravity together with the field being late and not early.
+
+So the count of inputs is: one bit for the rule (9.2), and a second for the friction that reduces to "late, not early" if the friction is a delay. Both are still inputs.
+
+### 9.4 What this does not establish
+
+1. The direction is not derived. One bit is less than a boundary condition, and it is still put in.
+2. The mapping `τ_f = d/2η` holds to first order in the delay, for a sharp delay fed back through the monitored operator; beyond that the friction depends on more than `η` (Section 16 of the paper).
+3. A delay has a frame. For internal motion (the flip of a pair) it has none and the result stands; for a body moving through space the late field has a rest frame or heats the centre of mass, like every rule of its family (`t18_frames.py`).
+4. Nothing here is the thermodynamic arrow: one pair, or a ring of six, is not a macroscopic system. Section 4, item 3 (where the erased information goes) is answered only in the sense that the record holds it.
+
+## 10. Reproduce
 
 ```
 python3 spectre_hat_collinearity_flow_model.py --tests-only      # 14 tests
@@ -199,6 +252,11 @@ python3 research/toymodel_v2/tm2_arrow.py --tests-only              # 11 tests (
 python3 research/toymodel_v2/tm2_arrow.py --story                   # the numbers of section 7
 python3 research/toymodel_v5/t5_arrow.py --tests-only               # 4 tests (section 8)
 python3 research/toymodel_v5/t5_ensemble.py --tests-only            # 5 tests (the silent Hat layer)
+python3 research/toymodel_v18/t18_arrow.py --tests-only             # 5 tests (section 9.1; about 40 s)
+python3 research/toymodel_v18/t18_rulef.py --tests-only             # 4 tests (section 9.3; about 80 s)
+python3 research/toymodel_v18/t18_retard.py --tests-only            # 5 tests (the late field; about 3 minutes)
+python3 research/toymodel_v18/t18_timelines.py --tests-only         # 5 tests (events on timelines)
+make reduction-final                                                # build/quantgrav_reduction_final.pdf
 ```
 
 The symbolic version of the flow is `symspectre_hat_flow.py`; it agrees with the numeric flow to about 10⁻¹⁴ (`--verify`).
