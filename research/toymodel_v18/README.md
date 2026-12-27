@@ -25,6 +25,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_friction.py` | S17 | Rule F: the reduction rule with friction, on the strip | 5 | `results_friction.json` |
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
 | `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
+| `t18_frames.py` | S20 | reduction, equivalence, bounded energy: Rules D, F and G on a ring where boosts are exact | 5 | `results_frames.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -499,6 +500,16 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
 
 **Reading.** R2 and friction do not agree exactly. Rule F's velocity is a velocity against the lattice, the frame in which the kernel is at rest, so the rule is not the same in a falling frame; the violation is first order in τ, and the drag is not the same for all masses. At the strengths tried, cooling outweighs drag and the probe falls better than under Rule D. Rule F also needs matter whose lowest state is a vacuum: the strip is, one particle of a two-band chain is not.
 
+## S20: reduction, equivalence, bounded energy (`t18_frames.py`)
+
+S19 asked for a friction against the source of the field in place of the lattice. The question is put where boosts are exact: bodies on a ring in the basis of plane waves, where a boost is a shift of the wave numbers. Rules of the kernel type act through the mass density n_q. **Definitions:** Rule D, L_q = n_q; Rule F, L_q = n_q + iτ dn_q/dt (friction against the ring); Rule G, the same with the internal Hamiltonian H − P²/2M (friction against the centre of mass).
+
+- **Exact numerics, one body.** Rule D is the same in every frame and heats at Σ c_q m² q²/2m whatever the state. Rule F is not the same in every frame (defect 0.07), has a drag whose rate doubles when the mass doubles, and a steady state with kT = 1/(4τ) to 1%. Rule G is Rule D exactly: an isolated body has no friction that is the same in every frame.
+- **Exact numerics, two bodies** (masses 4 and 1, or 4 and 2). Rules D and G are the same in every frame (2e-15). Under Rule D the variance of the total momentum grows at Σ c_q q² ⟨n_q†n_q⟩, which no velocity enters. Under Rule G it grows at the same rate to 3%, while the relative motion is damped and the internal heating falls from 0.0020 to 0.00004.
+- **Negative.** Under Rule G the drag between probe and source depends on the probe's mass (0.0016 for mass 1, 0.0027 for mass 2), and the mean total momentum is not kept: the pair is pushed.
+
+**Reading.** Three things were wanted: reduce a superposition of positions, be the same in every frame (R2), keep the energy bounded. Rule D has the first two, Rule F the first and third. Rule G has the first two and bounds only the relative motion. Within this family no rule has all three: the heating of the centre of mass of an isolated body is the price of equivalence.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -519,6 +530,7 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
 | heating | Rule D heats without bound; Rule F (one more constant, a time τ) heats to kT = ħ/4τ, and Lockwood's mode is then sharp at the massless point (S17) |
 | Rule F on ψ | Born's weights to second order in Γτ; a floor 8Γ²τ on how long a pointer holds; the lean survives; the sign of τ is a second arrow, seen in the average (S18) |
 | Rule F and R2 | friction has a rest frame, the lattice: a boost defect linear in τ; at the strengths tried the probe still falls better than under Rule D (S19) |
+| reduction, equivalence, bounded energy | within rules built on the mass density, no rule has all three; friction against the centre of mass is Rule D for one body (S20) |
 | a smearing length | one length sets the reduction of a small body, whether gravity can entangle two, and the heating of a probe; ℓ = 0 is the extreme for all three (S13) |
 | the 4D hierarchy | not a record of rate-driven events: reversible in the limit, 2-adic in time (S6) |
 | v1's timelines | with clocks and rates, the strong-reduction limit of a state over timelines; an event is a pin; no arrow in that limit (S7) |
@@ -528,7 +540,7 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): what fixes τ and its sign; friction against the source of the field instead of the lattice, so that R2 holds; two pairs and the Bell value; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): what fixes τ and its sign; a proof of S20's trade-off beyond rules built on the mass density; two pairs and the Bell value; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -544,6 +556,7 @@ Rule D on a falling probe is the same in every frame and heats (S11). Here Rule 
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
+    python3 t18_frames.py                     # 80 s; writes results_frames.json
     python3 t18_probef.py                     # 6 minutes; writes results_probef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
