@@ -156,7 +156,7 @@ beyond:  ## build/beyond_chair44.pdf, the chair in four dimensions, staircases a
 beyond-figures:  ## rebuild research/toymodel_v17/figures/*.png from the results files (needs matplotlib)
 	cd research/toymodel_v17 && $(PYTHON) figures_v17.py
 
-reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theory: equivalence, a reduction rule, one constant (latexmk; figures from research/toymodel_v18/figures)
+reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theory: equivalence, reduction, and friction from a late field (latexmk; figures from research/toymodel_v18/figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_reduction.tex
 
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
