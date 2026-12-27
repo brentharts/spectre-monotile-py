@@ -1,9 +1,9 @@
 % quantgrav_reduction.tex - gravity brought into quantum theory on the monotile substrate: equivalence, a reduction rule, one constant.
-% Build:  latexmk -pdf -outdir=build quantgrav_reduction.tex   (needs quantgrav.bib; no figures yet)
+% Build:  latexmk -pdf -outdir=build quantgrav_reduction.tex   (needs quantgrav.bib and research/toymodel_v18/figures/*.png, drawn by research/toymodel_v18/t18_figures.py)
 % Source: research/toymodel_v18/README.md (S0 to S20), PLAN.md and LOCKWOOD_MONOTILE_MASS.md.
 % The paper is self-contained: it cites no work by its authors; the substrates are defined in Section 2.  Preamble, labels and layout are those of beyond_chair44.tex.
 % DRAFT 0.  To do before this is shown to anyone:
-%   - figures (none yet; candidates: the lean against kappa/Gamma, the cosine against arm length, the Bell value against hold time);
+%   - further figures (candidates: the cosine against arm length, the Bell value against hold time, the probe's fall against tau);
 %   - read in full: Penrose 2014, Tilloy 2019, Trillo and Navascues 2024, Kafri-Taylor-Milburn 2014 (used here through summaries or abstracts);
 %   - check the bibliography entries added for this paper (marked "added for quantgrav_reduction" in quantgrav.bib).
 \documentclass[11pt]{article}
@@ -16,6 +16,7 @@
 \usepackage{enumitem}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\graphicspath{{research/toymodel_v18/figures/}}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 \usepackage{orcidlink}
@@ -209,7 +210,7 @@ For one pair with $H=-\Gamma\tau^x$, time reversal is complex conjugation; it ke
 \texttt{t18\_arrow.py}; $3000$ trajectories in the stationary regime.
 \begin{enumerate}[label=(\roman*),nosep]
 \item (\exact.) In the average, the reduction part of \eqref{eq:ruled} is even under conjugation where the Hamiltonian part is odd; run backwards, the average leaves the set of states. Its entropy never falls under Rule D. These are statements about an average, which changes its entropy away from whichever end it is given.
-\item (\numeric.) The film of $\psi$ has a direction in the stationary state, where no initial condition enters (Table~\ref{tab:lean}); Rule J gives $0.1716$ at $\kappa=2\Gamma$.
+\item (\numeric.) The film of $\psi$ has a direction in the stationary state, where no initial condition enters (Table~\ref{tab:lean}, Fig.~\ref{fig:lean}a); Rule J gives $0.1716$ at $\kappa=2\Gamma$.
 \item (\exact.) For Rule D, $E[zy]=(\kappa/\Gamma)\,E[y^4]$, met to the time step.
 \item (\numeric.) The lean is largest for $\ED$ between $4\Gamma$ and $8\Gamma$, between the threshold of Result~\ref{res:energy} and the critical damping of Result~\ref{res:rule}. The density matrix in the same stationary state is $\tfrac12$ and does not change at all.
 \item (\numeric.) Born's rule holds in one direction: with $\Gamma=0$ the mean step of a weight $p$ is $0.000(2)\,(p-\tfrac12)$ forwards and $-0.260(3)\,(p-\tfrac12)$ in the reversed film.
@@ -226,6 +227,11 @@ $E[zy]$ & $0.0000(1)$ & $0.1494(4)$ & $0.2075(4)$ & $0.2126(3)$ & $0.1620(2)$ & 
 \end{tabular}
 \caption{The lean of the state vector of one pair in the stationary state of Rule D.}\label{tab:lean}
 \end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{arrow_lean.png}
+\caption{The lean of the film of one pair. (a) Under Rule~D the lean $E[zy]$ (filled circles) equals $(\kappa/\Gamma)E[y^4]$ (open squares) and is largest near $\kappa=2\Gamma$; triangles are the jump rule. (b) Under Rule~F of Section~\ref{sec:strip} the lean falls with the friction $a=2\Gamma\tau$ and vanishes at $a=1$ ($\kappa=2\Gamma$). (c) The same films: $E[z^2]$, how far the pair is reduced, falls to zero, and $E[x]$ rises along $2a/(1+a^2)$ (line). Standard errors are smaller than the markers; $3000$ films for each point.}\label{fig:lean}
+\end{figure}
 \noindent The direction of time is still an input, but of a new kind. It is one bit: the noise, or the event, is independent of the state before it and not of the state after it. It is not a boundary condition or a special state, since it holds at every time. Three things point the same way because of it: the noise is not anticipated, Born's weights hold, and the state leans the way it rotates. And it is in the object that R1 keeps, not in the one the decoherence argument uses.
 
 %------------------------------------------------------------------------------------------------------------------------------------
@@ -384,7 +390,12 @@ the form of Result~\ref{res:fall} in any dimension (\exact). At a band minimum t
 \item (\numeric, from the band.) At equal velocity $u$ (in units of $v$) the two valleys fall differently. The largest entry of the difference of their tensors in \eqref{eq:fall2d} is $6.0\,\lambda u$ along a lattice direction and $5.2\,\lambda u$ at $30^\circ$ to it, with $\lambda=\sqrt3\,(t^2+4ts)\,\mathrm{gap}/v^3$, which is $0.238$ at $s/t=0.3$ and $0.0258$ at $0.5131$; each valley is half of that from the relativistic tensor $2u_iu_j-\delta_{ij}$.
 \end{enumerate}
 \end{result}
-\noindent A rest energy made of hops falls like one put in, towards slow clocks and independently of the gap, and no rule is needed for how a clock acts on a mass: the clock multiplies the hops and so the gap. The cubic term, the model's own departure from relativity at fixed lattice spacing, is also a violation of universal free fall between the valleys, of first order in the speed and proportional to the gap: $1.6\%$ at a tenth of the limiting speed for $s/t=0.5131$. Item (iii) was read from the band and not from a moving packet.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{matter_fall.png}
+\caption{Matter whose rest energy is made of hops (Result~\ref{res:planar}). (a) The acceleration of a packet at rest in a clock gradient, over $-v^2N\nabla N$, for four hopping ratios $s/t$ whose gaps span a factor $23$. (b) The difference between the falls of the two valleys at equal velocity, in units of $v^2$, against the speed: linear in the speed, and smaller for the smaller gap. Panel (b) is read from the band, not from a moving packet.}\label{fig:matter}
+\end{figure}
+\noindent A rest energy made of hops falls like one put in, towards slow clocks and independently of the gap (Fig.~\ref{fig:matter}), and no rule is needed for how a clock acts on a mass: the clock multiplies the hops and so the gap. The cubic term, the model's own departure from relativity at fixed lattice spacing, is also a violation of universal free fall between the valleys, of first order in the speed and proportional to the gap: $1.6\%$ at a tenth of the limiting speed for $s/t=0.5131$. Item (iii) was read from the band and not from a moving packet.
 
 The numbers $t$ and $s$ are not free on the sphere. Put one Majorana mode on each corner of a closed surface tiled with twelve cone points at the vertices of an icosahedron, with signed links between corners; in the sector of uniform flux there are $380$ corners and $450$ signed links, a real skew matrix $S$ (listed in full in \texttt{Monotile\_Check.py}). The lowest level $\lambda$ of $-S^2$ is twelve-fold, and its projection on the twelve probes of the cone points is $K=tA+sB+bC$, with $A$, $B$, $C$ the three shells of the icosahedron; exact integer and rational arithmetic (Newton's identities for the characteristic polynomial, root isolation, interval bounds) gives $s/t=0.5131270806\ldots$, with $b=-1.98\times10^{-6}$. We ask what a clock and a change of probe do to these.
 
@@ -423,7 +434,7 @@ with the same kernel $C$. $\tau=0$ is Rule~D; the equation is linear in $\rho$, 
 \begin{enumerate}[label=(\roman*),nosep]
 \item (\exact.) For one diamond the steady state is thermal: $\langle X\rangle=2a/(1+a^2)$ and $\beta=\ln\bigl((1+a)/(1-a)\bigr)/g$, which is $4\tau$ for small $a$, a temperature $1/(4\tau)$ that does not depend on $g$. A coherence between flipped and not flipped decays at $(GM_0/2)(1+a^2/2)$.
 \item (\numeric.) For $\tau\le0.1$ the steady state of the strip is within $0.006$ in trace distance of a thermal state, whose $\beta$ is $4\tau$ to $5\%$. For $\tau=0.2$ and $0.35$ it is not thermal ($0.03$ to $0.16$).
-\item (\numeric.) At the massless point $g=\kappa$ the mode is a particle again (Table~\ref{tab:friction}): frequency over width is $15.9$ for $G=\kappa/2$ and $70.7$ for $G=\kappa/10$ at $\tau=0.2$, against $1.4$ and $5.9$ under Rule~D (ring of $8$), and the frequency is the closed gap to $0.5\%$. At $\tau=0.35$ the width grows again.
+\item (\numeric.) At the massless point $g=\kappa$ the mode is a particle again (Table~\ref{tab:friction}, Fig.~\ref{fig:strip}): frequency over width is $15.9$ for $G=\kappa/2$ and $70.7$ for $G=\kappa/10$ at $\tau=0.2$, against $1.4$ and $5.9$ under Rule~D (ring of $8$), and the frequency is the closed gap to $0.5\%$. At $\tau=0.35$ the width grows again.
 \end{enumerate}
 \end{result}
 \begin{table}[t]
@@ -440,6 +451,11 @@ frequency / width & $4.2$ & $15.9$ & $11.6$ & $18.1$ & $70.7$ & $41.3$\\
 \end{tabular}
 \caption{The mode of the strip at $g=\kappa=1$ in the steady state of Rule~F, on a ring of $6$ diamonds, from a fit of one damped cosine to the correlation of a flip. For $\tau\le0.05$ the state is hot and one damped cosine does not fit.}\label{tab:friction}
 \end{table}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.5\textwidth]{strip_mode.png}
+\caption{The mode of the strip at the massless point $g=\kappa$: frequency over width against the friction time $\tau$. Open markers at $\tau=0$ are Rule~D (ring of $8$ diamonds, Result~\ref{res:strip}); filled markers are Rule~F (ring of $6$, Table~\ref{tab:friction}). Fits at $\tau<0.1$ are left out because one damped cosine does not fit them.}\label{fig:strip}
+\end{figure}
 \noindent The heating is therefore a property of Rule~D and not of reduction by the field. With Rule~F the vacuum is heated to a temperature set by $\tau$ and no further. There are two prices. The rule now contains the Hamiltonian, through $\dot Z$, so reduction is no longer independent of the dynamics. And it cools a small system towards the ground state of its tunnelling term, which is a superposition: a body with $g\tau\ll1$ is reduced as before, and one with $g\tau$ of order $1$ is cooled and stays quantum, so that $\tau$ is also a line between what is reduced and what is not.
 
 R1 asks for the rule on the state vector. For one pair, $H=-\Gamma\tau^x$, strength $\kappa$ as in Result~\ref{res:rule}(v), $L=Z-iaY$ with $a=2\Gamma\tau$, and $z=\langle\psi|Z|\psi\rangle$ (\defn):
@@ -454,7 +470,7 @@ Its average is \eqref{eq:rulef}, and $\tau=0$ is Rule~D on $\psi$. The noise is 
 \item (\exact.) The average obeys $\dot x=4\kappa a-2\kappa(1+a^2)x$, $\dot y=-2\kappa y+2\Gamma z$, $\dot z=-2\Gamma y-2a^2\kappa z$ (checked against the generator to $10^{-15}$; the mean of $40\,000$ films of \eqref{eq:rulefpsi} agrees to $0.004$).
 \item (\exact.) Born's weights. With $\Gamma=0$ the rule is Rule~D and the weight of a tiling is a martingale (Result~\ref{res:rule}(iv)). With tunnelling the friction adds a decay $2a^2\kappa$ of the mean weight, of second order in $\Gamma\tau$.
 \item (\exact.) A strongly reduced pair forgets its tiling at the rate $2\Gamma^2(1/\kappa+4\tau^2\kappa)$. Under Rule~D a stronger rule holds the pointer longer without limit. Under Rule~F the rate has a floor $8\Gamma^2\tau$, at $\kappa=1/(2\tau)$: measured minima $0.1603$, $0.4040$, $0.8333$ for $\tau=0.02$, $0.05$, $0.1$.
-\item (\numeric.) The lean of Result~\ref{res:arrow} survives and falls with friction: $0.2137$, $0.2046$, $0.1799$, $0.1083$, $0.0236$, $0$ for $a=0$, $0.1$, $0.2$, $0.4$, $0.7$, $1$ at $\kappa=2\Gamma$, with $E[z^2]=0.80$, $0.77$, $0.68$, $0.43$, $0.10$, $0$. At $a=1$ the film is pinned on the ground state of the tunnelling term and nothing is reduced. The identity $E[zy]=(\kappa/\Gamma)E[y^4]$ holds only at $a=0$.
+\item (\numeric.) The lean of Result~\ref{res:arrow} survives and falls with friction (Fig.~\ref{fig:lean}b,c): $0.2137$, $0.2046$, $0.1799$, $0.1083$, $0.0236$, $0$ for $a=0$, $0.1$, $0.2$, $0.4$, $0.7$, $1$ at $\kappa=2\Gamma$, with $E[z^2]=0.80$, $0.77$, $0.68$, $0.43$, $0.10$, $0$. At $a=1$ the film is pinned on the ground state of the tunnelling term and nothing is reduced. The identity $E[zy]=(\kappa/\Gamma)E[y^4]$ holds only at $a=0$.
 \item (\exact; \numeric.) The lean does not see the sign of $\tau$: the map $x\to-x$ takes the films at $a$ to those at $-a$, and the films at $a=\pm0.2$ have the same lean. The average does: $\langle X\rangle=+0.384$ at $a=0.2$ and $-0.384$ at $a=-0.2$, a cooled pair and an inverted one.
 \end{enumerate}
 \end{result}
@@ -485,7 +501,12 @@ Can the friction be taken against the source of the field instead? Put bodies on
 \item (\negres, \numeric.) Under Rule~G the drag between a probe and its source depends on the probe's mass (rate $0.0016$ for mass $1$, $0.0027$ for mass $2$), and the mean total momentum is not kept: the pair is pushed, because each body is kicked in proportion to its mass.
 \end{enumerate}
 \end{result}
-\noindent Three things were wanted of a rule: that it reduce a superposition of positions, that it be the same in every frame, and that it keep the energy of a body bounded. Rule~D has the first two, Rule~F the first and the third. Rule~G has the first two and bounds only the energy of relative motion. Within rules built on the mass density none has all three: the heating of the centre of mass of an isolated body is the price of equivalence, not an accident of Rule~D.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{frames.png}
+\caption{One body on a ring under Rule~D (open markers, dashed) and Rule~F (filled, solid), $\tau=0.2$, masses $1$ and $2$ (Result~\ref{res:frames}(i)). (a) The heating rate over Rule~D's value: Rule~D heats alike at every speed; Rule~F cools a moving body. (b) The acceleration that the rule gives: none under Rule~D; under Rule~F a drag that at equal speed decelerates the body of mass $2$ twice as much as the body of mass $1$. Three speeds for each series.}\label{fig:frames}
+\end{figure}
+\noindent Three things were wanted of a rule (Fig.~\ref{fig:frames}): that it reduce a superposition of positions, that it be the same in every frame, and that it keep the energy of a body bounded. Rule~D has the first two, Rule~F the first and the third. Rule~G has the first two and bounds only the energy of relative motion. Within rules built on the mass density none has all three: the heating of the centre of mass of an isolated body is the price of equivalence, not an accident of Rule~D.
 
 %------------------------------------------------------------------------------------------------------------------------------------
 \section{Open questions, with their tests}\label{sec:hyp}
