@@ -26,6 +26,7 @@ The plan has two requirements, after Penrose. **R1:** a model says what exists a
 | `t18_rulef.py` | S18 | Rule F on the state vector: Born's weights, the pointer, the arrow | 4 | `results_rulef.json` |
 | `t18_probef.py` | S19 | Rule F on a falling probe: cooling, a rest frame, a drag that depends on the mass, and a two-band probe | 6 | `results_probef.json` |
 | `t18_frames.py` | S20 | reduction, equivalence, bounded energy: Rules D, F and G on a ring where boosts are exact | 5 | `results_frames.json` |
+| `t18_bellf.py` | S21 | two pairs under Rule F: no signalling, the Bell value, what the rule cools towards | 4 | `results_bellf.json` |
 | `t18_strip.py` | S15 | Lockwood's strip with v18's kernel and Rule D: couplings, massless point, the mode's width | 5 | `results_strip.json` |
 
 ## S0: the ontology audit (`t18_ontology.py`)
@@ -510,6 +511,17 @@ S19 asked for a friction against the source of the field in place of the lattice
 
 **Reading.** Three things were wanted: reduce a superposition of positions, be the same in every frame (R2), keep the energy bounded. Rule D has the first two, Rule F the first and third. Rule G has the first two and bounds only the relative motion. Within this family no rule has all three: the heating of the centre of mass of an isolated body is the price of equivalence.
 
+## S21: two pairs under Rule F (`t18_bellf.py`)
+
+The two pairs of S4, in their joint ground state (Bell value 2.454), now under Rule F on each pair.
+
+- **Exact numerics.** No signalling: the reduced state of one pair changes by less than 1e-15 whatever is done at the other, including a change of the other's tunnelling, which changes its friction.
+- **Numeric.** The Bell value is still lost in a time of order 1/E_Δ. T₂·E_Δ is 0.54 to 0.56 under Rule D. A weak rule with a little friction holds the violation up to 24% longer (0.663 at κ = 0.2Γ, a = 0.2); a strong rule or more friction loses it sooner (0.205 at κ = 20Γ, a = 1). No steady state violates the inequality (largest steady value 1.81).
+- **Numeric.** Under Rule D the steady state is fully mixed, 1.095 above the ground energy. Under Rule F (κ = 0.2Γ, a = 0.2) it is 0.046 above the ground energy with ⟨Z₁Z₂⟩ = 0.95, yet its overlap with the ground state is only 0.54: the rule cools the energy and still removes the phase between "both one way" and "both the other".
+- **Numeric.** The steady state of Rule F can be entangled (negativity up to 0.126, against 0.457 for the ground state and 0 under Rule D).
+
+**Reading.** Friction changes nothing about locality and little about how fast a Bell violation goes. It changes where the pairs end: cold, correlated, and reduced.
+
 ## Figures (`t18_figures.py`)
 
 `python3 t18_figures.py` draws four figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
@@ -549,7 +561,7 @@ S19 asked for a friction against the source of the field in place of the lattice
 2. The proof of S9 for other product states and with tunnelling.
 3. The record form of S10 on the register and on the timelines of S7: the field as a record of where the cones, or the nodes, are.
 4. Retardation and waves: the sourced field of S8 is static.
-5. Rule F (S17 to S19): what fixes τ and its sign; a proof of S20's trade-off beyond rules built on the mass density; two pairs and the Bell value; whether the two constants ℓ and τ are one.
+5. Rule F (S17 to S19): what fixes τ and its sign; a proof of S20's trade-off beyond rules built on the mass density; whether the two constants ℓ and τ are one.
 6. Lockwood's planar particle moving in two dimensions on the lattice, and under Rule D; which of the five edge classes of his corner sector are seams and which are tile edges (S16), and with that the clock dependence of his mass under S1's rule.
 7. The sources: Penrose 2014, Tilloy's review and Trillo and Navascués were read through summaries only.
 
@@ -565,6 +577,7 @@ S19 asked for a friction against the source of the field in place of the lattice
     python3 t18_strip.py                      # 2 minutes; writes results_strip.json
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
+    python3 t18_bellf.py                      # a second; writes results_bellf.json
     python3 t18_frames.py                     # 80 s; writes results_frames.json
     python3 t18_figures.py                    # seconds; draws figures/*.png from the result files
     python3 t18_probef.py                     # 6 minutes; writes results_probef.json
