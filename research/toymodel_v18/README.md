@@ -510,6 +510,15 @@ S19 asked for a friction against the source of the field in place of the lattice
 
 **Reading.** Three things were wanted: reduce a superposition of positions, be the same in every frame (R2), keep the energy bounded. Rule D has the first two, Rule F the first and third. Rule G has the first two and bounds only the relative motion. Within this family no rule has all three: the heating of the centre of mass of an isolated body is the price of equivalence.
 
+## Figures (`t18_figures.py`)
+
+`python3 t18_figures.py` draws four figures into `figures/` from the `results_*.json` files; it computes nothing. Proposed captions:
+
+- **`arrow_lean.png`.** The lean of the film of one pair. (a) Under Rule D the lean E[zy] (filled circles) equals (κ/Γ)E[y⁴] (open squares) and is largest near κ = 2Γ; triangles are the jump rule. (b) Under Rule F the lean falls with the friction a = 2Γτ and vanishes at a = 1 (κ = 2Γ). (c) The same films: E[z²], how reduced the pair is, falls to zero, while E[x] rises along 2a/(1 + a²) (line). Standard errors are smaller than the markers; 3000 films per point.
+- **`matter_fall.png`.** Matter whose rest energy is made of hops. (a) The acceleration of a packet at rest in a clock gradient, over −v²N∇N, for four hopping ratios s/t whose gaps span a factor 23. (b) The difference between the falls of the two valleys at equal velocity, in units of v², against the speed; it is linear in the speed and smaller for the smaller gap. Panel b is read from the band, not from a moving packet.
+- **`strip_mode.png`.** The mode of the strip at the massless point g = κ: frequency over width against the friction time τ. Open markers at τ = 0 are Rule D (ring of 8 diamonds); filled markers are Rule F (ring of 6). Fits at τ < 0.1 are left out because one damped cosine does not fit them.
+- **`frames.png`.** One body on a ring under Rule D (open markers, dashed) and Rule F (filled, solid), τ = 0.2, masses 1 and 2. (a) The heating rate over Rule D's value: Rule D heats alike at every speed; Rule F cools a moving body. (b) The acceleration the rule gives: none under Rule D; under Rule F a drag that at equal speed decelerates the body of mass 2 twice as much as the body of mass 1. Three speeds per series.
+
 ## Where v18 stands
 
 | requirement or connection | status |
@@ -557,6 +566,7 @@ S19 asked for a friction against the source of the field in place of the lattice
     python3 t18_friction.py                   # 2 minutes; writes results_friction.json
     python3 t18_rulef.py                      # 80 s; writes results_rulef.json
     python3 t18_frames.py                     # 80 s; writes results_frames.json
+    python3 t18_figures.py                    # seconds; draws figures/*.png from the result files
     python3 t18_probef.py                     # 6 minutes; writes results_probef.json
     python3 t18_corner.py                     # 20 s; writes results_corner.json (needs Monotile_Check.py in this folder)
     python3 t18_eta.py                        # 6 s; writes results_eta.json
