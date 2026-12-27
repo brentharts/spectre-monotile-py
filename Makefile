@@ -17,6 +17,8 @@
 #   make reduction-final build/quantgrav_reduction_final.pdf, the final version of that paper (latexmk only)
 #   make reduction-figures rebuild its figures in research/toymodel_v18/figures
 #   make reduction-test run the checks of every research/toymodel_v18 module (about 45 minutes)
+#   make initial       build/quantgrav_initial_state.pdf, the paper of research/toymodel_v20 (latexmk only)
+#   make initial-test  run the checks of every research/toymodel_v20 module (about 1 minute)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -52,7 +54,7 @@ SLICE_PNG      := $(FIGDIR)/chair44_slice.png
 COMPARE_PNG    := $(FIGDIR)/chair44_compare.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
+.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test initial initial-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
 
 help:  ## list the targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -162,6 +164,12 @@ reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theor
 
 reduction-final:  ## build/quantgrav_reduction_final.pdf, the final version: conventions and observables, comparisons checked against the primary texts, and what is model-dependent (latexmk; figures from research/toymodel_v18/figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_reduction_final.tex
+
+initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial state: Born's rule as counting, and a monotile tiling as the end of forming (latexmk; no figures)
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_initial_state.tex
+
+initial-test:  ## run the checks behind quantgrav_initial_state.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 1 minute)
+	cd research/toymodel_v20 && for f in t20_*.py; do echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
 	cd research/toymodel_v18 && $(PYTHON) t18_figures.py
