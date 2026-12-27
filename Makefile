@@ -18,7 +18,7 @@
 #   make reduction-figures rebuild its figures in research/toymodel_v18/figures
 #   make reduction-test run the checks of every research/toymodel_v18 module (about 45 minutes)
 #   make initial       build/quantgrav_initial_state.pdf, the paper of research/toymodel_v20 (latexmk only)
-#   make initial-test  run the checks of every research/toymodel_v20 module (about 1 minute)
+#   make initial-test  run the checks of every research/toymodel_v20 module (about 6 minutes; t20_relative.py needs mpmath)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -168,7 +168,7 @@ reduction-final:  ## build/quantgrav_reduction_final.pdf, the final version: con
 initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial state: Born's rule as counting, and a monotile tiling as the end of forming (latexmk; no figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_initial_state.tex
 
-initial-test:  ## run the checks behind quantgrav_initial_state.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 1 minute)
+initial-test:  ## run the checks behind quantgrav_initial_state.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 6 minutes; t20_relative.py needs mpmath)
 	cd research/toymodel_v20 && for f in t20_*.py; do echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
