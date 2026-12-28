@@ -19,7 +19,7 @@
 #   make reduction-test run the checks of every research/toymodel_v18 module (about 45 minutes)
 #   make initial       build/quantgrav_initial_state.pdf, the paper of research/toymodel_v20 (latexmk only)
 #   make lapse         build/quantgrav_lapse.pdf, the second paper of research/toymodel_v20 (latexmk only)
-#   make initial-test  run the checks of every research/toymodel_v20 module (about 30 minutes; t20_relative.py needs mpmath)
+#   make initial-test  run the checks of every research/toymodel_v20 module (about 33 minutes; t20_relative.py needs mpmath)
 #   make initial-figures rebuild the figures of both research/toymodel_v20 papers in research/toymodel_v20/figures
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
@@ -173,7 +173,7 @@ initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial stat
 lapse:  ## build/quantgrav_lapse.pdf, the kinematics of a lapse from a model of events: area law, modular temperature, relative entropy and back-reaction on a lattice (latexmk; figures from make initial-figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_lapse.tex
 
-initial-test:  ## run the checks behind quantgrav_initial_state.tex and quantgrav_lapse.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 30 minutes; t20_relative.py needs mpmath)
+initial-test:  ## run the checks behind quantgrav_initial_state.tex and quantgrav_lapse.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 33 minutes; t20_relative.py needs mpmath)
 	cd research/toymodel_v20 && for f in t20_*.py; do [ $$f = t20_figures.py ] && continue; echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 initial-figures:  ## rebuild research/toymodel_v20/figures/*.png, the figures of quantgrav_initial_state.tex and quantgrav_lapse.tex, from the results files (needs matplotlib)
