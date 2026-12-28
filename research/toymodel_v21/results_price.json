@@ -1,0 +1,165 @@
+{
+ "bulk_energy_per_site": -0.787298618784077,
+ "torus_24": {
+  "L": 24,
+  "sites": 576,
+  "energy_of_the_honeycomb": -453.3033801530111,
+  "pairs": [
+   {
+    "separation": 1,
+    "price": 0.190946698466405,
+    "gap_at_half_filling": 4.290838519267609e-15,
+    "levels_not_symmetric_by": 0.08291153867438322
+   },
+   {
+    "separation": 3,
+    "price": 0.19224944981118597,
+    "gap_at_half_filling": 0.013280992386616133,
+    "levels_not_symmetric_by": 0.06717030230809123
+   },
+   {
+    "separation": 5,
+    "price": 0.17413333785174245,
+    "gap_at_half_filling": 0.04100958902333752,
+    "levels_not_symmetric_by": 0.048914283532186076
+   },
+   {
+    "separation": 7,
+    "price": 0.17387587690029704,
+    "gap_at_half_filling": 0.02308472971495866,
+    "levels_not_symmetric_by": 0.050617235940688954
+   },
+   {
+    "separation": 9,
+    "price": 0.16545374846924688,
+    "gap_at_half_filling": 0.031627773035033946,
+    "levels_not_symmetric_by": 0.031174832797113083
+   },
+   {
+    "separation": 11,
+    "price": 0.1509282898936135,
+    "gap_at_half_filling": 0.08020474085612897,
+    "levels_not_symmetric_by": 0.03326931189878923
+   }
+  ],
+  "even_faces_only": []
+ },
+ "torus_36": {
+  "L": 36,
+  "sites": 1296,
+  "energy_of_the_honeycomb": -1020.2177784548418,
+  "pairs": [
+   {
+    "separation": 1,
+    "price": 0.20815590616109603,
+    "gap_at_half_filling": 5.882284676778423e-15,
+    "levels_not_symmetric_by": 0.06348742442423475
+   },
+   {
+    "separation": 3,
+    "price": 0.2213145441467077,
+    "gap_at_half_filling": 0.005909251600269689,
+    "levels_not_symmetric_by": 0.052237746580688166
+   },
+   {
+    "separation": 5,
+    "price": 0.20453732493160715,
+    "gap_at_half_filling": 0.01871877704201903,
+    "levels_not_symmetric_by": 0.03191162923025376
+   },
+   {
+    "separation": 7,
+    "price": 0.21000383411683288,
+    "gap_at_half_filling": 0.01013079319380971,
+    "levels_not_symmetric_by": 0.033038162054563086
+   },
+   {
+    "separation": 9,
+    "price": 0.2064755056070453,
+    "gap_at_half_filling": 0.013811665029564404,
+    "levels_not_symmetric_by": 0.02684360890588286
+   },
+   {
+    "separation": 11,
+    "price": 0.1988234854776465,
+    "gap_at_half_filling": 0.03687224082426599,
+    "levels_not_symmetric_by": 0.025282616075665343
+   },
+   {
+    "separation": 13,
+    "price": 0.1990986848961711,
+    "gap_at_half_filling": 0.021018325208091108,
+    "levels_not_symmetric_by": 0.03008884838755757
+   },
+   {
+    "separation": 15,
+    "price": 0.19548007724995387,
+    "gap_at_half_filling": 0.024562916792067006,
+    "levels_not_symmetric_by": 0.02296716359435047
+   },
+   {
+    "separation": 17,
+    "price": 0.18774935890075994,
+    "gap_at_half_filling": 0.05445906071874755,
+    "levels_not_symmetric_by": 0.021239450780953018
+   }
+  ],
+  "even_faces_only": []
+ },
+ "sphere": [
+  {
+   "n": 2,
+   "sites": 80,
+   "price_of_twelve": 1.2326488418911268,
+   "gap_at_half_filling": 9.43689570931383e-16
+  },
+  {
+   "n": 3,
+   "sites": 180,
+   "price_of_twelve": 0.6807780399001899,
+   "gap_at_half_filling": 0.579490297452248
+  },
+  {
+   "n": 4,
+   "sites": 320,
+   "price_of_twelve": 0.963759204867273,
+   "gap_at_half_filling": 2.0261570199409107e-15
+  },
+  {
+   "n": 5,
+   "sites": 500,
+   "price_of_twelve": 0.943275478836199,
+   "gap_at_half_filling": 1.0269562977782698e-15
+  },
+  {
+   "n": 6,
+   "sites": 720,
+   "price_of_twelve": 0.6741742859680926,
+   "gap_at_half_filling": 0.32118938075532183
+  },
+  {
+   "n": 8,
+   "sites": 1280,
+   "price_of_twelve": 0.8263100328082373,
+   "gap_at_half_filling": 1.4155343563970746e-15
+  },
+  {
+   "n": 10,
+   "sites": 2000,
+   "price_of_twelve": 0.7763081879595575,
+   "gap_at_half_filling": 6.175615574477433e-15
+  },
+  {
+   "n": 12,
+   "sites": 2880,
+   "price_of_twelve": 0.6457003698969856,
+   "gap_at_half_filling": 0.16648389185660828
+  },
+  {
+   "n": 14,
+   "sites": 3920,
+   "price_of_twelve": 0.7309283668828357,
+   "gap_at_half_filling": 4.038436252074007e-15
+  }
+ ]
+}

@@ -1,0 +1,291 @@
+{
+ "sites": 1600,
+ "gap_at_half_filling": 0.18403800104181223,
+ "runs": [
+  {
+   "width": 3.0,
+   "kind": "pair",
+   "energy": 0.8867315887947875,
+   "flips": 4800,
+   "flips_near": 584,
+   "mean_change_of_the_price": -0.0060939740579515865,
+   "sum_over_all_flips_over_energy": -4.000000000000001,
+   "share_of_positive_changes": 0.4520547945205479,
+   "largest_change": 0.23100504851868373,
+   "mean_size_by_distance_in_widths": [
+    0.0767468625812009,
+    0.028571612055113434,
+    0.005492441211107797,
+    0.0011764209250905969,
+    0.00035350798530852957
+   ],
+   "against_the_curvature_weighted_energy": {
+    "correlation": 0.34046974790089457,
+    "slope": 0.19046237311020545
+   },
+   "against_the_weight_of_the_excitation": {
+    "correlation": -0.24613823223766176,
+    "slope": -0.10114829993230388
+   },
+   "sum_of_face_energies_over_energy": 1.0000000000000004
+  },
+  {
+   "width": 5.0,
+   "kind": "pair",
+   "energy": 0.5477972891232075,
+   "flips": 4800,
+   "flips_near": 1628,
+   "mean_change_of_the_price": -0.0013539787012418656,
+   "sum_over_all_flips_over_energy": -3.999999999999999,
+   "share_of_positive_changes": 0.47542997542997545,
+   "largest_change": 0.09975186194181918,
+   "mean_size_by_distance_in_widths": [
+    0.031293065325353635,
+    0.009300426218689225,
+    0.001784236524623027,
+    0.0003601931572604598,
+    7.324907454129886e-05
+   ],
+   "against_the_curvature_weighted_energy": {
+    "correlation": 0.41353284737415696,
+    "slope": 0.21521996061513032
+   },
+   "against_the_weight_of_the_excitation": {
+    "correlation": -0.15572951677926247,
+    "slope": -0.06176153333203545
+   },
+   "sum_of_face_energies_over_energy": 1.0000000000000004
+  },
+  {
+   "width": 3.0,
+   "kind": "particle",
+   "energy": 0.44336579439739365,
+   "flips": 4800,
+   "flips_near": 584,
+   "mean_change_of_the_price": 0.005716798455342952,
+   "sum_over_all_flips_over_energy": 8.389649343108234,
+   "share_of_positive_changes": 0.6198630136986302,
+   "largest_change": 0.1376232590435436,
+   "mean_size_by_distance_in_widths": [
+    0.05536055588006394,
+    0.018710050763246916,
+    0.0034634750323757598,
+    0.0006642928055490355,
+    0.00020665627230096028
+   ],
+   "against_the_curvature_weighted_energy": {
+    "correlation": 0.20868791638192322,
+    "slope": 0.16096289682862316
+   },
+   "against_the_weight_of_the_excitation": {
+    "correlation": 0.1924290782520192,
+    "slope": 0.1398315333564023
+   },
+   "sum_of_face_energies_over_energy": 1.0000000000000002
+  },
+  {
+   "width": 5.0,
+   "kind": "particle",
+   "energy": 0.27389864456160357,
+   "flips": 4800,
+   "flips_near": 1628,
+   "mean_change_of_the_price": 0.0027341111728911892,
+   "sum_over_all_flips_over_energy": 17.182294065333,
+   "share_of_positive_changes": 0.6388206388206388,
+   "largest_change": 0.06541201381393835,
+   "mean_size_by_distance_in_widths": [
+    0.02048817691356158,
+    0.007030291365557166,
+    0.001173181351159634,
+    0.00024282581608493396,
+    6.363588096943687e-05
+   ],
+   "against_the_curvature_weighted_energy": {
+    "correlation": 0.26672211742374935,
+    "slope": 0.19260591861559803
+   },
+   "against_the_weight_of_the_excitation": {
+    "correlation": 0.2792075916961875,
+    "slope": 0.18562887565717848
+   },
+   "sum_of_face_energies_over_energy": 1.0000000000000004
+  }
+ ],
+ "held": {
+  "n": 15,
+  "sites": 4500,
+  "gap_at_half_filling": 0.1339469955481059,
+  "lowest_empty_level": 0.007029453654622145,
+  "flat_centre_from_a_five": 10,
+  "rows": [
+   {
+    "kappa": 0.02,
+    "flat": {
+     "level": 0.6422036761973989,
+     "energy": 0.41899889436138776,
+     "width": 3.340694402635505,
+     "hole_level": 0.6478772274865661
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "level": 0.6137509782010259,
+      "energy": 0.39267366657084457,
+      "width": 3.3247354152638002,
+      "level_lowered_by_share": 0.044304788419846024,
+      "hole_level": 0.6099072630053364,
+      "hole_level_lowered_by_share": 0.05860672805021073
+     },
+     {
+      "x": 1,
+      "level": 0.601363368220701,
+      "energy": 0.38450683231831456,
+      "width": 3.2928447875840146,
+      "level_lowered_by_share": 0.06359401151130209,
+      "hole_level": 0.599034398790856,
+      "hole_level_lowered_by_share": 0.0753890191282003
+     },
+     {
+      "x": 2,
+      "level": 0.5969399569378864,
+      "energy": 0.3815022259857932,
+      "width": 3.282055232259914,
+      "level_lowered_by_share": 0.0704818750455105,
+      "hole_level": 0.600072390215513,
+      "hole_level_lowered_by_share": 0.07378687696203115
+     },
+     {
+      "x": 4,
+      "level": 0.6171478075910527,
+      "energy": 0.3872941308857594,
+      "width": 3.390086110302337,
+      "level_lowered_by_share": 0.039015454963924286,
+      "hole_level": 0.6216078007244861,
+      "hole_level_lowered_by_share": 0.04054692100228928
+     },
+     {
+      "x": 6,
+      "level": 0.6374737594022285,
+      "energy": 0.4096423130553478,
+      "width": 3.3751403403923854,
+      "level_lowered_by_share": 0.007365135035004939,
+      "hole_level": 0.6398482966898599,
+      "hole_level_lowered_by_share": 0.012392673265974105
+     }
+    ]
+   },
+   {
+    "kappa": 0.005,
+    "flat": {
+     "level": 0.3806568863979777,
+     "energy": 0.21719066756610747,
+     "width": 5.717800605685241,
+     "hole_level": 0.39610961135926487
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "level": 0.36212392779640834,
+      "energy": 0.21437838158462016,
+      "width": 5.435909237869771,
+      "level_lowered_by_share": 0.04868678136087386,
+      "hole_level": 0.40263329170756457,
+      "hole_level_lowered_by_share": -0.016469381608574068
+     },
+     {
+      "x": 1,
+      "level": 0.3555902760871697,
+      "energy": 0.21107704386072074,
+      "width": 5.376118157675623,
+      "level_lowered_by_share": 0.06585093086849027,
+      "hole_level": 0.3958440076057266,
+      "hole_level_lowered_by_share": 0.0006705309488120253
+     },
+     {
+      "x": 2,
+      "level": 0.3522457100362844,
+      "energy": 0.2083620497430645,
+      "width": 5.36439484552021,
+      "level_lowered_by_share": 0.07463723205046478,
+      "hole_level": 0.39160060369371147,
+      "hole_level_lowered_by_share": 0.011383232156575478
+     },
+     {
+      "x": 4,
+      "level": 0.3578508153217103,
+      "energy": 0.20635267408842858,
+      "width": 5.504509809842863,
+      "level_lowered_by_share": 0.05991240902554844,
+      "hole_level": 0.38847493446758574,
+      "hole_level_lowered_by_share": 0.019274152085026284
+     },
+     {
+      "x": 6,
+      "level": 0.371468360046044,
+      "energy": 0.20974176379091808,
+      "width": 5.687294545829782,
+      "level_lowered_by_share": 0.02413860534320415,
+      "hole_level": 0.3901456768724023,
+      "hole_level_lowered_by_share": 0.015056273101773753
+     }
+    ]
+   },
+   {
+    "kappa": 0.00125,
+    "flat": {
+     "level": 0.1788162369715445,
+     "energy": 0.060767211217121246,
+     "width": 9.717984389961693,
+     "hole_level": 0.24516937562200924
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "level": 0.1874522163940568,
+      "energy": 0.07942734399690296,
+      "width": 9.296230306835344,
+      "level_lowered_by_share": -0.048295275466995524,
+      "hole_level": 0.268588474657482,
+      "hole_level_lowered_by_share": -0.09552212210867321
+     },
+     {
+      "x": 1,
+      "level": 0.18379325830718551,
+      "energy": 0.07713744870661352,
+      "width": 9.23713417031807,
+      "level_lowered_by_share": -0.027833162244841444,
+      "hole_level": 0.264602989509497,
+      "hole_level_lowered_by_share": -0.07926607406893106
+     },
+     {
+      "x": 2,
+      "level": 0.18107166935404048,
+      "energy": 0.07501475151501652,
+      "width": 9.211163567716044,
+      "level_lowered_by_share": -0.012613129661457388,
+      "hole_level": 0.2608939348507585,
+      "hole_level_lowered_by_share": -0.06413753426118221
+     },
+     {
+      "x": 4,
+      "level": 0.17869703948062227,
+      "energy": 0.07010637325468866,
+      "width": 9.320543598993869,
+      "level_lowered_by_share": 0.0006665921000295016,
+      "hole_level": 0.25293579689545875,
+      "hole_level_lowered_by_share": -0.031677778897734016
+     },
+     {
+      "x": 6,
+      "level": 0.17896706713632357,
+      "energy": 0.06548620463803745,
+      "width": 9.528100020393813,
+      "level_lowered_by_share": -0.0008434925560091726,
+      "hole_level": 0.24763787300204884,
+      "hole_level_lowered_by_share": -0.010068538836781197
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,647 @@
+{
+ "construction": {
+  "first": {
+   "corners": 24,
+   "triangles": 56,
+   "edges": 84,
+   "every_edge_in_two_triangles": true,
+   "triangles_at_each_corner": [
+    7
+   ]
+  },
+  "graphs": [
+   {
+    "n": 1,
+    "sites": 56,
+    "bonds": 84,
+    "faces": 24,
+    "faces_of_seven": 24,
+    "faces_of_six": 0,
+    "euler": -4
+   },
+   {
+    "n": 2,
+    "sites": 224,
+    "bonds": 336,
+    "faces": 108,
+    "faces_of_seven": 24,
+    "faces_of_six": 84,
+    "euler": -4
+   },
+   {
+    "n": 3,
+    "sites": 504,
+    "bonds": 756,
+    "faces": 248,
+    "faces_of_seven": 24,
+    "faces_of_six": 224,
+    "euler": -4
+   },
+   {
+    "n": 6,
+    "sites": 2016,
+    "bonds": 3024,
+    "faces": 1004,
+    "faces_of_seven": 24,
+    "faces_of_six": 980,
+    "euler": -4,
+    "nearest_other_seven": 6,
+    "faces_at_distance_r_of_a_seven": [
+     7,
+     14
+    ],
+    "faces_at_distance_r_of_a_flat_face": [
+     6,
+     12
+    ]
+   },
+   {
+    "n": 8,
+    "sites": 3584,
+    "bonds": 5376,
+    "faces": 1788,
+    "faces_of_seven": 24,
+    "faces_of_six": 1764,
+    "euler": -4,
+    "nearest_other_seven": 8,
+    "faces_at_distance_r_of_a_seven": [
+     7,
+     14,
+     21
+    ],
+    "faces_at_distance_r_of_a_flat_face": [
+     6,
+     12,
+     18
+    ]
+   }
+  ]
+ },
+ "prices": [
+  {
+   "n": 1,
+   "sites": 56,
+   "energy_per_site": -0.7451760636229493,
+   "price_per_seven_sided_face": 0.0982868515464516,
+   "gap_at_half_filling": 1.716156492947315e-15
+  },
+  {
+   "n": 2,
+   "sites": 224,
+   "energy_per_site": -0.777556135349392,
+   "price_per_seven_sided_face": 0.09093340340567362,
+   "gap_at_half_filling": 1.734723475976807e-16
+  },
+  {
+   "n": 3,
+   "sites": 504,
+   "energy_per_site": -0.7840366872133802,
+   "price_per_seven_sided_face": 0.06850856851901692,
+   "gap_at_half_filling": 0.40674232823581746
+  },
+  {
+   "n": 4,
+   "sites": 896,
+   "energy_per_site": -0.7849058876700263,
+   "price_per_seven_sided_face": 0.08934286031901688,
+   "gap_at_half_filling": 2.040034807748725e-15
+  },
+  {
+   "n": 5,
+   "sites": 1400,
+   "energy_per_site": -0.7857881201757404,
+   "price_per_seven_sided_face": 0.08813465641514047,
+   "gap_at_half_filling": 2.7131075164277263e-15
+  },
+  {
+   "n": 6,
+   "sites": 2016,
+   "energy_per_site": -0.7863938049012426,
+   "price_per_seven_sided_face": 0.07603638829562935,
+   "gap_at_half_filling": 0.21242654127466382
+  },
+  {
+   "n": 8,
+   "sites": 3584,
+   "energy_per_site": -0.78672430172187,
+   "price_per_seven_sided_face": 0.08582160953407462,
+   "gap_at_half_filling": 3.0253577421035516e-15
+  },
+  {
+   "n": 10,
+   "sites": 5600,
+   "energy_per_site": -0.7869349363979784,
+   "price_per_seven_sided_face": 0.08494817380502202,
+   "gap_at_half_filling": 3.3306690738754696e-15
+  }
+ ],
+ "small": {
+  "n": 12,
+  "sites": 8064,
+  "lowest_empty_level": 0.08612911056538552,
+  "highest_filled_level": -0.02121547855412254,
+  "cutoff": 1.5,
+  "levels_kept": [
+   2186,
+   2112
+  ],
+  "rows": [
+   {
+    "kappa": 0.02,
+    "flat": {
+     "particle": 0.6427056978436732,
+     "hole": 0.6449155960361891,
+     "width": 3.3439649661216726
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.5744174481544292,
+      "hole": 0.6020393473272521,
+      "width": 2.9627476667564117,
+      "particle_lower_by_share": 0.12269335658400579,
+      "hole_lower_by_share": 0.0687449745592999
+     },
+     {
+      "x": 1,
+      "particle": 0.5872426897540743,
+      "hole": 0.6144134797867032,
+      "width": 3.064183192642813,
+      "particle_lower_by_share": 0.09965027160200574,
+      "hole_lower_by_share": 0.048905099413201376
+     },
+     {
+      "x": 2,
+      "particle": 0.6011483078684459,
+      "hole": 0.6204122018757348,
+      "width": 3.1801451543553907,
+      "particle_lower_by_share": 0.07466607637674245,
+      "hole_lower_by_share": 0.03928714052416205
+     },
+     {
+      "x": 4,
+      "particle": 0.6262181154409077,
+      "hole": 0.6353147810230254,
+      "width": 3.354024624966303,
+      "particle_lower_by_share": 0.029623205107119816,
+      "hole_lower_by_share": 0.015393319231561203
+     },
+     {
+      "x": 6,
+      "particle": 0.6388378602512561,
+      "hole": 0.6442494064451082,
+      "width": 3.376284860968641,
+      "particle_lower_by_share": 0.006949335780240305,
+      "hole_lower_by_share": 0.001068124844629431
+     }
+    ]
+   },
+   {
+    "kappa": 0.006,
+    "flat": {
+     "particle": 0.41468969760188357,
+     "hole": 0.41216322101656677,
+     "width": 5.098391493361058
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.3968067585680448,
+      "hole": 0.37901329157048147,
+      "width": 4.5090274229092815,
+      "particle_lower_by_share": 0.05442813209927772,
+      "hole_lower_by_share": 0.08479376102106484
+     },
+     {
+      "x": 1,
+      "particle": 0.40074921296947064,
+      "hole": 0.385739761485017,
+      "width": 4.590007727693584,
+      "particle_lower_by_share": 0.042428961909738605,
+      "hole_lower_by_share": 0.06758821361933844
+     },
+     {
+      "x": 2,
+      "particle": 0.40337425069826005,
+      "hole": 0.3914303832058725,
+      "width": 4.684630844236855,
+      "particle_lower_by_share": 0.03443945302656324,
+      "hole_lower_by_share": 0.05303224845373281
+     },
+     {
+      "x": 4,
+      "particle": 0.40694363230478237,
+      "hole": 0.40220141909150936,
+      "width": 4.8988361274251595,
+      "particle_lower_by_share": 0.023575759244186926,
+      "hole_lower_by_share": 0.025481159866307137
+     },
+     {
+      "x": 6,
+      "particle": 0.410021926716699,
+      "hole": 0.40975982251350707,
+      "width": 5.043156765604394,
+      "particle_lower_by_share": 0.01420672798063279,
+      "hole_lower_by_share": 0.006147620876185478
+     }
+    ]
+   },
+   {
+    "kappa": 0.002,
+    "flat": {
+     "particle": 0.2775219071890088,
+     "hole": 0.2456499891755327,
+     "width": 6.901479642766969
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.2847951563784027,
+      "hole": 0.2309267635773274,
+      "width": 6.432030162324852,
+      "particle_lower_by_share": -0.03800168719879683,
+      "hole_lower_by_share": 0.0656014333866923
+     },
+     {
+      "x": 1,
+      "particle": 0.28473495907438273,
+      "hole": 0.23437218161295925,
+      "width": 6.582263169249954,
+      "particle_lower_by_share": -0.03768716489136465,
+      "hole_lower_by_share": 0.05024988149704639
+     },
+     {
+      "x": 2,
+      "particle": 0.28331400101856274,
+      "hole": 0.23733850962198327,
+      "width": 6.682222928083473,
+      "particle_lower_by_share": -0.03026286219613667,
+      "hole_lower_by_share": 0.03703298361083938
+     },
+     {
+      "x": 4,
+      "particle": 0.2789889305620161,
+      "hole": 0.2418819001708875,
+      "width": 6.775660679693266,
+      "particle_lower_by_share": -0.007664987391830771,
+      "hole_lower_by_share": 0.016789258453221774
+     },
+     {
+      "x": 6,
+      "particle": 0.2768694758202199,
+      "hole": 0.24419183015569298,
+      "width": 6.816959593738839,
+      "particle_lower_by_share": 0.0034088606274556557,
+      "hole_lower_by_share": 0.006497035664445738
+     }
+    ]
+   }
+  ],
+  "flat_centre_from_a_seven": 8
+ },
+ "large": {
+  "n": 18,
+  "sites": 18144,
+  "lowest_empty_level": 0.05923311536084702,
+  "highest_filled_level": -0.012276090343812104,
+  "cutoff": 1.5,
+  "levels_kept": [
+   4858,
+   4696
+  ],
+  "rows": [
+   {
+    "kappa": 0.02,
+    "flat": {
+     "particle": 0.6552158632449803,
+     "hole": 0.6559153299841203,
+     "width": 3.3077529751848838
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.5731471571248723,
+      "hole": 0.6204150663242141,
+      "width": 2.9649441484029175,
+      "particle_lower_by_share": 0.13770315736733907,
+      "hole_lower_by_share": 0.05515553041754447
+     },
+     {
+      "x": 1,
+      "particle": 0.5872694865276851,
+      "hole": 0.6308919239784986,
+      "width": 3.0678481791283447,
+      "particle_lower_by_share": 0.11400728789301272,
+      "hole_lower_by_share": 0.03887799945137868
+     },
+     {
+      "x": 2,
+      "particle": 0.6034317685435102,
+      "hole": 0.6339172627785883,
+      "width": 3.191656057149461,
+      "particle_lower_by_share": 0.08688858005590716,
+      "hole_lower_by_share": 0.03417763531295172
+     },
+     {
+      "x": 4,
+      "particle": 0.6325653932515465,
+      "hole": 0.6431586282194435,
+      "width": 3.345735757010745,
+      "particle_lower_by_share": 0.03800524440321103,
+      "hole_lower_by_share": 0.019819645818682164
+     },
+     {
+      "x": 6,
+      "particle": 0.6485913210453207,
+      "hole": 0.6518631516070292,
+      "width": 3.348602671424468,
+      "particle_lower_by_share": 0.011115325440506666,
+      "hole_lower_by_share": 0.006295729233903707
+     },
+     {
+      "x": 8,
+      "particle": 0.653081103086257,
+      "hole": 0.6551407024746732,
+      "width": 3.3162801966970483,
+      "particle_lower_by_share": 0.0035819160307947284,
+      "hole_lower_by_share": 0.0012035119392037326
+     },
+     {
+      "x": 10,
+      "particle": 0.6541251600246363,
+      "hole": 0.6555385768623785,
+      "width": 3.311468488584721,
+      "particle_lower_by_share": 0.001830091935070641,
+      "hole_lower_by_share": 0.0005853482798101864
+     }
+    ]
+   },
+   {
+    "kappa": 0.006,
+    "flat": {
+     "particle": 0.43366133451983335,
+     "hole": 0.4345747932667704,
+     "width": 5.047815496615207
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.39513945927538285,
+      "hole": 0.4024284530450569,
+      "width": 4.520128384594267,
+      "particle_lower_by_share": 0.10288186967044192,
+      "hole_lower_by_share": 0.07612228027036604
+     },
+     {
+      "x": 1,
+      "particle": 0.40032955851083674,
+      "hole": 0.408392405516945,
+      "width": 4.5977396214039485,
+      "particle_lower_by_share": 0.08902046988836484,
+      "hole_lower_by_share": 0.06199968782428858
+     },
+     {
+      "x": 2,
+      "particle": 0.40508101762402293,
+      "hole": 0.4127170666314449,
+      "width": 4.6890902170658135,
+      "particle_lower_by_share": 0.07633056333201986,
+      "hole_lower_by_share": 0.05175892439175471
+     },
+     {
+      "x": 4,
+      "particle": 0.414399191234472,
+      "hole": 0.4198228723616122,
+      "width": 4.890233489489559,
+      "particle_lower_by_share": 0.05144415484662612,
+      "hole_lower_by_share": 0.034932432430059945
+     },
+     {
+      "x": 6,
+      "particle": 0.42352767628383403,
+      "hole": 0.42737480738820843,
+      "width": 5.032544854255291,
+      "particle_lower_by_share": 0.027064354975062547,
+      "hole_lower_by_share": 0.01704950981077365
+     },
+     {
+      "x": 8,
+      "particle": 0.42959644952458886,
+      "hole": 0.4328669845402351,
+      "width": 5.07201204948112,
+      "particle_lower_by_share": 0.010856246370465186,
+      "hole_lower_by_share": 0.004044077603636097
+     },
+     {
+      "x": 10,
+      "particle": 0.4315801183263386,
+      "hole": 0.4340516985234799,
+      "width": 5.0658390043481045,
+      "particle_lower_by_share": 0.00555838499077193,
+      "hole_lower_by_share": 0.0012386842291247028
+     }
+    ]
+   },
+   {
+    "kappa": 0.004,
+    "flat": {
+     "particle": 0.375276460923543,
+     "hole": 0.37597872020366374,
+     "width": 5.81884438613909
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.3484088033901451,
+      "hole": 0.3456377324161003,
+      "width": 5.200624819856305,
+      "particle_lower_by_share": 0.08501257156850317,
+      "hole_lower_by_share": 0.0834225141546405
+     },
+     {
+      "x": 1,
+      "particle": 0.35212490103171196,
+      "hole": 0.3504827202834403,
+      "width": 5.274504877467647,
+      "particle_lower_by_share": 0.07325438177035842,
+      "hole_lower_by_share": 0.07010122508613154
+     },
+     {
+      "x": 2,
+      "particle": 0.3551583614963003,
+      "hole": 0.3544228461529172,
+      "width": 5.356742314153383,
+      "particle_lower_by_share": 0.06365613992417285,
+      "hole_lower_by_share": 0.05926785313334919
+     },
+     {
+      "x": 4,
+      "particle": 0.3604357457179164,
+      "hole": 0.361248626344825,
+      "width": 5.550943775743188,
+      "particle_lower_by_share": 0.046957847440842596,
+      "hole_lower_by_share": 0.040500377642346944
+     },
+     {
+      "x": 6,
+      "particle": 0.3662042017871287,
+      "hole": 0.3681913597038439,
+      "width": 5.726397653270311,
+      "particle_lower_by_share": 0.028705743258924468,
+      "hole_lower_by_share": 0.021411339540823728
+     },
+     {
+      "x": 8,
+      "particle": 0.37086482533299614,
+      "hole": 0.37375649429461977,
+      "width": 5.820591180404777,
+      "particle_lower_by_share": 0.013958957378748822,
+      "hole_lower_by_share": 0.006110007810227495
+     },
+     {
+      "x": 10,
+      "particle": 0.37281737840891427,
+      "hole": 0.37527207162565396,
+      "width": 5.832532981088434,
+      "particle_lower_by_share": 0.007780839397996129,
+      "hole_lower_by_share": 0.0019429295253709919
+     }
+    ]
+   },
+   {
+    "kappa": 0.002,
+    "flat": {
+     "particle": 0.2908930568384836,
+     "hole": 0.2887387931578957,
+     "width": 7.356825591660078
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.28099308460101025,
+      "hole": 0.2634746599164137,
+      "width": 6.594968867234877,
+      "particle_lower_by_share": 0.0427349336891249,
+      "hole_lower_by_share": 0.09138351388567471
+     },
+     {
+      "x": 1,
+      "particle": 0.28301978663467314,
+      "hole": 0.26678311305966185,
+      "width": 6.667196044293431,
+      "particle_lower_by_share": 0.03398632561845185,
+      "hole_lower_by_share": 0.07941642715183415
+     },
+     {
+      "x": 2,
+      "particle": 0.2842212248523649,
+      "hole": 0.2698108959867829,
+      "width": 6.741453033302838,
+      "particle_lower_by_share": 0.0288001108157181,
+      "hole_lower_by_share": 0.06846455951724346
+     },
+     {
+      "x": 4,
+      "particle": 0.2850269993804232,
+      "hole": 0.27560164239356666,
+      "width": 6.91550316011421,
+      "particle_lower_by_share": 0.025321846412650874,
+      "hole_lower_by_share": 0.04751870914451538
+     },
+     {
+      "x": 6,
+      "particle": 0.2861296730781635,
+      "hole": 0.2813332320285126,
+      "width": 7.106372935373468,
+      "particle_lower_by_share": 0.020561965655076064,
+      "hole_lower_by_share": 0.026786836177186538
+     },
+     {
+      "x": 8,
+      "particle": 0.28753467083220624,
+      "hole": 0.285965316403465,
+      "width": 7.257423211171367,
+      "particle_lower_by_share": 0.014497051086415656,
+      "hole_lower_by_share": 0.010032010561279208
+     },
+     {
+      "x": 10,
+      "particle": 0.2886778003949129,
+      "hole": 0.28758871394734975,
+      "width": 7.309053188193038,
+      "particle_lower_by_share": 0.009562535626318156,
+      "hole_lower_by_share": 0.004159979624156929
+     }
+    ]
+   },
+   {
+    "kappa": 0.0006,
+    "flat": {
+     "particle": 0.1883194127151926,
+     "hole": 0.16385280461401308,
+     "width": 10.294266598480919
+    },
+    "at_distance": [
+     {
+      "x": 0,
+      "particle": 0.1950394244981092,
+      "hole": 0.15330769017049706,
+      "width": 9.718990069745812,
+      "particle_lower_by_share": -0.05205828907207707,
+      "hole_lower_by_share": 0.06956948825740002
+     },
+     {
+      "x": 1,
+      "particle": 0.19508095885736138,
+      "hole": 0.1549052049124615,
+      "width": 9.898707144756973,
+      "particle_lower_by_share": -0.052380045603199435,
+      "hole_lower_by_share": 0.05903017323361131
+     },
+     {
+      "x": 2,
+      "particle": 0.19437888232563222,
+      "hole": 0.15637881388815028,
+      "width": 10.026606989125266,
+      "particle_lower_by_share": -0.04694123028260862,
+      "hole_lower_by_share": 0.049308304127371756
+     },
+     {
+      "x": 4,
+      "particle": 0.1917254953974326,
+      "hole": 0.15896594593371016,
+      "width": 10.125839531769497,
+      "particle_lower_by_share": -0.02638609017415865,
+      "hole_lower_by_share": 0.03224016765260919
+     },
+     {
+      "x": 6,
+      "particle": 0.18950346084027198,
+      "hole": 0.1610431346614684,
+      "width": 10.15959795535224,
+      "particle_lower_by_share": -0.009172531471943444,
+      "hole_lower_by_share": 0.018536290129209064
+     },
+     {
+      "x": 8,
+      "particle": 0.18823441321267925,
+      "hole": 0.16237968085795285,
+      "width": 10.182773852620528,
+      "particle_lower_by_share": 0.0006584703741250918,
+      "hole_lower_by_share": 0.009718667957363434
+     },
+     {
+      "x": 10,
+      "particle": 0.18811784666143422,
+      "hole": 0.16305319262083906,
+      "width": 10.214175949976351,
+      "particle_lower_by_share": 0.00156148296054281,
+      "hole_lower_by_share": 0.005275295727473224
+     }
+    ]
+   }
+  ],
+  "flat_centre_from_a_seven": 12
+ },
+ "seconds": 1644
+}
