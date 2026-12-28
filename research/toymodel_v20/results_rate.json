@@ -1,0 +1,90 @@
+{
+ "fall": {
+  "hamiltonian": -7.272964903960655,
+  "from_momenta": -7.955374349751056,
+  "minus_4h": -8.0,
+  "steps": -7.260222673878419,
+  "steps_energy_gain": -0.004659267115842747,
+  "chance": [
+   {
+    "dt": 0.05,
+    "runs": 32,
+    "acceleration": 1.6452488929818372,
+    "sem": 0.2205258533018086,
+    "energy_gain": -0.9007935170492216
+   },
+   {
+    "dt": 0.0125,
+    "runs": 32,
+    "acceleration": -2.272517927421662,
+    "sem": 0.15405825190565214,
+    "energy_gain": -0.5068200422361983
+   },
+   {
+    "dt": 0.003125,
+    "runs": 32,
+    "acceleration": -5.542608167352849,
+    "sem": 0.09017492169467863,
+    "energy_gain": -0.18407083877539593
+   },
+   {
+    "dt": 0.00078125,
+    "runs": 32,
+    "acceleration": -6.836528341422566,
+    "sem": 0.022138539227339056,
+    "energy_gain": -0.056926898830052045
+   }
+  ]
+ },
+ "formed": [
+  {
+   "fixed": 24,
+   "steps": 84
+  },
+  {
+   "fixed": 24,
+   "steps": 291
+  },
+  {
+   "fixed": 24,
+   "steps": 231
+  }
+ ],
+ "uniform": {
+  "rate": 0.14672775
+ },
+ "slow_place": [
+  {
+   "p_slow": 0.4,
+   "rate_far": 0.13972250000000003,
+   "rate_slow": 0.1396625,
+   "ahead": 18.350000000000364,
+   "ahead_at_50": 6.25,
+   "within_one_gate": true
+  },
+  {
+   "p_slow": 0.3,
+   "rate_far": 0.11009875,
+   "rate_slow": 0.109675,
+   "ahead": 49.30000000000018,
+   "ahead_at_50": 12.5,
+   "within_one_gate": true
+  },
+  {
+   "p_slow": 0.2,
+   "rate_far": 0.07352,
+   "rate_slow": 0.0733375,
+   "ahead": 65.90000000000009,
+   "ahead_at_50": 17.5,
+   "within_one_gate": true
+  },
+  {
+   "p_slow": 0.1,
+   "rate_far": 0.03511125,
+   "rate_slow": 0.035,
+   "ahead": 82.29999999999995,
+   "ahead_at_50": 20.5,
+   "within_one_gate": true
+  }
+ ]
+}

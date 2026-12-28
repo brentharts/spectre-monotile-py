@@ -62,6 +62,10 @@ changes no state), and its value at a cut equals (lam / K c) times the relative 
 5 to 70. If it scales only the agreement term, the matter gives it a mass and it does not. The coefficient lam / (K c) is
 free, as 1/4 G is in the paper; the vacuum energy has to be removed by a counterterm; the retarded data are chosen.
 
+The same constant then appears twice more (`t20_fall.py`): two excitations attract with (g / 2) E_1 E_2, g = lam^2 / K,
+and a slow packet falls toward energy with its rest energy as its weight. This is the lattice counterpart, in one
+dimension and at first order, of the paper's check that one Newton constant governs the horizon and infinity.
+
 ## What the paper has that the lattice does not
 
 A geometry that responds (the dilaton equation is derived from the Einstein–Hilbert action, not from the state); the

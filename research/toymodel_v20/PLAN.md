@@ -1,6 +1,6 @@
 # toymodel_v20: events that fix the initial state (plan, revision 0)
 
-Status: S0 to S6 and S9 to S15 done (`t20_events.py`, `t20_rules.py`, `t20_tiling.py`, `t20_forming.py`, `t20_soft.py`, `t20_signal.py`, `t20_global.py`, `t20_unseen.py`, `t20_choices.py`, `t20_area.py`, `t20_heat.py`, `t20_cut.py`, `t20_critical.py`, `t20_relative.py`, `t20_backreaction.py`, `README.md`, `NARIAI_RELATIVE_ENTROPY.md`). S12 met its kill condition (Section 5f); S13 is the condition on the whole history (Section 5g); S14 is whether it can be unseen (Section 5h); S15 is what survives every arrangement (Section 5i). S6 passed its gate (Section 5j). S7's first test is done (Section 5k): killed for stabilizer states, alive one step outside them. Its second test met its kill condition (Section 5l): no response at a distance in a gapped state. Its third test passed (Section 5m): at the critical point the response is there at every distance. Its fourth test (Section 5n) is the relative entropy: it obeys the field equation exactly, in the gapped chain, where the free bits did not. Its fifth test (Section 5o) is a back-reaction: a link that multiplies the whole local energy follows the relative entropy; one that scales only agreement does not. The paper is `quantgrav_initial_state.tex` at the repository root (`make initial`). S4's question was answered by counting and is replaced (Section 5). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
+Status: S0 to S6 and S9 to S15 done (`t20_events.py`, `t20_rules.py`, `t20_tiling.py`, `t20_forming.py`, `t20_soft.py`, `t20_signal.py`, `t20_global.py`, `t20_unseen.py`, `t20_choices.py`, `t20_area.py`, `t20_heat.py`, `t20_cut.py`, `t20_critical.py`, `t20_relative.py`, `t20_backreaction.py`, `t20_fall.py`, `t20_rate.py`, `t20_supply.py`, `t20_exchange.py`, `README.md`, `NARIAI_RELATIVE_ENTROPY.md`). S12 met its kill condition (Section 5f); S13 is the condition on the whole history (Section 5g); S14 is whether it can be unseen (Section 5h); S15 is what survives every arrangement (Section 5i). S6 passed its gate (Section 5j). S7's first test is done (Section 5k): killed for stabilizer states, alive one step outside them. Its second test met its kill condition (Section 5l): no response at a distance in a gapped state. Its third test passed (Section 5m): at the critical point the response is there at every distance. Its fourth test (Section 5n) is the relative entropy: it obeys the field equation exactly, in the gapped chain, where the free bits did not. Its fifth test (Section 5o) is a back-reaction: a link that multiplies the whole local energy follows the relative entropy; one that scales only agreement does not. Its sixth test (Section 5p): the same lapse attracts and makes packets fall, with the same constant. Its seventh test (Section 5q): the local rate of events is a lapse; the law that sets it is not found. Its eighth test (Section 5r): the supply hypothesis gives a Laplace field for classical gates, but not a lapse. Its ninth test (Section 5s): with exchange only, one rate for everything and a Laplace law, but matter is carried away from the lower rate. S7 is closed in one dimension (Section 5t). The papers are `quantgrav_initial_state.tex` and `quantgrav_lapse.tex` at the repository root (`make initial`, `make lapse`; Section 5u). S4's question was answered by counting and is replaced (Section 5). Labels as in v2 to v19: **Exact**, **Numeric**, **Negative**, **Definition**, **Argument**, **Hypothesis**.
 
 ## 0. Why v20
 
@@ -221,6 +221,70 @@ Prompted by reading the Nariai relative-entropy paper (`NARIAI_RELATIVE_ENTROPY.
 **What is put in by hand, and so not explained.** No mass for the link's own elastic energy; the counterterm for the vacuum energy (-2.127 per bond here, the cosmological-constant problem in small); the retarded data; the coefficient lam / (K c).
 
 **Open, in order of cost.** (1) Two excitations: does the link give an attraction with the same constant (the lattice form of "the same G at the horizon and at infinity")? Cheap. (2) The link as a quantum variable with its own dynamics: does the constraint survive, and what are its fluctuations? (3) Two dimensions, where a lapse is not the whole metric and a tensor is needed. (4) Where the lapse comes from in a model whose only primitives are events and agreement.
+
+## 5p. Outcome of the sixth test of S7 (`t20_fall.py`): attraction and fall
+
+**Kill condition, set before the run:** no attraction, no fall toward the lower lapse, or a different constant.
+
+**Not met.** Two excitations attract with F = (g / 2) E_1 E_2, g = lam^2 / K (to 2.3e-5 against the formula for a clamped stretch). A packet falls toward the lower lapse with the acceleration its dispersion gives (1 per cent). The lapse at a cut is (g / c) S_rel. One constant.
+
+**Equivalence (v18's R2), found and limited.** The weight of a slow packet is its rest energy D and its inertia is D / (2 sqrt h)^2: weight and inertia agree at low momentum at every h. Packets with a spread of momenta fall less, as fast things do in a static frame, and the lattice dispersion departs from the relativistic form at momenta of order one. The speed in the dispersion and the speed in the temperature differ by up to 3 per cent away from the critical point.
+
+**A correction made on the way.** The first packets were built with the wrong relative phase on the two Majorana operators of a site and moved at up to 0.9 sites per unit time; fixed by using the phase of the zero-momentum excitation. The same construction in `t20_critical.py` is not affected in what it reports (energies and first-law values of the packets, not their motion), but its packets are not at rest.
+
+**Where S7 stands after six tests.** In one dimension, at first order, with a classical static link: area law (gapped, two-sided); temperature 1/(c x); relative entropy = energy weighted by distance, exactly; a lapse whose value at a cut is that relative entropy times g / c; the same g in attraction and fall; equivalence at low momentum. Put in by hand: the lapse and its massless elastic energy, the vacuum counterterm, retarded data, g. Not there: two or three dimensions (tensor, waves), a quantum link, anything beyond first order, and a derivation of the lapse from events and agreement.
+
+**Next, in order of what would most change the picture.** (1) The origin of the lapse: in a model of events, a local rate of events is a lapse. Does the forming history of S15 (gates bringing hidden bits into reach) have a local rate that couples to everything equally? (2) Two dimensions with free fermions: is a scalar lapse enough for the first law of discs, or is a tensor forced? (3) The quantum link.
+
+## 5q. Outcome of the seventh test of S7 (`t20_rate.py`): the origin of the lapse
+
+**Found (Exact, Numeric).** The local rate of whole events is a lapse. It multiplies everything an event does, so the coupling is universal with nothing added; a uniform change of rate is a change of the unit of time (this is the lattice reason for no mass in 5o). Matter falls toward where events are rarer (-7.260 a against -7.273 a).
+
+**Negative 1: chance.** If events of finite size happen by chance, the fall is lost and the matter heats: the packet loses 90 per cent of its energy at event duration 0.1, 5.7 per cent at 0.0016, and the fall is recovered only in the limit. This is v18's wall (noise in time heats) met again from a new side. Events must be small, or their times must be definite.
+
+**Negative 2: the coupling between neighbouring rates.** The order of precedence of two-site events ties neighbours to within one gate. That is a real coupling of local times, with a built-in limiting speed, but it is not the elastic energy of 5o: a slow place brings the whole ring to its rate, and the lead of the surroundings is not proportional to the slowing. It is the kinematics of a causal order, not a field equation.
+
+**Negative 3.** Nothing makes events rarer where energy is.
+
+**So the lapse splits in two.** Its kinematics (what it is, why it is universal, why it has no mass, why matter falls) comes from events. Its law (Poisson with energy as source, the constant g, retarded data, the vacuum counterterm) does not. The second is what would be Einstein's equation.
+
+**What could supply the law, as hypotheses with tests.** (H1) Events need a supply of free bits (S4, S6), and energy uses it up: then the rate falls where energy is. Test: in the stabilizer model with supply through the boundary, whether the rate of fixing events in a region falls in proportion to what is already fixed there, and whether the deficit spreads as a Laplacian. (H2) The rate is set by the modular Hamiltonian itself: each region runs at the temperature 1/(c x) of its own cut (5k), so the lapse is the Rindler lapse of the nearest boundary of agreement. Test: whether a consistent assignment of rates from K exists for overlapping regions. (H3) No law: the rate is a gauge (E3), and only the order of precedence is physical; then gravity is in which events precede which, and the test is in two dimensions.
+
+## 5r. Outcome of the eighth test of S7 (`t20_supply.py`): the supply hypothesis (H1)
+
+**Kill condition, set before the run:** the shortage of free bits around a place where events are asked must reach the boundary as a solution of the Laplace equation, for classical gates; and for scrambling gates, if H1 is to describe v20's own dynamics.
+
+**Classical gates: not met.** The chance that an event fixes a bit obeys the Laplace equation exactly, with the events as sinks; straight ramps from the supply at the ends to the matter; screening length sqrt(D / p_0) when events are asked everywhere. The reason is only that gates conserve free bits and events use them.
+
+**Scrambling gates: met as stated.** The shortage still reaches the boundary, but the profile bends (0.099 above the straight line at mid-ramp) and background events leave a floor (0.105) where a screened field would vanish.
+
+**And in neither case is it a lapse.** The field is the rate of fixing events. Gates run at the same rate everywhere, so nothing falls, and the source is the asking of events, not energy. It also needs a current: free bits must keep flowing from a boundary into the matter.
+
+**Where this leaves the law of the lapse.** Three things are now separate. (a) A universal rate (5q): the rate of whole events. (b) A long-ranged field with a Laplacian (5r): the availability of free bits. (c) A source that is energy: nowhere. The lapse of 5o is all three at once. A model in which (a) and (b) are the same thing needs events that cannot happen at all without a free bit, gates included: then the rate of everything would be the availability. That is a definite model (dynamics by exchange with free bits) and can be tested for universality and for the fall of a packet; whether its source is energy is a further question. H2 and H3 of 5q are untested.
+
+## 5s. Outcome of the ninth test of S7 (`t20_exchange.py`): exchange with free bits
+
+**Kill condition, set before the run:** (a) two processes at different multiples of the availability, or (b) tracers do not move toward the lower availability.
+
+**(a) not met.** Clock and colour rates are fixed multiples of the availability to 1 per cent along the ramp; the availability obeys the Laplace equation; a clock near the matter runs four times slower. A universal rate with a law.
+
+**(b) met.** Tracers move away from the matter (-6.3 sites in 200 steps), at the velocity J / (1 - a) that conservation of sites requires. The free bits that make the rate low near the matter arrive as a current, and what they turn into must leave.
+
+**Why this closes the supply route.** The failure is not of this rule. A rate lowered by the using-up of a conserved thing needs a current of that thing, and a current carries matter. The lapse of 5o is static: energy lowers it and nothing flows. So the law of the lapse is not a conservation law of free bits.
+
+## 5t. S7 in one dimension: closed, with this account
+
+Found, each with its test: an area law (5j); a temperature 1/(c x) and the first law (5k); the relative entropy as energy weighted by distance, exactly (5n); a lapse that follows it (5o), attracts and makes slow matter fall with one constant and with weight equal to inertia (5p); the lapse as the local rate of whole events, universal and massless for a reason (5q); a Laplace law from the supply of free bits (5r, 5s).
+
+Not found, each with its test: free bits that respond to energy at a distance in a gapped state (5l; only at a critical point, 5m); a count at the cut that follows the relative entropy without a lapse put in (5n); events by chance that do not heat (5q); an elastic coupling of neighbouring rates from the order of events (5q); a source that is energy (5q, 5r); attraction from a supply (5s).
+
+The one-sentence state of the route: the kinematics of a lapse comes out of a model of events, and the Einstein side (what sets the lapse) has to be assumed, exactly as in the continuum derivations, where it is the identification of relative entropy with area.
+
+**What is left that is not more of the same.** (1) Two dimensions: whether anything changes when a lapse is not the whole metric. (2) H2 and H3 of 5q. (3) Consolidation: the paper now has 24 Results; it needs a figure or two, the references checked, and a decision on whether the gravity part (Results from the area law on) is a second paper.
+
+## 5u. Two papers
+
+The paper was separated at the area law into `quantgrav_initial_state.tex` (14 Results: S0 to S5 and S9 to S15) and `quantgrav_lapse.tex` (10 Results: S6 and S7). Neither cites the other. The second defines in its own Section 2 what it uses of stabilizer states, events, gates and tilings. Still to do for both: figures (none yet), and the references entered from memory (16 in `quantgrav.bib`, flagged there) checked against the publishers' pages.
 
 ## 6. What is not in v20 yet
 

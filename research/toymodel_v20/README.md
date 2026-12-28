@@ -2,6 +2,15 @@
 
 Plan: `PLAN.md`. Labels as in v2 to v19.
 
+Two papers at the repository root are written from this directory:
+
+| paper | stages | modules |
+|---|---|---|
+| `quantgrav_initial_state.tex` (`make initial`): events that fix the initial state, Born's rule as counting, forming, conditions on the history | S0 to S5, S9 to S15 | `t20_events`, `t20_rules`, `t20_tiling`, `t20_forming`, `t20_soft`, `t20_signal`, `t20_global`, `t20_unseen`, `t20_choices` |
+| `quantgrav_lapse.tex` (`make lapse`): area law, modular temperature, relative entropy, a lapse and its back-reaction, and the law of the lapse not found | S6, S7 | `t20_area`, `t20_heat`, `t20_cut`, `t20_critical`, `t20_relative`, `t20_backreaction`, `t20_fall`, `t20_rate`, `t20_supply`, `t20_exchange` |
+
+Each paper is self-contained and cites neither the other nor any work of its authors. `NARIAI_RELATIVE_ENTROPY.md` is a reading note on a related paper.
+
 | module | stage | what it does | tests | results |
 |---|---|---|---|---|
 | `t20_events.py` | S0 to S2 | stabilizer states as fixed and free bits; three kinds of event; how many bits get fixed; the beginning against the present | 3 | `results_events.json` |
@@ -11,6 +20,18 @@ Plan: `PLAN.md`. Labels as in v2 to v19.
 | `t20_soft.py` | S10, S11 | the soft condition: supply against selection; agreement that leaves the frame free, GHZ, and what a Bell test spends | 4 | `results_soft.json` |
 | `t20_signal.py` | S12 | does a tilt toward agreement signal? | 3 | `results_signal.json` |
 | `t20_global.py` | S13 | a condition on the whole history: Born's rule as counting, and the departure from it as a likelihood ratio | 3 | `results_global.json` |
+| `t20_unseen.py` | S14 | can a condition on the whole history be unseen by every local observer | 4 | `results_unseen.json` |
+| `t20_choices.py` | S15 | a hidden condition against every arrangement; conditions on the start; gates bring hidden bits into reach | 4 | `results_choices.json` |
+| `t20_area.py` | S6 | the area law: toric code, graph state on the Spectre meeting graph, forming as volume to area, the budget of a region | 4 | `results_area.json` |
+| `t20_heat.py` | S7 (1) | energy and temperature: stabilizer states are blind; the Ising chain's region is its local energy at 1/(c x); first law | 3 | `results_heat.json` |
+| `t20_cut.py` | S7 (2) | the free bits of a cut do not respond to energy at a distance in a gapped chain | 3 | `results_cut.json` |
+| `t20_critical.py` | S7 (3) | at the critical point they do, for excitations as large as they are far | 3 | `results_critical.json` |
+| `t20_relative.py` | S7 (4) | the relative entropy is the energy weighted by the distance, exactly (200 digits; needs mpmath) | 3 | `results_relative.json` |
+| `t20_backreaction.py` | S7 (5) | a link that scales the whole local energy follows the relative entropy; one that scales agreement does not | 2 | `results_backreaction.json` |
+| `t20_fall.py` | S7 (6) | the same lapse attracts and makes packets fall, with one constant | 2 | `results_fall.json` |
+| `t20_rate.py` | S7 (7) | the lapse as the local rate of events; chance heats; the order of events | 3 | `results_rate.json` |
+| `t20_supply.py` | S7 (8) | the supply of free bits as a Laplace field | 2 | `results_supply.json` |
+| `t20_exchange.py` | S7 (9) | nothing happens without a free bit: one rate for everything, and matter carried away | 2 | `results_exchange.json` |
 
 ## S0 to S2 (`t20_events.py`)
 
@@ -319,6 +340,89 @@ For the count at a cut to follow the relative entropy in a gapped state, somethi
 
 **Reading.** A link variable whose value at a cut is (lam / K c) times the relative entropy of the region exists on one condition: it multiplies the whole local energy, not the agreement term alone. Then nothing the matter does can give it a mass, and the count at the cut follows the distinguishability of the region at every distance in a gapped state. A link that only strengthens or weakens agreement gets a mass from the matter and fails. Put in by hand: the massless elastic energy, the lapse coupling, the counterterm for the vacuum energy, the retarded data. The coefficient lam / (K c) is free: this model's Newton constant. One dimension, a static classical link, first order.
 
+## S7, sixth test: does the lapse attract, with the same constant (`t20_fall.py`)
+
+A constant that appears in one relation is a definition. With N - 1 = lam phi and g = lam^2 / K, the lapse at a cut is (g / c) S_rel (`t20_backreaction.py`). Here: whether the same g appears in the attraction of two excitations and in the fall of a packet.
+
+**Kill condition (set before the run).** The route stops if excitations do not attract, if a packet does not fall toward the lower lapse, or if the constant in either differs from g beyond the accuracy of the computation.
+
+| | statement | label |
+|---|---|---|
+| 1 | Two excitations attract with a force independent of distance, F = (g / 2) E_1 E_2 (the Newtonian law of one dimension); with the field held at zero at the ends of a stretch of n bonds, F = (g / 2) E_1 E_2 (1 - s / n). Measured at s = 10 to 60 (lam = 0.3, K = 1, the matter's answer included): equal to the formula to 2.3e-5. | Exact, Numeric |
+| 2 | A packet in a lapse of gradient a accelerates by - a <e e'' - e'^2> over its momenta; at rest - a D / m = - 4 h a. Measured against the value from the packet's own momenta: agreement to 1 per cent in six cases. | Exact (first order), Numeric |
+| 3 | D / m = 4 h is the square of the speed 2 sqrt(h) in the low-momentum form of the dispersion, so the weight of a slow packet is its rest energy and its inertia is D over that speed squared, at every h. | Exact |
+| 4 | A packet with a spread of momenta falls less; a narrow packet near the critical point hardly falls (-0.61 a against -4.2 a). The speed 2 sqrt(h) is not exactly the one in the temperature of `t20_heat.py` (2 pi / (2 sqrt h) = 2.221, 2.810, 3.066 against c = 2.157, 2.801, 3.065 for h = 2, 1.25, 1.05). | Numeric |
+
+    attraction: separation s    10          20          30          40          60
+    force                       0.022740    0.020635    0.018529    0.016424    0.012213
+    (g/2) E^2 (1 - s/118)       0.022740    0.020635    0.018529    0.016423    0.012212
+
+    fall: h (packet width)      2 (40)      1.25 (40)   1.05 (120)  2 (10)      1.25 (10)   1.05 (10)
+    measured / a                -7.909      -4.910      -4.065      -7.750      -4.199      -0.609
+    from its momenta            -7.989      -4.938      -4.083      -7.826      -4.218      -0.607
+    - 4 h                       -8          -5          -4.2        -8          -5          -4.2
+
+**Reading.** The lapse that follows the relative entropy also makes energy attract energy and makes matter fall toward energy, with one constant g in all three. Weight is rest energy and equals inertia for slow packets: the lattice's own equivalence principle, exact at low momentum, broken at momenta of order one by the lattice dispersion. First order, a static classical link, one dimension.
+
+## S7, seventh test: the origin of the lapse (`t20_rate.py`)
+
+v20 is a model of events. Is a lapse already there as the local rate of events, what ties neighbouring rates together, and what is missing.
+
+**Definitions.** The event of a bond is the gate exp(-i t e_k), e_k the energy at the cut (the agreement of the two sites and half of each site's own term). Rate: each step every bond has an event of duration dt N_k, or by chance an event of duration dt / q with probability q N_k. For gates that are not small (the forming history) the order of precedence is that of a brickwork, and tau_k counts the gates done on bond k.
+
+**Kill condition (set before the run).** The route stops if matter does not fall toward the place where events are rarer, with the acceleration of `t20_fall.py`.
+
+| | statement | label |
+|---|---|---|
+| 1 | Events of duration dt N_k are, to first order in dt, the evolution with sum N_k e_k: a local rate of events is a lapse, and it couples to everything an event does. A uniform change of rate is a change of the unit of time. | Exact |
+| 2 | Fall of a packet (N = 240, a = 0.006): evolution with sum N_k e_k gives -7.273 a; events of duration dt N_k give -7.260 a. | Numeric |
+| 3 | Events by chance recover the fall only as they become small: +1.65, -2.27, -5.54, -6.84 for durations 0.1, 0.025, 0.00625, 0.0015625, while the packet loses 90, 51, 18, 5.7 per cent of its energy. Finite events at random times are noise in time and heat the matter (the wall of v18). | Numeric, Negative |
+| 4 | The formed state does not depend on the rates: a scrambled ring of 24 run back with uniform, locally slowed and random rates ends with all 24 sites fixed (84, 291, 231 steps). | Exact, Exact numerics |
+| 5 | With a fixed order of precedence neighbouring bonds stay within one gate. A slow place (4 bonds of 400) brings every bond to its own rate (0.1397, 0.1101, 0.0735, 0.0351 gates a step for p_slow = 0.4, 0.3, 0.2, 0.1, against 0.1467) and the surroundings run ahead of it by 18, 49, 66, 82 gates at 200 bonds. | Exact, Numeric |
+
+**Reading.** The kinematics of the lapse is in the events: the local rate of whole events is a lapse, universal by construction, and matter falls toward rarer events. Its law is not: (1) events must be small and at a definite rate, or they heat; (2) the order of precedence couples neighbouring rates, but as a limit of one gate and not as an elastic energy, so a slow place slows everything and the delay is not proportional to its cause; (3) nothing makes events rarer where energy is.
+
+## S7, eighth test: the supply hypothesis for the law of the lapse (`t20_supply.py`)
+
+Hypothesis H1 of the plan: events need free bits, a place where many events are asked uses the supply up, and the shortage spreads as a Laplacian. Then the chance that an event fixes anything would be a field with the events as its source.
+
+**Definitions.** A line of 64 sites in a stabilizer state. Each step: gates on the bonds of one parity; the two end sites are replaced by untouched sites (the supply); every site is asked Z with probability p(x). Gates: *swap* (classical; free bits move whole) or *scramble* (eight random Clifford gates a bond). The *availability* a(x) is the chance that asking Z at x would fix a bit, measured without asking. Matter: the five middle sites, asked at rate p_m; elsewhere p_0.
+
+**Kill condition (set before the run).** H1 stops if the shortage around the matter does not reach the boundary as a solution of the Laplace equation with classical gates; and it stops as an account of v20's own dynamics if the same fails with scrambling gates.
+
+| | statement | label |
+|---|---|---|
+| 1 | Swap gates: the mean of a(x) obeys the discrete Laplace equation away from the events, with the events as sinks of strength p a; with events everywhere it is screened over sqrt(D / p_0), D = 1/2. Stationary solution for p_m = 0.5: a straight line from 1 at the ends to 0.002 at the matter (second differences below 1e-12); screening lengths 10.2 and 4.96 for p_0 = 0.005 and 0.02 against 10.0 and 5.0. | Exact |
+| 2 | Scrambling gates: the shortage reaches the boundary, but the profile is not straight: at site 15 it lies above the straight line by 0.099 +- 0.004 (swap: 0.024 +- 0.009). | Numeric, Negative |
+| 3 | Scrambling gates with events everywhere at 0.02: the availability does not fall to zero in the middle but levels at 0.105 (swap: 0.002). Sparse events do not use up scrambled free bits. | Numeric, Negative |
+| 4 | Only fixing events are affected. Gates and the other kinds of event go on at the same rate: the availability is not a lapse. | Exact (by construction) |
+
+    a(x) at sites             0      4      8      12     16     20     24     28     32
+    swap, p_m = 0.5           1.000  0.857  0.728  0.622  0.487  0.338  0.201  0.071  0.003
+    scramble, p_m = 0.5       1.000  0.909  0.810  0.709  0.591  0.449  0.308  0.135  0.003
+    swap, p_m = 0.005         1.000  0.937  0.880  0.835  0.773  0.708  0.657  0.588  0.562
+    scramble, p_m = 0.005     1.000  0.963  0.920  0.864  0.803  0.731  0.659  0.581  0.535
+    swap, events at 0.02      0.980  0.402  0.174  0.085  0.040  0.017  0.007  0.002  0.002
+    scramble, events at 0.02  0.980  0.477  0.269  0.189  0.149  0.126  0.108  0.108  0.105
+
+**Reading.** H1 gives part of what was missing: a long-ranged field, lowest where events are asked most, obeying the Laplace equation exactly for classical gates, from nothing but the conservation of free bits and a supply at the boundary. It is not the law of the lapse: it is the rate of fixing events only, its source is how much is asked and not energy, it needs a perpetual flow of free bits into the matter, and with v20's scrambling gates the equation bends and is not screened in the expected way.
+
+## S7, ninth test: a dynamics in which nothing happens without a free bit (`t20_exchange.py`)
+
+The universal rate of `t20_rate.py` and the Laplace field of `t20_supply.py` made one: every change of a site is an exchange with a free bit.
+
+**Definitions.** A line of 64 sites holding free bits or fixed bits; a fixed bit carries a clock, a colour and possibly a tag (a tracer). Each step, on the bonds of one parity with probability 1/2: if exactly one of the two sites is free they are exchanged and the fixed bit's clock ticks; otherwise nothing happens. A colour flips with probability 0.2 times the share of free neighbours. The ends are made free every step; the five middle sites are asked at rate 0.5 and a free bit asked becomes fixed.
+
+**Kill condition (set before the run).** The model stops as a candidate for the lapse if (a) the rates of the two processes are not the same multiple of the availability, or (b) tracers do not move toward the lower availability.
+
+| | statement | label |
+|---|---|---|
+| 1 | The availability obeys the Laplace equation of `t20_supply.py` (measured within 0.021 of the exact solution). | Exact, Numeric |
+| 2 | One rate for everything: clock ticks and colour flips are the same multiples of the availability along the ramp (0.513 to 0.518 and 0.204 to 0.208). A clock near the matter runs four times slower than one near the supply (0.110 against 0.442 ticks a step). | Exact, Numeric |
+| 3 | Sites are conserved, so the fixed bits flow out as the free bits flow in: every fixed bit drifts away from the matter at J / (1 - a). Tracers tagged at site 16: -1.45, -3.21, -6.34 sites after 50, 100, 200 steps; velocity -0.035 a step against -0.030 predicted. | Exact, Numeric, Negative |
+
+**Reading.** (a) is passed: a universal rate with a Laplace law and slower clocks near matter, from the conservation of free bits alone. (b) is failed: matter is carried away from the lower rate at a constant velocity. Any model that lowers the rate by using up a conserved supply has this counter-current; a static field has none. The supply is not the law of the lapse of `t20_backreaction.py`.
+
 ## Reproduce
 
     python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
@@ -328,11 +432,15 @@ For the count at a cut to follow the relative entropy in a gapped state, somethi
     python3 t20_cut.py                        # seconds; writes results_cut.json
     python3 t20_events.py                     # 15 seconds; writes results_events.json
     python3 t20_heat.py                       # seconds; writes results_heat.json
+    python3 t20_rate.py                       # two minutes; writes results_rate.json
     python3 t20_relative.py                   # four minutes; writes results_relative.json (needs mpmath)
     python3 t20_rules.py                      # 10 seconds; writes results_rules.json
+    python3 t20_exchange.py                   # a minute; writes results_exchange.json
+    python3 t20_fall.py                       # fifteen seconds; writes results_fall.json
     python3 t20_forming.py                    # 30 seconds; writes results_forming.json
     python3 t20_global.py                     # a second; writes results_global.json
     python3 t20_signal.py                     # instant; writes results_signal.json
     python3 t20_soft.py                       # seconds; writes results_soft.json
     python3 t20_unseen.py                     # seconds; writes results_unseen.json
+    python3 t20_supply.py                     # four minutes; writes results_supply.json
     python3 t20_tiling.py                     # a second; writes results_tiling.json (needs spectre_patch.py at the repository root)
