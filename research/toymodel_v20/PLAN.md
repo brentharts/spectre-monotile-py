@@ -284,7 +284,7 @@ The one-sentence state of the route: the kinematics of a lapse comes out of a mo
 
 ## 5u. Two papers
 
-The paper was separated at the area law into `quantgrav_initial_state.tex` (14 Results: S0 to S5 and S9 to S15) and `quantgrav_lapse.tex` (10 Results: S6 and S7). Neither cites the other. The second defines in its own Section 2 what it uses of stabilizer states, events, gates and tilings. Still to do for both: figures (none yet), and the references entered from memory (16 in `quantgrav.bib`, flagged there) checked against the publishers' pages.
+The paper was separated at the area law into `quantgrav_initial_state.tex` (14 Results: S0 to S5 and S9 to S15) and `quantgrav_lapse.tex` (10 Results: S6 and S7). Neither cites the other. The second defines in its own Section 2 what it uses of stabilizer states, events, gates and tilings. Still to do for both: figures (none yet), and the comparisons with the literature checked against the primary texts. The 22 references themselves were checked on 2026-12-28 against Crossref (21 DOIs, now in `quantgrav.bib`; none retracted or corrected there) and arXiv (1); one first name was wrong (Dorau) and one entry was still the preprint (the Spectre paper).
 
 ## 6. What is not in v20 yet
 
