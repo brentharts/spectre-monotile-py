@@ -19,7 +19,8 @@
 #   make reduction-test run the checks of every research/toymodel_v18 module (about 45 minutes)
 #   make initial       build/quantgrav_initial_state.pdf, the paper of research/toymodel_v20 (latexmk only)
 #   make lapse         build/quantgrav_lapse.pdf, the second paper of research/toymodel_v20 (latexmk only)
-#   make initial-test  run the checks of every research/toymodel_v20 module (about 14 minutes; t20_relative.py needs mpmath)
+#   make initial-test  run the checks of every research/toymodel_v20 module (about 30 minutes; t20_relative.py needs mpmath)
+#   make initial-figures rebuild the figures of both research/toymodel_v20 papers in research/toymodel_v20/figures
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -55,7 +56,7 @@ SLICE_PNG      := $(FIGDIR)/chair44_slice.png
 COMPARE_PNG    := $(FIGDIR)/chair44_compare.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test initial lapse initial-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
+.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test initial lapse initial-test initial-figures show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
 
 help:  ## list the targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -166,14 +167,17 @@ reduction:  ## build/quantgrav_reduction.pdf, gravity brought into quantum theor
 reduction-final:  ## build/quantgrav_reduction_final.pdf, the final version: conventions and observables, comparisons checked against the primary texts, and what is model-dependent (latexmk; figures from research/toymodel_v18/figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_reduction_final.tex
 
-initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial state: Born's rule as counting, and a monotile tiling as the end of forming (latexmk; no figures)
+initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial state: Born's rule as counting, and a monotile tiling as the end of forming (latexmk; figures from make initial-figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_initial_state.tex
 
-lapse:  ## build/quantgrav_lapse.pdf, the kinematics of a lapse from a model of events: area law, modular temperature, relative entropy and back-reaction on a lattice (latexmk; no figures)
+lapse:  ## build/quantgrav_lapse.pdf, the kinematics of a lapse from a model of events: area law, modular temperature, relative entropy and back-reaction on a lattice (latexmk; figures from make initial-figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_lapse.tex
 
-initial-test:  ## run the checks behind quantgrav_initial_state.tex and quantgrav_lapse.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 14 minutes; t20_relative.py needs mpmath)
-	cd research/toymodel_v20 && for f in t20_*.py; do echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
+initial-test:  ## run the checks behind quantgrav_initial_state.tex and quantgrav_lapse.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 30 minutes; t20_relative.py needs mpmath)
+	cd research/toymodel_v20 && for f in t20_*.py; do [ $$f = t20_figures.py ] && continue; echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
+
+initial-figures:  ## rebuild research/toymodel_v20/figures/*.png, the figures of quantgrav_initial_state.tex and quantgrav_lapse.tex, from the results files (needs matplotlib)
+	cd research/toymodel_v20 && $(PYTHON) t20_figures.py
 
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
 	cd research/toymodel_v18 && $(PYTHON) t18_figures.py
