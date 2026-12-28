@@ -35,8 +35,8 @@ Results
             2 K'(1/h)                      3.2187    3.5015    3.8085    4.3130    5.0573
             largest error of a correlation 6e-7      3e-7      4e-7      4e-7      4e-7
      (errors over the 60 sites next to the cut; the one-parameter fit of c has a resolution of 1e-5).  The fitted
-     c h equals 2 K'(1/h), K' the complete elliptic integral of the complementary modulus (the corner transfer
-     matrix value), to 1e-5.  It tends to pi at h = 1, which is 2 pi / v for the speed v = 2 of the excitations
+     c h equals 2 K'(1/h), K' the complete elliptic integral of the complementary modulus, to 1e-5 (a value found
+     here; the reference below gives the levels and not this constant).  It tends to pi at h = 1, which is 2 pi / v for the speed v = 2 of the excitations
      of H / h.  At the far end of A, the open end of the chain, the form is off by 4e-4 to 1e-5 (about 1 / distance).
   3. (Numeric) The first law with that K, h = 1.25, the field raised by d on the 4 sites of A next to the cut:
             d                   0.004        0.002        0.001
@@ -45,6 +45,11 @@ Results
             d<K> - dS           7.4e-5       1.9e-5       4.6e-6
      The difference is positive (it is the relative entropy of the new state to the old) and falls by 4 when d
      halves: second order.
+  4. (Numeric) The levels of K_A for one excitation, N = 240, in units of pi K'(k) / K(k), k = 1/h:
+            h = 1.25, 1.5:  1.00000  3.00000  5.00000  7.00000        h = 2:  1, 3, 5, 6.99982        h = 3:  1, 3, 5.00001
+     These are the levels (2j+1) pi K'/K of the corner transfer matrix of the two-dimensional Ising model (Peschel,
+     Kaulke and Legeza 1999, their equations 11 to 15, read 2026-12-28), whose logarithm has linearly rising
+     coefficients as K(c) has.
 
 Reading.  In the stabilizer world, where everything so far was computed, a region's free bits are blind to
 energy and S7 is killed.  One step outside it (agreement against a term that does not commute, unequal weights)
@@ -198,10 +203,20 @@ def first_law(N=240, h=1.25, sites=4, ds=(0.004, 0.002, 0.001)):
     return rows
 
 
+def levels(N, h, count=4):
+    """The lowest single-particle levels of K_A = -ln rho_A (A the right half), in units of pi K'(k) / K(k), k = 1/h."""
+    G = gaussian(ising_A(N, h))[N:, N:]
+    nu = np.sort(np.abs(np.linalg.eigvalsh(1j * G)))[::2]
+    nu = nu[nu < 1 - 1e-12]
+    e = np.sort(np.log((1 + nu) / (1 - nu)))[:count]
+    unit = math.pi * ellipk(math.sqrt(1 - 1 / h ** 2)) / ellipk(1 / h)
+    return {"h": h, "unit": unit, "levels_over_unit": [float(x) for x in e / unit]}
+
+
 # ---------------------------------------------------------------------------------------------- report
 def report(N=240):
     r = {"cluster": cluster_spectrum(), "ising": [fit_c(N, h) for h in (1.05, 1.25, 1.5, 2.0, 3.0)],
-         "first_law": first_law(N)}
+         "first_law": first_law(N), "levels": [levels(N, h, 3 if h > 2.5 else 4) for h in (1.25, 1.5, 2.0, 3.0)]}
     print(json.dumps(r, indent=1))
     return r
 
@@ -233,6 +248,11 @@ def test_first_law():
     f = rep()["first_law"]
     assert all(0 < x["difference"] < 0.08 * abs(x["dS"]) for x in f)
     assert 3 < f[0]["difference"] / f[1]["difference"] < 5 and 3 < f[1]["difference"] / f[2]["difference"] < 5
+
+
+def test_the_levels_are_those_of_the_corner_transfer_matrix():
+    for x in rep()["levels"]:
+        assert all(abs(v - (2 * j + 1)) < 2e-3 for j, v in enumerate(x["levels_over_unit"]))
 
 
 def run_tests():

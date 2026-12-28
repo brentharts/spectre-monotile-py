@@ -284,7 +284,78 @@ The one-sentence state of the route: the kinematics of a lapse comes out of a mo
 
 ## 5u. Two papers
 
-The paper was separated at the area law into `quantgrav_initial_state.tex` (14 Results: S0 to S5 and S9 to S15) and `quantgrav_lapse.tex` (10 Results: S6 and S7). Neither cites the other. The second defines in its own Section 2 what it uses of stabilizer states, events, gates and tilings. Still to do for both: figures (none yet), and the comparisons with the literature checked against the primary texts. The 22 references themselves were checked on 2026-12-28 against Crossref (21 DOIs, now in `quantgrav.bib`; none retracted or corrected there) and arXiv (1); one first name was wrong (Dorau) and one entry was still the preprint (the Spectre paper).
+The paper was separated at the area law into `quantgrav_initial_state.tex` (14 Results: S0 to S5 and S9 to S15) and `quantgrav_lapse.tex` (10 Results: S6 and S7). Neither cites the other. The second defines in its own Section 2 what it uses of stabilizer states, events, gates and tilings. Still to do for both: figures (done, section 5w), and the comparisons with the literature checked against the primary texts (done for seven, section 5v). The 22 references themselves were checked on 2026-12-28 against Crossref (21 DOIs, now in `quantgrav.bib`; none retracted or corrected there) and arXiv (1); one first name was wrong (Dorau) and one entry was still the preprint (the Spectre paper).
+
+## 5v. The comparisons with the literature, checked
+
+The references were checked against their registry records (5u). Then seven papers were read (arXiv full text, 2026-12-28) for what the two papers say they show. What changed:
+
+- **Peschel, Kaulke and Legeza.** The paper gives the levels of the corner transfer matrix, (2j+1) pi K'/K, and the linear form of its logarithm with a constant it does not state. So "c h = 2 K'(1/h) is the corner transfer matrix value" was an attribution the source does not carry. New test in `t20_heat.py` (4 tests now): the levels of K_A are (2j+1) pi K'(1/h)/K(1/h) to 1e-5 (j = 0, 1, 2) and 2e-4 (j = 3). The constant 2 K'(1/h) is stated as found here.
+- **Gullans and Huse** is the source of the purification transition; Li, Chen and Fisher and Skinner, Ruhman and Nahum are the entanglement transition for pure states. Their critical rate for random Clifford gates, 0.16, lies in the interval found in S1 (0.1 to 0.16).
+- **Fattal et al.** give the entropy across a cut as half the rank of the non-local part of the group, not an area law; the bound of S6 follows from it.
+- **Cardy and Tonni**, Section 3.5: their weight for a region at the end of a finite system is the beta(x) of `t20_critical.py` (same function, written from the other end).
+- **Calabrese and Cardy**: (c/6) ln L with boundaries; 1/12 bit per doubling at central charge 1/2. **Casini**: the bound S <= K from positivity of relative entropy. **Dorau and Much**: scalar field, local Rindler horizon, entropy-area relation assumed. These three stand as written, with the conditions added.
+- **Gisin 1990** is about non-linear dynamics only. The sentence that cited it for departures from Born's weights now cites it for non-linearity and gives the Born's-weights case as this model's own result. **Mermin 1990**: "state of largest violation" was not checked and is now "the state for which the inequality was written". Neither publisher page loaded; both are still unread.
+
+Not opened: Jacobson, Bisognano and Wichmann, Kitaev, Hein et al., Aaronson and Gottesman, Bell, GHZ, Aharonov et al., Gleason, Li et al., Skinner et al., Smith et al. They are cited for the standard result only.
+
+## 5w. Figures
+
+Twelve figures, three for the first paper and nine for the second, drawn by `t20_figures.py` from the results files into `figures/` (`make initial-figures`); the script computes nothing. Paper I: events against their rate (S1); conditions that do not show (S14, S15). Paper II: the area law and forming (S6); how far the first law reaches (S7: critical against gapped, and the remainder of the relative entropy); attraction and fall (S7 test 6); a supply is not a lapse (S7 tests 8 and 9). `make initial-test` skips the figure script. Added last: the tiling with its meeting graph and its free bits (S10; the drawing is built by `spectre_patch.py`, the one panel not read from a results file), the back-reaction (S7 test 5), and the lapse from events (test 7). Every Result with a table or a series now has a figure or a table; the Results without one are exact statements.
+
+## 5x. Numbers in the papers against the results files
+
+Every decimal number with two or more decimals in the body of the two papers (115 and 307) and every number in scientific notation was compared with the values stored in the `results_*.json` files, allowing a sign, a per cent, a complement and a factor of two. 26 had no direct match; 24 are derived values that check by hand (the constant 2.890, the ratios S / pairs, c h, the differences per doubling, 2 pi / (2 sqrt h)). Two were wrong in the last digit and are corrected in the paper, the README and the docstring of `t20_fall.py`: the fall of the wide packet at h = 1.05 is -4.064 (was -4.065), and the value from its momenta for the packet of width 10 at h = 1.25 is -4.217 (was -4.218). Not covered by this check: whole numbers, numbers with one decimal, and statements in words.
+
+## 5y. S7 in two dimensions (`t20_plane.py`)
+
+Section 5t closed S7 on a line with this left over: a gapped chain has an area law and no response at a distance; the critical chain responds and has no area law. On a plane a critical state can have both. Model: free fermions with half a flux quantum through every square (two cones), half a cylinder as the region. Kill conditions set before: (a) no area law in the critical state; (b) the share of the first-law value falls with distance for packets as wide as they are far.
+
+Outcome: neither is met. S = 0.4422 bits for each row cut less 0.339; the share is 0.84 to 0.88 at D = 2 to 16 (eps = 1e-6) and rises to 0.98 as eps falls, with the coefficient 2 pi / v and no fit; gapped 0.86 to 0.46; narrow 0.88 to 0.19. A first run with packets at k = 0 (the top of the band) gave falling shares for all three; the packets belong at the cones. In the paper as Result `res:plane` (the eleventh of `quantgrav_lapse.tex`), with a table and a figure.
+
+What this changes: the statement "the free bits of a cut respond to distant energy only where they are no count of links" is true on a line and false on a plane. What it does not change: that a change of the count on the boundary is a change of geometry is still assumed, and the law of the lapse is still not found.
+
+Next (not started): the local form. Which rows of the boundary gain the free bits, given where the energy is along the boundary; regions other than a half cylinder (discs), and whether the changes for all regions come from one perturbed metric; then the Spectre meeting graph in place of the square lattice.
+
+## 5z. The local form (`t20_rows.py`)
+
+Question: which rows of the boundary gain the free bits. Measure: the diagonal of H(C_A), a share of S(A) for each site. Kill condition set before: the gain's rows nearer to a profile spread over the distance than to the rows of the energy.
+
+Outcome. Not met: the gain is in the rows of the energy (distance 0.21 against 0.84 to 1.17), a little wider, and the widening does not grow with the distance. Two things not asked for, both Negative: the gain is at the depth of the energy and not at the cut (about a tenth of it nearer the cut than half the distance), and the other half of the lattice gains nothing (0.001 of d<K> against 0.9). So the response found in 5y is the entropy of the excitation itself at the temperature of its distance; what the two sides share does not rise. This is the two-dimensional form of what 5m and 5n found on a line. In the paper as Result `res:rows` (the twelfth), with a figure.
+
+What it means for the route: the first law gives a source that is local, row by row, for whatever is set equal to a change of area. It does not give the change of area. The identification is still the postulate.
+
+Next (not started): excitations that are pure (for which both sides have the same free bits) at second order; discs; the Spectre meeting graph.
+
+## 5za. Pure excitations (`t20_pure.py`)
+
+The case left by 5z. Kill condition set before: the count across the cut answers if dS(A) for a pure excitation is a share of the first-law value of the order of the mixed one.
+
+Outcome (Negative): it does not answer. For a rotation inside A, dS(A) = dS(B) = 0 to 1e-11 (a theorem: a unitary of one side) while d<K> = 11.7 to 11.9 theta^2. For a pair, dS(A) = dS(B) is below a thousandth of d<K>, either sign, no first order. In the paper as Result `res:pure` (the thirteenth), with a table.
+
+Where S7 on a plane stands. (1) A region's free bits answer to energy that is mixed in, at the first-law value with the temperature v / (2 pi x), in the rows and at the depth of the energy. (2) What two sides share across a cut answers to nothing at a distance, mixed or pure. (3) The first-law value of a pure excitation is all relative entropy. This is the conclusion of 5t on a line, now with an area law in the same state.
+
+Next (not started): energy that crosses the cut in time. That is the setting of the thermodynamic argument (heat through a horizon), and it is the one place where what the two sides share must change, at least while the energy is crossing. Then discs and the Spectre meeting graph.
+
+## 5zb. Energy that crosses the cut (`t20_cross.py`)
+
+The setting of the thermodynamic argument. Kill condition set before: a lasting change of S(A) = S(B) of the order of the packet's first-law value, after a pure packet has crossed.
+
+Outcome (Negative): none. The two sides share 2.18 theta^2 more while the packet is on the cut (2.4 per cent of its first-law value at the start, 90.3 theta^2) and 0.018 theta^2 at the end. Mixed in, the gain of A runs down to nothing as the packet reaches the cut and the gain of B is built up beyond it, each following its side's first-law value where that is below about 10 nats. In the paper as Result `res:cross` (the fourteenth), with a figure.
+
+Where the plane stands after 5y to 5zb. The matter supplies a source: the first-law value, with the temperature v / (2 pi x), local in the rows and at the depth of the energy. It supplies no answer: nothing countable across a cut changes at a distance, at rest or after crossing. This is 5t again, in two dimensions and in a state with an area law, and it meets 5o from the other side: the answer must be a variable of the geometry (a lapse, a link), and its law is assumed.
+
+Next (not started), in the order I would take them: (1) a link variable on the plane, as 5o on a line: with the lapse coupling, does it follow the first-law value row by row, and does it stay massless; (2) discs, and whether one perturbed metric accounts for all of them; (3) the Spectre meeting graph in place of the square lattice.
+
+## 5zc. A link variable on the plane (`t20_link.py`)
+
+Kill conditions set before: (a) the matter supplies the law of the lapse if its answer has a q^2 term of the stabilizing sign; (b) a Laplace lapse answers row by row if its rows along the cut are nearer to the weighted energy than to the spread profile.
+
+Outcome, both Negative. (a) chi(0) = 0, chi >= 0 always (destabilizing), and chi / q^2 -> 0: 0.017 |q|^3 critical, 0.023 q^4 gapped. (b) The Laplace lapse summed along the cut is the line's lapse exactly; row by row it is the spread profile (distance 0.06 to 0.34) and not the weighted energy (1.08 to 1.41). In the paper as Result `res:link` (the fifteenth).
+
+Where S7 stands, line and plane. Supplied by the model and the matter: an area law; a temperature v / (2 pi x) and a first law; a source, the first-law value, local to the place of the energy; the kinematics of a lapse (a local rate of whole events, with no mass). Not supplied: any change of what two sides share, at rest or after crossing; the law of the lapse (no elastic term from the matter, and the wrong sign; events by chance heat; a supply of free bits carries matter away); and, on a plane, the variable itself, since a lapse with a Laplace law is spread where the source is local.
+
+Next (not started). The local quantity of the continuum argument is the focusing of the boundary's rays, which needs links along the cut and not only a lapse. A test would give each bond its own scale (a lapse on bonds along x, a second variable on bonds along y), ask which combination has a source that is the first-law value row by row, and whether the matter leaves that combination without a mass. Then discs, and the Spectre meeting graph.
 
 ## 6. What is not in v20 yet
 

@@ -23,7 +23,7 @@ Each paper is self-contained and cites neither the other nor any work of its aut
 | `t20_unseen.py` | S14 | can a condition on the whole history be unseen by every local observer | 4 | `results_unseen.json` |
 | `t20_choices.py` | S15 | a hidden condition against every arrangement; conditions on the start; gates bring hidden bits into reach | 4 | `results_choices.json` |
 | `t20_area.py` | S6 | the area law: toric code, graph state on the Spectre meeting graph, forming as volume to area, the budget of a region | 4 | `results_area.json` |
-| `t20_heat.py` | S7 (1) | energy and temperature: stabilizer states are blind; the Ising chain's region is its local energy at 1/(c x); first law | 3 | `results_heat.json` |
+| `t20_heat.py` | S7 (1) | energy and temperature: stabilizer states are blind; the Ising chain's region is its local energy at 1/(c x); first law; the levels are the corner transfer matrix's | 4 | `results_heat.json` |
 | `t20_cut.py` | S7 (2) | the free bits of a cut do not respond to energy at a distance in a gapped chain | 3 | `results_cut.json` |
 | `t20_critical.py` | S7 (3) | at the critical point they do, for excitations as large as they are far | 3 | `results_critical.json` |
 | `t20_relative.py` | S7 (4) | the relative entropy is the energy weighted by the distance, exactly (200 digits; needs mpmath) | 3 | `results_relative.json` |
@@ -32,6 +32,11 @@ Each paper is self-contained and cites neither the other nor any work of its aut
 | `t20_rate.py` | S7 (7) | the lapse as the local rate of events; chance heats; the order of events | 3 | `results_rate.json` |
 | `t20_supply.py` | S7 (8) | the supply of free bits as a Laplace field | 2 | `results_supply.json` |
 | `t20_exchange.py` | S7 (9) | nothing happens without a free bit: one rate for everything, and matter carried away | 2 | `results_exchange.json` |
+| `t20_plane.py` | S7 (10) | two dimensions: a critical state with an area law whose free bits answer to distant energy at the first-law value | 3 | `results_plane.json` |
+| `t20_rows.py` | S7 (11) | the local form: the gain is in the rows and at the depth of the energy, and the other side of the cut does not gain | 2 | `results_rows.json` |
+| `t20_pure.py` | S7 (12) | pure excitations: what the two sides of a cut share does not answer to energy at a distance | 2 | `results_pure.json` |
+| `t20_cross.py` | S7 (13) | energy that crosses the cut in time: the two sides are entangled while it crosses, and nothing remains | 2 | `results_cross.json` |
+| `t20_link.py` | S7 (14) | a link on the plane: the matter gives a lapse no mass and no elastic term; a Laplace lapse is spread along the cut | 2 | `results_link.json` |
 
 ## S0 to S2 (`t20_events.py`)
 
@@ -48,7 +53,7 @@ N qubits on a ring. A state is a list of r commuting Pauli operators with fixed 
 | share that replace | 0.876 | 0.902 | 0.898 | 0.863 | 0.801 | 0.734 |
 | share already known | 0.011 | 0.027 | 0.054 | 0.104 | 0.178 | 0.253 |
 
-  Most events replace, at every rate. At low rates bits stay free for the whole run: the dynamics hides the initial state from sparse events (the purification transition of monitored circuits, reproduced).
+  Most events replace, at every rate. At low rates bits stay free for the whole run: the dynamics hides the initial state from sparse events (the purification transition of monitored circuits, Gullans and Huse 2020, reproduced).
 - **Exact by symmetry, and Numeric: no arrow.** With both ends of the circuit alike, the initial state given the record has the same distribution as the state now. Local entropy per site in blocks of 1, 4, 24 at p = 0.25: initial 0.640, 0.254, 0.050; now 0.629, 0.215, 0.029.
 - **Numeric.** Events that ask two neighbours whether they agree (ZZ) leave no bit free at p = 0.25, as single-site events do.
 
@@ -240,8 +245,9 @@ Jacobson's argument needs dS = dQ / T at a boundary, with a temperature tied to 
 |---|---|---|
 | 1 | In a stabilizer state rho_A is flat: K_A is a constant on its support and S(A) is the same in every eigenstate of H = - (sum of fixed operators). Cluster chain of 10 qubits, right half: energies -10, -8, -6, -4, S = 1 bit and eigenvalues 1/2, 1/2 in all four. The kill condition is met in the stabilizer world. | Exact, Negative |
 | 2 | Ising chain H = - sum s^x s^x - h sum s^z (agreement against a term that does not commute with it), h > 1, N = 240, A the right half. K_A = c sum_x x h_x, with x the distance from the cut and h_x the energy at x, reproduces every correlation in the 60 sites next to the cut to 6e-7. | Numeric |
-| 3 | The fitted c h equals 2 K'(1/h) (the corner transfer matrix value) to 1e-5, and tends to pi = 2 pi / v at h = 1, v = 2 the speed of the excitations of H / h. Temperature T(x) = 1 / (c x). | Numeric |
+| 3 | The fitted c h equals 2 K'(1/h) to 1e-5 (a value found here: Peschel, Kaulke and Legeza give the levels, not this constant), and tends to pi = 2 pi / v at h = 1, v = 2 the speed of the excitations of H / h. Temperature T(x) = 1 / (c x). | Numeric |
 | 4 | First law with that K, h = 1.25, field raised by d on the 4 sites next to the cut: d<K> - dS = 7.4e-5, 1.9e-5, 4.6e-6 bits for d = 0.004, 0.002, 0.001, against dS = -1.2e-3, -6.1e-4, -3.0e-4: positive and second order. | Numeric |
+| 5 | The levels of K_A for one excitation are (2j+1) pi K'(k)/K(k), k = 1/h, to 1e-5 for j = 0, 1, 2 and 2e-4 for j = 3 (h = 1.25 to 3): the levels of the corner transfer matrix (Peschel, Kaulke and Legeza 1999, read for this). | Numeric |
 
     h                 1.05      1.25      1.5       2         3
     S(A), bits        0.577     0.330     0.221     0.128     0.062
@@ -358,8 +364,8 @@ A constant that appears in one relation is a definition. With N - 1 = lam phi an
     (g/2) E^2 (1 - s/118)       0.022740    0.020635    0.018529    0.016423    0.012212
 
     fall: h (packet width)      2 (40)      1.25 (40)   1.05 (120)  2 (10)      1.25 (10)   1.05 (10)
-    measured / a                -7.909      -4.910      -4.065      -7.750      -4.199      -0.609
-    from its momenta            -7.989      -4.938      -4.083      -7.826      -4.218      -0.607
+    measured / a                -7.909      -4.910      -4.064      -7.750      -4.199      -0.609
+    from its momenta            -7.989      -4.938      -4.083      -7.826      -4.217      -0.607
     - 4 h                       -8          -5          -4.2        -8          -5          -4.2
 
 **Reading.** The lapse that follows the relative entropy also makes energy attract energy and makes matter fall toward energy, with one constant g in all three. Weight is rest energy and equals inertia for slow packets: the lattice's own equivalence principle, exact at low momentum, broken at momenta of order one by the lattice dispersion. First order, a static classical link, one dimension.
@@ -423,6 +429,77 @@ The universal rate of `t20_rate.py` and the Laplace field of `t20_supply.py` mad
 
 **Reading.** (a) is passed: a universal rate with a Laplace law and slower clocks near matter, from the conservation of free bits alone. (b) is failed: matter is carried away from the lower rate at a constant velocity. Any model that lowers the rate by using up a conserved supply has this counter-current; a static field has none. The supply is not the law of the lapse of `t20_backreaction.py`.
 
+## S7, tenth test: two dimensions (`t20_plane.py`)
+
+On a line the two things the thermodynamic route needs excluded each other: a gapped chain has an area law and no response at a distance, the critical chain responds and has a logarithm in place of an area law. Free fermions on a square lattice with half a flux quantum through every square (two cones, speed v = 2; a staggered term m opens a gap), Lx open columns by Ly antiperiodic rows, half filled; the region is the right half.
+
+**Kill condition (set before the run).** The route stops in two dimensions as well if (a) the free bits of half a cylinder of the critical state do not grow in proportion to the length of the cut, or (b) for packets whose width grows with their distance from the cut, the share of the first-law value that the free bits reach falls with the distance.
+
+| | statement | label |
+|---|---|---|
+| 1 | Area law, Lx = 48: S = 3.191, 6.739, 10.278, 13.814, 17.348, 20.882 bits for Ly = 8 to 48, a straight line of 0.4422 bits a row less 0.339 (to 0.007). No growth with depth (10.258, 10.278, 10.278 for Lx = 24, 48, 72 at Ly = 24). Gapped (m = 1): 0.3107 bits a row. | Numeric |
+| 2 | Reach, 64 by 48 sites, first-law value with K = (2 pi / v) sum x h_x and no fit, eps = 1e-6: wide packets (width D/2) at the critical point 0.876, 0.843, 0.845, 0.845 at D = 2, 4, 8, 16 (0.916 to 0.929 at eps = 1e-8); E w = 1.48 to 1.84, d<K> = 11.4 to 12.0 nats. On 80 by 64 sites 0.849 at D = 16. | Numeric |
+| 3 | Gapped (m = 0.5), same packets: 0.863, 0.802, 0.679, 0.460. Critical, width 1: 0.876, 0.648, 0.368, 0.193. | Numeric |
+| 4 | Small perturbations, D = 8, width 8: 0.871, 0.954, 0.980, 0.984 for eps = 1e-4 to 1e-10: within 2 per cent of one; the remainder is not resolved. | Numeric |
+
+Neither kill condition is met: one state has a count on the boundary and the response to distant energy. The packets must sit at the cones; a Gaussian with no carrier sits at the top of the band, where the energy does not fall with the width (first run: shares 0.67 to 0.10, critical or gapped alike). Next: which rows of the boundary gain the free bits, given where the energy is along it.
+
+## S7, eleventh test: the local form (`t20_rows.py`)
+
+Which rows of the boundary gain the free bits, given where the energy is along it. The free bits of A are tr H(C_A); the diagonal of H(C_A) gives each site a share that adds up to S(A), and the gain of a site is the change of its share. Lattice and packets of `t20_plane.py`, 64 by 64 sites, eps = 1e-8.
+
+**Kill condition (set before the run).** The local form fails if the rows that gain are nearer to the energy spread along the cut over a width of the order of its distance (a harmonic function's value on a wall) than to the rows that hold the energy.
+
+| | statement | label |
+|---|---|---|
+| 1 | The gain is in the rows of the energy: distance of the row profiles 0.209, 0.206, 0.222 (critical, (D, w) = (8, 4), (16, 8), (16, 4)) and 0.068 (gapped, (8, 4)), against 0.946, 0.844, 1.169, 1.093 to the spread profile. Widths 5.43, 9.43, 5.52, 3.41 rows against 3.49, 6.99, 3.49, 3.13 for the energy; the widening does not grow with the distance. | Numeric |
+| 2 | The gain is not at the cut: mean depth 9.55, 17.75, 16.63, 9.91 columns, the energy's 8.58, 16.81, 16.50, 9.60; share of the gain nearer the cut than half the distance 0.088, 0.101, 0.038, 0.034. | Negative |
+| 3 | The other side does not gain: A changes by 0.927 and 0.904 of d<K>, the other half by 0.0013 and 0.0014. The whole state's free bits rise by 1.66 and 1.64 of d<K> at this eps, so what the halves share falls. | Negative |
+
+The kill condition is not met, and the answer is more local than asked: the response of S(A) is the entropy of the excitation itself, counted at the temperature of its distance, and not a change of what the two sides share. Not tested: excitations that are pure.
+
+## S7, twelfth test: pure excitations (`t20_pure.py`)
+
+In a pure state the two sides of a cut have the same free bits, and that number is what they share. Two pure excitations of the critical plane (64 by 64): a pair (a filled level turned by theta toward an empty one, both parts of the same Gaussian at the cones), and a rotation between two orbitals that vanish outside A.
+
+**Kill condition (set before the run).** What the two sides share answers to distant energy if dS(A) is a share of the first-law value of the order found for mixed excitations (0.9); it does not if the share is small beside one and zero for an excitation made inside A.
+
+| | statement | label |
+|---|---|---|
+| 1 | A unitary of A alone changes neither S(A) nor S(B): below 1.2e-11 nats for rotations inside A at (D, w) = (8, 4), (16, 8), while the energy rises by 0.443 and 0.230 theta^2 and <K> by 11.74 and 11.88 theta^2. | Exact numerics |
+| 2 | Pairs: dS(A) = dS(B) to 3e-11; no first order; second order dS / d<K> = 1.9e-4, -7.1e-5, -1.9e-5, -2.5e-6 at D = 8 with w = 4, 8/3, 2, 4/3; 5.4e-4 and -1.5e-5 at D = 16 with w = 8, 4; 3.7e-5 gapped. d<K> = 23 to 64 theta^2. | Negative |
+
+What the two sides share does not answer. The first-law value is all relative entropy. With the eleventh test this settles the static question on a plane. Not tested: energy that crosses the cut in time.
+
+## S7, thirteenth test: energy that crosses the cut (`t20_cross.py`)
+
+The setting of the thermodynamic argument: heat through a boundary. A packet of width 5 starts 14 columns inside A on the critical plane (64 by 64), moves toward the cut at the measured speed 1.66 and is followed for 18 units of time, to 15 columns inside B. Pure (the pair of the twelfth test, theta = 0.05, first-law value 90.3 theta^2 at the start) and mixed (eps = 1e-8).
+
+**Kill condition (set before the run).** Heat that crosses leaves the count changed if, after the pure packet has crossed, S(A) = S(B) differs from its value before by an amount of the order of the first-law value at the start; it does not if it returns to its value before.
+
+| | statement | label |
+|---|---|---|
+| 1 | Pure: S(A) = S(B) throughout (2e-11); no first order. dS / theta^2 = 0.0001, 0.104, 0.759, 1.368, 1.873, 2.178, 1.763, 0.683, 0.137, 0.034, 0.018 at t = 0, 4, 6, 7, 8, 9, 10, 12, 14, 16, 18: a rise to 2.18 when half the packet has crossed (2.4 per cent of the first-law value at the start) and a return (2e-4 of it, with 0.14 per cent of the packet still in A). | Negative |
+| 2 | Mixed: the gain of A falls from 19.3 to 0.014 and the gain of B rises from 0.003 to 19.3 (per eps, nats). Where the first-law value of a side is between 0.5 and 10 the gain is 0.86 to 0.99 of it; above ln(1/eps) it stops at 19.3 to 19.4. The two together are least, 8.8, on the cut. | Numeric |
+
+Nothing remains on the cut after energy has crossed it, and the gain of a region is not carried across: it runs down at the cut and is rebuilt beyond it. On a fixed lattice there is no heat that a boundary keeps; the lasting change of the thermodynamic argument is a change of geometry.
+
+## S7, fourteenth test: a link variable on the plane (`t20_link.py`)
+
+The plane's form of the fifth test. Energy per site of a link phi0 cos(q x) with elastic constant K, coupled to the whole local energy: (phi0^2 / 4) (K q^2 - lambda^2 chi(q)), chi the answer of the ground state (64 by 64, closed in both directions).
+
+**Kill conditions (set before the run).** (a) The matter supplies the law of the lapse if chi has a term in q^2 of the stabilizing sign. (b) A lapse with a Laplace law answers row by row if its values along the cut are nearer to the rows of the weighted energy than to the spread profile of the eleventh test.
+
+| | statement | label |
+|---|---|---|
+| 1 | chi(0) = 0 for the lapse (1e-29); chi(q) >= 0, so the matter's contribution to a link's energy has the destabilizing sign. | Exact |
+| 2 | No elastic term: chi / q^2 falls to zero. Critical: chi / |q|^3 = 0.0070, 0.0146, 0.0158, 0.0163, 0.0168, 0.0171 at n = 1, 2, 3, 4, 6, 8 (q = 2 pi n / 64). Gapped (m = 0.5): chi / q^4 = 0.0230, 0.0224, 0.0214, 0.0202, 0.0178, 0.0157. | Negative |
+| 3 | A link on the bonds along x only: chi(0) = 0.164, a mass of the destabilizing sign. | Exact numerics |
+| 4 | The Laplace lapse of a packet's energy, summed along the cut, is the line's lapse (to 1e-12). | Exact numerics |
+| 5 | Row by row it is not the first-law value: distance 1.36, 1.08, 1.41 to the weighted energy and 0.34, 0.06, 0.10 to the spread profile, widths 16.4, 17.1, 17.1 rows against 3.5, 7.0, 3.5, for (D, w) = (8, 4), (16, 8), (16, 4). | Negative |
+
+Both conditions are decided against. The matter does not supply the law, and a lapse alone, with a Laplace law, is not local enough to answer the first-law source row by row; on a plane a lapse is not the whole geometry.
+
 ## Reproduce
 
     python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
@@ -432,10 +509,16 @@ The universal rate of `t20_rate.py` and the Laplace field of `t20_supply.py` mad
     python3 t20_cut.py                        # seconds; writes results_cut.json
     python3 t20_events.py                     # 15 seconds; writes results_events.json
     python3 t20_heat.py                       # seconds; writes results_heat.json
+    python3 t20_figures.py                    # seconds; writes figures/*.png for both papers from the results files
     python3 t20_rate.py                       # two minutes; writes results_rate.json
     python3 t20_relative.py                   # four minutes; writes results_relative.json (needs mpmath)
     python3 t20_rules.py                      # 10 seconds; writes results_rules.json
     python3 t20_exchange.py                   # a minute; writes results_exchange.json
+    python3 t20_plane.py                      # a minute; writes results_plane.json
+    python3 t20_rows.py                       # three minutes; writes results_rows.json
+    python3 t20_pure.py                       # three minutes; writes results_pure.json
+    python3 t20_cross.py                      # six minutes; writes results_cross.json
+    python3 t20_link.py                       # three minutes; writes results_link.json
     python3 t20_fall.py                       # fifteen seconds; writes results_fall.json
     python3 t20_forming.py                    # 30 seconds; writes results_forming.json
     python3 t20_global.py                     # a second; writes results_global.json

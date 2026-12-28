@@ -37,8 +37,8 @@ Results (see results_fall.json)
      Largest relative difference 2.3e-5; the interaction energy rises with separation at every s (attraction).
   2. (Numeric) Fall.  Acceleration over the gradient a:
             h (width of packet)   2 (40)      1.25 (40)   1.05 (120)  2 (10)      1.25 (10)   1.05 (10)
-            measured              -7.909      -4.910      -4.065      -7.750      -4.199      -0.609
-            from its momenta      -7.989      -4.938      -4.083      -7.826      -4.218      -0.607
+            measured              -7.909      -4.910      -4.064      -7.750      -4.199      -0.609
+            from its momenta      -7.989      -4.938      -4.083      -7.826      -4.217      -0.607
             - 4 h                 -8          -5          -4.2        -8          -5          -4.2
      Measured and the value from the packet's own momenta agree to 1 per cent in all six.  The wide packets
      approach - 4 h; the narrow ones fall less, and near the critical point hardly at all.
