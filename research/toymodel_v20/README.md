@@ -37,6 +37,7 @@ Each paper is self-contained and cites neither the other nor any work of its aut
 | `t20_pure.py` | S7 (12) | pure excitations: what the two sides of a cut share does not answer to energy at a distance | 2 | `results_pure.json` |
 | `t20_cross.py` | S7 (13) | energy that crosses the cut in time: the two sides are entangled while it crosses, and nothing remains | 2 | `results_cross.json` |
 | `t20_link.py` | S7 (14) | a link on the plane: the matter gives a lapse no mass and no elastic term; a Laplace lapse is spread along the cut | 2 | `results_link.json` |
+| `t20_bonds.py` | S7 (15) | a scale on every bond: the bonds along the cut answer row by row, and the matter protects only the lapse | 2 | `results_bonds.json` |
 
 ## S0 to S2 (`t20_events.py`)
 
@@ -500,6 +501,21 @@ The plane's form of the fifth test. Energy per site of a link phi0 cos(q x) with
 
 Both conditions are decided against. The matter does not supply the law, and a lapse alone, with a Laplace law, is not local enough to answer the first-law source row by row; on a plane a lapse is not the whole geometry.
 
+## S7, fifteenth test: a scale on every bond (`t20_bonds.py`)
+
+Bonds along x (across the cut) have a scale a, bonds along y (along the cut) a scale b; a lapse is a = b. The row law: the second difference of b across the cut is the energy per site, row by row, zero beyond the matter.
+
+**Kill conditions (set before the run).** (a) Some variable of the bonds answers row by row if, under a law local along each row, its rows at the cut are nearer to the weighted energy than to the spread profile. (b) It can be the answer only if the matter leaves it without a mass.
+
+| | statement | label |
+|---|---|---|
+| 1 | The rows of b along the cut are within 0.001 of the rows of the weighted energy (1.03 to 1.35 from the spread profile), and their sum is the first-law value over 2 pi / v to 1e-4. | Exact numerics |
+| 2 | Critical state, q = 0: chi = 0.164 for a, 0.164 for b, cross term -0.164. Only a = b is without a mass; a = -b has 0.655; b alone 0.164, destabilizing. The softest direction stays a = b at n = 1, 2, 4. | Negative |
+| 3 | Gapped (m = 0.5): a scale on every bond leaves out the site term and has chi(0) = 0.060. | Exact numerics |
+| 4 | chi of the bonds along the cut = 0.164 - 0.047 q^2; of the bonds across, 0.164 + 0.044 q^2. | Numeric |
+
+There is a variable that answers row by row, and it is not the one the matter protects. On a lattice whose sites stay put a uniform stretch in one direction changes the state; in the continuum it is a change of coordinates.
+
 ## Reproduce
 
     python3 t20_area.py                       # a second; writes results_area.json (needs spectre_patch.py at the repository root)
@@ -519,6 +535,7 @@ Both conditions are decided against. The matter does not supply the law, and a l
     python3 t20_pure.py                       # three minutes; writes results_pure.json
     python3 t20_cross.py                      # six minutes; writes results_cross.json
     python3 t20_link.py                       # three minutes; writes results_link.json
+    python3 t20_bonds.py                      # three minutes; writes results_bonds.json
     python3 t20_fall.py                       # fifteen seconds; writes results_fall.json
     python3 t20_forming.py                    # 30 seconds; writes results_forming.json
     python3 t20_global.py                     # a second; writes results_global.json

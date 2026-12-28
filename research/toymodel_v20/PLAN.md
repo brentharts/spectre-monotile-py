@@ -357,6 +357,16 @@ Where S7 stands, line and plane. Supplied by the model and the matter: an area l
 
 Next (not started). The local quantity of the continuum argument is the focusing of the boundary's rays, which needs links along the cut and not only a lapse. A test would give each bond its own scale (a lapse on bonds along x, a second variable on bonds along y), ask which combination has a source that is the first-law value row by row, and whether the matter leaves that combination without a mass. Then discs, and the Spectre meeting graph.
 
+## 5zd. A scale on every bond (`t20_bonds.py`)
+
+Kill conditions set before: (a) some bond variable answers row by row under a law local along each row; (b) it can be the answer only if the matter leaves it without a mass.
+
+Outcome. (a) Yes: the scale b of the bonds along the cut, with a second difference across the cut as its law, has at the cut the rows of the weighted energy to 0.001. (b) Negative: chi(0) = 0.164 for b alone, destabilizing; the only direction without a mass is a = b, the lapse; a = -b has 0.655. In the paper as Result `res:bonds` (the sixteenth).
+
+Reading. The variable that is local is not the one that is protected. The lapse is protected because a uniform lapse is a unit of time. A uniform b is a stretch of one direction, which in the continuum is a change of coordinates and on this lattice is a change of the Hamiltonian. So the wall is no longer the first law, the locality or the kinematics: it is that the lattice has lengths. This points back at the first paper's starting point: space as the pattern of what has agreed with what, with no lengths on the bonds.
+
+Next (not started). A model in which the bonds have no scale to change: matter on a graph whose Hamiltonian depends only on which sites are joined, with the graph itself as the variable (which pairs meet), on the Spectre meeting graph or a random planar one. The test: does a change of the graph near a cut (a pair of tiles re-joined) answer the first-law value row by row, and is a uniform change of the graph free. This is a new stage and needs its own plan.
+
 ## 6. What is not in v20 yet
 
 Born's rule with unequal weights (S8). Any dynamics of geometry. Einstein's equations: the plan names one route (S5 to S7) and nothing here is a step on it yet. The earlier walls (v18 Result 24, v19 S1 to S3) are not revisited: v20 has no noise in time, so they do not apply, and that is its reason for existing, not a result.
