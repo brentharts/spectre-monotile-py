@@ -1,6 +1,6 @@
 % quantgrav_initial_state.tex - events that fix the initial state: stabilizer states, the Spectre substitution, forming, and Born's rule as counting.
 % Build:  latexmk -pdf -outdir=build quantgrav_initial_state.tex   (needs quantgrav.bib; no figures yet; `make initial`)
-% Source: research/toymodel_v20/README.md and PLAN.md (S0 to S7, S9 to S15); modules t20_events.py, t20_rules.py, t20_tiling.py, t20_forming.py, t20_soft.py, t20_signal.py, t20_global.py, t20_unseen.py, t20_choices.py, t20_area.py, t20_heat.py, t20_cut.py, t20_critical.py, t20_relative.py, t20_backreaction.py.
+% Source: research/toymodel_v20/README.md and PLAN.md (S0 to S5, S9 to S15); modules t20_events.py, t20_rules.py, t20_tiling.py, t20_forming.py, t20_soft.py, t20_signal.py, t20_global.py, t20_unseen.py, t20_choices.py.
 % Preamble, labels and layout copied from quantgrav_reduction_final.tex.
 % The paper is self-contained: it cites no work by its authors; every model and every measured quantity is defined in Section 2.
 % Status: first draft. The comparisons with the literature in the Discussion are from memory and have not been checked against the primary texts.
@@ -37,7 +37,7 @@
 \maketitle
 
 \begin{abstract}
-\noindent We study, on small exact models, the proposal that a measurement is not an event in space at a time but an event that fixes a bit of the initial state: the beginning starts with nothing fixed, each event lowers its entropy, and the end is a perfect glass such as a Spectre tiling. On stabilizer states the proposal is literal. An event fixes a free bit, replaces a fixed one, or was already known; the entropy of the initial state never rises. At most $N$ events can ever fix a bit; after that every event is known or a replacement, replacement is exactly the non-classical part of the dynamics, and a steady lowering needs a supply of free bits. Conditioning on the record orders the beginning exactly as much as the present, so no arrow comes out. A perfect Spectre tiling has $\log_2 n$ free bits in $n$ tiles: all its information is where one is in it. The tiling can be formed from disorder in two ways. As a condition on the initial state it is exact and order-free and removes $\log_2 10$ bits an event, but it selects one outcome in ten; as a dynamics it erases. A soft condition interpolates, trading supply against selection, and signals at first order, so it cannot be local. What survives is ordinary quantum theory with a supply, or a condition on the whole history. For the latter the departure from Born's rule is a likelihood ratio, the departures add up to the bits the condition removes, and a condition on records is exposed by a helper qubit and carries later choices backwards. What survives every arrangement is a condition on the start: bits fixed out of local reach, which the dynamics brings into reach as local order with no departure at all. The formed end has an area law, half a bit per pair of Spectre tiles cut; energy changes a distant boundary's free bits only at a critical point. Born's rule itself is the count of the unfixed initial state that a record leaves.
+\noindent We study, on small exact models, the proposal that a measurement is not an event in space at a time but an event that fixes a bit of the initial state: the beginning starts with nothing fixed, each event lowers its entropy, and the end is a perfect glass such as a Spectre tiling. On stabilizer states the proposal is literal. An event fixes a free bit, replaces a fixed one, or was already known; the entropy of the initial state never rises. At most $N$ events can ever fix a bit; after that every event is known or a replacement, replacement is exactly the non-classical part of the dynamics, and a steady lowering needs a supply of free bits. Conditioning on the record orders the beginning exactly as much as the present, so no arrow comes out. A perfect Spectre tiling has $\log_2 n$ free bits in $n$ tiles: all its information is where one is in it. The tiling can be formed from disorder in two ways. As a condition on the initial state it is exact and order-free and removes $\log_2 10$ bits an event, but it selects one outcome in ten; as a dynamics it erases. A soft condition interpolates, trading supply against selection, and signals at first order, so it cannot be local. What survives is ordinary quantum theory with a supply, or a condition on the whole history. For the latter the departure from Born's rule is a likelihood ratio, the departures add up to the bits the condition removes, and a condition on records is exposed by a helper qubit and carries later choices backwards. What survives every arrangement is a condition on the start: bits fixed out of local reach, which the dynamics brings into reach as local order with no departure at all. Born's rule itself is the count of the unfixed initial state that a record leaves.
 \end{abstract}
 
 %------------------------------------------------------------------------------------------------------------------------------------
@@ -50,7 +50,7 @@ This paper examines a proposal of a different form. A measurement is taken to be
 \end{itemize}
 The proposal has a version that is exact, and most of the paper is the consequences of that version, several of them negative. In the Heisenberg picture a measurement conditions the initial state. If the initial state is maximally mixed, ``nothing fixed'', the proposal is ordinary quantum theory rewritten, and what it adds can only be a statement of what an event is, or a condition on which histories occur. We find which of its parts survive.
 
-The results, in order. The three kinds of event and the entropy of the initial state (Result~\ref{res:kinds}). How many bits get fixed, and that most events replace (Result~\ref{res:rates}). No arrow from conditioning (Result~\ref{res:arrow}). A budget: at most $N$ fixing events, classical dynamics as the case with no replacement, Bell correlations, and the supply of free bits (Results~\ref{res:budget} to~\ref{res:supply}). The free bits of a Spectre tiling (Result~\ref{res:tiling}). Forming the tiling as a condition and as a change (Result~\ref{res:forming}), and softly (Result~\ref{res:soft}). Agreement that leaves the frame free, and what a Bell test spends (Result~\ref{res:frame}). The tilt signals (Result~\ref{res:signal}). Born's rule as counting, and the departure from it under a condition on the whole history (Result~\ref{res:global}). Whether such a condition can be unseen (Result~\ref{res:unseen}), and what survives when the experimenters arrange things against it (Result~\ref{res:choices}). An area law for the formed end (Result~\ref{res:area}). Whether a region's free bits respond to energy (Result~\ref{res:heat}), and whether they do so at a distance (Results~\ref{res:cut} and~\ref{res:critical}). The relative entropy, which does (Result~\ref{res:relative}), and a link variable that follows it (Result~\ref{res:back}).
+The results, in order. The three kinds of event and the entropy of the initial state (Result~\ref{res:kinds}). How many bits get fixed, and that most events replace (Result~\ref{res:rates}). No arrow from conditioning (Result~\ref{res:arrow}). A budget: at most $N$ fixing events, classical dynamics as the case with no replacement, Bell correlations, and the supply of free bits (Results~\ref{res:budget} to~\ref{res:supply}). The free bits of a Spectre tiling (Result~\ref{res:tiling}). Forming the tiling as a condition and as a change (Result~\ref{res:forming}), and softly (Result~\ref{res:soft}). Agreement that leaves the frame free, and what a Bell test spends (Result~\ref{res:frame}). The tilt signals (Result~\ref{res:signal}). Born's rule as counting, and the departure from it under a condition on the whole history (Result~\ref{res:global}). Whether such a condition can be unseen (Result~\ref{res:unseen}), and what survives when the experimenters arrange things against it (Result~\ref{res:choices}). What the formed end has of geometry (an area law, a temperature, a lapse) is the subject of a separate study and is not treated here.
 
 Labels: \exact\ (an identity, a proof or an exhausted enumeration), \numeric\ (a computed number on a finite system), \negres\ (an expectation the computation refutes), \defn\ (a choice of ours), \argu\ and \hypo. Entropies are in bits. Code and data: \url{https://github.com/brentharts/spectre-monotile-py}, directory \texttt{research/toymodel\_v20}; each module runs its own checks.
 
@@ -284,152 +284,6 @@ blocks of $8$ & $1.000$ & $0.997$ & $0.982$ & $0.891$ & $0.612$ & $0.255$ & $0.1
 
 \noindent A condition on records therefore does not survive: whoever reaches the events of a check sees it at once, and an entangled pair turns it into a channel from a later choice to an earlier record. What survives is the oldest kind of condition, a special initial state, in a form that answers the proposal of the Introduction. The start has fixed bits, all out of the reach of every local observer, to whom it is a state with nothing fixed. The dynamics brings them into reach as local order. No event selects anything, nothing signals, and Born's rule is exact. Two things are given up. Events do not lower the entropy of the initial state: it is low from the start and only looks high. And read backwards the same history is the ordinary scrambling of an ordered state, so the end with the tiling is the low-entropy end in the usual sense, in agreement with Result~\ref{res:arrow}. We state as a \hypo, not tested here, that every condition on the whole history that cannot signal under any arrangement is a condition on the initial state.
 
-%------------------------------------------------------------------------------------------------------------------------------------
-\section{An area law}\label{sec:area}
-A region's free bits are $S(A)=|A|$ minus the independent fixed operators supported in $A$. Section~\ref{sec:tiling} found $\log_2n$ for a tiling as a pattern, and disorder has a volume. Call the fixed bits of a state \emph{local} if it is fixed by operators (generators) each on a bounded set of neighbouring sites; a generator is \emph{cut} by $A$ if it acts inside and outside. Three formed states: (a) two-sided agreement on a square lattice with a qubit on every link, every vertex fixing the product of $X$ on its four links and every square the product of $Z$ on its four links, the toric code \cite{kitaev2003}; (b) on a tiling, a qubit on every tile and, for every tile, $X$ on it times $Z$ on every tile it shares an edge with, the graph state \cite{hein2004} of the tiling's meeting graph; (c) the one-sided agreement of Result~\ref{res:frame}, $ZZ$ on neighbours with $X$ on all sites.
-
-\begin{result}\label{res:area}
-(\exact; \exact\ numerics; \numeric.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item If the fixed bits are local and the state is pure, $S(A)\le\tfrac12(\text{generators cut by }A)$ \cite{fattal2004}. A world whose fixed bits have all come into local reach has an area law, whatever the generators.
-\item State (a) on a $6\times6$ torus ($72$ links): $70$ bits fixed and $2$ free, the frame. For blocks of $k\times k$ squares, $k=1,2,3$, $S=3,7,11$: the perimeter less one.
-\item State (b) on a Spectre patch of $4401$ tiles with $11\,412$ meeting pairs, for discs about the tile deepest in the patch (Table~\ref{tab:area}): $S$ is between $0.447$ and $0.497$ of the meeting pairs cut over ten discs of $12$ to $616$ tiles, and a straight fit gives $S=0.503\,(\text{pairs cut})-1.9$.
-\item State (c): $S=1$ for every interval of a line of $12$. Agreement that commutes has no area law.
-\item (\numeric.) Forming is the passage from a volume law to an area law. State (a), scrambled by $24$ layers of random gates on neighbouring links and run forward through the inverse layers with no events, has $70$ fixed bits throughout; $S$ of the three blocks goes from $4,12,24$, their sizes, to $3,7,11$ (at layers $20$, $22$, $23$ of $24$: $4,12,23$; $4,11,18$; $4,9,14$).
-\item The budget of a region. An event inside $A$ never raises $S(A)$, so at most $S(A)$ events inside $A$ lower it. For the block $k=3$ of state (a), $400$ events on random links inside it: $S$ never rises, reaches $0$, and exactly $11$ events lower it. One random two-qubit gate across the boundary at each of $12$ places then gives $S=8$; the bound is $2$ bits a gate.
-\end{enumerate}
-\end{result}
-
-\begin{table}[h]\centering\small
-\begin{tabular}{lccccccc}\toprule
-tiles in the disc & $12$ & $50$ & $113$ & $201$ & $314$ & $452$ & $616$\\\midrule
-meeting pairs cut & $22$ & $44$ & $76$ & $97$ & $122$ & $145$ & $169$\\
-free bits $S$ & $10$ & $21$ & $35$ & $45$ & $60$ & $71$ & $84$\\
-$S$ / pairs cut & $0.455$ & $0.477$ & $0.461$ & $0.464$ & $0.492$ & $0.490$ & $0.497$\\\bottomrule
-\end{tabular}
-\caption{Free bits of a disc of Spectre tiles in the graph state of the meeting graph (Result~\ref{res:area}(iii)).}\label{tab:area}
-\end{table}
-
-\noindent So the free bits of a region are counted on its boundary in the formed end of the history of Result~\ref{res:choices}, provided agreement is two-sided: each tile's bit is fixed relative to its neighbours by an operator that does not commute with theirs. What a region can still fix is then its boundary, and its supply (Result~\ref{res:supply}) is what crosses the boundary. An area law for entropy is the first thing the thermodynamic route to Einstein's equations \cite{jacobson1995} needs. The others are absent here: there is no energy, no temperature tied to acceleration, and the gates have a rest frame.
-
-%------------------------------------------------------------------------------------------------------------------------------------
-\section{Energy and temperature}\label{sec:heat}
-The thermodynamic route \cite{jacobson1995} needs heat crossing a boundary to change its entropy, $dS=dQ/T$, with a temperature tied to acceleration. The weakest form that a lattice can test: write the state of a region as $\rho_A=e^{-K_A}/Z$; then $dS(A)=d\langle K_A\rangle$ at first order for any small change of the state. The questions are what $K_A$ is, and whether it is a local energy with a local temperature. We set the condition for stopping before the computation: the route ends here if, in the formed states of this paper, $S(A)$ does not respond at first order to energy put in at the boundary of $A$.
-
-Two models. A stabilizer Hamiltonian is minus the sum of the fixed operators; its eigenstates are the patterns of their signs. The Ising chain is $H=-\sum_j\sigma^x_j\sigma^x_{j+1}-h\sum_j\sigma^z_j$ on $N$ sites with open ends: agreement of neighbours against a single-site term that does not commute with it. We take $h>1$, where the ground state is unique, and $A$ the right half. The local-energy form, with distance measured from the cut between sites $m-1$ and $m$, is
-\begin{equation}\label{eq:bw}
-K(c)=c\Bigl[\sum_{j\ge m}\bigl(j-m+\tfrac12\bigr)\bigl(-h\,\sigma^z_j\bigr)+\sum_{j\ge m}\bigl(j-m+1\bigr)\bigl(-\sigma^x_j\sigma^x_{j+1}\bigr)\Bigr],
-\end{equation}
-that is, $K=\sum_x\beta(x)h_x$ with $\beta(x)=c\,x$: the energy at distance $x$ at temperature $T(x)=1/(c\,x)$.
-
-\begin{result}\label{res:heat}
-(\exact, \negres; \numeric.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item (\negres.) In a stabilizer state $\rho_A$ is flat: its nonzero eigenvalues are equal, $K_A$ is a constant on its support, and $S(A)$ is the same in every eigenstate of the Hamiltonian. For the cluster chain of $10$ qubits and its right half, the ground state and eigenstates with one, two and three signs flipped (energies $-10,-8,-6,-4$) all have $S=1$ bit and eigenvalues $\tfrac12,\tfrac12$. The free bits of a region do not respond to energy at all. Every result before this section is in this world, and the condition for stopping is met in it.
-\item (\numeric.) In the Ising chain it is not. For $N=240$, the form \eqref{eq:bw} with one fitted number $c$ reproduces every correlation among the $60$ sites next to the cut to $6\times10^{-7}$ (Table~\ref{tab:heat}). The fitted $c\,h$ equals $2K'(1/h)$, with $K'$ the complete elliptic integral of the complementary modulus, to $10^{-5}$; this is the corner-transfer-matrix value \cite{peschel1999}. It tends to $\pi$ at $h=1$, which is $2\pi/v$ for the speed $v=2$ of the excitations of $H/h$: the lattice form of the Bisognano--Wichmann theorem \cite{bisognano1975}, in which the temperature seen at distance $x$ from a boundary is $v/(2\pi x)$.
-\item (\numeric.) The first law with that $K$, at $h=1.25$, the field raised by $\delta$ on the four sites of $A$ next to the cut: for $\delta=0.004$, $0.002$, $0.001$, $dS=-1.21\times10^{-3}$, $-6.1\times10^{-4}$, $-3.0\times10^{-4}$ bits and $d\langle K\rangle-dS=7.4\times10^{-5}$, $1.9\times10^{-5}$, $4.6\times10^{-6}$ bits. The remainder is positive, as a relative entropy must be, and of second order.
-\end{enumerate}
-\end{result}
-
-\begin{table}[h]\centering\small
-\begin{tabular}{lccccc}\toprule
-$h$ & $1.05$ & $1.25$ & $1.5$ & $2$ & $3$\\\midrule
-$S(A)$, bits & $0.577$ & $0.330$ & $0.221$ & $0.128$ & $0.062$\\
-fitted $c\,h$ & $3.2187$ & $3.5015$ & $3.8085$ & $4.3130$ & $5.0573$\\
-$2K'(1/h)$ & $3.2187$ & $3.5015$ & $3.8085$ & $4.3130$ & $5.0573$\\\bottomrule
-\end{tabular}
-\caption{The state of half an Ising chain is its local energy at a temperature $1/(c\,x)$ (Result~\ref{res:heat}(ii)).}\label{tab:heat}
-\end{table}
-
-\noindent Part (ii) and (iii) are known lattice physics, reproduced because they are what the proposal needs next and because part (i) shows that the models of the earlier sections cannot supply them. Temperature is where the weights are unequal: the formed state has to be the ground state of terms that do not commute, not a stabilizer state. This is still not gravity. The region is fixed by hand and its boundary does not move when energy crosses it; the coefficient depends on the lattice; and $v$ is the speed of a lattice that has a rest frame, which the low-energy theory loses only at the critical point.
-
-\paragraph{Is the area a field with energy as its source?} The only area these models have for a cut is the free bits across it. Let $R_m$ be the sites from $m$ on, $a(m)=S(R_m)$, and $e(m)$ the energy at the cut, the bond $(m-1,m)$ plus half of each of its two sites. If the first law held at every distance with the $K$ of \eqref{eq:bw} for every $R_m$, the changes would obey
-\begin{equation}\label{eq:field}
-\delta a(m+1)-2\,\delta a(m)+\delta a(m-1)=c\,\delta e(m),
-\end{equation}
-since every term of $K$ away from the cut cancels in the second difference; energy $E$ at distance $x$ would change the area of a cut by $c\,x\,E$. We set the condition for stopping as before: the route ends if \eqref{eq:field} does not hold for energy at a distance from the cut, up to a remainder that shrinks with the perturbation. The excited state is the ground state of the chain with the field raised by $1$ on sites $149$ to $151$, a pure state of energy $E=0.134$ above the ground state at $h=1.25$; the mixed perturbation is the Gaussian state whose correlations are moved a fraction $\epsilon$ from the ground state's toward the excited state's.
-
-\begin{result}\label{res:cut}
-(\exact; \numeric; \negres.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item $dS(A)\le d\langle K_A\rangle$ for every state and region, the remainder being a relative entropy. With $K=c\sum_xx\,h_x$ this is Bekenstein's bound \cite{casini2008}: energy $E$ at distance $x$ raises the free bits of a region by at most $c\,x\,E$. A pure state obeys it from both sides of the cut.
-\item (\numeric.) Where the energy lies outside the region, \eqref{eq:field} holds with no fitted number: for cuts $152$ to $180$ the two sides differ by $3.7\times10^{-4}$, $2.1\times10^{-4}$, $1.1\times10^{-4}$ of the peak of the source for $\epsilon=10^{-4}$, $5\times10^{-5}$, $2.5\times10^{-5}$.
-\item (\negres.) Where the energy lies inside the region at a distance, it fails, and the remainder does not shrink: for cuts $120$ to $151$ the difference is $0.644$, $0.642$, $0.635$ of the peak. The share of $c\,x\,E$ that $\delta a$ reaches falls with the distance (Table~\ref{tab:reach}), and $\delta a$ stops growing: between cuts $120$ and $140$ its slope is $0.002$ of the first-law slope.
-\item (\negres.) The pure excited state changes the free bits of a cut only where it sits. At cuts $140$, $148$, $150$, $152$, $160$: $\delta a=-0.0002$, $-0.049$, $-0.216$, $-0.163$, $-0.0004$ bits, against first-law values $-0.0002$, $-0.046$, $-0.085$, $0.676$, $5.16$ from the left region and $5.70$, $1.31$, $0.187$, $-0.139$, $-0.0004$ from the right. $\delta a$ lies below both at all $61$ cuts from $120$ to $180$; it follows the value of the side that does not hold the excitation and falls with it, by about $40$ every six sites.
-\end{enumerate}
-\end{result}
-
-\begin{table}[h]\centering\small
-\begin{tabular}{lccccccc}\toprule
-distance of the cut & $1$ & $2$ & $3$ & $5$ & $10$ & $20$ & $30$\\\midrule
-$h=1.05$ & $0.87$ & $0.80$ & $0.70$ & $0.53$ & $0.33$ & $0.19$ & $0.13$\\
-$h=1.25$ & $0.86$ & $0.77$ & $0.66$ & $0.47$ & $0.27$ & $0.14$ & $0.09$\\
-$h=2$ & $0.80$ & $0.69$ & $0.56$ & $0.37$ & $0.20$ & $0.10$ & $0.07$\\\bottomrule
-\end{tabular}
-\caption{Share of the first-law value $c\,x\,E$ that the free bits of a cut reach when the energy is inside the region at a distance, $\epsilon=10^{-4}$ (Result~\ref{res:cut}(iii)).}\label{tab:reach}
-\end{table}
-
-\noindent The condition for stopping is met. In a gapped formed state the free bits of a cut are not a field sourced by energy: $c\,x\,E$ is a ceiling, and energy changes a boundary only where it is. The reason is the gap. The lightest excitation has energy $2(h-1)$, so $c\,x\,E$ outgrows the entropy of the perturbation itself within a few sites. Reaching far needs excitations whose energy falls as one over their size, and those exist only at the critical point. There the free bits of a cut in one dimension grow with the logarithm of the size and are no longer a count of links. The thermodynamic route therefore asks for a formed state that is critical, where the end state of the Introduction is a rigid glass.
-
-\paragraph{The critical point.} The same chain at $h=1$, $N=512$, with the cut in the middle. The condition for stopping, set before the computation: the route ends here too if, for excitations whose size grows in proportion to their distance from the cut, the share of the first-law value that the free bits reach falls with the distance. A wave packet at distance $D$ of width $w$ is the one-particle state whose wave function is a Gaussian of width $w$ centred $D$ sites from the cut, projected on the excitations of the chain; the perturbed state moves the correlations a fraction $\epsilon$ from the ground state's toward the packet's. The first-law value uses $K=\pi\sum_x\beta(x)h_x$, with $\pi=2\pi/v$ and $\beta$ the form for a region at the end of a finite critical chain \cite{cardytonni2016}, which tends to $x$ for $x\ll N$. No number is fitted.
-
-\begin{result}\label{res:critical}
-(\numeric; \negres.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item The free bits of a cut count scales. For half a chain of $N=128$, $256$, $512$, $1024$ sites $S=0.8725$, $0.9567$, $1.0405$, $1.1240$ bits: $0.0842$, $0.0838$, $0.0836$ bits for each doubling, against the value $1/12$ for this critical point \cite{calabresecardy2004}. Over $49$ cuts of the chain of $512$, $S$ against $\log_2$ of the chord length has slope $0.0837$ and deviates by at most $6\times10^{-5}$ bits.
-\item For packets whose width is half their distance, the energy falls as one over the size ($E\,w=1.12$ to $1.20$) and the share of the first-law value reached does not fall with the distance (Table~\ref{tab:critical}). It tends to $1$ as $\epsilon$ falls: with the width equal to the distance, at $D=64$, it is $0.941$, $0.987$, $0.998$ for $\epsilon=10^{-4}$, $10^{-6}$, $10^{-8}$.
-\item The same packets at $h=1.25$: the energy stops falling at the gap, and the share falls from $0.909$ to $0.082$.
-\item (\negres.) Packets of fixed width $2$ at $h=1$: the share falls from $0.900$ to $0.072$. An excitation much smaller than its distance is not felt, critical or not.
-\end{enumerate}
-\end{result}
-
-\begin{table}[h]\centering\small
-\begin{tabular}{llcccccc}\toprule
-& distance $D$ & $4$ & $8$ & $16$ & $32$ & $64$ & $128$\\\midrule
-$h=1$, width $D/2$ & $E$ & $0.558$ & $0.281$ & $0.141$ & $0.071$ & $0.035$ & $0.019$\\
-& $d\langle K\rangle$ & $7.90$ & $7.53$ & $7.31$ & $7.15$ & $6.88$ & $6.46$\\
-& share, $\epsilon=10^{-6}$ & $0.900$ & $0.907$ & $0.912$ & $0.917$ & $0.928$ & $0.929$\\
-& share, $\epsilon=10^{-8}$ & $0.958$ & $0.961$ & $0.964$ & $0.967$ & $0.973$ & $0.964$\\
-$h=1.25$, width $D/2$ & $E$ & $0.850$ & $0.620$ & $0.536$ & $0.510$ & $0.502$ & $0.501$\\
-& share, $\epsilon=10^{-6}$ & $0.909$ & $0.839$ & $0.573$ & $0.316$ & $0.162$ & $0.082$\\
-$h=1$, width $2$ & share, $\epsilon=10^{-6}$ & $0.900$ & $0.700$ & $0.436$ & $0.242$ & $0.129$ & $0.072$\\\bottomrule
-\end{tabular}
-\caption{Share of the first-law value that the free bits of a cut reach for a wave packet at distance $D$ (Result~\ref{res:critical}).}\label{tab:critical}
-\end{table}
-
-\noindent The condition for stopping is not met. At the critical point the free bits of a cut respond to energy at every distance, with the first-law value and the coefficient $2\pi/v$, for excitations as large as they are far; the cut feels what is at a distance through wavelengths of the order of that distance and not otherwise. The three things asked of a formed state are then found as follows: an area law that counts links, in gapped states with two-sided agreement; a temperature and a first law near the boundary, in any state that is not a stabilizer state; a response at a distance, only at a critical point, where in one dimension the free bits count scales and not links. A critical state in two dimensions has gapless modes and an area law together, and is where the question has to be asked next.
-
-\paragraph{The relative entropy.} The modular derivations of the Einstein equations do not use the entropy of a region. In Jacobson's argument as given for a Rindler wedge in \cite{doraumuch}, the quantity is the relative entropy of a coherent excitation to the vacuum; it equals the change of the modular Hamiltonian, the stress tensor on the horizon weighted by the distance from the bifurcation surface, and it is identified with a quarter of the change of area. The lattice form: $R$ is the right half of the chain at $h=2$ ($c=2.1565$), $\rho$ its ground state, and the excitation at distance $d$ is a unitary acting on the sites $d$ and $d+1$ from the cut (a rotation by $0.6$ in the plane of one Majorana operator of each), with energy $E=0.7431$. $S_{\mathrm{rel}}=\Tr\rho'(\ln\rho'-\ln\rho)$ is computed from the definition, with $\ln\rho$ taken from the exact correlations at $200$ or more digits; the form \eqref{eq:bw} is not used.
-
-\begin{result}\label{res:relative}
-(\exact; \exact\ numerics.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item For an excitation made by a unitary inside the region, $dS=0$ and $S_{\mathrm{rel}}=d\langle K\rangle$ at any strength. What equals $c\,x\,E$ is the relative entropy, not the change of the free bits.
-\item $S_{\mathrm{rel}}$ against the first-law value $c\sum_xx\,\delta e(x)$, in nats, at $d=2,4,6,8,10,12$: the first-law values are $4.70979$, $7.91460$, $11.11942$, $14.32423$, $17.52904$, $20.73385$; on $72$ sites $S_{\mathrm{rel}}$ falls short of them by shares $10^{-16}$, $10^{-12}$, $1.4\times10^{-9}$, $3.3\times10^{-7}$, $1.8\times10^{-5}$, $2.8\times10^{-4}$, and on $56$ sites by $2\times10^{-12}$, $5\times10^{-9}$, $1.5\times10^{-6}$, $7.7\times10^{-5}$, $9.3\times10^{-4}$, $4.1\times10^{-3}$. The remainder is an effect of the finite chain. $S_{\mathrm{rel}}$ is linear in the distance with slope $1.60237$ a site, against $c\,E=1.60241$: its second difference in the position of the cut is $c$ times the energy at the cut, as in \eqref{eq:field}, with the weight of \eqref{eq:bw} as the Green kernel.
-\item The free bits of $R$ do not change ($dS=0$ to $10^{-190}$), and the state of the half that does not hold the excitation is unchanged.
-\item In a finite chain in a pure state, a region of $n$ sites facing $m<n$ sites has $n-m$ exactly pure modes ($8$ for $24$ sites facing $16$), and an excitation that reaches them has infinite relative entropy. The statements above are for a region no larger than what it faces.
-\end{enumerate}
-\end{result}
-
-\noindent So the lattice has two candidates for the change of area, and they are different quantities. The count of free bits across a cut does not change when energy is added inside the region, at any distance and any strength. The distinguishability of the region's state from its ground state does: it is the energy weighted by the distance, exactly, in a gapped chain, and it obeys \eqref{eq:field}. The modular derivations use the second, and then posit that the geometry answers with a change of area of that size; that step is equivalent to the field equations and is not derived there or here. On a lattice in a gapped state it has no counterpart, since nothing that can be counted at the cut changes. The two readings meet at the critical point, for small, wide, mixed perturbations (Result~\ref{res:critical}). Two features of the continuum reappear: the response is one-sided, which is the choice of retarded data, and nothing fixes the coefficient that would turn a relative entropy into an area.
-
-\paragraph{A back-reaction.} For a count at the cut to follow the relative entropy in a gapped state, something at the cut has to answer the energy. The smallest model: a classical, static variable $\phi_k$ on every bond $k$ of the chain ($N=120$, $h=2$), with elastic energy $\tfrac K2\sum_k(\phi_{k+1}-\phi_k)^2$ and no mass, coupled with strength $\lambda$ in one of two ways. As a \emph{lapse}, $\phi_k$ scales the whole energy at the cut: the bond by $1+\lambda\phi_k$ and each site by one plus $\lambda$ times the mean of $\phi$ on its bonds. As an \emph{agreement} variable it scales only the agreement term of the bond. The matter is in its ground state for the given $\phi$; the vacuum value of the source is removed by a counterterm. With $R_{kk'}$ the derivative of the source at $k$ in $\lambda\phi_{k'}$, the answer of the matter to the link, the equation to first order is
-\begin{equation}\label{eq:back}
-\bigl(K\,L+\lambda^2R\bigr)\phi=-\lambda\,\delta e,\qquad (L\phi)_k=2\phi_k-\phi_{k+1}-\phi_{k-1},
-\end{equation}
-with $\delta e$ the energy added by the excitation of Result~\ref{res:relative} and $\phi=0$ on the two bonds at the right end. If the link follows the relative entropy, $\phi_k=(\lambda/Kc)$ times the first-law value of the region to the right of $k$. The condition for stopping, set before the computation: the route ends if the matter gives the link a mass, so that $\phi$ does not follow that value at a distance.
-
-\begin{result}\label{res:back}
-(\exact; \numeric; \negres.)
-\begin{enumerate}[label=(\roman*),nosep]
-\item With the lapse coupling a uniform $\phi$ multiplies the Hamiltonian by a number and changes no state: every row of $R$ sums to zero, for any matter. No mass is induced at any coupling.
-\item (\numeric.) At the middle of the chain the row of $R$ for the lapse has sum $-8\times10^{-10}$ and second moment $-3\times10^{-7}$, zero to the accuracy of the differences: the answer of the matter begins at the fourth power of the wave number. For the agreement coupling the sum is $-0.2779$: a mass term $-0.2779\,\lambda^2\phi^2/2$, of the destabilizing sign.
-\item (\numeric.) Lapse, $K=1$: at distances $5$, $10$, $20$, $40$, $70$ from the excitation $\phi$ equals the predicted value to within $4\times10^{-8}$, $4\times10^{-7}$, $4\times10^{-6}$ for $\lambda=0.1$, $0.3$, $1$. The vacuum energy removed by the counterterm is $-2.127$ per bond; the excitation adds $0.743$.
-\item (\negres.) Agreement, $K=1$: the ratio of $\phi$ to the predicted value at those distances is $0.989$, $0.955$, $0.826$, $0.410$, $-0.140$ for $\lambda=0.1$ and $0.904$, $0.639$, $-0.002$, $0.004$, $-0.090$ for $\lambda=0.3$, which is $\sin(qd)/(qd)$ with $q=\lambda\sqrt{0.2779/K}$ to within $0.007$.
-\end{enumerate}
-\end{result}
-
-\noindent The condition for stopping is not met for the lapse and is met for the agreement variable. A variable at the cut whose value is $(\lambda/Kc)$ times the relative entropy of the region exists on one condition: it must multiply the whole local energy. Then nothing the matter does can give it a mass, which is the lattice form of the reason a metric has none, and the count at the cut follows the distinguishability of the region at every distance, in a gapped state. A variable that only strengthens or weakens agreement acquires a mass from the matter and fails. Four things are put in by hand and not explained: the elastic energy with no mass of its own, the lapse coupling, the counterterm for the vacuum energy, and the retarded data. The coefficient $\lambda/Kc$ is free; it is this model's Newton constant. The model has one space dimension and a static classical link, and is of first order.
 
 %------------------------------------------------------------------------------------------------------------------------------------
 \section{What is proved, and what is a choice}\label{sec:model}
@@ -449,19 +303,9 @@ departures add up to the selection (\ref{res:unseen}(i)) & proved & a condition 
 fewer than $d$ events see nothing; the bound on $d$ (\ref{res:unseen}(ii),(iii)) & proved & fair, independent events; parity checks\\
 one event sees a check it reaches; a later choice read earlier (\ref{res:choices}(i)--(iii)) & proved & helper qubits; a Bell pair\\
 a condition on the start never signals (\ref{res:choices}(iv),(v)) & proved & it is a state\\
-local fixed bits give an area law; a region's budget (\ref{res:area}(i),(vi)) & proved & a pure stabilizer state\\
-stabilizer regions are blind to energy (\ref{res:heat}(i)) & proved & a flat spectrum\\
-a unitary inside a region: $dS=0$, $S_{\mathrm{rel}}=d\langle K\rangle$ (\ref{res:relative}(i)) & proved & any state and region\\
-a lapse gets no mass from the matter (\ref{res:back}(i)) & proved & a link that scales the whole local energy\\
 most events replace; the rate at which bits stay free (\ref{res:rates}) & computed & rings of $48$, random Clifford gates, one kind of event\\
 forming from the top down; listening fails (\ref{res:forming}(ii)) & computed & the tree of depth $4$, one rule\\
-hidden bits brought into reach by gates (\ref{res:choices}(vi)) & computed & a ring of $48$; the inverse of a scrambling circuit\\
-half a bit per meeting pair cut (\ref{res:area}(iii)) & computed & one Spectre patch; the graph state as the formed state\\
-temperature $1/(c\,x)$; the first law (\ref{res:heat}(ii),(iii)) & computed & the Ising chain, $h>1$, $N=240$\\
-no response of a cut to energy at a distance (\ref{res:cut}(iii),(iv)) & computed & the same chain; one excitation\\
-response at every distance at the critical point (\ref{res:critical}) & computed & $h=1$, $N=512$; Gaussian packets\\
-the relative entropy is the energy weighted by the distance (\ref{res:relative}(ii)) & computed & $h=2$, $56$ and $72$ sites, $200$ digits\\
-a lapse follows the relative entropy; an agreement variable does not (\ref{res:back}(iii),(iv)) & computed & a static classical link, $N=120$, first order\\\bottomrule
+hidden bits brought into reach by gates (\ref{res:choices}(vi)) & computed & a ring of $48$; the inverse of a scrambling circuit\\\bottomrule
 \end{tabular}
 \caption{Status of the statements.}\label{tab:status}
 \end{table}
@@ -470,8 +314,7 @@ a lapse follows the relative entropy; an agreement variable does not (\ref{res:b
 \section{Open questions, with their tests}\label{sec:hyp}
 \begin{enumerate}[label=Q\arabic*,nosep]
 \item The supply. What brings untouched parts of the initial state into contact, and at what rate. \emph{Test:} free bits that arrive only at the boundary of a region; whether the bits a region has fixed scale with its boundary.
-\item Two dimensions. Results~\ref{res:cut} and~\ref{res:critical} leave the thermodynamic route \cite{jacobson1995} open only for critical formed states. \emph{Test:} free fermions at a critical point on a square lattice and on the Spectre meeting graph, discs of several sizes; whether the first law holds at a distance for wide packets, and whether the changes of the free bits of all discs come from one perturbed metric. And whether a formed state can be critical and still be the end of forming.
-\item Beyond Result~\ref{res:back}. \emph{Tests:} two excitations, whether the link gives an attraction with the same constant; the link as a quantum variable with its own dynamics; two dimensions, where a lapse is not the whole metric. And where a lapse comes from in a model whose primitives are events and agreement.
+\item Geometry. Whether the formed end has an area law, a temperature and a response to energy is not asked in this paper.
 \item The hypothesis of Section~\ref{sec:choices}: that conditions on the initial state are the only ones that never signal. \emph{Test:} a search over conditions on small systems for one that is not a state at the start and passes every arrangement of Result~\ref{res:choices}.
 \item A dynamics with a tiling as its fixed point that brings hidden bits into reach from typical hidden starts, and not from the one start made by running it backwards; and how many bits can be fixed out of reach of $d$ sites, and for how long.
 \item The condition without an order of events. ``The part of $C$ after the event'' in Result~\ref{res:global}(iii) uses one.
@@ -483,7 +326,7 @@ a lapse follows the relative entropy; an agreement variable does not (\ref{res:b
 \section{Discussion}\label{sec:discussion}
 The proposal examined here says that events lower the entropy of the initial state until a perfect tiling is left. Its exact content is this. An event never raises that entropy, and it lowers it at most $N$ times; after that events either are facts, in a world that is classical for them, or replace one bit of the beginning by another, and Bell correlations belong to the second case. A perfect tiling is the state in which nothing is left to fix. It can be reached as a condition on the initial state, exactly, or by a dynamics that erases; a soft version signals. The proposal therefore reduces to one of two statements: ordinary quantum theory with a supply of free bits, in which the tiling is where the supply has been used up; or a condition on the whole history, whose observable content is a likelihood ratio. A condition on records can be hidden from every observer who holds too few of them, but not from one who brings a helper, and it lets a later choice be read earlier (Results~\ref{res:unseen} and~\ref{res:choices}). The condition that survives is on the start: bits fixed where no local observer reaches, brought into reach by the dynamics. That is ordinary quantum theory with a special initial state, and it is the form in which the proposal is consistent.
 
-Three things were not obtained. The arrow of time does not come out of conditioning: which end starts with nothing fixed is put in, and in the form that survives, the tiling end is the ordered end from which the rest is scrambling read backwards. Of what a metric theory would need, two things are here. The formed end has an area law (Result~\ref{res:area}); and outside the stabilizer world, where the earlier results live and where a region is blind to energy, a region's state is its local energy at a temperature that falls as one over the distance from its boundary (Result~\ref{res:heat}). The third is there only at a critical point: in a gapped formed state energy changes the free bits of a boundary only where the energy is (Result~\ref{res:cut}), and at the critical point it does so at every distance, for excitations as large as they are far (Result~\ref{res:critical}). So if the area is the count of free bits, the route asks for a formed state that is scale-free, not a rigid glass. If instead the area is what the relative entropy of an excitation is identified with, as in the modular derivations, then the relation holds in a gapped state too (Result~\ref{res:relative}), but the area is then not a count of anything in the state, and its response has to be supplied by a variable at the links. The smallest such variable that works is a lapse, one that scales the whole local energy; one that scales only agreement does not (Result~\ref{res:back}). A coefficient that does not depend on the lattice, and the absence of a rest frame, are not here either. And a condition on the whole history has no relativistic statement yet.
+Three things were not obtained. The arrow of time does not come out of conditioning: which end starts with nothing fixed is put in, and in the form that survives, the tiling end is the ordered end from which the rest is scrambling read backwards. Nothing here is a metric theory: what the formed end has of geometry is a separate question, not treated in this paper. And a condition on the whole history has no relativistic statement yet.
 
 What is gained is a reading in which several things that are usually postulated are counts. Born's rule is the share of an unfixed initial state that a record leaves. The second law's low-entropy past is the statement that the beginning, given the record, is as ordered as the record makes it, and no more. And the information in an aperiodic monotile tiling is a position.
 

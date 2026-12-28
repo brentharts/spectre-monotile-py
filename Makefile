@@ -18,7 +18,8 @@
 #   make reduction-figures rebuild its figures in research/toymodel_v18/figures
 #   make reduction-test run the checks of every research/toymodel_v18 module (about 45 minutes)
 #   make initial       build/quantgrav_initial_state.pdf, the paper of research/toymodel_v20 (latexmk only)
-#   make initial-test  run the checks of every research/toymodel_v20 module (about 6 minutes; t20_relative.py needs mpmath)
+#   make lapse         build/quantgrav_lapse.pdf, the second paper of research/toymodel_v20 (latexmk only)
+#   make initial-test  run the checks of every research/toymodel_v20 module (about 14 minutes; t20_relative.py needs mpmath)
 #   make edit          build/quantgravedit.pdf only, reusing existing build/quantgrav_numbers.tex (seconds)
 #   make show          open the interactive per-edge variations window
 #   make show-fields   open the interactive distance-field window
@@ -54,7 +55,7 @@ SLICE_PNG      := $(FIGDIR)/chair44_slice.png
 COMPARE_PNG    := $(FIGDIR)/chair44_compare.png
 
 .DEFAULT_GOAL := help
-.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test initial initial-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
+.PHONY: help all check test verify figures pdf numbers quantgrav repro quantgravedit edit quantgravalt alt bits bit short moving beyond beyond-figures reduction reduction-final reduction-figures reduction-test initial lapse initial-test show show-fields show-fem show-curvature show-optimize show-patch show-diffract show-fractal install install-min clean
 
 help:  ## list the targets
 	@grep -hE '^[a-zA-Z_-]+:.*## ' $(MAKEFILE_LIST) | \
@@ -168,7 +169,10 @@ reduction-final:  ## build/quantgrav_reduction_final.pdf, the final version: con
 initial:  ## build/quantgrav_initial_state.pdf, events that fix the initial state: Born's rule as counting, and a monotile tiling as the end of forming (latexmk; no figures)
 	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_initial_state.tex
 
-initial-test:  ## run the checks behind quantgrav_initial_state.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 6 minutes; t20_relative.py needs mpmath)
+lapse:  ## build/quantgrav_lapse.pdf, the kinematics of a lapse from a model of events: area law, modular temperature, relative entropy and back-reaction on a lattice (latexmk; no figures)
+	latexmk -pdf -f -interaction=nonstopmode -outdir=$(BUILD) quantgrav_lapse.tex
+
+initial-test:  ## run the checks behind quantgrav_initial_state.tex and quantgrav_lapse.tex: every research/toymodel_v20/t20_*.py with --tests-only (about 14 minutes; t20_relative.py needs mpmath)
 	cd research/toymodel_v20 && for f in t20_*.py; do echo "== $$f"; $(PYTHON) $$f --tests-only || exit 1; done
 
 reduction-figures:  ## rebuild research/toymodel_v18/figures/*.png from the results files (needs matplotlib)
