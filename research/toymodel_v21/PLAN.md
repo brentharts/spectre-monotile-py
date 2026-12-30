@@ -1,6 +1,6 @@
 # toymodel_v21: bonds that are relations and not lengths (plan, revision 0)
 
-Status: S0 to S4 done (`t21_graph.py`, `t21_flat.py`, `t21_price.py`, `t21_source.py`, `README.md`). S0 to S3 did not meet their kill conditions. S4 met its kill condition: energy lowers the price of a five-sided face near it (`t21_trap.py`) and of a seven-sided face as much (`t21_seven.py`), so it is a source of odd faces and not of curvature of one sign. S5 is not started. Outcomes in Section 9. Decisions D1 to D5 (Section 7) were taken at their defaults (28 December).
+Status: S0 to S4 done (`t21_graph.py`, `t21_flat.py`, `t21_price.py`, `t21_source.py`, `README.md`). S0 to S3 did not meet their kill conditions. S4 met its kill condition: energy lowers the price of a five-sided face near it (`t21_trap.py`) and of a seven-sided face as much (`t21_seven.py`), so it is a source of odd faces and not of curvature of one sign. The part with a sign, measured on one graph (`t21_torus.py`), met its kill condition too: the charge of the excitation chooses between five and seven sides, not its energy. S5 is not started, and has nothing left to show for this matter. Outcomes in Section 9. Decisions D1 to D5 (Section 7) were taken at their defaults (28 December).
 
 ## 0. Why v21
 
@@ -125,3 +125,29 @@ Next, for the author to choose. **S5 as planned**, now with numbers to aim at: f
 - **(d) Stop v21 here** and write it down as a negative result with three positive parts (no mass; exact counting; a price for curvature). The claim would be: for free fermions at half filling on a 3-regular graph, energy is not a source of curvature of a sign.
 - **(e) Measure the part with a sign properly**: one graph with a five-sided and a seven-sided face far apart (a torus with one pair of pairs, glided apart as in `t21_price.py`, large enough for the window), same trap at both. One run of about half an hour. It decides whether result 5 of `t21_seven.py` is real, and so whether S5 could show any profile of curvature around energy at all.
 - **(f) Change the matter, not the graph.** The lowering is the same for a particle and a hole and for five and seven sides, which points at the levels near half filling that any odd face brings. A matter without them (a mass term is not available on a graph with odd faces; a filling away from half is) may behave differently. This is a new assumption and would need its own stage.
+
+**S4, the part with a sign (way (e), revised; taken 29 December). Written before any level was computed.**
+
+*Correction to (e).* The glide of `t21_price.py` does not separate a five-sided face from a seven-sided one: at every separation (1 to 17) each five still shares a site with a seven. And no torus has one face of five and one of seven sides and all others of six (Jendrol' and Jucovic; Izmestiev, Kusner, Rote, Springborn and Sullivan, arXiv:1207.3605). So the graph is built directly, with two of each.
+
+*The graph.* A flat torus of triangles (4k by k, re-joined with a shift of k) is cut along a straight slit of 2k edges and a 60-degree lozenge of side k is glued into the slit. The ends of the slit get 360 + 60 degrees (seven triangles), its two midpoints 180 + 120 (five). The dual has 10 k^2 sites, two five-sided and two seven-sided faces, every two of them k apart or more, and a flat face k from all four. A half turn about the middle of the slit exchanges the two fives and the two sevens, so one of each is measured. Sizes: k = 30 (9000 sites) and k = 42 (17640).
+
+*The measurement.* Traps, levels and shares as in `t21_trap.py`, one flat reference for both kinds of face. s5(x), s7(x): the share by which the least level is lower at a centre x faces from the five (the seven). D(x) = s5(x) - s7(x); positive is the sign the target needs (positive curvature where the energy is). For x > 0 three centres are taken (farthest from, nearest to and midway from the other odd faces) and averaged. The window: traps of width at least 5 and at most k/3.
+
+*Resolution.* r(x) = the larger of the half-spread of D over the three centres and the half-spread of the flat reference over three flat faces, as shares.
+
+*What is tested.* From `t21_seven.py`, result 5: the centre, D(0) = -0.03 to -0.04; the ring, the mean of D over x = 4, 6, 8, = +0.01 to +0.03.
+
+*Condition.* The centre (the ring) is real if, in every trap of the window at k = 42, D has the same sign for a particle and for a hole and is at least 2 r in size for both, and the sign is the same at k = 30 in the traps its window shares.
+
+*Kill.* If neither the centre nor the ring is real, the part with a sign has disappeared: energy does not choose the sign of curvature and v21 closes with way (d). A sign that differs between a particle and a hole counts as disappeared, since then it is charge and not energy that chooses. If D is below 2 r but r is above 0.01, the result is "undecided" and is reported so.
+
+*If something is real.* Its net sign is R = D(0) + sum over x of 6 x D(x) (x up to 16, D interpolated between the measured x), the total response of curvature to the energy. The target needs R > 0 for a particle and for a hole. R < 0 for both is a source of the wrong sign.
+
+*Two controls, reported and not used for the decision.* (1) The mean of the two lowest levels in the trap in place of the least one: the cones come in two, so the least level is one of a near pair, and anything that splits the pair lowers the least level whatever its sign. (2) The least level of h + trap over all levels (a particle at the bottom of the band, with no cones): what the shape of the trap on a cone does by itself.
+
+- **S4, the part with a sign: outcome (29 December).** `t21_torus.py`, k = 42, 17640 sites, odd faces 42 apart. **The kill condition is met**, for the centre and for the ring. In the window (widths 5.3 to 11.0) D at the centre is -0.065, -0.031, -0.010, +0.030 for a particle and -0.001, -0.043, -0.070, -0.123 for a hole; on the ring +0.001 to +0.044 and +0.029 to -0.047. The mean of a particle and a hole repeats result 5 of `t21_seven.py` (centre -0.03 to -0.05), so that number was right, but it was the mean of two unequal answers.
+
+  *Not planned, from the same runs.* The drift with the width of the trap is an effect of the size of the graph: at the centre the half-difference of particle and hole is a straight line in width / k and goes to -0.158, -0.128, -0.141 (k = 30, 32, 42), and the part they share to -0.014, -0.017, -0.020. So a larger graph would not rescue a sign at the centre; it would separate the two charges further. On the ring the sizes do not agree and the limit is not known.
+
+**Where v21 ends: way (d).** For free fermions at half filling on a graph with three neighbours for every site, energy is not a source of curvature of one sign. It lowers the price of odd faces near it, by 0.05 to 0.08 of itself on the mean of the two kinds (one exception: a hole on a five-sided face in the widest trap, -0.008); which kind is preferred is set by the charge. Three results stand beside this: no mass (S1), exact counting (S2), a fixed price for curvature (S3). Way (f), other matter, is a new assumption; its plan is `PLAN_F.md`. The results went into `quantgrav_lapse.tex` on 30 December, Section "Bonds that are relations", Results 14 to 17.

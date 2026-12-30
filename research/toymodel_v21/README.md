@@ -1,6 +1,6 @@
 # toymodel_v21: bonds that are relations and not lengths
 
-The plan is `PLAN.md`. v20 ended at a lattice with lengths: the variable that would answer the first-law value row by row is given a mass by the matter. Here a bond has no scale: the matter's Hamiltonian is minus the adjacency matrix of a graph in which every site has three neighbours, and the geometry is the graph.
+The plan is `PLAN.md`; the plan for other matter is `PLAN_F.md`; the results are in `quantgrav_lapse.tex`, Section "Bonds that are relations" (Results 14 to 17), with the figure `figures/faces.png` from `t21_figures.py`. v20 ended at a lattice with lengths: the variable that would answer the first-law value row by row is given a mass by the matter. Here a bond has no scale: the matter's Hamiltonian is minus the adjacency matrix of a graph in which every site has three neighbours, and the geometry is the graph.
 
 | module | stage | what it shows | tests | results |
 |---|---|---|---|---|
@@ -10,6 +10,7 @@ The plan is `PLAN.md`. v20 ended at a lattice with lengths: the variable that wo
 | `t21_source.py` | S4 | energy makes any change of the graph cheaper where it is; it does not choose the sign of curvature, except weakly for narrow excitations | 2 | `results_source.json` |
 | `t21_trap.py` | S4, decided | on 11520 sites a particle and a hole are both cheaper near a five-sided face, by the same share of their energy | 2 | `results_trap.json` |
 | `t21_seven.py` | S4, seven-sided faces | a closed graph of genus 3 with 24 seven-sided faces; energy lowers their price as much as that of five-sided ones | 3 | `results_seven.json` |
+| `t21_torus.py` | S4, the part with a sign | five- and seven-sided faces on one torus; the charge of the excitation chooses between them, not its energy | 4 | `results_torus.json` |
 
 ## S0: definitions and the flat case
 
@@ -17,7 +18,7 @@ The plan is `PLAN.md`. v20 ended at a lattice with lengths: the variable that wo
 |---|---|---|
 | 1 | Honeycomb of 12 by 8 on a torus: 96 sites, 144 bonds, 48 six-sided faces. A relabelling changes the levels by 7e-15. A flip leaves faces of 5, 5, 7, 7 sides; turned back it gives the same graph. | Exact numerics |
 | 2 | Speed at the cones along a row: sqrt(3). Area law: 0.581 bits for each bond cut (to 0.12 bits over 8 to 48 rows; the steps rise toward 0.59). | Numeric |
-| 3 | Reach (64 by 48, eps = 1e-6): wide packets 0.835, 0.843, 0.870 of the first-law value at D = 4, 8, 16; packets of width one 0.688, 0.422, 0.222. Small perturbations: 0.870, 0.972, 1.009, 1.010 for eps = 1e-4 to 1e-10. | Numeric |
+| 3 | Reach (64 by 48, eps = 1e-6): wide packets 0.835, 0.843, 0.870 of the first-law value at D = 4, 8, 16; packets of width one 0.688, 0.422, 0.222. Small perturbations: 0.870, 0.972, 1.009 for eps = 1e-4, 1e-6, 1e-8 (at 1e-10 the value is rounding and is no longer quoted). | Numeric |
 
 **Kill condition (PLAN).** v21 stops if the honeycomb has no area law or its free bits do not answer at the first-law value. Not met.
 
@@ -90,6 +91,21 @@ The graph: the regular map of genus 3 (56 triangles, seven at each of 24 corners
 
 **Kill condition met.** Energy lowers the price of any odd face near it. It is a source of odd faces and not of curvature of one sign. The part with a sign (row 5) is a third of the size, and at the centre it prefers the seven-sided face: the opposite of what the target needs.
 
+### S4, the part with a sign (`t21_torus.py`)
+
+**Condition (set before the run; PLAN Section 9).** With D = share at a five-sided face less share at a seven-sided one, the centre (D at 0) or the ring (mean of D at 4, 6, 8 faces) is real if D has one sign for a particle and for a hole in every trap of the window and is at least twice its resolution. Kill: neither is real.
+
+The graph: a flat torus cut along 2k edges with a 60-degree lozenge of side k glued into the cut. 10 k² sites, two five-sided and two seven-sided faces, k apart. (No torus has just one of each.)
+
+| | statement | label |
+|---|---|---|
+| 1 | k = 42: 17640 sites, odd faces 5, 5, 7, 7, none nearer than 42 to another, a flat face 42 from all. | Exact |
+| 2 | Centre, widths 5.3, 7.3, 8.5, 11.0: particle -0.065, -0.031, -0.010, +0.030; hole -0.001, -0.043, -0.070, -0.123 (resolution at most 0.0006). | Numeric |
+| 3 | Ring, same widths: particle +0.001, +0.010, +0.020, +0.044; hole +0.029, +0.016, -0.001, -0.047 (resolution at most 0.005). | Numeric |
+| 4 | Not planned: at the centre, continued to width / k = 0 at k = 30, 32, 42, the half-difference of particle and hole goes to -0.158, -0.128, -0.141 and their mean to -0.014, -0.017, -0.020. On the ring the sizes do not agree. | Numeric, extrapolated |
+
+**Kill condition met.** Row 5 of the table above was the mean of a particle and a hole that disagree. Charge, not energy, chooses between five and seven sides. v21 closes as a negative result for this matter (PLAN, way (d)).
+
 ## Reproduce
 
     python3 t21_graph.py                      # a minute; writes results_graph.json
@@ -98,3 +114,4 @@ The graph: the regular map of genus 3 (56 triangles, seven at each of 24 corners
     python3 t21_source.py                     # five minutes; writes results_source.json
     python3 t21_trap.py                       # eight minutes, 4 GB; writes results_trap.json
     python3 t21_seven.py                      # 27 minutes, 8 GB; writes results_seven.json
+    python3 t21_torus.py                      # about two and a half hours on one core, 10 GB; writes results_torus.json

@@ -27,8 +27,9 @@ Results (run of this file)
   3. Reach, 64 by 48, eps = 1e-6: the share dS / d<K> at D = 4, 8, 16 is 0.835, 0.843, 0.870 for packets as wide
      as half their distance (0.894, 0.923, 0.946 at eps = 1e-8), with E w = 1.22, 1.28, 1.18 and d<K> = 11.6,
      11.3, 9.7 nats; for packets of width one, 0.688, 0.422, 0.222.
-  4. Small perturbations, D = 8 with the width equal to the distance: 0.870, 0.972, 1.009, 1.010 for eps = 1e-4,
-     1e-6, 1e-8, 1e-10: one, to 1 per cent, with the coefficient 2 pi / v and no fit.
+  4. Small perturbations, D = 8 with the width equal to the distance: 0.870, 0.972, 1.009 for eps = 1e-4, 1e-6,
+     1e-8: one, to 1 per cent, with the coefficient 2 pi / v and no fit.  (Smaller eps is lost in double precision:
+     at 1e-10 the share moves between 0.983 and 1.037 when the sites are only renamed; at 1e-8, by 0.0004.)
 
 Reading.  The kill condition is not met.  With no number on any bond and no flux, the honeycomb's ground state
 has an area law of 0.58 to 0.59 bits for each bond cut and answers to distant energy at the first-law value as
@@ -143,7 +144,7 @@ def report(Lx=64, Ly=48):
     st = setup(Lx, Ly)
     r = {"speed": speed(), "area": area_law(), "lowest_level": st["lowest"],
          "wide": shares(st, lambda D: SX * D / 2), "narrow": shares(st, lambda D: 1.0, eps_list=(1e-6,)),
-         "small_eps": shares(st, lambda D: SX * D, eps_list=(1e-4, 1e-6, 1e-8, 1e-10), dist=(8,))}
+         "small_eps": shares(st, lambda D: SX * D, eps_list=(1e-4, 1e-6, 1e-8), dist=(8,))}
     print(json.dumps(r, indent=1))
     return r
 
@@ -171,8 +172,8 @@ def test_its_free_bits_answer_to_distant_energy():
     assert min(w) > 0.82 and max(w) - min(w) < 0.05
     assert all(n[i] > n[i + 1] for i in range(2)) and n[-1] < 0.25
     s = rep()["small_eps"][0]["share"]
-    v = [s[k] for k in ("0.0001", "1e-06", "1e-08", "1e-10")]
-    assert all(v[i] < v[i + 1] for i in range(3)) and abs(v[-1] - 1) < 0.02
+    v = [s[k] for k in ("0.0001", "1e-06", "1e-08")]
+    assert all(v[i] < v[i + 1] for i in range(2)) and abs(v[-1] - 1) < 0.02
 
 
 def run_tests():
