@@ -46,7 +46,7 @@ Plan note: S2 was planned on a torus with a pair of faces of five and seven side
 |---|---|---|
 | 1 | One flip on a torus (faces 5, 7, 7, 5) costs 0.19 (576 sites) to 0.21 (1296 sites). Moved apart by further flips, the two 5-7 pairs cost 0.208, 0.221, 0.204, 0.210, 0.206, 0.199, 0.199, 0.196, 0.188 at separations 1, 3, ..., 17 (1296 sites): no growth. | Numeric |
 | 2 | Twelve five-sided faces on a closed graph of 20 n^2 sites cost 1.233, 0.681, 0.964, 0.943, 0.674, 0.826, 0.776, 0.646, 0.731 for n = 2, 3, 4, 5, 6, 8, 10, 12, 14, against the honeycomb's -0.787299 a site: bounded and falling, on two branches (n a multiple of 3, and not). | Numeric |
-| 3 | The control with faces of four and eight sides was not run: two nearby flips make no defect with even faces only. | not done |
+| 3 | The control with faces of four and eight sides (done later, `t21_even.py`; two nearby flips make no defect with even faces only, so the graph is built directly): two of each, k apart, cost 0.766, 0.770, 0.769 together for k = 30, 32, 42: no growth. | Numeric |
 
 Not met. Curvature has a fixed price for each defect and is not confined. Whether the price depends on where the energy is, is S4.
 
