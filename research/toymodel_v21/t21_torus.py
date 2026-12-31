@@ -42,6 +42,9 @@ hole) and not its energy.  What energy does is what both kinds of face share: on
 it lowers the price of an odd face by 0.05 to 0.08 of itself.  (One case of the sixteen in the window goes the
 other way: a hole on a five-sided face in the widest trap, -0.008.)  For this matter energy is not a source of curvature of one sign.
 
+Afterwards (t21_cone.py, t21_even.py).  On the ideal cone a particle and a hole have the same levels and D(0) = -0.017, the limit of the shared part
+in 5.  The part by charge is the lattice's, made at the face.  With faces of four and eight sides, where charge cannot choose, energy does.
+
 Limits.  One shape of torus.  The sign is judged for traps up to 11 faces wide.  Free fermions at half filling only.
 
 Run:  python3 t21_torus.py    (`--tests-only` for the checks only, seconds; about two and a half hours on one
@@ -111,8 +114,8 @@ def slit_torus(k, a=4, b=1, c=1):
     return None, tris, [sorted(s) for s in around]
 
 
-def construction(k):
-    _, tris, around = slit_torus(k)
+def construction(k, build=slit_torus):
+    _, tris, around = build(k)
     bonds, sides = G.dual_bonds(tris), [len(s) for s in around]
     odd = [i for i, s in enumerate(sides) if s != 6]
     D = np.array([G.distances(around, i) for i in odd])
@@ -125,8 +128,8 @@ def construction(k):
             "rings": {str(sides[i]): ring(i) for i in odd + [flat]}}
 
 
-def choose(around, offsets):
-    """The centres: one five, one seven, three flat faces, and up to three faces at each offset."""
+def choose(around, offsets, kinds=(5, 7)):
+    """The centres: one face of each kind, three flat faces, and up to three faces at each offset."""
     odd = [i for i, s in enumerate(around) if len(s) != 6]
     dist = {i: np.array(G.distances(around, i)) for i in odd}
     near = np.min([dist[i] for i in odd], axis=0)
@@ -135,7 +138,7 @@ def choose(around, offsets):
         away = np.min([G.distances(around, f) for f in flat], axis=0)
         flat.append(int(np.argmax(np.where(near >= 0.8 * near.max(), away, -1))))
     out = {"flat": flat}
-    for s in (5, 7):
+    for s in kinds:
         p = next(i for i in odd if len(around[i]) == s)
         other = np.min([dist[i] for i in odd if i != p], axis=0)
         out[s] = {}
@@ -145,9 +148,10 @@ def choose(around, offsets):
     return out, [int(near[f]) for f in flat]
 
 
-def measure(k, traps=TRAPS, offsets=OFFSETS, cutoff=T.CUTOFF):
+def measure(k, traps=TRAPS, offsets=OFFSETS, cutoff=T.CUTOFF, build=slit_torus, kinds=(5, 7), holes_at=None):
+    """holes_at: the offsets at which a hole is measured too (None: all)."""
     t0 = time.time()
-    _, tris, around = slit_torus(k)
+    _, tris, around = build(k)
     N, tri = len(tris), np.array(tris)
     A = np.zeros((N, N))
     b = np.array(G.dual_bonds(tris))
@@ -163,13 +167,15 @@ def measure(k, traps=TRAPS, offsets=OFFSETS, cutoff=T.CUTOFF):
     energy = float(e[:half].sum())
     del U
     print("levels", N, round(time.time() - t0), flush=True)
-    centres, depth = choose(around, offsets)
+    centres, depth = choose(around, offsets, kinds)
 
-    def levels(centre):
+    def levels(centre, holes=True):
         d = np.array(G.distances(around, centre), float)
         d2 = d[tri].mean(axis=1) ** 2
-        r = {q: {"two": [], "width": []} for q in edge}
+        r = {q: {"two": [], "width": []} for q in edge if holes or q != "hole"}
         for q, (Ub, eb) in band.items():
+            if q not in r:
+                continue
             B = (Ub.T * d2) @ Ub
             for kappa in traps:
                 w, V = subset_eigh(np.diag(eb) + kappa * B, subset_by_index=[0, 1], check_finite=False)
@@ -183,26 +189,27 @@ def measure(k, traps=TRAPS, offsets=OFFSETS, cutoff=T.CUTOFF):
         return r
     raw = {"flat": [levels(c) for c in centres["flat"]]}
     print("flat", round(time.time() - t0), flush=True)
-    for s in (5, 7):
-        raw[str(s)] = {str(x): [levels(c) for c in cs] for x, cs in centres[s].items()}
+    for s in kinds:
+        raw[str(s)] = {str(x): [levels(c, holes_at is None or x in holes_at) for c in cs] for x, cs in centres[s].items()}
         print(s, round(time.time() - t0), flush=True)
     return {"k": k, "sites": N, "traps": list(traps), "edges": edge, "energy": energy, "price_of_the_four": energy - N * -0.7872986,
             "levels_kept": [len(s) for s in sel.values()], "flat_faces_from_the_odd_ones": depth, "raw": raw, "seconds": round(time.time() - t0)}
 
 
-def shares(m, q, i, pair=False):
+def shares(m, q, i, pair=False, kinds=("5", "7")):
     """For trap i and excitation q: width, s5, s7, D and the resolution r at each offset.  pair: the mean of the two lowest."""
+    a, b = kinds
     val = lambda r: float(np.mean(r[q]["two"][i])) if pair else r[q]["two"][i][0]
     f = np.array([val(r) for r in m["raw"]["flat"]])
     scale = f[0] - m["edges"][q]
-    s = {o: {x: (f[0] - np.array([val(r) for r in rs])) / scale for x, rs in m["raw"][o].items()} for o in ("5", "7")}
+    s = {o: {x: (f[0] - np.array([val(r) for r in rs])) / scale for x, rs in m["raw"][o].items()} for o in kinds}
     rf = float(np.ptp(f) / 2 / scale)
-    xs = [int(x) for x in s["5"]]
-    D = [float(np.mean(s["5"][str(x)]) - np.mean(s["7"][str(x)])) for x in xs]
-    res = [max(rf, float(np.ptp(s["5"][str(x)] - s["7"][str(x)]) / 2)) for x in xs]
+    xs = [int(x) for x in s[a]]
+    D = [float(np.mean(s[a][str(x)]) - np.mean(s[b][str(x)])) for x in xs]
+    res = [max(rf, float(np.ptp(s[a][str(x)] - s[b][str(x)]) / 2)) for x in xs]
     every = np.arange(1, xs[-1] + 1)
-    return {"kappa": m["traps"][i], "width": m["raw"]["flat"][0][q]["width"][i], "x": xs, "s5": [float(np.mean(v)) for v in s["5"].values()],
-            "s7": [float(np.mean(v)) for v in s["7"].values()], "D": D, "r": res, "r_flat": rf,
+    return {"kappa": m["traps"][i], "width": m["raw"]["flat"][0][q]["width"][i], "x": xs, "s5": [float(np.mean(v)) for v in s[a].values()],
+            "s7": [float(np.mean(v)) for v in s[b].values()], "D": D, "r": res, "r_flat": rf,
             "centre": D[0], "centre_r": res[0], "ring": float(np.mean(D[3:6])), "ring_r": float(np.mean(res[3:6])),
             "R": float(D[0] + np.sum(6 * every * np.interp(every, xs, D)))}
 

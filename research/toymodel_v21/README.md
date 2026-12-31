@@ -1,6 +1,6 @@
 # toymodel_v21: bonds that are relations and not lengths
 
-The plan is `PLAN.md`; the plan for other matter is `PLAN_F.md`; the results are in `quantgrav_lapse.tex`, Section "Bonds that are relations" (Results 14 to 17), with the figure `figures/faces.png` from `t21_figures.py`. v20 ended at a lattice with lengths: the variable that would answer the first-law value row by row is given a mass by the matter. Here a bond has no scale: the matter's Hamiltonian is minus the adjacency matrix of a graph in which every site has three neighbours, and the geometry is the graph.
+The plan is `PLAN.md`; the plan for other matter is `PLAN_F.md`; the results are in `quantgrav_lapse.tex`, Section "Bonds that are relations" (Results 14 to 18), with the figures `figures/faces.png` and `figures/even.png` from `t21_figures.py`. v20 ended at a lattice with lengths: the variable that would answer the first-law value row by row is given a mass by the matter. Here a bond has no scale: the matter's Hamiltonian is minus the adjacency matrix of a graph in which every site has three neighbours, and the geometry is the graph.
 
 | module | stage | what it shows | tests | results |
 |---|---|---|---|---|
@@ -11,6 +11,8 @@ The plan is `PLAN.md`; the plan for other matter is `PLAN_F.md`; the results are
 | `t21_trap.py` | S4, decided | on 11520 sites a particle and a hole are both cheaper near a five-sided face, by the same share of their energy | 2 | `results_trap.json` |
 | `t21_seven.py` | S4, seven-sided faces | a closed graph of genus 3 with 24 seven-sided faces; energy lowers their price as much as that of five-sided ones | 3 | `results_seven.json` |
 | `t21_torus.py` | S4, the part with a sign | five- and seven-sided faces on one torus; the charge of the excitation chooses between them, not its energy | 4 | `results_torus.json` |
+| `t21_cone.py` | F0 | the same trap on the ideal cone, solved without a lattice: no preference by charge; for four and eight sides none at the face and positive around it | 4 | `results_cone.json` |
+| `t21_even.py` | F1, F4 | faces of four and eight sides, where a particle and a hole are the same: energy prefers positive curvature around it, but not where it is | 5 | `results_even.json` |
 
 ## S0: definitions and the flat case
 
@@ -106,6 +108,19 @@ The graph: a flat torus cut along 2k edges with a 60-degree lozenge of side k gl
 
 **Kill condition met.** Row 5 of the table above was the mean of a particle and a hole that disagree. Charge, not energy, chooses between five and seven sides. v21 closes as a negative result for this matter (PLAN, way (d)).
 
+### F0, F1 and F4: without a charge (`t21_cone.py`, `t21_even.py`)
+
+**Condition (set before the run; PLAN_F Section 3).** With faces of four and eight sides a particle and a hole have the same levels. D is real if it has one sign in every trap of the window at k = 30, 32 and 42 and is at least twice its resolution.
+
+| | statement | label |
+|---|---|---|
+| 1 | On a tip of n sides the angular momenta are (6/n)(m - n/4). The level in a trap at the tip depends on the least of them alone; the shares are 0.053, 0.070, 0.089, 0.089 for 5, 7, 4, 8 sides, the same for a particle and a hole. | Exact, then Numeric |
+| 2 | Around the face D > 0, the sign of the target, by at least 11 times the resolution. k = 42: +0.056, +0.066, +0.067, +0.059; the cone, with no fit: +0.052, +0.064, +0.068, +0.069. At k = 32 up to 1.8 times the cone. | Numeric |
+| 3 | At the face the condition is not met; the values go to zero in narrow traps, as on the cone. | Numeric |
+| 4 | D is not proportional to the energy at the same place (missed by 20 to 150 times the resolution), and for massless matter it cannot be: the share depends on distance over width only. | Negative |
+
+**The sign is right and the law is missing.** The difference by charge between five and seven sides is made by the lattice at the face; the ideal cone has none.
+
 ## Reproduce
 
     python3 t21_graph.py                      # a minute; writes results_graph.json
@@ -115,3 +130,5 @@ The graph: a flat torus cut along 2k edges with a 60-degree lozenge of side k gl
     python3 t21_trap.py                       # eight minutes, 4 GB; writes results_trap.json
     python3 t21_seven.py                      # 27 minutes, 8 GB; writes results_seven.json
     python3 t21_torus.py                      # about two and a half hours on one core, 10 GB; writes results_torus.json
+    python3 t21_cone.py                       # half a minute; writes results_cone.json
+    OPENBLAS_NUM_THREADS=1 python3 t21_even.py   # about two hours with one thread, 10 GB; writes results_even.json
